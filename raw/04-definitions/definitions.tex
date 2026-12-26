@@ -1,0 +1,239 @@
+% !TeX program = xelatex
+% UTF-8. Compile twice with XeLaTeX. Fonts: Noto Serif CJK SC, Noto Sans CJK SC.
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec,amsmath,amssymb,xcolor,fancyhdr}
+\usepackage[left=24mm,right=24mm,top=25mm,bottom=24mm,headheight=16pt]{geometry}
+\usepackage[unicode,colorlinks,urlcolor=teal,linkcolor=teal,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={广义 R-空间：定义与记号速查}}
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1.6pt
+\definecolor{ink}{HTML}{18384C}
+\definecolor{accent}{HTML}{006E70}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}广义 $R$-空间}
+\fancyhead[R]{\small\sffamily\color{accent}原始笔记\quad 04}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\linespread{1.24}\raggedbottom\emergencystretch=5em
+\newcommand{\topic}[1]{\clearpage\section[#1]{\color{ink}\sffamily #1}}
+\newcommand{\key}[1]{\par\smallskip{\sffamily\bfseries\color{accent}#1}\quad}
+\newcommand{\V}{\mathbb V}\newcommand{\W}{\mathbb W}\newcommand{\U}{\mathbb U}
+\newcommand{\A}{\mathbb A}\newcommand{\G}{\mathbb G_m}
+\newcommand{\PP}{\mathbb P}\newcommand{\Q}{\mathbb P_0}
+\newcommand{\OO}{\mathcal O}\newcommand{\Z}{\mathcal Z}\newcommand{\I}{\mathcal I}
+\newcommand{\J}{\mathcal J}\newcommand{\C}{\mathcal A}
+\newcommand{\Sp}{\mathbf{GSp}}\newcommand{\one}{\mathbf 1}
+\DeclareMathOperator{\Hom}{Hom}\DeclareMathOperator{\Nat}{Nat}
+\DeclareMathOperator{\Spec}{Spec}\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\cl}{cl}\DeclareMathOperator{\Aut}{Aut}
+\newcommand{\HH}{\underline{\Hom}}
+
+
+\newcommand{\K}{\mathcal K}
+\newcommand{\Bcl}{C_{\mathrm{sys}}}
+\newcommand{\Fcl}{C_{\mathrm{glob}}}
+\newcommand{\Idl}{\mathbf{Idl}_R}
+
+\newcommand{\D}{\mathbb I}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\N}{\mathbb N}
+\newcommand{\nil}{\mathbb N}
+\newcommand{\cs}{\operatorname{ClSub}}
+\newcommand{\src}[1]{{\small\sffamily\color{accent}参见原始笔记 #1}\par}
+\newcommand{\entry}[3]{\par\noindent\hyperref[#1]{\textsf{#2}}\quad #3\hfill\hyperref[#1]{第 \pageref*{#1} 页}\par}
+\begin{document}
+{\sffamily\bfseries\color{ink}\LARGE 广义 $R$-空间}\par
+{\sffamily\Large\color{accent}定义与记号速查}\par
+\bigskip
+
+本篇汇集原始笔记 01--03 的常用定义。各节可独立查阅，节首给出原文位置。下列标题可点击。公式中的环、代数均交换含幺，允许零环，同态保幺。选定集合论宇宙，必要时扩大宇宙。
+
+\key{按对象查找}
+\entry{pts}{空间与广义点}{测试代数、可表性、子空间与纤维}
+\entry{maps}{函数与映射空间}{多项式律、赋值、仿射化与基变换}
+\entry{ideals}{方程与理想空间}{零点、消失理想、相容理想系统}
+\entry{site}{覆盖与局部成员关系}{筛、层化、饱和与零元检测}
+\entry{closure}{开闭浸入与闭包}{交核、严格系统、三种几何闭包}
+\entry{jets}{芽与无穷小结构}{局部环、喷射、切函子与提升}
+\entry{proj}{朴素射影化}{轨道、权重、齐次方程与坐标理想}
+
+\key{先看取值所在的环}给定子空间 $\U\subseteq\V$ 和广义点 $x\in\V(A)$，下列三个对象都描述消失条件。
+\[
+\begin{array}{ll}
+ \I_\V(\U)\triangleleft\OO(\V)&\text{在整个子空间上消失的全局函数}\\
+ K_x(\U)\triangleleft A&\text{使点落入子空间的所有同态的共同核}\\
+ K^{\rm str}(\U)_x\triangleleft A&\text{最大严格相容消失系统在该点的值}
+\end{array}
+\]
+三者的联系见第 \ref{closure} 节。记 $\C_R=\mathrm{CAlg}_R$，$\varphi:A\to B$ 为测试代数同态，$\varphi_*x$ 为点沿它的像。若 $J\triangleleft A$，则 $BJ$ 简记扩张理想 $B\varphi(J)$。记 $\one=h_R$ 为终对象，$0$ 与 $1$ 作为理想分别指零理想与单位理想。
+
+\topic{空间与广义点}\label{pts}
+\src{01 第 1--3 节}
+\key{广义空间}广义 $R$-空间是协变函子 $\V:\C_R\to\mathbf{Set}$，也就是 $\C_R^{\rm op}$ 上的预层。记
+\[
+ \Sp_R=\operatorname{Fun}(\C_R,\mathbf{Set}),\qquad
+ \Hom_R(\V,\W)=\Nat(\V,\W).
+\]
+$A$-值点是 $x\in\V(A)$。态射 $F:\V\to\W$ 是映射族 $F_A:\V(A)\to\W(A)$，满足 $F_B(\varphi_*x)=\varphi_*F_A(x)$。同构要求每个 $F_A$ 都是双射。
+
+\key{仿射测试与万有点}令 $h_A(B)=\Hom_{\C_R}(A,B)$，沿同态作后复合。Yoneda 对应把 $x\in\V(A)$ 视为态射
+\[
+ x:h_A\to\V,\qquad (\varphi:A\to B)\longmapsto\varphi_*x.
+\]
+若此态射为同构，称 $(A,x)$ 表示 $\V$，称 $x$ 为万有点，$\V$ 为仿射可表空间。对 $R$-概形 $X$，另记 $h_X(A)=\Hom_{R\text{-概形}}(\Spec A,X)$，于是 $h_{\Spec A}=h_A$。
+
+\key{常用空间}仿射直线 $\A_R^1(A)=A$，乘法群 $\G(A)=A^\times$，仿射 $n$ 维空间 $\A_R^n=h_{R[t_1,\ldots,t_n]}$。给定 $R$-模 $X$，模函子 $\V_X(A)=A\otimes_R X$ 沿 $\varphi$ 作用为 $\varphi\otimes\mathrm{id}_X$。
+
+\key{子空间与像}子空间是子函子 $\U\subseteq\V$，即各 $\U(A)$ 在所有换环映射下保持成员关系。态射的逐点像是 $A\mapsto F_A(\V(A))$，逆像逐点取原像。逐点补集未必是子函子，非零元素可能映成零。
+
+\key{纤维积}给定 $\V\to\W\leftarrow\U$，定义
+\[
+ (\V\times_\W\U)(A)=\V(A)\times_{\W(A)}\U(A).
+\]
+沿 $y:h_A\to\W$ 的纤维为 $\V\times_\W h_A$，在指定 $\varphi:A\to B$ 上取所有满足 $F_B(x)=\varphi_*y$ 的 $x$。核关系为 $\V\times_\W\V$。
+
+\topic{函数与映射空间}\label{maps}
+\src{01 第 1--3、6--7 节}
+\key{映射集合与内部映射空间}前者为自然变换集，后者本身也是广义空间，定义为
+\[
+ \HH_R(\V,\W)(A)=\Hom_R(h_A\times\V,\W).
+\]
+它的 $R$-值点是 $\Hom_R(\V,\W)$。例如 $\HH_R(\A_R^n,\A_R^m)(A)=A[t_1,\ldots,t_n]^m$，因此形式多项式保留了在所有扩张代数上的取值规则。
+
+\key{多项式律}在模函子之间，$X\to Y$ 的多项式律是自然变换 $P:\V_X\to\V_Y$。若对一切 $A$、$a\in A$、$x\in\V_X(A)$ 都有 $P_A(ax)=a^dP_A(x)$，称其为 $d$ 次齐次律，$d\ge0$。若各分量均为 $A$-线性，则称为线性态射。对一般模不预设统一的次数界。
+
+\key{全局函数与赋值}令 $C=\OO_R(\V)=\Hom_R(\V,\A_R^1)$，其环运算逐点定义。点 $x\in\V(A)$ 给出 $R$-代数同态 $e_x:C\to A$，$f\mapsto f_A(x)$。态射 $F:\V\to\W$ 给出反向的函数拉回 $F^*g=g\circ F$。
+
+\key{仿射化}称 $\eta_\V:\V\to\V^{\rm aff}=h_C$，$x\mapsto e_x$ 为仿射化态射。每个指向仿射可表空间的态射都唯一经它分解。特别地 $\OO_R(h_B)\simeq B$。
+
+\key{基变换}固定 $\rho:R\to S$。对 $S$-代数 $(A,s)$，令 $(\rho^*\V)(A,s)=\V(A)$，右侧忘去指定的 $S$-结构，记 $\V_S=\rho^*\V$。例如 $(h_B)_S=h_{S\otimes_R B}$。对广义 $S$-空间 $\W$，在 $R$-代数 $A$ 上有
+\[
+ (\rho_!\W)(A)=\coprod_{s:S\to A}\W(A,s),\qquad
+ (\rho_*\W)(A)=\W(S\otimes_R A).
+\]
+这里 $s$ 遍历 $R$-代数同态。前者保留所有结构映射的选择，后者称 Weil 限制。三者满足 $\rho_!\dashv\rho^*\dashv\rho_*$。全局函数有比较映射 $S\otimes_R C\to\OO_S(\V_S)$，$b\otimes f\mapsto b f_S$，一般不预设为同构。
+
+\topic{方程与理想空间}\label{ideals}
+\src{01 第 4--5 节，02 第 4 节，03 第 1--2、6 节}
+\key{全局方程}令 $C=\OO_R(\V)$，$I\triangleleft C$，$\U\subseteq\V$。定义
+\[
+ \Z_\V(I)(A)=\{x\in\V(A):I\subseteq\ker e_x\},\qquad
+ \I_\V(\U)=\bigcap_{A,\ x\in\U(A)}\ker e_x .
+\]
+前者为零点函子，后者为全局消失理想。二者满足 $I\subseteq\I_\V(\U)\iff\U\subseteq\Z_\V(I)$。理想侧的相对零点闭包为
+$\cl_\V(I)=\I_\V(\Z_\V(I))$。这里对所有测试代数取点，不能直接将闭包换成根理想。
+
+\key{理想空间}记 $\D=\Idl$，规定
+\[
+ \D(A)=\{J:J\triangleleft A\},\qquad \D(\varphi)(J)=B\varphi(J).
+\]
+零截面 $e_0$ 和单位截面 $e_1$ 分别选取 $(0)$ 和 $A$。理想和、理想积以及任意小族的和都与扩张交换。主理想态射 $\A_R^1\to\D$ 把 $a$ 送到 $(a)$。记 $\D_{\le n}$ 为至多 $n$ 个元素生成的理想子函子，$\D_{\rm fg}=\bigcup_n\D_{\le n}$。
+
+\key{严格相容理想系统}这是态射 $\J:\V\to\D$。写 $\J_x=\J_A(x)\triangleleft A$，则严格相容性为 $\J_{\varphi_*x}=B\varphi(\J_x)$。定义
+\[
+ \Z(\J)=\V\times_{\D,e_0}\one,\qquad
+ \Z(\J)(A)=\{x:\J_x=0\}.
+\]
+全局理想给出系统 $\widetilde I_x=Ae_x(I)$，故 $\Z_\V(I)=\Z(\widetilde I)$。沿 $F:\W\to\V$ 的系统拉回是 $F^\star\J=\J\circ F$。
+
+\key{理想空间上的方程}令 $P_n(J)=J^n$，$J^0=A$，$P_\infty(J)=0$，$\nil_n=\Z(P_n)$。若基环特征为素数 $p$，另记 $J^{[p^s]}=(a^{p^s}:a\in J)$，$\mathbb F_s=\Z(J\mapsto J^{[p^s]})$。例如 $(x,y)^{[p]}=(x^p,y^p)$，普通的 $p$ 次幂还含混合项。
+
+\topic{覆盖与局部成员关系}\label{site}
+\src{02 第 1、3、7--8 节}
+\key{筛}在仿射测试对象 $h_A$ 上，筛是子函子 $S\subseteq h_A$。它由一族从 $A$ 出发的同态组成，且对后复合封闭。沿 $\varphi:A\to B$ 的拉回是
+\[
+ \varphi^*S=\{\psi:B\to D:\psi\varphi\in S\}.
+\]
+一族 $A\to A_i$ 生成的筛由所有经某个 $A_i$ 分解的同态构成。
+
+\key{Grothendieck 拓扑与景}拓扑 $J$ 为每个 $h_A$ 指定一族覆盖筛 $J(h_A)$，要求极大筛 $h_A$ 覆盖，覆盖筛的任意拉回仍覆盖，且满足传递性。传递性指若 $S$ 覆盖，且对每个 $\varphi\in S$，$\varphi^*T$ 覆盖，则 $T$ 覆盖。带此拓扑的范畴 $(\C_R^{\rm op},J)$ 称为景（site）。
+
+\key{层与层化}对每个覆盖筛 $S\subseteq h_A$，考察限制映射
+\[
+ \V(A)=\Nat(h_A,\V)\longrightarrow\Nat(S,\V).
+\]
+若总为单射，称 $\V$ 为 $J$-分离预层。若总为双射，称为 $J$-层。层化 $\V\to a_J\V$ 是从 $\V$ 到层的万有态射。分离性控制粘合的唯一性，层条件同时要求存在性。
+
+\key{成员筛与局部闭包}给定 $x\in\V(A)$，令
+\[
+ S_x(\U)=h_A\times_\V\U,\quad
+ S_x(\U)(B)=\{\varphi:A\to B:\varphi_*x\in\U(B)\}.
+\]
+当且仅当 $S_x(\U)\in J(h_A)$ 时，规定 $x\in(L_J\U)(A)$。称 $L_J\U$ 为局部闭包，称 $L_J\U=\U$ 的子空间为 $J$-饱和子空间。此运算在原空间内判断成员关系，层化则可给原预层增加新的粘合点。
+
+\key{零元检测条件 (D)}要求每个覆盖筛 $S$ 都满足 $\bigcap_{\varphi\in S}\ker\varphi=0$，即 $\A_R^1$ 为分离预层。记 $J_{\rm det}$ 为所有满足下述条件的筛构成的拓扑：对每个 $\varphi:A\to B$，$\varphi^*S$ 的共同核为零。它是满足 (D) 的最细拓扑。
+
+\topic{开闭浸入与三种几何闭包}\label{closure}
+\src{01 第 4--5 节，02 第 2--6 节，03 第 1、3--4 节}
+\key{仿射测试}子空间 $\U\hookrightarrow\V$ 称为可表开浸入，若对每个 $x:h_A\to\V$，成员筛 $S_x(\U)$ 都由开子概形 $O_x\subseteq\Spec A$ 表示。即 $\varphi\in S_x(\U)$ 当且仅当 $\Spec B\to\Spec A$ 落入 $O_x$。称为可表闭浸入，若每个成员筛在 $h_A$ 上都形如 $h_{A/J_x}$。此时成员条件为 $J_x\subseteq\ker\varphi$。
+
+\key{逐点交核}任意子空间均给出
+\[
+ K_x(\U)=\bigcap_{\varphi\in S_x(\U)}\ker\varphi\triangleleft A.
+\]
+空交取 $A$。总有 $B\varphi(K_x)\subseteq K_{\varphi_*x}$，但等号未必成立。若 $\U$ 可表闭，则 $K_x=J_x$，且这些理想严格相容。
+
+\key{最大严格相容消失系统}对任意 $\U$，取逐点理想和
+\[
+ K^{\rm str}(\U)=\sum_{\J:\V\to\D,\ \J|_\U=e_0|_\U}\J .
+\]
+这里 $e_0|_\U$ 表示 $\U\to\one\xrightarrow{e_0}\D$。三种理想的比较为
+\[
+ Ae_x(\I_\V(\U))\subseteq K^{\rm str}(\U)_x\subseteq K_x(\U).
+\]
+\key{三种闭包}局部闭包 $L_J\U$ 由覆盖筛定义。另两个闭包为
+\[
+ \Bcl\U=\Z(K^{\rm str}(\U)),\qquad
+ \Fcl\U=\Z_\V(\I_\V(\U)).
+\]
+它们分别是包含 $\U$ 的最小可表闭子空间和最小全局方程零点空间。在条件 (D) 下有 $\U\subseteq L_J\U\subseteq\Bcl\U\subseteq\Fcl\U$。
+
+\key{例}在域 $k$ 上取 $\V=\mathbf{Idl}_k$，$\U=e_0(\one)$。对 Zariski 覆盖，理想局部为零即为零，故 $L_J\U=\U$。恒等理想系统切出 $\U$，故 $\Bcl\U=\U$。由第 03 篇定理 3，所有全局函数都是常数，故 $\Fcl\U=\V$。
+
+\topic{芽与无穷小结构}\label{jets}
+\src{01 第 3 节，02 第 2 节，03 第 7--8 节}
+\key{固定测试上的局部对象}给定 $x\in\V(A)$ 和 $\mathfrak p\in\Spec A$，置 $\mathfrak m=\mathfrak p A_{\mathfrak p}$。把 $x$ 沿以下同态依次送出，得到局部环值点、第 $n$ 阶邻域上的点和剩余域值点：
+\[
+ A\to A_{\mathfrak p}\to A_{\mathfrak p}/\mathfrak m^{n+1}\to\kappa(\mathfrak p).
+\]
+这些环依赖所选测试。主开邻域上的芽取值于 $\varinjlim_{f\notin\mathfrak p}\V(A_f)$，其中两个代表在某个更小主开邻域上相同即等价。到 $\V(A_{\mathfrak p})$ 的自然映射一般不保证双射。
+
+\key{喷射与切向量}令 $J_n\V(A)=\V(A[t]/(t^{n+1}))$，$T\V=J_1\V$。在 $t=0$ 取值得到投影，纤维 $T_x\V$ 的基点为常值提升。微分 $dF_x$ 是 $F_{A[t]/(t^2)}$ 在此纤维上的限制。这里 $J_n$ 表示喷射，与覆盖拓扑 $J$ 无关。
+
+\key{平方零扩张}指核的平方为零的满射 $A'\to A$。给定 $F:\V\to\W$，提升问题由比较映射
+\[
+ \V(A')\longrightarrow\V(A)\times_{\W(A)}\W(A')
+\]
+描述。对所有此类扩张，单射称形式非分歧，双射称形式 étale，满射给出全局提升意义的形式光滑。使用局部提升时须另指明覆盖拓扑。
+
+\key{模方向}平凡平方零扩张 $A\oplus M$ 的乘法为 $(a,u)(b,v)=(ab,av+bu)$。定义 $T_x\V(M)$ 为 $\V(A\oplus M)\to\V(A)$ 在 $x$ 上的纤维。取 $M=A$ 得通常的一阶纤维。对理想空间，$T_{(0)}\D(M)$ 对应 $M$ 的全部 $A$-子模，一般只是带基点集合。
+
+\key{零截面的两种邻域}在理想空间中，$\bigcup_{n\ge1}\nil_n$ 要求 $I^n=0$ 对某个统一的 $n$ 成立。沿 $A\to A_{\rm red}$ 变为零的条件仅为 $I\subseteq\sqrt{(0)}$。对有限生成理想二者等价，对任意理想须加区分。
+
+\topic{朴素射影化与齐次方程}\label{proj}
+\src{01 第 8--11 节，03 第 9 节}
+\key{乘法群作用}在 $\V$ 上指定态射 $\G\times\V\to\V$，使每个 $A^\times$ 在 $\V(A)$ 上作用。记作用为 $ux$，自然性要求 $\varphi_*(ux)=\varphi(u)\varphi_*x$。对模函子使用标量乘法。
+
+\key{朴素射影化}定义逐点轨道商及其投影
+\[
+ \Q(\V)(A)=\V(A)/A^\times,\qquad
+ \pi_A(x)=[x],\qquad \varphi_*[x]=[\varphi_*x].
+\]
+记 $\PP_{0,X}=\Q(\V_X)$。零轨道保留在内，因为非零向量可能在换环后变成零。轨道商一般还需层化才能粘合。
+
+\key{权重与不变量}对 $d\in\mathbb Z$，令
+\[
+ C_d=\{f\in\OO_R(\V):f_A(ux)=u^df_A(x)\ \text{对所有 }A,u,x\}.
+\]
+$C_0$ 是不变函数环，即 $\OO_R(\Q(\V))$。权重只测试单位，区别于第 2 节对任意标量的齐次律。若 $f\in C_d$，则 $f_A(x)=0$ 与轨道代表无关，但 $f_A(x)$ 本身一般不能作为轨道上的标量值。
+
+\key{下降与射影态射}严格系统 $\J$ 能降到轨道商当且仅当 $\J_{ux}=\J_x$，此时取 $\J_{[x]}=\J_x$。例如由齐次函数族生成的理想满足此条件。给定带作用空间之间的态射 $F$，公式 $[x]\mapsto[F_A(x)]$ 良定义当且仅当 $F_A(ux)\in A^\times F_A(x)$ 对所有测试成立。
+
+\key{坐标理想与通常射影空间}对 $n\ge1$，定义
+\[
+ c:\PP_{0,R^n}\to\D,\qquad [a_1:\cdots:a_n]\longmapsto(a_1,\ldots,a_n).
+\]
+零纤维是零轨道，单位纤维 $P_{\rm uni}$ 是坐标生成单位理想的向量轨道。后者对应满射 $A^n\to A$ 模目标自同构。通常射影空间允许目标为任意可逆模，取满射的同构类。由可逆模的局部平凡性，$a_{\rm Zar}P_{\rm uni}\simeq h_{\PP_R^{n-1}}$。
+\end{document}

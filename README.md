@@ -12,6 +12,7 @@
 | 01 | 广义 R-空间：从点函子到朴素射影化 | [PDF](raw/01-foundations/general-spaces.pdf) · [TeX](raw/01-foundations/general-spaces.tex) |
 | 02 | 广义 R-空间：局部几何与消失理想 | [PDF](raw/02-local-geometry/local-geometry.pdf) · [TeX](raw/02-local-geometry/local-geometry.tex) |
 | 03 | 广义 R-空间：理想空间的几何 | [PDF](raw/03-ideal-space/ideal-space.pdf) · [TeX](raw/03-ideal-space/ideal-space.tex) |
+| 04 | 广义 R-空间：定义与记号速查 | [PDF](raw/04-definitions/definitions.pdf) · [TeX](raw/04-definitions/definitions.tex) |
 
 第 01 篇第 1–3 节讨论广义点、仿射化与态射，第 4–5 节讨论零点闭包和理想系统，第 6–7 节讨论基变换与下降，第 8–11 节讨论朴素射影化、齐次理想与射影态射。
 
@@ -19,12 +20,15 @@
 
 第 03 篇研究理想空间对闭子空间的分类性质、开集与概形值态射，证明特征零域上有限多元自然理想运算的分类，并讨论正特征反例、切函子、形式邻域与朴素射影化。
 
+第 04 篇按主题汇集第 01–03 篇的常用定义与记号，附可点击索引和原文节号。第 3–5 节集中对照消失理想、相容理想系统、成员筛与三种几何闭包。
+
 ## 编译
 
-三篇均使用 XeLaTeX，需安装 Noto Serif CJK SC 和 Noto Sans CJK SC 字体。在仓库根目录运行
+四篇均使用 XeLaTeX，需安装 Noto Serif CJK SC 和 Noto Sans CJK SC 字体。在仓库根目录运行
 
 ```sh
 (cd raw/01-foundations && latexmk -xelatex general-spaces.tex)
 (cd raw/02-local-geometry && latexmk -xelatex local-geometry.tex)
 (cd raw/03-ideal-space && latexmk -xelatex ideal-space.tex)
+(cd raw/04-definitions && latexmk -xelatex definitions.tex)
 ```
