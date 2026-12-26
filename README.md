@@ -10,14 +10,17 @@
 | 编号 | 主题 | 文件 |
 | --- | --- | --- |
 | 01 | 广义 R-空间：从点函子到朴素射影化 | [PDF](raw/01-foundations/general-spaces.pdf) · [TeX](raw/01-foundations/general-spaces.tex) |
+| 02 | 广义 R-空间：局部几何与消失理想 | [PDF](raw/02-local-geometry/local-geometry.pdf) · [TeX](raw/02-local-geometry/local-geometry.tex) |
 
-第 1–3 节讨论广义点、仿射化与态射，第 4–5 节讨论零点闭包和理想系统，第 6–7 节讨论基变换与下降，第 8–11 节讨论朴素射影化、齐次理想与射影态射。
+第 01 篇第 1–3 节讨论广义点、仿射化与态射，第 4–5 节讨论零点闭包和理想系统，第 6–7 节讨论基变换与下降，第 8–11 节讨论朴素射影化、齐次理想与射影态射。
+
+第 02 篇从成员筛、芽与无穷小邻域出发，比较局部闭包、相容理想系统闭包与全局零点闭包，给出商环恢复判据，并讨论理想下降及可检测零元的最细拓扑。
 
 ## 编译
 
-第 01 篇使用 XeLaTeX，需安装 Noto Serif CJK SC 和 Noto Sans CJK SC 字体。在仓库根目录运行
+两篇均使用 XeLaTeX，需安装 Noto Serif CJK SC 和 Noto Sans CJK SC 字体。在仓库根目录运行
 
 ```sh
-cd raw/01-foundations
-latexmk -xelatex general-spaces.tex
+(cd raw/01-foundations && latexmk -xelatex general-spaces.tex)
+(cd raw/02-local-geometry && latexmk -xelatex local-geometry.tex)
 ```

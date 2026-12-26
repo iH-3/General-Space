@@ -1,0 +1,269 @@
+% !TeX program = xelatex
+% UTF-8. Compile twice with XeLaTeX. Fonts: Noto Serif CJK SC, Noto Sans CJK SC.
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec,amsmath,amssymb,xcolor,fancyhdr}
+\usepackage[left=24mm,right=24mm,top=25mm,bottom=24mm,headheight=16pt]{geometry}
+\usepackage[unicode,colorlinks,urlcolor=teal,linkcolor=teal,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={广义 R-空间：局部几何与消失理想}}
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1.6pt
+\definecolor{ink}{HTML}{18384C}
+\definecolor{accent}{HTML}{006E70}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}广义 $R$-空间}
+\fancyhead[R]{\small\sffamily\color{accent}原始笔记\quad 02}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\linespread{1.24}\raggedbottom\emergencystretch=5em
+\newcommand{\topic}[1]{\clearpage\section[#1]{\color{ink}\sffamily #1}}
+\newcommand{\key}[1]{\par\smallskip{\sffamily\bfseries\color{accent}#1}\quad}
+\newcommand{\V}{\mathbb V}\newcommand{\W}{\mathbb W}\newcommand{\U}{\mathbb U}
+\newcommand{\A}{\mathbb A}\newcommand{\G}{\mathbb G_m}
+\newcommand{\PP}{\mathbb P}\newcommand{\Q}{\mathbb P_0}
+\newcommand{\OO}{\mathcal O}\newcommand{\Z}{\mathcal Z}\newcommand{\I}{\mathcal I}
+\newcommand{\J}{\mathcal J}\newcommand{\C}{\mathcal A}
+\newcommand{\Sp}{\mathbf{GSp}}\newcommand{\one}{\mathbf 1}
+\DeclareMathOperator{\Hom}{Hom}\DeclareMathOperator{\Nat}{Nat}
+\DeclareMathOperator{\Spec}{Spec}\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\cl}{cl}\DeclareMathOperator{\Aut}{Aut}
+\newcommand{\HH}{\underline{\Hom}}
+
+
+\newcommand{\K}{\mathcal K}
+\newcommand{\Bcl}{C_{\mathrm{sys}}}
+\newcommand{\Fcl}{C_{\mathrm{glob}}}
+\newcommand{\Idl}{\mathbf{Idl}_R}
+\begin{document}
+{\sffamily\bfseries\color{ink}\LARGE 广义 $R$-空间}\par
+{\sffamily\Large\color{accent}局部几何与消失理想}\par
+\bigskip
+在仿射直线上，$t$ 在 $D(t)$ 上可逆。限制映射 $k[t]\to k[t,t^{-1}]$ 是单射，因而在这个开集上消失的多项式只有零。但原点无法靠开覆盖变成可逆点。若只记录消失理想，我们在何处丢掉了覆盖信息？
+
+\key{约定}承接第 01 篇第 4--6 节。交换幺环允许零环，固定宇宙处理大小。记 $\C_R$ 为交换幺 $R$-代数范畴，$h_A(B)=\Hom_{\C_R}(A,B)$。广义空间 $\V:\C_R\to\mathbf{Set}$ 是 $\C_R^{\mathrm{op}}$ 上的预层。子空间指子函子 $\U\subseteq\V$。写 $x_B=\varphi_*x$ 时，所用的 $\varphi:A\to B$ 由上下文指定。
+
+\key{两种局部化}固定 $x:h_A\to\V$，可以在 $\Spec A$ 的开集上限制它，也可以换用其他覆盖。固定素点 $\mathfrak p$ 后，还可以研究局部环、剩余域与无穷小邻域。前者回答能否拼接，后者分辨点附近保留了多少信息。
+
+\key{主要结论}若每个覆盖族都联合检测零元，则
+\[
+ \U\subseteq L_J\U\subseteq\Bcl\U\subseteq\Fcl\U.
+\]
+从左至右依次加入局部属于 $\U$ 的点、满足在给定子空间上成立的全部相容闭条件的点、满足在给定子空间上成立的全部全局方程的点。三个包含都可能严格。判定中间两项相等，只需在每个测试环的一个特定商环上检查局部成员关系。
+
+\key{阅读路线}第 1--2 节从筛和广义点建立局部结构。第 3--5 节证明闭包比较与商环判据。第 6 节分离各类障碍。第 7 节讨论层化与下降。第 8 节反过来考察哪些筛可安全地指定为覆盖。
+
+\topic{覆盖、筛与局部成员关系}
+在 $\C_R^{\mathrm{op}}$ 上，$h_A$ 的筛 $S\subseteq h_A$ 是一族从 $A$ 出发、对后复合封闭的代数同态。沿 $\varphi:A\to B$ 的拉回为
+\[
+ \varphi^*S=\{\psi:B\to D\mid\psi\varphi\in S\}.
+\]
+Grothendieck 拓扑 $J$ 为每个 $h_A$ 指定覆盖筛，要求极大筛覆盖，拉回保持覆盖，且若 $S$ 覆盖、每个 $\varphi\in S$ 都使 $\varphi^*T$ 覆盖，则 $T$ 覆盖。范畴连同 $J$ 称为景（site）。态射族生成的筛由所有经过某个族成员的同态构成。
+
+\key{层条件}预层 $F$ 对每个覆盖筛满足 $F(A)\simeq\Nat(S,F)$ 时称为层。对生成拓扑的预拓扑覆盖族，等价条件为
+\[
+ F(A)\xrightarrow{\sim}\operatorname{Eq}\left(
+ \prod_iF(A_i)\rightrightarrows\prod_{i,j}F(A_i\otimes_A A_j)\right).
+\]
+两箭头沿两个典范同态限制。即便覆盖只有一项，仍须比较自身重叠。只要求相容族至多有一个拼接时称为分离预层。
+
+\key{成员筛}定义 $S_x(\U)=h_A\times_\V\U$，即
+\[
+ S_x(\U)(B)=\{\varphi:A\to B\mid \varphi_*x\in\U(B)\}.
+\]
+它满足 $S_{\varphi_*x}=\varphi^*S_x$，且 $x\in\U(A)$ 当且仅当 $\mathrm{id}_A\in S_x$。反之，任何满足上述拉回等式的筛系统都由此恢复为子函子，因为 $\varphi\in S_x$ 等价于 $\mathrm{id}_B\in S_{\varphi_*x}$。
+
+\key{局部闭包}规定 $x\in L_J\U(A)$ 当且仅当 $S_x(\U)$ 覆盖。拉回稳定性保证函子性，传递性给出幂等性。覆盖筛向上封闭且对有限交封闭，故 $L_J$ 单调、扩张且保持有限交。对 $F:\W\to\V$，由 $S_y(F^{-1}\U)=S_{F(y)}(\U)$ 得
+\[
+ F^{-1}L_J\U=L_J(F^{-1}\U).
+\]
+称固定点为 $J$-饱和子空间。当环境 $\V$ 已是层时，饱和性与子函子为层等价，此时相容族可先在 $\V$ 内拼接再检查成员关系。
+
+\topic{广义点附近的开集、芽与无穷小邻域}
+\key{相容开集}给每个 $x\in\V(A)$ 指定开集 $O_x\subseteq\Spec A$，要求
+$O_{\varphi_*x}=(\Spec\varphi)^{-1}O_x$。令 $\U(A)=\{x:O_x=\Spec A\}$。则 $S_x(\U)$ 恰由开子概形 $O_x$ 表示，因为映射落入开集等价于其逆像等于整个源。反之，每个在仿射测试上拉回为开浸入的子空间都给出这样的系统。由开覆盖的满性，这种子空间是 Zariski 饱和的。
+
+\key{固定测试上的局部环}给定 $\mathfrak p\in\Spec A$，有
+\[
+ A\longrightarrow A_{\mathfrak p}\longrightarrow
+ A_{\mathfrak p}/\mathfrak m^{n+1}\longrightarrow\kappa(\mathfrak p),
+ \qquad\mathfrak m=\mathfrak p A_{\mathfrak p}.
+\]
+沿这些同态可取得 $x$ 的各阶限制。这里的局部环属于测试空间。不同测试即使产生同一域值点，所携带的高阶数据也可能不同。
+
+\key{芽与局部环值点}自然映射
+\[
+ \varinjlim_{f\notin\mathfrak p}\V(A_f)\longrightarrow\V(A_{\mathfrak p})
+\]
+在 $\V$ 保持滤过余极限时为双射。例如 $h_B$ 中 $B$ 有限表示时，有限个生成元的像及有限条关系都可在某个共同局部化上实现，相等性也只需检查有限个生成元。若 $\U$ 也保持滤过余极限，则
+\[
+ x\in L_{\rm Zar}\U(A)\iff
+ \forall\mathfrak p,\quad x_{A_{\mathfrak p}}\in\U(A_{\mathfrak p}).
+\]
+确实，右侧逐点给出主开邻域上的提升，缩小邻域可令提升与 $x$ 相等。反向只需在覆盖中选取包含该素点的主开集。
+
+\key{反例}取 $A=\mathbb Z$，$\mathfrak p=(2)$，$\V=h_{\mathbb Z_{(2)}}$，基环为 $\mathbb Z$。局部环上的恒等点不能来自任何 $\mathbb Z[1/f]$，因为总有奇素数不整除非零的 $f$。
+
+\key{一阶方向}给 $k$-值点 $u$，令 $T_u\V$ 为 $\V(k[\epsilon]/\epsilon^2)\to\V(k)$ 在 $u$ 上的纤维。若 $\V=h_B$，写提升为 $u+\epsilon d$，乘法条件恰为 Leibniz 公式，故 $T_u\V=\operatorname{Der}_R(B,k)$。一般预层的该纤维先只视为带基点集合。
+
+
+\topic{逐点交核与零元检测}
+对任意 $x\in\V(A)$ 记
+\[
+ K_x(\U)=\bigcap_{\varphi\in S_x(\U)}\ker\varphi
+ \quad(\text{空交取 }A),\qquad
+ \I_\V(\U)=\bigcap_{B,\,y\in\U(B)}\ker e_y ,
+\]
+其中 $e_y:\OO(\V)=\Nat(\V,\A^1_R)\to B$ 为赋值。若 $\varphi:A\to B$，则
+\[
+ B\varphi(K_x(\U))\subseteq K_{\varphi_*x}(\U).
+\]
+事实上，右侧的每个测试后接在 $\varphi$ 上都属于 $S_x$。只取经过 $\varphi$ 的测试可能使共同核增大。全局理想满足
+\[
+ f\in\I_\V(\U)\iff \forall A,x,\quad f_A(x)\in K_x(\U).
+\]
+正向用自然性，反向在 $\U$ 的点上取恒等测试。
+
+\key{条件 (D)}每个覆盖筛 $S$ 满足 $\bigcap_{\varphi\in S}\ker\varphi=0$。这等价于 $\A^1_R$ 分离。只需对生成预拓扑的覆盖族验证，因为联合检测零元可复合，且族与所生成筛的共同核相同。通常的 Zariski、étale、fppf、fpqc 拓扑均满足此条件。
+
+\key{定理 1}条件 (D) 下，对所有子函子逐点有
+\[
+ \boxed{K_x(L_J\U)=K_x(\U),\qquad \I_\V(L_J\U)=\I_\V(\U).}
+\]
+取 $a\in K_x(\U)$。若 $\varphi_*x\in L_J\U(B)$，则覆盖筛 $S_{\varphi_*x}(\U)$ 中每个同态都杀掉 $\varphi(a)$。因此 $\varphi(a)=0$。反向包含来自 $\U\subseteq L_J\U$。全局结论由上面的赋值公式得到。
+
+\key{必要性}若对所有 $\V,\U$ 全局理想都保持不变，令 $\V=h_A$，$\U=S$ 为任一覆盖筛。则 $L_JS=h_A$，且 $\OO(h_A)=A$，故 $S$ 的共同核是零。这也证明了逐点不变性、全局不变性与 (D) 三者等价。
+
+\key{不满足 (D) 时}由所有幂零理想商 $A\to A/N$ 生成预拓扑。基变换保持幂零性，复合的核仍幂零。在 $k[\epsilon]/(\epsilon^2)\to k$ 上，$\epsilon$ 局部为零却不为零。这个拓扑下仿射直线中零截面的局部闭包恰是幂零元函子，故零点条件确实会改变。
+
+\topic{相容理想系统与三个闭包}
+\key{可表闭浸入}称 $\K$ 严格相容，若 $\K_x\triangleleft A$ 且
+$\K_{\varphi_*x}=B\varphi(\K_x)$。令 $\Z(\K)(A)=\{x:\K_x=0\}$。则
+\[
+ \varphi_*x\in\Z(\K)(B)\iff \K_x\subseteq\ker\varphi,
+ \qquad S_x(\Z(\K))=h_{A/\K_x}.
+\]
+取商同态可得 $K_x(\Z(\K))=\K_x$。反之，若各 $S_x$ 都由商环表示，则拉回商环的公式 $B\otimes_A(A/I)=B/BI$ 保证其核严格相容。这就是第 01 篇的闭子空间对应。
+
+\key{从任意子空间出发}定义
+\[
+ K^{\rm str}(\U)=\sum_{\K\ \text{严格相容},\ \K\subseteq K(\U)}\K,
+ \qquad \Bcl\U=\Z(K^{\rm str}(\U)).
+\]
+逐点理想和与扩张交换。故该和是最大的严格相容子系统。对严格相容的 $\K$，由成员筛公式有
+\[
+ \U\subseteq\Z(\K)\iff\K\subseteq K(\U)
+ \iff\K\subseteq K^{\rm str}(\U).
+\]
+这证明 $\Bcl\U$ 是包含 $\U$ 的最小可表闭子空间。一般不能直接用 $K_x(\U)=0$ 定义子函子。
+
+\key{全局方程}令 $\widetilde I_x=Ae_x(I)$，这是严格相容系统。置 $\Z_\V(I)=\Z(\widetilde I)$，$\Fcl\U=\Z_\V(\I_\V(\U))$。有
+\[
+ \widetilde{\I_\V(\U)}\subseteq K^{\rm str}(\U)\subseteq K(\U).
+\]
+第一个包含为等号等价于两个代数闭包相同，由严格系统的唯一性可知。若 $\V=h_B$，每个系统由恒等点上的理想扩张而来，故自动相等。
+
+\key{定理 2}条件 (D) 下，
+\[
+ \boxed{\U\subseteq L_J\U\subseteq\Bcl\U\subseteq\Fcl\U.}
+\]
+事实上，若 $\K_x$ 在覆盖后变成零，则由 (D) 已为零，故所有可表闭子空间均饱和。其余包含由最小性得到。任两闭包 $P\le Q$ 都满足 $PQ=QP=Q$，因为 $Q\le PQ\le Q^2$ 且 $Q\le QP\le Q^2$。
+
+\topic{商环上的局部恢复判据}
+固定 $x\in\V(A)$，简记 $K_x=K_x(\U)$，令
+\[
+ q_x:A\to A/K_x,\qquad \bar x=(q_x)_*x.
+\]
+$S_x(\U)$ 的每个成员都经过 $q_x$ 分解。在单张测试空间上，$h_{A/K_x}$ 是包含成员筛的最小闭子空间。问题在于这些仿射闭包能否同时给出给定子空间的局部闭包。
+
+\key{定理 3}在 (D) 下，以下命题等价。
+\begin{enumerate}
+\item $L_J\U=\Bcl\U$。
+\item $L_J\U\hookrightarrow\V$ 是可表闭浸入。
+\item 对所有 $A,x$，有 $\bar x\in (L_J\U)(A/K_x)$。
+\item 对所有 $A,x$，有 $S_x(L_J\U)=h_{A/K_x}$。
+\item $K(\U)$ 严格相容，且 $K_x=0$ 蕴含 $S_x(\U)$ 覆盖。
+\end{enumerate}
+\key{证明}第一项推出第二项。若第二项成立，定理 1 表明拉回闭浸入的理想就是 $K_x$，故第四项成立。第四项显然推出第三项。
+
+设第三项成立。若 $\varphi:A\to B$ 使 $\varphi_*x$ 局部属于 $\U$，定理 1 给出 $K_x\subseteq\ker\varphi$。反之若该包含成立，写 $\varphi=\psi q_x$，则 $\varphi_*x=\psi_*\bar x$ 仍局部属于 $\U$。这证明第四项。由第四项和商环基变换得严格相容性，再取恒等测试就有第五项。
+
+最后，(D) 给出 $S_x(\U)$ 覆盖必有 $K_x=0$。配合第五项得到 $L_J\U=\Z(K(\U))=\Bcl\U$，证毕。
+
+\key{怎样使用}先算共同核，再把 $x$ 送入商环，最后在商环上寻找覆盖。只验证共同核为零不够。第三项同时检验严格相容性与覆盖性，因而无须逐一比较所有基变换下的理想。
+
+\key{理想侧}全局理想的闭包为 $\cl_\V(I)=\I_\V(\Z_\V(I))$。代入 $A\to A/Ae_x(I)$ 得
+$\cl_\V(I)=\bigcap_x e_x^{-1}(Ae_x(I))$。这里保留全部测试代数，包括非既约代数，故无需自动取根理想。
+
+
+\topic{四个例子分辨不同的障碍}
+\key{一、换覆盖会改变成员关系}基环为 $\mathbb R$，取 $\V=\one$，令 $\U(A)$ 在存在 $\mathbb C\to A$ 时为单点，否则为空。对每个 $A$，$A\to A\otimes_{\mathbb R}\mathbb C$ 是有限 étale 覆盖，也是单射。因此
+\[
+ K_x(\U)=0,\qquad L_{\text{ét}}\U=\one,\qquad
+ (L_{\rm Zar}\U)(\mathbb R)=\varnothing .
+\]
+最后一式因为域的开覆盖必有一项为整个空间。这里系统严格相容，Zariski 覆盖性却失败。复数上的一个平方根也未必下降为实数上的根，成员条件只问根是否存在。
+
+\key{二、开条件与交核}取 $\G\subseteq\A^1_k$。由局部化泛性质，
+\[
+ K_a(\G)=\ker(A\to A_a)=\{b:\exists n\ge0,\ a^nb=0\}.
+\]
+在 $k[t]$ 上 $K_t=0$，沿 $t\mapsto0$ 到 $k$ 后 $K_0=k$。因此零核点不组成子函子。可逆性在 fpqc 覆盖下可检测，因为覆盖后模 $A/aA$ 为零即可推出其为零。于是对从 Zariski 到 fpqc 的常用拓扑，
+\[
+ L_J\G=\G\subsetneq\Bcl\G=\Fcl\G=\A^1_k .
+\]
+取零截面 $E$。$\G\cap E=h_0$ 是空概形的点函子，在零环上有一点。故 $\Bcl(\G\cap E)=h_0$，而 $\Bcl\G\cap\Bcl E=E$。两个代数闭包都不保持有限交，也不与沿 $E$ 的逆像交换。
+
+\key{三、全局函数不足}在 $\PP^1_k$ 取有理点 $p=[1:0]$ 的闭子概形。两张仿射图上的函数在交上相等，故全局函数环为 $k[t]\cap k[t^{-1}]=k$。于是 $\Bcl p=p$，但 $\Fcl p=\PP^1_k$。第一张图上用坐标 $t$ 切出该点，另一张图上用单位理想，两者在交上相容。
+
+\key{四、无穷小测试}在 $\A^1_k$ 中，$\Z(t)$ 与 $\Z(t^2)$ 的域值点相同。取 $A=k[\epsilon]/(\epsilon^2)$ 和 $x=\epsilon$，两个拉回理想分别是 $(\epsilon)$ 和零。由 (D)，任何覆盖都不能消除这一差别。只测试域与更换覆盖是两种独立操作。
+
+\topic{层化、理想下降与闭包交换}
+设 $a=a_J$，$\eta:\V\to a\V$ 为单位。层化保持有限极限，特别地保持子对象。对任意拓扑有
+\[
+ \boxed{L_J\U=\V\times_{a\V}a\U.}
+\]
+事实上局部属于 $\U$ 的点在层化后落入子层。反之，$a\U$ 中的截面局部来自 $\U$，且原预层中两截面经层化后相等当且仅当局部相等。细化两次覆盖即得结论。这些层化性质可由两次加号构造得到。
+
+\key{理想函子}令 $\Idl(A)$ 为 $A$ 的理想集，沿 $\varphi$ 取扩张。严格相容系统就是 $\V\to\Idl$，其零点为沿零理想截面的拉回。对忠实平坦 $A\to B$，若 $H\subseteq B$ 在 $B\otimes_A B$ 中两次扩张相同，则 $H$ 唯一下降为 $A$ 的理想。
+
+具体地，平坦性使两个拉回模嵌入 $B\otimes_A B$，像相同给出典范同构，三重交上的余循环条件由相同的嵌入保证。由拟凝聚模的 fpqc 有效下降，包含映射下降为 $M\to A$。忠实平坦性反映单射，其像即所求理想。一般 fpqc 族用同一下降定理逐张处理。由此 $\Idl$ 是 fpqc 层。
+
+\key{定理 4}若 $\Idl$ 与 $\A^1_R$ 均为 $J$-层，则层化保持严格相容系统和全局函数，且
+\[
+ a(\Bcl^{\V}\U)\simeq\Bcl^{a\V}(a\U),\qquad
+ a(\Fcl^{\V}\U)\simeq\Fcl^{a\V}(a\U).
+\]
+确实，层化伴随给出 $\Nat(a\V,\Idl)\simeq\Nat(\V,\Idl)$。系统的包含等价于逐点和等于较大者，故该双射保持并反映次序。一个系统在 $\U$ 上为零等价于其延拓在 $a\U$ 上为零，故对应的最大系统相同。再对零截面拉回使用左正合性，得第一式。第二式同理，注意任意多方程可用单个态射到层 $\prod_{f\in I}\A^1_R$ 同时表达，无须假定层化保持无限积。
+\par
+在通常拓扑中亦可用 $\V\times_{h_C}h_{C/I}$ 表示全局零点，$C=\OO(\V)$。因此在函数环的典范识别下，$\cl_\V(I)=\cl_{a\V}(I)$。
+
+\topic{反向构造：能够检测零元的最细拓扑}
+仅要求筛的共同核为零不能定义拓扑。第 6 节中的 $D(t)$ 在原点拉回后就失去这一性质。为使检测条件在所有测试上有效，考虑下列规则：
+\[
+ S\in J_{\rm det}(h_A)
+ \quad\Longleftrightarrow\quad
+ \forall\varphi:A\to B,\qquad
+ \bigcap_{\psi\in\varphi^*S}\ker\psi=0 .
+\]
+
+\key{命题}这是满足 (D) 的最细 Grothendieck 拓扑。
+
+\key{证明}极大筛显然满足条件，拉回公理来自复合。设 $S$ 覆盖且每个 $\alpha\in S$ 都使 $\alpha^*T$ 覆盖。任取 $\varphi:A\to B$，设 $b\in B$ 被 $\varphi^*T$ 中所有同态消灭。对每个 $\psi:B\to D$ 属于 $\varphi^*S$，元素 $\psi(b)$ 被 $(\psi\varphi)^*T$ 中所有同态消灭，故为零。由 $\varphi^*S$ 检测零元得 $b=0$。这证明传递性。取 $\varphi=\mathrm{id}$ 可知 (D) 成立。任一满足 (D) 的拓扑都要求其覆盖筛的所有拉回检测零元，故包含于 $J_{\rm det}$。
+
+\key{计算公式}由成员筛的拉回等式直接得到
+\[
+ \boxed{x\in(L_{J_{\rm det}}\U)(A)
+ \iff \forall\varphi:A\to B,\quad K_{\varphi_*x}(\U)=0.}
+\]
+右端是在逐点零核条件内所能保留的最大子函子。若 $K(\U)$ 严格相容，则只需检验恒等同态，故 $L_{J_{\rm det}}\U=\Bcl\U$。反之若两闭包相等，定理 3 给出严格相容性。此处未用理想函子的下降，也没有断言这个最细拓扑等于 fpqc 拓扑。
+
+\key{回到开头}在 $D(t)$ 的例子中，恒等测试的共同核为零，原点测试的共同核却是整个域。即使允许一切保持零元检测的覆盖，仍无法把原点拼入。全局方程遗漏的正是这种基变换后的差别。
+
+\key{参考}本仓库第 01 篇第 4--6 节；The Stacks Project，
+\href{https://stacks.math.columbia.edu/tag/00VG}{Sites}、
+\href{https://stacks.math.columbia.edu/tag/00YW}{Topologies}、
+\href{https://stacks.math.columbia.edu/tag/00VL}{Sheaves}、
+\href{https://stacks.math.columbia.edu/tag/00W1}{Sheafification}、
+\href{https://stacks.math.columbia.edu/tag/023R}{Fpqc descent of quasi-coherent sheaves}。
+\end{document}
