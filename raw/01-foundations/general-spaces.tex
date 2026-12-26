@@ -1,0 +1,279 @@
+% !TeX program = xelatex
+% UTF-8. Compile twice with XeLaTeX. Fonts: Noto Serif CJK SC, Noto Sans CJK SC.
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec,amsmath,amssymb,xcolor,fancyhdr}
+\usepackage[left=24mm,right=24mm,top=25mm,bottom=24mm,headheight=16pt]{geometry}
+\usepackage[unicode,colorlinks,linkcolor=teal,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={广义 R-空间：从点函子到朴素射影化}}
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1.6pt
+\definecolor{ink}{HTML}{18384C}
+\definecolor{accent}{HTML}{006E70}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}广义 $R$-空间}
+\fancyhead[R]{\small\sffamily\color{accent}原始笔记\quad 01}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\linespread{1.24}\raggedbottom\emergencystretch=5em
+\newcommand{\topic}[1]{\clearpage\section[#1]{\color{ink}\sffamily #1}}
+\newcommand{\key}[1]{\par\smallskip{\sffamily\bfseries\color{accent}#1}\quad}
+\newcommand{\V}{\mathbb V}\newcommand{\W}{\mathbb W}\newcommand{\U}{\mathbb U}
+\newcommand{\A}{\mathbb A}\newcommand{\G}{\mathbb G_m}
+\newcommand{\PP}{\mathbb P}\newcommand{\Q}{\mathbb P_0}
+\newcommand{\OO}{\mathcal O}\newcommand{\Z}{\mathcal Z}\newcommand{\I}{\mathcal I}
+\newcommand{\J}{\mathcal J}\newcommand{\C}{\mathcal A}
+\newcommand{\Sp}{\mathbf{GSp}}\newcommand{\one}{\mathbf 1}
+\DeclareMathOperator{\Hom}{Hom}\DeclareMathOperator{\Nat}{Nat}
+\DeclareMathOperator{\Spec}{Spec}\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\cl}{cl}\DeclareMathOperator{\Aut}{Aut}
+\newcommand{\HH}{\underline{\Hom}}
+\begin{document}
+{\sffamily\bfseries\color{ink}\LARGE 广义 $R$-空间}\par
+{\sffamily\Large\color{accent}从点函子到朴素射影化}\par
+\bigskip
+在 $\mathbb F_p$ 上，$t$ 与 $t^p$ 给出同一个集合映射。在 $\mathbb F_p[t]$ 上，把这两个映射作用于 $t$ 就能区分它们。若希望从映射恢复形式多项式，应该让自变量在哪些环里取值？
+\par
+本篇同时考察所有交换 $R$-代数上的点。由此引出两个方向相反的问题。给定方程，怎样从所有解恢复定义理想？给定映射，怎样从它对各个参数族的作用恢复表达式？最后在朴素射影空间上把两个问题放在一起讨论。
+\key{约定}环及代数均交换含幺，允许零环，同态保幺。$\C_R=\mathrm{CAlg}_R$，$\Sp_R=\operatorname{Fun}(\C_R,\mathbf{Set})$。必要时扩大集合论宇宙。$h_B(A)=\Hom_{\C_R}(B,A)$，$\one=h_R$。记 $\varphi_*x=\V(\varphi)(x)$。下文用 $\Hom_R$ 表示广义空间的态射，模同态另行注明。
+\renewcommand{\contentsname}{\sffamily\color{ink}内容}
+\tableofcontents
+
+\topic{广义点与万有元}
+\key{定义}广义 $R$-空间是协变函子 $\V:\C_R\to\mathbf{Set}$。元素 $x\in\V(A)$ 称为 $A$-值点。态射 $F:\V\to\W$ 是一族满足
+\[
+ F_B(\varphi_*x)=\varphi_*F_A(x)\qquad(\varphi:A\to B)
+\]
+的映射。因 $\mathbf{Aff}_R=\C_R^{\mathrm{op}}$，这也是仿射概形上的集合值预层。暂不要求局部拼接。
+\key{例}仿射直线 $\A^1(A)=A$，乘法群 $\G(A)=A^\times$，模空间 $\V_X(A)=A\otimes_R X$。任意 $R$-概形 $Y$ 给出 $A\mapsto\Hom_{R\text{-}\mathrm{Sch}}(\Spec A,Y)$。若 $Y=\Spec B$，得到 $h_B$。称同构于某个 $h_B$ 的空间为仿射可表空间。
+\key{Yoneda 引理}有自然双射
+\[
+ \Hom_R(h_A,\V)\simeq\V(A),\qquad F\longmapsto F_A(\mathrm{id}_A).
+\]
+逆映射把 $x$ 送到族 $(\varphi:A\to B)\mapsto\varphi_*x$。自然性保证两次操作互逆。特别地，$\Hom_R(h_A,h_B)=\Hom_{\C_R}(B,A)$，所以仿射可表空间完整记录表示代数。
+\key{万有点}若 $\xi\in\V(B)$ 使 $\varphi\mapsto\varphi_*\xi$ 对每个测试代数都为双射，则 $\V\simeq h_B$。例如令 $P=R[t_1,\ldots,t_n]$，$\xi=(t_1,\ldots,t_n)$。给定 $F:\A^n\to\A^m$，令 $F_P(\xi)=(f_1,\ldots,f_m)$。沿 $t_i\mapsto a_i$ 特化，得到
+\[
+ F_A(a)=(f_1(a),\ldots,f_m(a)),\qquad
+ \Hom_R(\A^n,\A^m)\simeq P^m.
+\]
+若再要求 $I\triangleleft P$ 中的方程成立，万有点改为 $\bar\xi\in(P/I)^n$，故 $\Z(I)=h_{P/I}$。这个论证对有限域及含幂零元的环同样有效。
+\key{线性结构}若 $F:\V_X\to\V_Y$ 的每个分量均为 $A$-线性，则由 $R\to A$ 的自然性，$F_A(a\otimes x)=a\otimes F_R(x)$，故这类态射恰为 $R$-模同态的标量扩张。放宽线性条件就得到多项式律；对一般模不预设统一的次数上界。
+
+\topic{仿射生成、映射空间与仿射化}
+\key{由所有点组装空间}令 $D$ 为所有 $h_A\to\V$ 组成的范畴，箭头为交换三角形。从 $(A,x)$ 到 $(B,y)$ 的箭头对应 $\psi:B\to A$ 且 $\psi_*y=x$。有
+\[
+ \V\simeq\varinjlim_{(A,x)\in D}h_A,\qquad
+ \Hom_R(\V,\W)\simeq\varprojlim_{D^{\mathrm{op}}}\W(A).
+\]
+事实上，在测试代数 $T$ 上，代表元 $((A,x),\varphi:A\to T)$ 与 $((T,\varphi_*x),\mathrm{id}_T)$ 等价。后者仅依赖于所得的点，给出了第一式的逆。第二式来自余极限的泛性质。指定态射时，可以逐个给出仿射参数族的像，再检查它们之间的关系。
+\key{内部映射空间}令
+\[
+ \HH_R(\V,\W)(A)=\Hom_R(h_A\times\V,\W).
+\]
+有 $\Hom_R(\U,\HH_R(\V,\W))\simeq\Hom_R(\U\times\V,\W)$。对 $\U=h_A$ 由定义即知，一般情形用上式的仿射生成及集合中乘固定集合保持余极限。赋值与复合都成为态射，内自同态构成幺半群对象。特别地
+\[
+ \HH_R(\A^n,\A^m)(A)=A[t_1,\ldots,t_n]^m.
+\]
+次数不超过 $d$ 的子函子是维数 $m\binom{n+d}{d}$ 的仿射空间。
+\key{全局函数}记 $C=\OO(\V)=\Hom_R(\V,\A^1)$，逐点加乘。每个 $x\in\V(A)$ 给出 $e_x:C\to A$，$f\mapsto f_A(x)$。相容性给出 $C\simeq\varprojlim_{D^{\mathrm{op}}}A$。更一般地
+\[
+ \Hom_R(\V,h_B)\simeq\Hom_{\C_R}(B,C).
+\]
+两边都指定了 $b\in B$ 在点 $x$ 处的值，要求对 $b$ 为代数同态，对 $x$ 自然。
+\key{仿射化}取 $B=C$ 和恒等同态，得到 $\eta_\V:\V\to h_C$，$x\mapsto e_x$。所有指向仿射可表空间的态射唯一经它分解。因 $\OO(h_C)=C$，仿射化幂等，且 $\eta_\V$ 为同构当且仅当 $\V$ 仿射可表。
+\key{例}幂零元函子 $N=\varinjlim_n h_{R[t]/(t^{n+1})}$ 满足 $\OO(N)=R[[t]]$。在每个幂零元上级数自动截断。这里的无限次数来自定义域的余极限。
+
+\topic{态射、纤维与无穷小结构}
+\key{逐点运算}极限与余极限都在每个测试代数上计算。单态射、满态射、同构分别等价于逐点单射、满射、双射。单射由 $h_A$ 检验。满射可用推出 $\W\amalg_\V\W$ 检验，两条典范映射相等当且仅当 $F_A$ 对每个 $A$ 满射。故有
+\[
+ \V\twoheadrightarrow\V/{\sim_F}\simeq\im F\hookrightarrow\W,\qquad
+ x\sim_F y\iff F_A(x)=F_A(y).
+\]
+核关系为 $\V\times_\W\V$。像与任意拉回相容。对子空间有 $F_*(\U)\subseteq Z\iff\U\subseteq F^{-1}(Z)$。逐点补集未必是子函子，因为非零元素可能特化为零。
+\key{纤维与对角}对 $y:h_A\to\W$，纤维 $\V_y=\V\times_\W h_A$ 在 $A$-代数 $\varphi:A\to T$ 上给出方程 $F_T(x)=\varphi_*y$ 的解。仿射情形
+\[
+ h_B\times_{h_D}h_A=h_{B\otimes_D A}.
+\]
+相对对角 $\Delta_F:\V\to\V\times_\W\V$ 是同构当且仅当 $F$ 单。称 $\Delta_F$ 为闭浸入时 $F$ 分离。若 $\W$ 分离，则图像 $(\mathrm{id},F)$ 与任意两条指向 $\W$ 的态射的等化子均为闭浸入，因为它们由对角拉回得到。这里的闭浸入见第 5 节。
+\key{微分}令 $D_A=A[\epsilon]/(\epsilon^2)$，$T\V(A)=\V(D_A)$。投影到 $\V(A)$ 在 $x$ 上的纤维 $T_x\V$ 带有常值提升给出的基点，一般只得到带基点集合。对 $x:B\to A$，
+\[
+ T_xh_B=\operatorname{Der}_R(B,A)
+ \simeq\Hom_{A\text{-}\mathrm{Mod}}(A\otimes_B\Omega_{B/R},A).
+\]
+这是因为提升形如 $x+\epsilon D$，乘法相容恰为 Leibniz 法则。$F_{D_A}$ 诱导 $dF_x$，复合给出链式法则。多项式情形展开一次项即得 Jacobian 矩阵。相对切空间为 $dF_x$ 的零纤维。
+\key{提升问题}对平方零扩张 $A'\twoheadrightarrow A$，考察
+$\V(A')\to\V(A)\times_{\W(A)}\W(A')$。单射表示提升唯一，双射表示存在且唯一。讨论形式光滑时须说明要求全局提升还是只要求局部提升。
+
+\key{由函数恢复态射}给定 $F:\V\to\W$，$F^*:g\mapsto g\circ F$ 对应 $\eta_\W F$。允许 $\V$ 变化，$F\mapsto F^*$ 总为单射当且仅当 $\eta_\W$ 单，总为满射当且仅当 $\eta_\W$ 有截面（取 $\V=\W^{\mathrm{aff}}$ 提升恒等态射）。因此总为双射当且仅当 $\W$ 仿射可表。
+\topic{全局方程与相对零点闭包}
+记 $C=\OO(\V)$。对 $I\triangleleft C$ 与子函子 $\U\subseteq\V$，定义
+\[
+ \Z_\V(I)(A)=\{x:I\subseteq\ker e_x\},\qquad
+ \I_\V(\U)=\bigcap_{A,\,x\in\U(A)}\ker e_x.
+\]
+于是 $I\subseteq\I_\V(\U)\iff\U\subseteq\Z_\V(I)$。两次反向操作给出闭包 $\cl_\V(I)=\I_\V\Z_\V(I)$，它单调、扩张且幂等。两个理想给出同一零点函子当且仅当其闭包相等。
+\key{相对零点公式}对任意广义空间成立
+\[
+ \boxed{\displaystyle
+ \cl_\V(I)=\bigcap_{A,\,x\in\V(A)}e_x^{-1}(A e_x(I)).}
+\]
+若 $f$ 在所有零点上消失，取 $q:A\to A/Ae_x(I)$。因 $q_*x$ 是零点，$q(f_A(x))=0$。反向只须在零点处代入，此时 $Ae_x(I)=0$。
+\key{恢复准则}有 $\Z_\V(I)=\V\times_{h_C}h_{C/I}$。能精确恢复 $I$ 当且仅当 $C/I\to\OO(\Z_\V(I))$ 单射。若商同态 $C\to C/I$ 来自某个 $\V(C/I)$ 中的点，则它本身就能检测每个非零剩余类。特别地，仿射可表空间及仿射化有截面的空间均可恢复所有全局理想。
+\key{穿孔平面}设 $B=k[x,y]$，$U=D(x)\cup D(y)$。其 $A$-点满足 $aA+bA=A$。由 $B_x\cap B_y=B$ 得 $\OO(U)=B$。在两张仿射图上分别用商代数检验，得到
+\[
+ \cl_U(I)=(IB_x\cap B)\cap(IB_y\cap B)=I:(x,y)^\infty.
+\]
+最后一步用到若 $x^af,y^bf\in I$，则 $(x,y)^{a+b}f\subseteq I$。故 $(x,y)$ 的闭包为 $B$，$(x^2,xy)$ 的闭包为 $(x)$，而 $(x^2)$ 已闭。这里损失的是支撑在原点的信息。
+\key{测试代数的影响}在 $h_B$ 上允许所有代数得到 $I$。只允许既约代数得到 $\sqrt I$，可用 $B/\sqrt I$ 检验。只允许所有域也得到 $\sqrt I$，因为每个素理想都是映入某个域的同态的核。这与穿孔造成的饱和是两种不同现象。
+
+
+\key{层化的影响}对 Zariski、étale 或 fpqc 拓扑，仿射可表空间为层，故由层化泛性质 $\OO(a\V)=\OO(\V)$。对上面的纤维积公式使用层化保持有限极限，得 $a\Z_\V(I)=\Z_{a\V}(I)$。再取函数限制的核，知层化不改变全局零点闭包。
+\topic{在每个仿射测试空间上恢复理想}
+\key{定义}称 $\U\hookrightarrow\V$ 为闭浸入，如果对任意 $x:h_A\to\V$，在 $h_A$ 上有 $\U\times_\V h_A\simeq h_{A/J_x}$。一个理想系统给每个这样的 $x$ 指定 $J_x\triangleleft A$。以下要求严格的基变换条件
+\[
+ J_{\varphi_*x}=B\varphi(J_x)\qquad(\varphi:A\to B).
+\]
+只要求右侧包含于左侧，不能保证零点随代数同态传递。
+\key{定理}满足上述等式的理想系统与 $\V$ 的闭子空间反序一一对应。两个方向的公式是
+\[
+ \Z(\J)(A)=\{x:J_x=0\},\qquad
+ \I(\U)_x=\bigcap_{\varphi:A\to B,\,\varphi_*x\in\U(B)}\ker\varphi .
+\]
+\key{证明}固定 $x$，有 $\varphi_*x\in\Z(\J)(B)\iff J_x\subseteq\ker\varphi$。所以拉回由 $A/J_x$ 表示。取商同态本身，得到 $\I(\Z(\J))_x=J_x$。反过来，闭子空间在 $x$ 上给出唯一的 $J_x$。拉回到 $B$ 得
+\[
+ B\otimes_A(A/J_x)=B/B\varphi(J_x),
+\]
+这正是所需等式。最后 $x\in\U(A)$ 等价于恒等同态经过 $A/J_x$ 分解，即 $J_x=0$。对任意子函子，交核公式仍有意义，但所得系统未必满足等式。
+\key{与全局理想的关系}令 $\widetilde I_x=Ae_x(I)$，$\Gamma(\J)=\{f:\forall x,\ e_x(f)\in J_x\}$。则
+\[
+ \widetilde I\subseteq\J\iff I\subseteq\Gamma(\J),\qquad
+ \Gamma(\widetilde I)=\cl_\V(I),\qquad
+ \widetilde{\Gamma(\J)}\subseteq\J.
+\]
+最后的包含可严格，例如射影直线上的一个有理点无法由全局常数切出。对概形，系统在仿射开集上给出相容理想，粘合成拟凝聚理想层；反向取理想层拉回到结构层中的像。
+\key{沿态射拉回}对 $F:\V\to\W$，有 $(F^\star\J)_x=J_{F(x)}$ 及 $\Z(F^\star\J)=F^{-1}\Z(\J)$。全局函数满足 $e_{F(x)}=e_xF^*$，从而 $\I_\W(F_*\U)=(F^*)^{-1}\I_\V(\U)$。闭子空间的理想系统可精确拉回。
+
+\topic{基变换与三重伴随}
+给定 $\rho:R\to S$，遗忘函子 $U:\C_S\to\C_R$ 有左伴随 $A\mapsto S\otimes_R A$。定义 $\rho^*\V=\V_S=\V\circ U$。由于只是把测试对象限制到指定了 $S$-结构的代数，所有逐点极限和余极限都保持。对 $R\to S\to T$ 有 $(\V_S)_T\simeq\V_T$。
+\[
+ (h_B)_S\simeq\Spec_S(S\otimes_R B),\qquad
+ (\V_X)_S\simeq\V_{S\otimes_R X}.
+\]
+第二式由张量积结合律得到。它不蕴含 $S\otimes_R-$ 保持模的核，因为 $X\mapsto\V_X$ 本身未必保持核。
+\key{几何解释}一个 $S$-代数就是一对 $(A,s)$，其中 $s\in h_S(A)$。给定广义 $S$-空间 $\W$，令
+\[
+ (\rho_!\W)(A)=\coprod_{s:S\to A}\W(A,s),\qquad(s,w)\mapsto s.
+\]
+逆向对 $\U\to h_S$ 取各个 $s$ 上的纤维。由此得到
+\[
+ \Sp_S\simeq\Sp_R/h_S,\qquad
+ \V_S\longleftrightarrow(\V\times h_S\to h_S).
+\]
+故基变换就是沿 $h_S\to\one$ 拉回。仿射可表性、闭浸入和分离性等对基变换稳定的性质随之保持。
+\key{左右伴随}另设 $(\rho_*\W)(A)=\W(S\otimes_R A)$，称为 Weil 限制。则
+\[
+ \rho_!\dashv\rho^*\dashv\rho_* .
+\]
+左边由逐个 $s$ 指定映射得到。右边将 $F:\V_S\to\W$ 送到 $x\mapsto F_{S\otimes_R A}((a\mapsto1\otimes a)_*x)$；逆向在 $S$-代数 $B$ 处沿 $S\otimes_R B\to B$，$s\otimes b\mapsto sb$ 推送。由自然性互逆。
+\key{映射空间}切片解释给出 $\HH_R(\V,\W)(A)=\Hom_A(\V_A,\W_A)$。由传递律
+\[
+ (\HH_R(\V,\W))_S\simeq\HH_S(\V_S,\W_S).
+\]
+同理，切空间函子与 $A\mapsto\V(A[t]/(t^{n+1}))$ 等喷射函子均与基变换交换。对闭子空间，$A/J_x$ 自动继承 $S$-结构，故理想系统也精确交换。
+
+\key{例}平方映射 $\A^1\to\A^1$ 在非零底环上不是逐点满射，因为 $t$ 在 $R[t]$ 中没有平方根。但每个 $a\in A$ 在有限自由忠实平坦扩张 $A[z]/(z^2-a)$ 中有平方根。因此它是 fppf 局部满射。区分这两种满射性是使用下降的第一步。
+\topic{全局函数的比较与忠实平坦下降}
+\key{比较同态}令 $C=\OO_R(\V)$，有
+\[
+ \beta:S\otimes_R C\longrightarrow\OO_S(\V_S),\qquad s\otimes f\longmapsto sf_S.
+\]
+右边是内部函数空间的 $S$-点。它由右伴随同构于 $\Hom_R(\V,\V_{S_R})$，其中 $S_R$ 表示底层模，右侧描述取值于 $A\mapsto A\otimes_R S$ 的自然变换。若 $\V$ 仿射可表，$\beta$ 为同构。若 $S$ 是有限生成投射 $R$-模，也为同构，因为有限自由模情形逐分量成立，再取直和因子即可。若 $\V$ 是有限图表的仿射余极限且 $S$ 平坦，函数代数是有限极限，亦可交换。
+\key{反例}取 $\V=\coprod_{n\ge0}\one$，$R=k$ 为域，$S=k[t]$。此时
+\[
+ k[t]\otimes_k\prod_{n\ge0}k\longrightarrow\prod_{n\ge0}k[t]
+\]
+的像只有次数统一有界的多项式族，不含 $(1,t,t^2,\ldots)$。即使忠实平坦，仿射化也可能不与基变换交换。
+\key{零点}记 $I^S=(f_S:f\in I)$，则 $\Z(I)_S=\Z(I^S)$。但 $\I(\U)^S\subseteq\I(\U_S)$ 可严格。例取 $\Spec\mathbb Z[1/p]\to\Spec\mathbb Z$，原限制同态单射，模 $p$ 后目标环变成零环。
+\key{下降}若 $S/R$ 忠实平坦且 $\V$ 是 fpqc 层，令 $A'=S\otimes_R A$，则
+\[
+ \V(A)\longrightarrow\V(A')\rightrightarrows\V(A'\otimes_A A')
+\]
+是等化子图。故两个这样的层之间的态射在基变换后为同构就已是同构。若仅值域为层，给定基变换后的态射，只要它沿 $S\rightrightarrows S\otimes_R S$ 的两次拉回相同，就可以逐点唯一下降。下降空间本身还须给出两次拉回间的同构并在三重张量积上满足余循环条件。
+\key{预层的局限}令 $\U\subseteq\one$ 在实代数 $A$ 上有点当且仅当存在 $\mathbb C\to A$。则 $\U_\mathbb C=\one_\mathbb C$，但 $\U(\mathbb R)=\varnothing$。反之，若 $\rho$ 有环同态左逆，则由传递律，在全部预层上也能反映同构。
+
+
+\topic{朴素射影化与轨道商}
+\key{作用}给定态射 $\G\times\V\to\V$，要求 $1x=x$、$u(vx)=(uv)x$。自然性表示 $\varphi_*(ux)=\varphi(u)\varphi_*x$。若作用延拓到乘法幺半群 $\A^1$，且 $0x$ 恒为指定零截面，称为带顶点的锥。在未指定作用时，空间本身不决定一种非平凡射影化。
+\key{构造}定义
+\[
+ \Q(\V)(A)=\V(A)/A^\times,\qquad
+ \varphi_*[x]=[\varphi_*x],\qquad\pi(x)=[x].
+\]
+单位元的像仍为单位元，故定义良好。$X$ 为模时记 $\PP_{0,X}=\Q(\V_X)$。域上得到普通射影点外加零轨道。一般环上删除零向量会破坏函子性，例如 $(2,4)$ 模 $2$ 后为零。
+\key{泛性质}投影是作用与第二投影的余等化子。故从 $\Q(\V)$ 到 $\W$ 的态射恰为满足 $F_A(ux)=F_A(x)$ 的 $F:\V\to\W$，分解由 $[x]\mapsto F_A(x)$ 给出。对等变态射，$\Q$ 是平凡作用函子的左伴随，保持余极限。又有
+\[
+ \Q(\V)_S\simeq\Q(\V_S),\qquad
+ (\PP_{0,X})_S\simeq\PP_{0,S\otimes_R X}.
+\]
+\key{哪些映射可射影化}给定 $f:\V\to\W$，公式 $[x]\mapsto[f_A(x)]$ 良定义当且仅当 $f_A(ux)\in A^\times f_A(x)$。权重 $d$ 的关系 $f_A(ux)=u^d f_A(x)$ 足够，复合的权重相乘。对权重一的等变态射，单射性与满射性都保持。若 $f_A(x)=uf_A(y)$，则 $f_A(x)=f_A(uy)$，这说明了单射情形。
+\key{子空间与积}逆像 $\pi^{-1}$ 与取轨道给出商的子函子和原空间不变子函子之间的保序双射，故相容于任意交并。但对角作用只允许两个分量同时缩放，
+\[
+ \Q(\V\times\W)\longrightarrow\Q(\V)\times\Q(\W)
+\]
+一般只是满态射。例如在 $\mathbb Q$ 上，$(1,1)$ 与 $(1,2)$ 的轨道不同，分量各自取轨道后却相同。
+
+\topic{齐次函数与射影闭子空间}
+\key{权重}定义 $C_d=\{f\in\OO(\V): f_A(ux)=u^df_A(x)\}$，$d\in\mathbb Z$。有 $C_dC_e\subseteq C_{d+e}$。若有限和 $\sum f_d=0$，在 $A[t,t^{-1}]$ 上代入 $tx$ 比较系数，知每个 $f_d=0$。故 $\bigoplus C_d$ 是分次子代数。一般不要求它等于全部函数代数。
+\key{锥上的不变量}商的泛性质给出 $\OO(\Q(\V))=C_0$。若 $\V$ 为带顶点的锥，则 $C_0=R$。事实上，给定 $f\in C_0$，$f_{A[t]}(tx)$ 在 $A[t,t^{-1}]$ 中等于常数 $f_A(x)$。因 $A[t]\hookrightarrow A[t,t^{-1}]$ 单射，令 $t=0$ 即得 $f_A(x)=f_A(0)$。零截面的自然性给出结论。因此到任意仿射可表空间的态射均经过 $\one$。
+\key{闭子空间的下降}满足第 5 节等式的理想系统可沿 $\pi$ 下降当且仅当 $J_{ux}=J_x$。此时直接令 $K_{[x]}=J_x$，反向取 $J_x=K_{[x]}$。所以商的闭子空间恰对应于原空间的不变闭子空间。确实，若子空间不变，则对任意 $\varphi:A\to B$，$\varphi_*x$ 与 $\varphi_*(ux)$ 同时属于或不属于它，第 5 节交核公式给出所需等式。
+\key{仿射锥}若 $\V=h_B$，作用对应余作用 $\delta:B\to B[t,t^{-1}]$。写 $\delta(b)=\sum b_dt^d$，由 $t=1$ 与两次作用的相容性得 $b=\sum b_d$、$\delta(b_d)=b_dt^d$，故 $B=\bigoplus B_d$。给变量赋正权 $w_i$ 即得加权作用 $x_i\mapsto u^{w_i}x_i$。
+\par
+闭子空间 $h_{B/I}$ 不变当且仅当 $I$ 齐次。充分性显然。必要性取万有点 $B\to B/I$，在 $(B/I)[t,t^{-1}]$ 上乘以 $t$，则对 $b\in I$ 有 $\sum\bar b_dt^d=0$，故 $b_d\in I$。综上得到反序双射
+\[
+ \boxed{\{\text{$B$ 的齐次理想}\}\ \longleftrightarrow\
+ \{\Q(h_B)\text{ 的可表闭子空间}\}.}
+\]
+这也解释了为何全局函数即使只有常数，闭子空间仍会十分丰富。
+
+\topic{齐次零点定理与通常射影空间}
+令 $B=R[x_1,\ldots,x_n]$，各变量次数为一。对齐次理想 $I$ 设
+\[
+ Z_0(I)=\Q(h_{B/I})\subseteq\Q(\A^n),\quad
+ I_0(Z)=\bigoplus_{d\ge0}\{f\in B_d:\forall A,\ [a]\in Z(A),\ f_A(a)=0\}.
+\]
+齐次性保证消失条件与代表元无关。取 $A=B/I$，$[\bar x]\in Z_0(I)(A)$。若 $f$ 在此点消失，则 $f\in I$，反向显然。因此
+\[
+ \boxed{I_0(Z_0(I))=I.}
+\]
+正次数齐次式在缩放后数值通常变化，故这里用的是消失条件。它们一般不能当作商上的标量值函数。
+\key{对比例}在 $k[x,y]$ 中取 $I=(x^2,xy)$，$J=(x)$。由第 4 节计算，去掉锥顶后两者相同，因而定义相同的射影闭子概形。在 $A=k[\epsilon]/(\epsilon^2)$ 中，$[(\epsilon,0)]$ 属于 $Z_0(I)(A)$ 却不属于 $Z_0(J)(A)$。保留锥顶及其无穷小邻域，使得上述公式无需饱和。
+\key{坐标理想}令 $c([a])=(a_1,\ldots,a_n)$，则 $c(\varphi_*[a])=Bc([a])$，这里 $\varphi:A\to B$。它的零点就是零截面。条件 $c([a])=A$ 也保持，给出单模向量的轨道子函子 $P_{\mathrm{uni}}$。它由满射 $A^n\twoheadrightarrow A$ 模目标自同构描述。通常射影空间允许目标为任意可逆模 $L$。由 $L$ 的局部平凡性，
+\[
+ a_{\mathrm{Zar}}P_{\mathrm{uni}}\simeq\PP_R^{n-1}.
+\]
+\key{逐点商未必是层}取 $A=k[t,\epsilon]/(\epsilon^2,t^2\epsilon)$。在 $D(t)$ 上 $\epsilon=0$，在 $D(1+t)$ 上 $1+t$ 可逆。因此 $[\epsilon]$ 与 $[(1+t)\epsilon]$ 在这个覆盖上相等。但任何单位模 $\epsilon$ 都属于 $k^\times$，只能把 $\epsilon$ 乘以常数，故二者全局不同。整个轨道预层甚至可能不满足分离公理。
+\par
+层化会识别局部相等的轨道。若还要记住稳定子，可考虑商叠 $[\A^n/\G]$，其对象为可逆模和 $n$ 个截面；要求截面生成该模才回到通常射影空间。
+
+\topic{射影态射的提升、分类与恢复}
+\key{提升}设 $\V=h_B$，$\W$ 带标量作用。每个 $F:\Q(h_B)\to\Q(\W)$ 都可由保持轨道的 $f:h_B\to\W$ 诱导。事实上，$F\pi$ 对应于 $\W(B)/B^\times$ 的一个元素。选取代表元，利用 Yoneda 引理得到 $f$。任意两个提升相差 $B^\times$ 的作用；若稳定子非平凡，所用单位元未必唯一。
+\key{分类定理}设 $k$ 为域，$n,m\ge1$。从 $\Q(\A_k^n)$ 到 $\Q(\A_k^m)$ 的态射恰由零映射或同次齐次多项式组给出。非零组的次数唯一，两个非零组诱导同一态射当且仅当它们相差一个非零常数倍。
+\key{证明}令 $B=k[x_1,\ldots,x_n]$。由提升结论得到 $f\in B^m$。若 $f\ne0$，在 $B[t,t^{-1}]$ 上的两个代表元 $x,tx$ 给出同一轨道，故有
+\[
+ f(tx)=u f(x),\qquad u\in B[t,t^{-1}]^\times .
+\]
+整环上非零 Laurent 多项式相乘时，最高与最低指数分别相加。因而单位必为 $ct^d$，其中 $c\in B^\times=k^\times$。令 $t=1$ 得 $c=1$。比较次数知 $d\ge0$，各非零分量均为 $d$ 次齐次式。最后用提升的唯一性模 $B^\times$ 即可。此论证也适用于整环，常数倍须取底环的单位。
+\par
+若 $\PP(E)=(E\setminus\{0\})/k^\times$，则上面的态射集合为
+\[
+ \{0\}\ \amalg\ \coprod_{d\ge0}\PP\bigl((B_d)^m\bigr).
+\]
+其中 $d=0$ 给出非零常值态射。允许公共零点，因为它们可映到零轨道。
+\key{恢复}对非零有限维 $k$-空间 $X,Y$，若两个互逆态射的提升次数为 $d,e$，则复合提升相差于恒等映射一个非零常数因子，故 $de=1$。两者均为线性同构。于是
+\[
+ \PP_{0,X}\simeq\PP_{0,Y}\iff X\simeq Y,\qquad
+ \Aut_k(\PP_{0,X})\simeq\mathrm{GL}(X)/k^\times.
+\]
+这里说的是自然自同构群。一般作用空间没有这种恢复性，例如乘法群作用于自身取商也得到单点。底环有幂零元时，$1+\epsilon t$ 可逆而未必是单项式，故上述分类证明不能直接照搬。
+\end{document}
