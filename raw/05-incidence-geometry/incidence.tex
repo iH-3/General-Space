@@ -1,0 +1,299 @@
+% !TeX program = xelatex
+% UTF-8. Compile twice with XeLaTeX. Fonts: Noto Serif CJK SC, Noto Sans CJK SC.
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec,amsmath,amssymb,xcolor,fancyhdr}
+\usepackage[left=24mm,right=24mm,top=25mm,bottom=24mm,headheight=16pt]{geometry}
+\usepackage[unicode,colorlinks,urlcolor=teal,linkcolor=teal,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={广义 R-空间：域上的线性关联几何与高阶关联几何}}
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1.6pt
+\definecolor{ink}{HTML}{18384C}
+\definecolor{accent}{HTML}{006E70}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}广义 $R$-空间}
+\fancyhead[R]{\small\sffamily\color{accent}原始笔记\quad 05}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\linespread{1.29}\raggedbottom\emergencystretch=5em
+\newcommand{\topic}[1]{\clearpage\section[#1]{\color{ink}\sffamily #1}}
+\newcommand{\key}[1]{\par\smallskip{\sffamily\bfseries\color{accent}#1}\quad}
+\newcommand{\V}{\mathbb V}\newcommand{\W}{\mathbb W}\newcommand{\U}{\mathbb U}
+\newcommand{\A}{\mathbb A}\newcommand{\G}{\mathbb G_m}
+\newcommand{\PP}{\mathbb P}\newcommand{\Q}{\mathbb P_0}
+\newcommand{\OO}{\mathcal O}\newcommand{\Z}{\mathcal Z}\newcommand{\I}{\mathcal I}
+\newcommand{\J}{\mathcal J}\newcommand{\C}{\mathcal A}
+\newcommand{\Sp}{\mathbf{GSp}}\newcommand{\one}{\mathbf 1}
+\DeclareMathOperator{\Hom}{Hom}\DeclareMathOperator{\Nat}{Nat}
+\DeclareMathOperator{\Spec}{Spec}\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\cl}{cl}\DeclareMathOperator{\Aut}{Aut}
+\newcommand{\HH}{\underline{\Hom}}
+
+
+\newcommand{\K}{\mathcal K}
+\newcommand{\Bcl}{C_{\mathrm{sys}}}
+\newcommand{\Fcl}{C_{\mathrm{glob}}}
+\newcommand{\Idl}{\mathbf{Idl}_R}
+
+
+\newcommand{\F}{\mathbb F}
+\newcommand{\Gr}{\mathbb G}
+\newcommand{\Inc}{\mathbb I}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\X}{\mathbb X}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Conf}{\mathbb C}
+\begin{document}
+{\sffamily\bfseries\color{ink}\LARGE 域上的线性关联几何与高阶关联几何\par}
+{\small\color{accent}广义空间原始笔记 05\quad 依第 01 篇的射影化及第 02、04 篇的闭包记号}
+\medskip
+
+两束直线的对应交点可以描出一条圆锥曲线。反过来，给定满足二次方程的点，能否找回生成它的那一对直线？把交点和辅助直线一起保留下来，就能区分方程成立、辅助对象存在和辅助对象唯一这三个问题。
+
+\section{对象与测试范围}
+固定域 $\F$ 及 $N$ 维 $\F$-线性空间 $V$，$1\le N<\infty$，记 $n=N-1$。在约定的集合宇宙内取
+\[
+ \Sp_{\F}=\operatorname{Fun}(\C_{\F},\mathbf{Set}),\qquad
+ V_A=A\otimes_{\F}V,\qquad \V_V(A)=V_A .
+\]
+$\C_{\F}$ 为含幺交换 $\F$-代数范畴。换环沿 $A\to B$ 正向进行。只取 $A=\F$ 看到底域点，取所有扩张域 $K$ 可检测分裂与几何存在性，取全部 $A$ 还可检测无穷小条件。下文的域值计算指任意指定的域 $K/\F$，除非另有限定。
+
+\key{三种点}记 $\Gr_r(V)(A)$ 为 $V_A$ 中常秩 $r$ 的局部直和因子全体。写
+\[
+ \PP_{0,V}(A)=V_A/A^\times,\qquad
+ \PP_V^{\rm uni}(A)=\{v:\exists f\in V_A^\vee,\ f(v)=1\}/A^\times .
+\]
+有自然单射
+\[
+ \PP_{0,V}\ \longleftarrow\ \PP_V^{\rm uni}
+       \ \xrightarrow{[v]\mapsto Av}\ \Gr_1(V).
+\]
+右射的像由全局自由的线子模组成。一般线丛可能没有全局生成元。左端还保留零轨道和非幺模向量，如 $\F[\varepsilon]/(\varepsilon^2)$ 上的 $\varepsilon e_1$。在域上，右射为双射，左端只多出零点。经典射影 $k$ 维子空间由 $\Gr_{k+1}$ 参数化。
+
+\key{阅读路径}第 2--4 节研究线性张成、关联构型和退化。第 5--7 节从直线束出发构造曲线、曲面及行列式簇。第 8 节比较闭包，第 9--10 节按底域与维数分类问题。
+
+\topic{固定子空间与一次零点闭包}
+每个 $U\le V$ 给出 $\PP_{0,U}\subseteq\PP_{0,V}$。包含关系在 $\F$-点上即可检验。以固定子空间中的最小上界为联结，则
+\[
+ \PP_{0,U}\wedge\PP_{0,W}=\PP_{0,U\cap W},\qquad
+ \PP_{0,U}\vee\PP_{0,W}=\PP_{0,U+W}.
+\]
+选取 $A$ 的一组 $\F$-基，$A\otimes U$ 就是若干份 $U$ 的直和，故任意交也保持。各子模对单位作用稳定，取轨道后仍保持交。这给出与 $\operatorname{Sub}_{\F}(V)$ 的完备格同构。最小元为零截面，约定其射影维数为 $-1$。维数公式为
+\[
+ \dim(X\vee Y)+\dim(X\wedge Y)=\dim X+\dim Y .
+\]
+
+\key{自然线性形式}逐点 $A$-线性的自然变换 $\V_V\to\A$ 恰来自 $f\in V^*$。由 $\F\to A$ 的自然性先确定 $1\otimes v$ 的值，再作 $A$-线性延拓即可。$f_A(ux)=u f_A(x)$，所以消失条件下降到轨道，函数值本身一般不下降。
+
+\key{命题}对任意子函子 $\X\subseteq\PP_{0,V}$ 及 $E\subseteq V^*$，置
+\begin{align*}
+ I_1(\X)&=\{f\in V^*: f_A(x)=0\text{ 对所有 }A,\ [x]\in\X(A)\},\\
+ Z_1(E)(A)&=\{[x]: f_A(x)=0\text{ 对所有 }f\in E\}.
+\end{align*}
+则 $\X\subseteq Z_1(E)\iff E\subseteq I_1(\X)$，且
+\[
+ Z_1I_1(\X)=\bigcap_{\X\subseteq\PP_{0,U}}\PP_{0,U},
+ \qquad I_1Z_1(E)=\spn_{\F} E .
+\]
+
+\key{证明}写 $x=\sum_i a_i\otimes v_i$，取 $a_i$ 在 $\F$ 上线性无关。则 $f_A(x)=0$ 等价于所有 $f(v_i)=0$。子空间 $\langle v_i\rangle$ 是使 $x\in A\otimes U$ 的最小 $U$，乘以单位不改变它。把所有测试点的这些子空间相加得到 $L$，便有 $I_1(\X)=L^\perp$。由 $Z_1(E)=\PP_{0,E^\perp}$ 和有限维双零化子公式即得。
+
+\key{例}在 $\PP_{0,\F^2}$ 上令 $y^2=0$。所有域值点都在 $y=0$ 上，但双数点 $[1:\varepsilon]$ 已使 $L=\F^2$。仅用扩张域点计算一次闭包会漏掉这个方向。
+
+\topic{变动子空间、对偶与经典构型}
+\key{关联函子}对 $r\le s$ 定义
+\begin{align*}
+ \Inc_{r,s}(A)&=\{(U,W)\in\Gr_r(V)(A)\times\Gr_s(V)(A):U\subseteq W\},\\
+ \J_r(A)&=\{([x],U)\in\PP_{0,V}(A)\times\Gr_r(V)(A):x\in U\}.
+\end{align*}
+$U\subseteq W$ 等价于复合 $U\to V_A\to V_A/W$ 为零。直和因子的包含在换环后保持单射。嵌套的 $U$ 也是 $W$ 的直和因子，因为到 $U$ 的收缩限制在 $W$ 上仍为收缩。故固定 $U$ 后，上方的 $W$ 由 $V_A/U$ 中秩 $s-r$ 的直和因子参数化。多重嵌套给出旗空间，如
+\[
+ \mathbb{Fl}_{1,2,3}=\Inc_{1,2}\times_{\Gr_2(V)}\Inc_{2,3}.
+\]
+
+\key{对偶}取 $U^\perp=(V_A/U)^\vee\subseteq V_A^\vee$。分裂正合列保证对偶与任意换环相容，且 $U^{\perp\perp}=U$。于是
+\[
+ \Gr_r(V)\simeq\Gr_{N-r}(V^*),\qquad
+ \Inc_{r,s}(V)\simeq\Inc_{N-s,N-r}(V^*).
+\]
+在平面中，点列与线束、共线与共点互换。对朴素点与协向量轨道，配对方程 $f(x)=0$ 仍有意义，但零协向量不能定义超平面。
+
+\key{构型与蕴含}在各对象参数空间的乘积中，将指定关联子函子沿坐标投影拉回再取交，得构型空间 $\Conf$。需要唯一交点时还要加入相应的开条件。若假设和结论使用同一批变量，关联蕴含就是子函子包含。
+
+\key{Desargues 的一个坐标证明}在域值非退化构型中，若 $AA',BB',CC'$ 经过 $O$，选择代表使 $a'=a+\alpha o$，$b'=b+\beta o$，$c'=c+\gamma o$。对应边的交点由
+\[
+ x=\beta a-\alpha b,\quad y=\gamma b-\beta c,\quad
+ z=\alpha c-\gamma a
+\]
+表示。例如 $x=\beta a'-\alpha b'$。由 $\gamma x+\alpha y+\beta z=0$ 得三点共线。更强地，这三列相对于 $(a,b,c)$ 的系数矩阵行列式恒为零，故外积恒等式对任意 $A$ 仍成立。交点的唯一性则需另验。
+
+\key{Pappus 构型}两列点取 $[1:0:a_i]$ 与 $[0:1:b_i]$，$1\le i\le3$。对 $i<j$，把第 $i$ 对和第 $j$ 对交叉连线，两线交点可取代表
+\[
+ p_{ij}=(b_i-b_j,\ a_i-a_j,\ a_ib_i-a_jb_j).
+\]
+直接代入两线方程可验。因 $p_{12}+p_{23}=p_{13}$，三个交点共线。这里采用两列都避开原两线交点的非退化情形。
+
+\topic{交、联结与共线的退化}
+\key{固定与变动的区别}在 $A=\F[t]$ 上取
+\[
+ U=Ae_1,\qquad W=A(e_1+te_2)\subset A^2 .
+\]
+两者都是直和因子。此时 $U\cap W=0$，但令 $t=0$ 后二者相同。又 $A^2/(U+W)\simeq A/(t)$，故和也未必是直和因子。第 2 节中固定子空间从域出发，此处的子空间则随 $t$ 变动。
+
+\key{常秩分层}考察 $\delta:U\oplus W\to V_A$，$(u,w)\mapsto u-w$。若其 $d+1$ 阶子式全为零且 $d$ 阶子式生成单位理想，则在每个可逆子式所在开集上，初等变换把矩阵化为 $\operatorname{diag}(I_d,0)$ 的矩形形式。因此核与像均与任意换环相容，并分别给出
+\[
+ U\cap W\in\Gr_{r+s-d}(V)(A),\qquad U+W\in\Gr_d(V)(A).
+\]
+只检查各剩余域的秩会漏掉幂零元，例如矩阵 $(\varepsilon)$。
+
+\key{两个共线条件}三点 $[v_i]\in\PP_{0,V}(A)$ 可要求
+\[
+ \exists U\in\Gr_2(V)(A),\quad v_i\in U\ (1\le i\le3),
+ \qquad\text{或}\qquad v_1\wedge v_2\wedge v_3=0 .
+\]
+前者蕴含后者。若 $v_1,v_2$ 构成秩二直和因子的一组基，局部补成基后可知反向成立，且公共直线唯一。
+
+\key{反例}在 $A=\F[\varepsilon]/(\varepsilon^2)$ 上令
+\[
+ v_1=e_1,\qquad v_2=e_1+\varepsilon e_2,\qquad
+ v_3=e_1+\varepsilon e_3 .
+\]
+三点均为幺模点，外积因 $\varepsilon^2=0$ 消失。若有公共直线，则因 $A$ 局部，该直线可写成某个幺模行 $(a,b,c)$ 的核。代入得 $a=0$ 和 $\varepsilon b=\varepsilon c=0$，故所有坐标均在极大理想内，矛盾。
+
+这三个点约化后重合，两个一阶偏移却指向不同方向。即使把域值点全部换成幺模点，方程与实际关联的差别仍然存在。
+
+\key{保留所有解}对任意 $A$-代数 $B$，可取所有满足 $T\subseteq U_B,W_B$ 的 $T\in\Gr_k(V)(B)$，或所有同时包含 $U_B,W_B$ 的 $T$。两者都是自然的解函子。即便不能自然选出某个固定秩的交或联结，这些解函子仍记录全部公共下界和上界。
+
+\topic{从两束直线到有理正规曲线}
+设 $\Conf\subseteq\X\times\T$ 记录目标对象与辅助对象的一切关联。投影 $q:\Conf\to\X$ 的逐点像为
+\[
+ \im(q)(A)=\{x\in\X(A):\exists t\in\T(A),\ (x,t)\in\Conf(A)\}.
+\]
+本篇称由线性构型经参数化、关联复合、投影及指定闭包生成的对象为高阶关联几何的研究对象。“高阶”不指定某个次数。
+
+\key{Steiner 构造}在域上用同一参数 $[s:t]$ 配对两个不同中心的直线束。对应直线的方程为 $sL_0+tL_1=sM_0+tM_1=0$。消去参数得到
+\[
+ L_0M_1-L_1M_0=0 .
+\]
+若两中心的连线不对应自身，以它的方程为 $y$，分别将两束中给出此线的参数取作两个坐标点。适当缩放后两式为
+\[
+ tx-sy=0,\qquad ty-sz=0 .
+\]
+这里 $x,y,z$ 独立，因为两束中心不同。于是交点是 $[s^2:st:t^2]$，轨迹为 $xz-y^2=0$。若公共线对应自身，两式可写成 $sy+tx=sy+tz=0$，消去式为 $y(z-x)=0$。在 $t=0$ 时保留全部交点才会得到整条公共线。
+
+\key{高维构造}在通常射影空间中取 $n$ 束超平面
+\[
+ tx_i=sx_{i+1}\quad(0\le i<n).
+\]
+这给出 $[s:t]\mapsto[s^n:s^{n-1}t:\cdots:t^n]$，像为有理正规曲线 $C_n$。其方程是下列矩阵的所有二阶子式
+\[
+ H=\begin{pmatrix}x_0&x_1&\cdots&x_{n-1}\\
+ x_1&x_2&\cdots&x_n\end{pmatrix}.
+\]
+在 $x_0$ 可逆的坐标片上，子式给出 $x_i/x_0=(x_1/x_0)^i$。在 $x_n$ 可逆处反向递推。两片覆盖该零点空间，因为在每个剩余域上若首尾同时为零，关系 $x_i^2=x_{i-1}x_{i+1}$ 迫使所有坐标为零。故在 $\Gr_1$ 模型下逆参数能局部求出并唯一粘合。这个证明不适用于带零轨道的朴素射影空间。
+
+\topic{投影、扫掠与高维线性化}
+\key{次数的三种含义}在 $C_n$ 上限制超平面方程，得到二元 $n$ 次形式，故曲线次数为 $n$。参数化次数也是 $n$，而 $n\ge2$ 时上一节的定义方程只有二次。特别地，$C_3$ 是扭三次曲线，投影到三个坐标 $[s^3:s^2t:t^3]$ 得尖点三次曲线 $y^3=x^2z$。一般地，同次且无公共零点的二元形式都是标准单项式列的线性组合，故相应参数化分解为 $\nu_d$ 后接线性投影。
+
+\key{双重直纹}在 $\PP^3$ 中连接异面直线上的对应点 $[s:t:0:0]$ 与 $[0:0:s:t]$，得到
+\[
+ [us:ut:vs:vt],\qquad x_0x_3=x_1x_2.
+\]
+在域上，任意满足方程的非零矩阵都是秩一矩阵，可分解为一列乘一行，故没有漏掉曲面上的点。分别固定两个参数之一得到两族母线。一般地，Segre 映射 $([v],[w])\mapsto[v\otimes w]$ 的像由全部二阶子式刻画，局部可利用可逆坐标恢复两个因子。
+
+\key{三次卷轴}将第二条直线换成互补平面上的圆锥曲线。连接对应点后，在选定 $s,t$ 的代表下写成
+\[
+ [us:ut:vs^2:vst:vt^2],\qquad
+ \rk\begin{pmatrix}x_0&x_2&x_3\\x_1&x_3&x_4\end{pmatrix}\le1 .
+\]
+改变 $(s,t)$ 的缩放时，两个系数须按不同权重调整。这一族直线的自然参数空间为射影丛。类似地，连接两条有理正规曲线的对应点得到卷轴 $S(a,b)$。
+
+\key{Veronese 线性化}以所有 $d$ 次单项式为坐标定义 $\nu_d([x])=[x^\alpha]_{|\alpha|=d}$。每个 $d$ 次方程都化为像空间的超平面条件。若有次数 $d_i\le d$ 的若干方程，可各自乘遍 $d-d_i$ 次单项式再截取。在通常射影空间中，局部有一个坐标可逆，故能反向约去相应幂。朴素轨道上不能照搬这一步，例如 $x=0$ 与 $x^2=0$ 在双数上不同。
+
+\key{再作联结}对射影簇 $X$，取 $r$ 个点的张成空间之并再取几何闭包，得割线簇 $\sigma_r(X)$。对 Segre 簇，该构造给出几何边界秩至多 $r$ 的张量所成的射影簇。实际张成与闭包仍须区分。
+
+\topic{公共截线与行列式方程}
+\key{把直线当作参数点}在四维空间中，直线 $\PP(\langle u,v\rangle)$ 确定 $[p]=[u\wedge v]$。Plücker 坐标满足
+\[
+ p_{01}p_{23}-p_{02}p_{13}+p_{03}p_{12}=0.
+\]
+在 $p_{01}=1$ 的坐标片上取 $u=(1,0,-p_{12},-p_{13})$、$v=(0,1,p_{02},p_{03})$ 即可验证充分性，其余片由置换坐标得到。这样全部直线组成 $\PP^5$ 内的 Klein 二次超曲面。与固定直线 $[q]$ 相交等价于 $p\wedge q=0$，这是关于 $p$ 的线性条件。
+
+四条给定直线若给出四个独立条件，所得线性截面先是一条射影直线。再限制二次方程，若它非零且有两个不同几何根，则有两条几何公共截线。底域上能看到几条，取决于二次式是否分裂。若限制式恒零，则整条参数直线都给出解。
+
+\key{三次曲线}令 $X=[x:y:z]$，用矩阵的三行给出关于辅助点 $Y$ 的三条直线。在特征零时取
+\[
+ M(X)=\begin{pmatrix}x&y&2z\\2y&z&x\\z&2x&y\end{pmatrix},
+ \qquad \det M=10xyz-2(x^3+y^3+z^3).
+\]
+三线共点的域值轨迹为 $x^3+y^3+z^3=5xyz$。若有几何奇点，三个偏导给出 $3x^2=5yz$ 及另两式。任一坐标为零会迫使全为零，否则三式相乘得 $27=125$。故曲线光滑。由光滑平面曲线亏格公式，其亏格为一。以 $[1:-1:0]$ 为原点即得椭圆曲线。允许辅助对象受约束后，所得曲线可以超出有理曲线的范围。
+
+\key{一般机制}对 $d$ 阶一次形式矩阵，域上存在非零核向量等价于 $\det M=0$，行列式若非零便为 $d$ 次齐次式。更一般地，存在 $k$ 维核子空间等价于所有 $d-k+1$ 阶子式消失。若只用朴素辅助点且允许零轨道，任何矩阵都有零解，存在条件就失去了内容。若在双数上取 $M=\varepsilon I_2$，行列式为零，核却不含幺模向量。
+
+\key{作图与存在量词}选定仿射标架后，无穷远直线可用来作平行线。把 $(b,0)$ 沿斜率 $-1$ 的方向移到 $(0,b)$。过 $(a,0)$ 作平行于 $(1,0)$ 与 $(0,b)$ 连线的直线，与纵轴交于 $(0,ab)$。类似地，从 $(a,b)$ 沿斜率 $-1$ 的方向投到横轴得到 $(a+b,0)$。逐步记录辅助点线即可在此坐标片上编码多项式等式，所用常数需预先指定。
+
+\topic{实际像、局部像与代数闭包}
+\key{复合}给定 $\mathbb R\subseteq\X\times\mathbb Y$ 与 $\mathbb S\subseteq\mathbb Y\times\mathbb Z$，取
+\[
+ \mathbb S\circ\mathbb R=
+ \im\bigl(\mathbb R\times_{\mathbb Y}\mathbb S\to\X\times\mathbb Z\bigr).
+\]
+这正是消去共同辅助对象的存在量词。若要问解是否唯一，应回到投影的纤维。对构型投影 $q:\Conf\to\X$ 记 $\U=\im(q)$。采用第 02 篇的条件 (D)，即覆盖筛内的映射能联合检测标量为零，则
+\[
+ \U\subseteq L_J\U\subseteq\Bcl\U\subseteq\Fcl\U .
+\]
+第一步允许局部求解，第二步使用相容理想系统，第三步只保留全局标量方程。覆盖能检测消失，故局部可解的点满足所有沿测试相容的消失条件。全局方程给出这类系统中的特例。
+
+\key{射影上的警告}在 $\PP_{0,V}$ 上，全局标量函数拉回为仿射空间上的单位不变多项式。用泛单位 $t$ 在 $\F[x_1,\ldots,x_N,t,t^{-1}]$ 中比较 $f(tx)=f(x)$，可知只有常数项。因此对含底域点的子函子，$\Fcl$ 是整个空间。若要保留齐次方程，应在仿射锥上计算，或用取值理想沿换环延拓的系统。齐次式更换代表时乘以单位，生成的理想不变。
+
+\key{仿射消元}在坐标片上令 $S=\F[x,y]$，其中 $x$ 为保留变量，$y$ 为辅助变量。设构型由理想 $I$ 和 $h$ 可逆定义。对 $g\in\F[x]$，有
+\[
+ g|_{\U}=0
+ \iff g=0\ \text{于 }(S/I)_h
+ \iff g\in (I:h^\infty)\cap\F[x].
+\]
+第一步取泛解并用自然性，第二步用局部化的定义。若只测试所有扩张域，则把右端理想取根，因为任意素理想都可通过其剩余域检测。
+
+\key{即使域上也可能漏点}投影 $xy=1$ 到 $x$ 轴，实际像为 $A^\times$，消去理想却为零，因为 $\F[x]\to\F[x,x^{-1}]$ 单射。原点属于方程闭包，但在任何域扩张中都没有辅助解。这与第 4 节的幂零退化是两种不同的障碍。
+
+\topic{底域、特征与维数的交叉分类}
+把问题写成“给定何种构型，在何种测试范围内，要求什么结论”。先记 $\kappa=|\F|$、$p=\operatorname{char}\F$、$N=\dim V$，再记录各对象的秩、点数 $m$、次数 $d$、参数维数及非退化条件。有限域有 $q=p^e$。无限域即使基数和特征相同，分裂性也可不同。
+\par\smallskip
+{\small\renewcommand{\arraystretch}{1.28}
+\begin{tabular}{@{}p{.20\linewidth}p{.32\linewidth}p{.40\linewidth}@{}}
+\hline
+环境 & 初等关联问题 & 高阶问题及额外条件\\ \hline
+$N=1,2$ & 单点、点列及交比 & 二元形式的根与分裂域\\
+$N=3$ & 共点、共线、完全四点形 & 平面曲线、核点、有限弧\\
+$N=4$ & 异面直线、公共截线 & 扭三次曲线、二次曲面母线\\
+$N\ge5$ & 旗、秩条件、公共截空间 & 卷轴、割线簇、线性截面\\ \hline
+\end{tabular}}
+
+\key{维数}域上的 $a,b$ 维射影子空间交的维数至少为 $\max(-1,a+b-n)$，一般位置取等。$n+2$ 个任意 $n+1$ 个都独立的点组成标架（$n\ge1$）。固定有序标架后，其余 $m-n-2$ 个点各有 $n$ 个自由参数。对有限域，开条件还需验证有域值解。无限域上有限个真线性子空间不能覆盖 $V$，因为相应非零线性形式之积不能处处消失。可数域的点集却可按点列举。
+
+\key{特征}完全四点形可化为三个坐标点与 $[1:1:1]$。三个对角点的坐标行为 $(1,1,0),(1,0,1),(0,1,1)$，行列式为 $-2$，故恰在特征二共线。同一特征下，$xz=y^2$ 在 $[s^2:st:t^2]$ 的切线 $t^2X-2stY+s^2Z=0$ 全过 $[0:1:0]$。在正特征中还须检查 $p\mid d$ 和 $p\le d$，分别影响 Euler 恒等式中能否除以 $d$ 和极化中能否除以 $d!$。
+
+\key{分裂性}射影对应 $[x:y]\mapsto[-y:x]$ 的不动点满足 $x^2+y^2=0$。实域上没有，复域上有两个，特征二时只有一个不同的点。基数与特征不能单独决定答案。
+
+\key{问题的交叉索引}固定底域与维数后，存在性问投影有无原像，唯一性问纤维是否单点，蕴含性问构型空间是否包含，分类问射影群轨道，计数问域值点数。若改问变换刚性，还要指定保持哪种关系。射影直线上任意点置换均保持共线性，而维数至少二时，经典射影几何基本定理把双向保直线的双射限制为半线性同构所诱导的变换。这一域值结论并未分类朴素轨道函子的自然自同构。
+
+\topic{有限域上的检测、极值与恢复}
+\key{形式检测的临界次数}设 $n\ge1$。在 $\F_q$ 上，非零齐次形式在所有向量上消失的最小次数为 $q+1$。上界由 $x_0^qx_1-x_0x_1^q$ 给出。若 $d<q$，逐变量插值可证结论；若 $d=q$，先代入各坐标向量，排除所有纯 $q$ 次幂，剩余每个变量的次数都小于 $q$，再插值即可。这里检测的是形式是否为零；仅知道一个形式的零点集通常不能恢复其重数。
+
+\key{插值}取 $m$ 个点的代表 $v_i$。令 $D=\binom{n+d}{d}$，$\rho$ 为评价映射
+\[
+ \F[x_0,\ldots,x_n]_d\longrightarrow\F^m,\qquad
+ F\longmapsto (F(v_i))_{i=1}^m
+\]
+的秩。更换代表不改变秩。过这些点的非零方程模标量后组成 $\PP^{D-\rho-1}$，维数 $-1$ 表示空。有限域上共有 $(q^{D-\rho}-1)/(q-1)$ 个方程类。五点定二次曲线、九点定三次曲线都要求评价条件独立。由第 6 节，这就是 Veronese 像上点组的线性秩问题。
+
+\key{无三点共线的极值}在 $\PP^2(\F_q)$ 中，过弧上一点的 $q+1$ 条直线各至多容纳另一个弧点，故弧至多有 $q+2$ 点。若取等，过任一弧点的每条线都是割线，故从弧外一点看去，弧点两两配对，$q+2$ 必为偶数。非退化标准圆锥曲线有 $q+1$ 点，任一直线限制为非零二元二次式，故无三点共线。偶特征时核点可加入，因为过核点的线与曲线至多有一个不同交点。于是最大值为
+\[
+ M(2,q)=\begin{cases}q+1,&q\text{ 奇},\\q+2,&q\text{ 偶}.\end{cases}
+\]
+
+\key{进一步的问题}极值构型在射影变换下有多少类？已知关联像，能否恢复辅助对象，还是只能恢复其消去理想？限定只用交、联结及固定标架时，最少需要多少辅助对象？这些分别是分类、恢复与构造复杂度问题。提出问题时还须写明允许的系数、扩域及退化情形。
+\key{检测层次再例}正特征 $p$ 下，坐标逐项取 $p$ 次幂给出射影映射。在完全域的点上它是保关联双射，在 $\F_p$ 上甚至逐点恒等。但 $[1:\varepsilon]$ 映为 $[1:0]$。比较关联变换时，应先说明所比较的是底域点、扩张域点还是全部代数上的自然变换。
+\end{document}

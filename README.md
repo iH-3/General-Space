@@ -13,6 +13,7 @@
 | 02 | 广义 R-空间：局部几何与消失理想 | [PDF](raw/02-local-geometry/local-geometry.pdf) · [TeX](raw/02-local-geometry/local-geometry.tex) |
 | 03 | 广义 R-空间：理想空间的几何 | [PDF](raw/03-ideal-space/ideal-space.pdf) · [TeX](raw/03-ideal-space/ideal-space.tex) |
 | 04 | 广义 R-空间：定义与记号速查 | [PDF](raw/04-definitions/definitions.pdf) · [TeX](raw/04-definitions/definitions.tex) |
+| 05 | 域上的线性关联几何与高阶关联几何 | [PDF](raw/05-incidence-geometry/incidence.pdf) · [TeX](raw/05-incidence-geometry/incidence.tex) |
 
 第 01 篇第 1–3 节讨论广义点、仿射化与态射，第 4–5 节讨论零点闭包和理想系统，第 6–7 节讨论基变换与下降，第 8–11 节讨论朴素射影化、齐次理想与射影态射。
 
@@ -22,13 +23,16 @@
 
 第 04 篇按主题汇集第 01–03 篇的常用定义与记号，附可点击索引和原文节号。第 3–5 节集中对照消失理想、相容理想系统、成员筛与三种几何闭包。
 
+第 05 篇以域为基环，比较固定子空间和变动子空间，从直线束、公共截线与行列式构造高次几何对象，区分实际关联像、局部像与方程闭包，并按底域、维数和次数整理问题。
+
 ## 编译
 
-四篇均使用 XeLaTeX，需安装 Noto Serif CJK SC 和 Noto Sans CJK SC 字体。在仓库根目录运行
+各篇均使用 XeLaTeX，需安装 Noto Serif CJK SC 和 Noto Sans CJK SC 字体。在仓库根目录运行
 
 ```sh
 (cd raw/01-foundations && latexmk -xelatex general-spaces.tex)
 (cd raw/02-local-geometry && latexmk -xelatex local-geometry.tex)
 (cd raw/03-ideal-space && latexmk -xelatex ideal-space.tex)
 (cd raw/04-definitions && latexmk -xelatex definitions.tex)
+(cd raw/05-incidence-geometry && latexmk -xelatex incidence.tex)
 ```
