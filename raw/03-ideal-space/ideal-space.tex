@@ -1,0 +1,267 @@
+% !TeX program = xelatex
+% UTF-8. Compile twice with XeLaTeX. Fonts: Noto Serif CJK SC, Noto Sans CJK SC.
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec,amsmath,amssymb,xcolor,fancyhdr}
+\usepackage[left=24mm,right=24mm,top=25mm,bottom=24mm,headheight=16pt]{geometry}
+\usepackage[unicode,colorlinks,urlcolor=teal,linkcolor=teal,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={广义 R-空间：理想空间的几何}}
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1.6pt
+\definecolor{ink}{HTML}{18384C}
+\definecolor{accent}{HTML}{006E70}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}广义 $R$-空间}
+\fancyhead[R]{\small\sffamily\color{accent}原始笔记\quad 03}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\linespread{1.24}\raggedbottom\emergencystretch=5em
+\newcommand{\topic}[1]{\clearpage\section[#1]{\color{ink}\sffamily #1}}
+\newcommand{\key}[1]{\par\smallskip{\sffamily\bfseries\color{accent}#1}\quad}
+\newcommand{\V}{\mathbb V}\newcommand{\W}{\mathbb W}\newcommand{\U}{\mathbb U}
+\newcommand{\A}{\mathbb A}\newcommand{\G}{\mathbb G_m}
+\newcommand{\PP}{\mathbb P}\newcommand{\Q}{\mathbb P_0}
+\newcommand{\OO}{\mathcal O}\newcommand{\Z}{\mathcal Z}\newcommand{\I}{\mathcal I}
+\newcommand{\J}{\mathcal J}\newcommand{\C}{\mathcal A}
+\newcommand{\Sp}{\mathbf{GSp}}\newcommand{\one}{\mathbf 1}
+\DeclareMathOperator{\Hom}{Hom}\DeclareMathOperator{\Nat}{Nat}
+\DeclareMathOperator{\Spec}{Spec}\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\cl}{cl}\DeclareMathOperator{\Aut}{Aut}
+\newcommand{\HH}{\underline{\Hom}}
+
+
+\newcommand{\K}{\mathcal K}
+\newcommand{\Bcl}{C_{\mathrm{sys}}}
+\newcommand{\Fcl}{C_{\mathrm{glob}}}
+\newcommand{\Idl}{\mathbf{Idl}_R}
+
+\newcommand{\D}{\mathbb I}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\N}{\mathbb N}
+\newcommand{\nil}{\mathbb N}
+\newcommand{\cs}{\operatorname{ClSub}}
+\begin{document}
+{\sffamily\bfseries\color{ink}\LARGE 广义 $R$-空间}\par
+{\sffamily\Large\color{accent}理想空间的几何}\par
+\bigskip
+
+设 $R$ 为交换幺环，$\V:\C_R\to\mathbf{Set}$ 为广义 $R$-空间。沿用第 01、02 篇的仿射测试约定，记 $h_A(B)=\Hom_{R\text{-alg}}(A,B)$，$\one=h_R$。固定宇宙以处理指标集。下文的开、闭浸入均要求在每个 $h_A$ 上拉回为相应的概形浸入。
+
+\key{出发点}把方程 $f=0$ 改写为主理想 $(f)=0$，就能把任意多个方程合并成一个理想值条件。令
+\[
+ \D=\Idl,\qquad
+ \D(A)=\{I\triangleleft A\},\qquad \D(\varphi)(I)=B\varphi(I)
+ \quad(\varphi:A\to B).
+\]
+扩张理想可复合。第 02 篇的严格相容理想系统恰为态射 $\J:\V\to\D$，即 $\J_B(\varphi_*x)=B\varphi(\J_A(x))$。下文省略取值环下标时记作 $\J_x$。
+
+\key{一个测试例}在 $A=k[t]/(t^3)$ 中，$I=(t)$ 与 $J=(t^2)$ 在每个剩余域上都变成零。平方运算却能区分二者，因为 $I^2=J\ne0$ 而 $J^2=0$。这提示我们分别考察开集、全局函数和理想值函数能分辨哪些广义点。
+
+\key{主要结论}域上只有两个域值点，开集只记录这两点的特化关系。任意基环上，所有概形值态射都经过 $\one$ 分解。特征零域上，全部一元自然理想运算都是幂运算或常零运算。第 5 节同时证明有限多元版本。
+
+\key{阅读顺序}第 1、2 节建立分类性质及仿射参数化。第 3、4 节研究开集与概形值态射。第 5、6 节分类闭子空间并比较特征。第 7、8 节讨论切函子和形式邻域。第 9 节联系平坦下降与朴素射影化。
+
+\topic{闭子空间的分类对象}
+由 Yoneda 引理，$\D$ 的截面对应于 $R$ 的理想。记 $e_0,e_1:\one\to\D$ 为零理想和单位理想截面。对 $\J:\V\to\D$，定义
+\[
+ \Z(\J)=\V\times_{\D,e_0}\one,\qquad
+ \Z(\J)(A)=\{x\in\V(A):\J_x=0\}.
+\]
+\key{命题 1}有关于 $\V$ 自然的反序双射
+\[
+ \cs(\V)\simeq\Nat(\V,\D)^{\mathrm{op}}.
+\]
+右边按逐点包含取反序。给定 $x:h_A\to\V$，有
+\[
+ \varphi_*x\in\Z(\J)(B)\iff \J_x\subseteq\ker\varphi,
+ \qquad h_A\times_\V\Z(\J)=h_{A/\J_x}.
+\]
+反过来，闭子空间在 $x$ 上拉回为 $h_{A/J_x}$。这个商的核唯一，因为它等于所有使 $x$ 落入该子空间的同态之核的交。公式 $B\otimes_A(A/J_x)=B/B\varphi(J_x)$ 保证严格相容。两构造互逆，沿 $F:\W\to\V$ 拉回对应于预合成 $\J\circ F$。
+
+\key{任意子空间}对 $\U\subseteq\V$，第 02 篇的最大严格相容消失系统可直接写为
+\[
+ K^{\rm str}(\U)=\sum_{\J:\V\to\D,\ \J|_\U=0}\J.
+\]
+理想扩张与任意和交换。于是 $\U\subseteq\Z(\J)$ 当且仅当 $\J\subseteq K^{\rm str}(\U)$，且 $K^{\rm str}(\Z(\J))=\J$。故 $\Z(K^{\rm str}(\U))$ 是包含 $\U$ 的最小可表闭子空间。这里保留 $\I_\V(\U)$ 表示全局函数环里的消失理想。
+
+\key{与成员筛的关系}预层范畴的子对象分类子 $\Omega$ 在 $A$ 上取从 $A$ 出发的筛。把 $I$ 送到 $\{\varphi:I\subseteq\ker\varphi\}$ 得单态射 $\D\hookrightarrow\Omega$，取交核即可恢复 $I$。故子空间为可表闭子空间当且仅当其特征态射经 $\D$ 分解。
+
+\topic{运算、生成族与仿射测试}
+\key{内部运算}理想的和与积使 $\D$ 成为加法幂等的交换半环对象，零元为 $e_0$，乘法单位为 $e_1$。偏序由 $I+J=J$ 刻画。任意小族的和给出上确界，且
+\[
+ \Z\Bigl(\sum_\lambda\J_\lambda\Bigr)=\bigcap_\lambda\Z(\J_\lambda).
+\]
+主理想态射 $\A^1_R\to\D$ 把 $a$ 送到 $(a)$。因而全局函数族 $(f_\lambda)$ 给出系统 $x\mapsto\sum_\lambda Af_\lambda(x)$。第 4 节将看到这种构造在 $\D$ 本身上遗漏了许多系统。
+
+\key{三个限制}取 $A=k[x,y]$，$B=A/(x-y)$。理想 $(x),(y)$ 先交后扩张得 $(x^2)$，先扩张后交得 $(x)$。在同一例中，$((x):(y))=(x)$，扩张后再取商却得 $B$。又从 $k$ 扩张到 $k[\epsilon]/(\epsilon^2)$，零理想的根由零变为 $(\epsilon)$。故逐点交、理想商、根理想均不普遍给出自然运算。
+
+\key{参数化}设 $B_\Lambda=R[T_\lambda:\lambda\in\Lambda]$，$\m_\Lambda=(T_\lambda)_\lambda$。泛理想 $\m_\Lambda$ 对应
+\[
+ \pi_\Lambda:h_{B_\Lambda}=\A_R^\Lambda\longrightarrow\D,\qquad
+ (a_\lambda)_\lambda\longmapsto\sum_\lambda Aa_\lambda.
+\]
+每个理想都来自某组生成元。有限的 $\Lambda$ 只覆盖有限生成理想子函子
+\[
+ \D_{\le0}\subseteq\D_{\le1}\subseteq\cdots,\qquad
+ \D_{\rm fg}=\bigcup_{n\ge0}\D_{\le n},\qquad \D_{\le n}=\im\pi_n .
+\]
+这里取逐点像。例如无限变量多项式环的变量理想不在此并中，因为任意有限组多项式只涉及有限多个变量，将这些变量置零即可检验。
+
+\key{研究自态射}命题 1 给出 $\cs(\D)\simeq\Nat(\D,\D)^{\rm op}$。若 $F$ 是自态射，则每个 $F_{B_\Lambda}(\m_\Lambda)$ 都在保持 $\m_\Lambda$ 的环自同构下不变。以下将用这一点从泛理想恢复自然运算。
+
+\topic{可表开子空间与两个截面}
+设 $I\triangleleft A$，$p:\Spec A\to\Spec R$。在 $\mathfrak p\in\Spec A$ 的剩余域上，$I$ 在 $V(I)$ 处变为零，在 $D(I)=\bigcup_{a\in I}D(a)$ 处变为单位理想。因此 $e_0$ 拉回为 $\Spec(A/I)$，$e_1$ 拉回为开集 $D(I)$。后一个断言也可由 $IB=B$ 当且仅当 $\Spec B\to\Spec A$ 落在 $D(I)$ 中直接验证。
+
+\key{定理 2}可表开子空间 $\U\subseteq\D$ 与 $\Spec R$ 中的开集对 $U_0\subseteq U_1$ 一一对应，其中 $U_i=e_i^{-1}\U$。在 $I$ 上的拉回开集为
+\[
+ \boxed{U_I=p^{-1}U_0\ \cup\ (p^{-1}U_1\cap D(I)).}
+\]
+
+\key{证明}取 $s\in U_0$，沿 $\A^1_{\kappa(s)}\to\D$，$t\mapsto(t)$ 拉回。所得开集包含原点，故包含泛点。泛点处 $(t)$ 是单位理想，于是 $s\in U_1$。再逐一考察 $\Spec A$ 的剩余域即得公式。
+
+反之，给定这样的开集对，规定 $I\in\U(A)$ 当且仅当 $U_I=\Spec A$。对 $A\to B$，$D(IB)$ 是 $D(I)$ 的逆像，故 $U_{IB}$ 是 $U_I$ 的逆像。于是 $\U$ 为子函子，且在 $I$ 上的成员条件恰由开集 $U_I$ 表示。
+
+\key{拓扑解释}令 $\mathbb S=\{0,1\}$ 的开集为 $\varnothing,\{1\},\mathbb S$。上述对应保序且逆也保序，故可表开集格同构于 $\Spec R\times\mathbb S$ 的开集格。域上得到一条特化 $1\rightsquigarrow0$，相应拓扑空间拟紧、连通、不可约，Krull 维数为一。这里的维数只涉及开集格。
+
+\key{补集的区别}在 $k[t]$ 上，$(t)$ 既非零也非单位理想。尽管两个截面在所有域值点上互补，其逐点并仍小于 $\D$。域值点也无法区分具有相同根理想的两个广义点在开集上的表现。
+
+\topic{全局函数与概形值态射}
+\key{定理 3}对任意 $R$-概形 $X$，沿 $e_1$ 限制给出双射
+\[
+ \Nat(\D,h_X)\simeq X(R).
+\]
+特别地 $\OO(\D)=R$，仿射化为 $\one$。若 $R\ne0$，则 $\D$ 不能由概形表示。
+
+\key{标量情形}设 $f:\D\to\A^1_R$，$c=f_R(R)$。对任意 $I\triangleleft A$ 取
+\[
+ J=(1-t)+tIA[t]\ \triangleleft A[t].
+\]
+在 $1-t$ 可逆处 $J$ 为单位理想，故 $f_{A[t]}(J)$ 在局部化后等于 $c$ 的像。因 $1-t$ 是非零因子，局部化映射单射。令 $t=1$ 得 $f_A(I)=c$ 的像。由仿射目标的坐标函数可知，结论对所有仿射 $X$ 成立。
+
+\key{一般目标}给定 $F:\D\to h_X$，写 $s_i=F e_i$。对每个 $s\in\Spec R$，考察 $\A^1_{\kappa(s)}\to X_s$，$t\mapsto F((t))$。在 $D(t)$ 上其值为有理点 $s_1(s)$。域上概形的有理点是闭点，因为在每个含该点的仿射开集中它对应满射到基域的核。由连续性，原点的像也是此点。此处无须假设 $X$ 分离。
+
+取仿射开集 $W\subseteq X$。两截面给出相同的逆像开集 $U\subseteq\Spec R$。由定理 2，$F^{-1}(W)$ 恰为 $\D$ 在 $U$ 上的限制。用主开集 $D(r)$ 覆盖这些 $U$，在 $R_r$ 上对仿射目标 $W\times_R R_r$ 应用上段结论。由概形态射的局部性，$F$ 处处等于 $s_1$ 与结构态射之复合。
+
+若 $\D$ 可表，取恒等态射便推出 $\D\simeq\one$，与 $R\ne0$ 时两个截面不同矛盾。
+
+\key{闭包的差异}零截面上消失的全局函数只有零，故其全局零点闭包为整个 $\D$。但恒等理想值函数的零点正是零截面，其系统闭包仍为自身。
+
+\topic{特征零域上的自然理想运算}
+\key{定理 4}设 $k$ 为特征零域，$r\ge1$，$\D=\mathbf{Idl}_k$。每个自然变换 $F:\D^r\to\D$ 唯一对应一个按分量偏序向上封闭的集合 $E\subseteq\N_0^r$，公式为
+\[
+ \boxed{F_A(I_1,\ldots,I_r)=\sum_{\alpha\in E}\prod_{i=1}^r I_i^{\alpha_i}.}
+\]
+约定 $I^0=A$，空和为零。这里允许每个 $I_i$ 有无限多个生成元。
+
+\key{证明一：泛理想}每组取非空指标集 $\Lambda_i$，令
+\[
+ B=k[X_{ij}:1\le i\le r,\ j\in\Lambda_i],\quad
+ \m_i=(X_{ij})_j,\quad K=F_B(\m_1,\ldots,\m_r).
+\]
+组内任意可逆线性换元均保持 $K$。特别地，单独将任一变量乘以非零常数，$K$ 不变。若 $f\in K$ 关于此变量的次数为 $d$，取 $d+1$ 个不同的非零倍数并反演 Vandermonde 矩阵，可逐次取出每个次数的项。对 $f$ 中有限多个变量重复操作，得 $f$ 的每个单项式项均在 $K$ 中。
+
+\key{证明二：组内转移}若一个单项式含同组变量的因子 $X^aY^b$，用 $X\mapsto X+Y$ 并提取单项式，可将其替换成 $X^{a-j}Y^{b+j}$，$0\le j\le a$。这是因为 $\binom aj$ 在 $k$ 中可逆。先把各组次数集中于一个变量，再分配到任意有限多个变量，故只要某个多次数为 $\alpha$ 的单项式属于 $K$，就有 $\prod_i\m_i^{\alpha_i}\subseteq K$。单变量组无须转移。由理想性，出现的多次数形成上集。
+
+\key{证明三：统一指标}每组保留一个变量 $t_i$，其余置零。由自然性，$K$ 的像为 $F_{k[t_1,\ldots,t_r]}((t_1),\ldots,(t_r))$。上段保证投影后出现的多次数恰为原上集，故它与各组大小无关。最后将变量送到任意生成族，零理想可用单个零生成。反向构造由扩张与和、积交换得到，唯一性由 $t^\alpha$ 的成员条件给出。
+
+\topic{闭子空间链与正特征的分歧}
+\key{一元分类}非空的 $\N_0$ 上集由最小元决定。故特征零域上，自态射恰为 $P_n(I)=I^n$ 及 $P_\infty(I)=0$。对有限指标有
+\[
+ P_m+P_n=P_{\min(m,n)},\quad P_m P_n=P_{m+n},\quad
+ P_m\circ P_n=P_{mn}.
+\]
+前两式按吸收元约定延至无穷指标。复合须区分 $P_0\circ P_\infty=P_0$ 与 $P_\infty\circ P_0=P_\infty$。唯一自同构是 $P_1$。
+
+令 $\nil_n=\Z(P_n)$。由命题 1，特征零域上的可表闭子空间恰为
+\[
+ \nil_0\subsetneq\nil_1=e_0(\one)\subsetneq\nil_2
+ \subsetneq\cdots\subsetneq\nil_\infty=\D .
+\]
+相邻严格性由 $k[t]/(t^{n+1})$ 中的 $(t)$ 见证。$\nil_0$ 是空概形的点函子。若允许零环，它在零环上有一个点，区别于处处空的初始预层。对所有有限 $n\ge1$，$\nil_n$ 的域值点都只有零。
+
+\key{正特征}设 $\operatorname{char}k=p>0$。Frobenius 幂 $I^{[q]}=(a^q:a\in I)$，$q=p^s$，与扩张交换，因为和的 $q$ 次幂等于各项 $q$ 次幂之和。记 $\mathbb F_s=\Z(I\mapsto I^{[p^s]})$。则
+\[
+ \nil_p\subsetneq\mathbb F_1,\qquad
+ \mathbb F_1\ \text{与}\ \nil_{p+1}\ \text{不可比较}.
+\]
+在 $k[x,y]/(x^p,y^p)$ 中，$(x,y)^{[p]}=0$，但 $x^{p-1}y\ne0$。在 $k[t]/(t^{p+1})$ 中，$(t)$ 属于 $\nil_{p+1}$ 而不属于 $\mathbb F_1$。在 $k[x_1,\ldots,x_{p+1}]/(x_i^p:1\le i\le p+1)$ 中，变量理想属于 $\mathbb F_1$，而 $x_1\cdots x_{p+1}\ne0$。
+
+\key{待研究}第 5 节的转移会因二项式系数为零而失效。正特征下一切自然运算能否由各阶 Frobenius 幂、和与积生成？一般基环上还需考虑系数理想给出的 $\sum_n\mathfrak a_n A\, I^n$。这里不主张这些构造已穷尽所有情形。
+
+\topic{平方零扩张上的切函子}
+给定 $I\triangleleft A$ 和 $A$-模 $M$，赋予 $A\oplus M$ 乘法
+$(a,u)(b,v)=(ab,av+bu)$。沿投影取纤维
+\[
+ T_I\D(M)=\{J\triangleleft A\oplus M:\operatorname{pr}_A(J)=I\}.
+\]
+\key{定理 5}存在典范双射
+\[
+ \boxed{T_I\D(M)\simeq
+ \bigsqcup_{IM\subseteq N\subseteq M}\Hom_{A/I}(I/I^2,M/N).}
+\]
+其中 $N$ 遍历 $A$-子模。
+
+\key{证明}给定 $J$，令 $N=\{u:(0,u)\in J\}$。若 $(a,m)\in J$，则 $(a,m)(0,v)=(0,av)\in J$，故 $IM\subseteq N$。对 $a\in I$ 选取提升 $(a,m)\in J$。两个提升之差在 $0\oplus N$ 中，故 $\delta(a)=m+N$ 良定义。加法及乘以 $(b,0)$ 给出 $A$-线性。因 $I(M/N)=0$，$\delta$ 经 $I/I^2$ 分解。
+
+反之，给定 $(N,\delta)$，取
+\[
+ J=\{(a,m):a\in I,\ m+N=\delta(a\bmod I^2)\}.
+\]
+乘以 $(b,v)$ 时第二分量为 $bm+av$，模 $N$ 等于 $bm$，故 $J$ 是理想。两构造互逆。沿 $M\to M'$ 扩张时，新子模为 $N$ 的像加上 $IM'$，新映射由商模映射诱导。
+
+\key{三个特例}当 $I=A$，纤维只有一个元素。当 $M=A$ 且固定 $N=I$，得到嵌入变形中常见的 $\Hom_A(I,A/I)$。当 $A=k$ 为域、$I=0$ 时，
+\[
+ T_0\D(k^n)=\{\text{$k^n$ 的线性子空间}\}
+ \simeq\bigsqcup_{d=0}^n\operatorname{Gr}(d,n)(k).
+\]
+取 $n=2$，对角线和全平面在两个坐标投影下的像都为 $k$。故到 $T_0\D(k)^2$ 的比较映射不单射。普通线性切空间无法记录这里的全部提升。
+
+\topic{形式邻域与仿射直线收缩}
+\key{两种邻域}零截面由恒等理想系统定义，逐点取幂得到各阶加厚 $\nil_n$。考虑两个子函子
+\[
+ \begin{aligned}
+ \widehat{\D}_0^{\,\mathrm{nilp}}(A)
+ &=\bigcup_{n\ge1}\nil_n(A)=\{I:\exists n,\ I^n=0\},\\
+ \widehat{\D}_0^{\,\mathrm{red}}(A)
+ &=\{I:IA_{\mathrm{red}}=0\}=\{I:I\subseteq\sqrt{(0)}\}.
+ \end{aligned}
+\]
+前者要求统一的幂零次数，后者只要求每个元素分别幂零。后一条件也等价于所有域值特化为零，因为素理想的交是幂零根。
+
+若 $I=(a_1,\ldots,a_r)$ 且 $a_i^{d_i}=0$，则 $I^{1+\sum_i(d_i-1)}=0$，因为每个该次数的单项式都含某个 $a_i^{d_i}$。故在有限生成理想上两者相同，特别是在 Noether 环上相同。
+
+\key{无限生成反例}取
+\[
+ A=k[x_1,x_2,\ldots]/(x_1^2,x_2^2,\ldots),\qquad I=(x_i)_{i\ge1}.
+\]
+每个元素只涉及有限多个变量，故 $I$ 是幂零元组成的理想。但平方自由单项式 $x_1\cdots x_n$ 非零，故对每个 $n$ 都有 $I^n\ne0$。
+
+\key{闭包}在特征零域上，包含全部有限阶加厚的可表闭子空间只有 $\D$。因此上述两个子函子的系统闭包都为整个 $\D$，尽管它们在域上都只有零点。这个例子也区分了逐点并与可表闭子空间格中的上确界。
+
+\key{收缩}两个自然态射 $\A^1_R\times\D\to\D$ 为
+\[
+ H(t,I)=tI,\qquad H'(t,I)=(1-t)+tI.
+\]
+在 $t=1$ 时二者都是恒等，在 $t=0$ 时分别为零截面和单位截面。由于 $(tI)^n=t^nI^n$，第一个同伦也收缩每个 $\nil_n$（$n\ge1$）及上述两个邻域到零截面。这里仅使用朴素 $\A^1$-同伦。
+
+\topic{平坦下降与朴素射影化}
+\key{理想的下降}沿忠实平坦映射 $A\to B$ 有等化子
+\[
+ \D(A)\longrightarrow\D(B)\rightrightarrows\D(B\otimes_A B).
+\]
+若 $J\triangleleft B$ 的两次扩张相同，平坦性使两次拉回都嵌入 $B\otimes_A B$。相同的像给出满足余循环条件的典范同构。由拟凝聚模的忠实平坦下降，包含映射下降为单射 $I\hookrightarrow A$，且 $I$ 为 $J$ 的收缩。对覆盖族同理，详见第 02 篇。故 $\D$ 是 fpqc 层。对 Zariski、étale、fppf 或 fpqc 层化 $a$，由伴随性有
+\[
+ \Nat(a\V,\D)\simeq\Nat(\V,\D).
+\]
+此对应保持并反映逐点包含，因为包含关系可以用理想和表示。
+
+\key{一维朴素射影化}态射 $\mathbb P_{0,R}(A)=A/A^\times\to\D(A)$ 把 $[a]$ 送到 $(a)$。在局部环中，若 $a=rb,\ b=sa$ 且 $a\ne0$，则 $(1-rs)a=0$，故 $1-rs$ 非单位，$rs$ 为单位，从而 $r$ 为单位。若 $a=0$ 则 $b=0$。所以同一主理想的两个生成元局部相差单位。局部环中的单位及等式可在某个主开邻域上实现，故该态射经 Zariski 层化后给出局部主理想子层。
+
+\key{高维情形}对 $n\ge1$，令 $\rho:\mathbb P_{0,R^n}\to\D$ 把 $[a_1:\cdots:a_n]$ 送到 $(a_1,\ldots,a_n)$。其沿 $e_1$ 的纤维为幺模向量的单位轨道。各 $D(a_i)$ 覆盖底空间，在其上可将第 $i$ 个坐标唯一归一化为 $1$。交叠处的坐标变换恰为射影坐标变换。反之，每个标准仿射图的点都给出这样的向量，故
+\[
+ a_{\mathrm{Zar}}\bigl(\mathbb P_{0,R^n}\times_{\D,e_1}\one\bigr)
+ \simeq h_{\mathbb P_R^{n-1}}.
+\]
+这样，同一个理想值态射既记录坐标生成的理想，也给出了从朴素射影化中选出经典射影图的条件。
+\end{document}
