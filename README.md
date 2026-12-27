@@ -7,9 +7,11 @@
 
 ## 综合阅读稿
 
-**《广义空间：从点函子到索引系统》v1 · 待精修**　[PDF](reading/v1/general-space.pdf) · [TeX](reading/v1/general-space.tex) · [章节与原稿对照](reading/v1/) · [研究纲领与问题清单](reading/v1/RESEARCH.md)
+**《广义空间：从索引系统到射影与相交几何》v2 · 精修阅读稿**　[PDF](reading/v2/general-space.pdf) · [TeX](reading/v2/general-space.tex) · [章节对照](reading/v2/) · [逐节审校](reading/v2/AUDIT.md) · [研究纲领与问题清单](reading/v2/RESEARCH.md)
 
-以原稿 01–14 为基础，按五编十三章重排，另附记号速查。第 127–133 页列出四阶段研究纲领和六组问题。独立清单与 PDF 中的问题编号一致。
+五编十四章，另附记号速查、研究纲领与参考文献。先从一般索引系统定义空间与态射，再讨论截面、代数值与集合值空间、局部几何、射影与相交，最后进入高阶几何。第 10 章第 6 节给出 B01 的证明，原 42 个编号中还有 41 项待处理。
+
+[保留 v1 阅读初稿](reading/v1/)，便于对照各轮修订。
 
 ## 原始笔记索引
 
@@ -63,6 +65,7 @@
 各篇均使用 XeLaTeX，需安装 Noto Serif CJK SC 和 Noto Sans CJK SC 字体。在仓库根目录运行
 
 ```sh
+(cd reading/v2 && latexmk -xelatex general-space.tex)
 (cd reading/v1 && latexmk -xelatex general-space.tex)
 (cd raw/01-foundations && latexmk -xelatex general-spaces.tex)
 (cd raw/02-local-geometry && latexmk -xelatex local-geometry.tex)

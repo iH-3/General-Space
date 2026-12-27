@@ -1,0 +1,3606 @@
+% !TeX program = xelatex
+% General-Space / reading / v2. Self-contained. Build with latexmk -xelatex.
+% Source snapshot 50ae5931df8debcd5c75d6d2dee99a2391af10d4
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec,amsmath,amssymb,xcolor,fancyhdr}
+\usepackage[left=24mm,right=24mm,top=24mm,bottom=23mm,headheight=16pt]{geometry}
+\usepackage[unicode,colorlinks,urlcolor=teal,linkcolor=teal,bookmarksnumbered,bookmarksopen,bookmarksopenlevel=1]{hyperref}
+\hypersetup{pdftitle={广义空间：从索引系统到射影与相交几何（v2）}}
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1.6pt
+\definecolor{ink}{HTML}{19344A}
+\definecolor{accent}{HTML}{006C68}
+\definecolor{mist}{HTML}{EDF5F4}
+\pagestyle{fancy}\fancyhf{}
+\newcommand{\running}{导读}
+\fancyhead[L]{\small\sffamily\color{ink}广义空间\quad / \quad\running}
+\fancyhead[R]{\small\sffamily\color{accent}阅读稿\quad v2}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\linespread{1.30}\raggedbottom\emergencystretch=5em
+\newcommand{\key}[1]{\par\smallskip{\sffamily\bfseries\color{accent}#1}\quad}
+\newcommand{\topic}[1]{\clearpage\subsection[#1]{\color{ink}\sffamily #1}}
+\newcommand{\lead}[1]{{\sffamily\bfseries\Large\color{ink}#1\par}\medskip}
+\newcommand{\nav}[2]{\hyperref[#1]{#2}\hfill\pageref*{#1}\par}
+\newcommand{\tagline}[1]{{\sffamily\color{accent}\bfseries #1\par}}
+\newcommand{\blocktitle}[1]{\par\bigskip\tagline{#1}\smallskip}
+\newcommand{\barline}{\par\noindent{\color{accent}\rule{\linewidth}{1pt}}\par}
+
+\usepackage{booktabs}
+\newcommand{\refsec}[1]{\hyperref[s#1]{\S\,#1}}
+\newcommand{\card}[2]{\par\medskip{\sffamily\bfseries\color{accent}#1}\par #2\par}
+\newcommand{\bigheading}[1]{{\sffamily\bfseries\color{ink}\fontsize{22}{30}\selectfont #1\par}}
+\newcommand{\minor}[1]{\subsection[#1]{\color{ink}\sffamily #1}}
+\setlength{\abovedisplayskip}{8pt}
+\setlength{\belowdisplayskip}{8pt}
+\renewcommand{\emph}[1]{{\sffamily #1}}
+\begin{document}
+\thispagestyle{empty}
+\pdfbookmark[0]{广义空间}{start}
+\vspace*{13mm}
+\tagline{GENERAL SPACE\hfill 第二版\quad v2}
+\barline
+\vspace*{16mm}
+{\sffamily\bfseries\color{ink}\fontsize{42}{56}\selectfont 广义空间\par}
+\medskip
+{\sffamily\color{accent}\fontsize{19}{27}\selectfont 从索引系统到射影与相交几何\par}
+\vspace{18mm}
+{\large 改变基对象时，怎样比较两个空间？\par}
+{\large 已知所有参数族上的解，能恢复哪些方程？\par}
+\vfill
+\tagline{五编十四章\quad 记号速查\quad 研究问题与参考文献}
+\barline
+{\sffamily General-Space\hfill 2026 年 12 月 27 日\par}
+\href{https://github.com/iH-3/General-Space/tree/50ae5931df8debcd5c75d6d2dee99a2391af10d4/reading/v1}{据阅读稿 v1 修订\quad 50ae593}
+\clearpage
+\pdfbookmark[0]{目录}{map}
+\bigheading{目录}
+{\small 章名链接至正文。各章的节号按全书连续编排的章号标记，定理、命题与例号在章内使用。}\par
+
+{\small\setlength{\parskip}{2pt}
+\blocktitle{第一编\quad 一般索引系统}
+\nav{ch13}{第 1 章\quad 索引系统与广义空间}
+\nav{ch14}{第 2 章\quad 子空间、像、商与正合性}
+\blocktitle{第二编\quad 从系统到截面}
+\nav{ch11}{第 3 章\quad 全局点与松保点态射}
+\nav{ch12}{第 4 章\quad 极限的提升与完备性障碍}
+\nav{ch6}{第 5 章\quad 截面范畴与系统变换}
+\nav{ch7}{第 6 章\quad 从基箭头到截面分类}
+\blocktitle{第三编\quad 交换代数上的几何}
+\nav{ch1}{第 7 章\quad 点函子与仿射测试}
+\nav{ch8}{第 8 章\quad 代数值函子与自然标量}
+\nav{ch2}{第 9 章\quad 局部几何与消失理想}
+\nav{ch3}{第 10 章\quad 理想空间与自然运算}
+\blocktitle{第四编\quad 射影几何与相交}
+\nav{ch15}{第 11 章\quad 朴素射影化与齐次方程}
+\nav{ch5}{第 12 章\quad 线性关联与高阶构造}
+\nav{ch9}{第 13 章\quad 相交、重数与参数退化}
+\blocktitle{第五编\quad 高阶几何}
+\nav{ch10}{第 14 章\quad 同伦截面与导出几何}
+\blocktitle{附录与研究纲领}
+\nav{ch4}{附录 A\quad 定义与记号速查}
+\nav{plan}{研究纲领与问题清单}
+\nav{refs}{参考文献与依赖}}
+
+\clearpage\pdfbookmark[0]{对象、截面与记号}{how}
+\lead{阅读起点\quad 一个基箭头，三种数据}
+给定 $f:A\to B$，设 $M$ 是 $A$-模，$N$ 是 $B$-模。要把 $M$ 的元素送到 $N$，同时尊重标量的改变，可以要求一个加性映射 $u$ 满足 $u(am)=f(a)u(m)$。它有两个线性写法：
+\[
+ B\otimes_A M\longrightarrow N,\quad b\otimes m\longmapsto bu(m),
+ \qquad M\longrightarrow\operatorname{Res}_fN,\quad m\longmapsto u(m).
+\]
+第一式在目标环上工作，第二式在源环上工作。将两个模范畴换成任意纤维范畴，便得到第 1 章的传递与拉回。以下三种对象贯穿全书。
+
+\card{一个纤维对象}{选定 $A$ 和 $M$，就得到总范畴中的一个对象 $(A,M)$。从它出发的态射可以改变环。第 2 章用这种观点研究子对象和商。}
+\card{一份截面}{为每个 $A$ 选取 $M_A$，并对每个 $f$ 给出相容的 $B\otimes_A M_A\to M_B$。例如 $M_A=\Omega_{A/R}$。只知道在 $R$ 处取值为零不能决定其他分量。第 5、6 章讨论哪些条件能使一次取值决定整份截面。}
+\card{一个点}{固定集合取值的截面 $\mathbb V$ 后，$x\in\mathbb V(A)$ 给出从 $h_A$ 出发的自然变换。第 7 章证明这个对应。取值改为一般范畴时还要指定测试对象 $T$，点为 $T\to\mathbb V(A)$。}
+
+\blocktitle{记号约定}
+$\mathcal B$ 表示基，$\mathcal F(B)$ 表示纤维，$\mathcal G=\int_{\mathcal B}\mathcal F$ 表示总范畴。$\mathfrak G$ 专指全局点函子给出的松余切片或其底层普通范畴。$\Gamma$ 用于全局点和截面，$\Gamma_R^d$ 是除幂函子。$f_!$ 表示沿基箭头的正向传递，$f^*$ 表示存在时的右伴随。对点函子，$\operatorname{Nat}$ 是自然变换集，$\underline{\operatorname{Hom}}_R$ 是内部映射空间。$\mathcal A_R$ 表示交换含幺 $R$-代数范畴，允许零环，同态均保幺。未标底环的张量积由所在范畴指定。
+
+\clearpage\pdfbookmark[0]{范围与阅读路线}{scope}
+\lead{约定与阅读路线}
+\key{大小}固定嵌套的集合宇宙。由较小宇宙中的代数组成测试范畴，在外层宇宙形成函子范畴和自然变换集。凡称“小”均相对于当前层次。用某个代数作为万有测试对象时，须保证它属于测试范围。对固定测试范畴，本文的仿射反射结论限于全局函数环仍是允许的测试代数的情形，或已给出兼容扩张并在新范围重新验证函数环的情形。只扩大用来收集自然变换的宇宙，不会自动扩大原函子的定义域。
+\par
+例如取许多份终预层的不交并。它的函数环是相应的环直积，大小可能超过原测试范围。即使如此，指向任一允许的 $h_B$ 的映射仍由 $B$ 到该函数环的代数同态描述。涉及理想分类的泛多项式环只需与给定小生成族同样多的变量。
+
+\key{读图规则}复合 $gf$ 表示先 $f$ 后 $g$。正则满态射是某对平行箭头的余等化子，满态射只要求右消去。严格纤维要求基箭头是恒等。普通极限在不取二阶同构类的范畴中计算。严格 $2$-极限还要求锥的态射范畴满足同构形式的泛性质；第 14 章的拉回默认同伦相容。
+
+\key{射影约定}对有限局部自由模 $V$，记 $\mathbf P_{\rm lin}(V)$ 为局部直和因子中的线，$\mathbf P_{\rm quot}(V)$ 为可逆商。对偶给出
+\[
+ \mathbf P_{\rm lin}(V)\simeq\mathbf P_{\rm quot}(V^\vee).
+\]
+确实，分裂局部包含对偶为满射，反向再对偶并用双对偶同构。坐标列以向量身份给出前者，以对偶基上的赋值给出后者。写 $\mathbb P^n_R$ 时使用标准坐标。$\mathbb P_{0,V}$ 始终表示保留零轨道的逐环商。
+
+\blocktitle{三条路线}
+\textbf{结构与商}\quad 第 1、2 章建立一般理论，第 3、4 章解释特殊系统的限制。\\
+\textbf{方程与点}\quad 第 5 章的截面语言通往第 7 至 10 章的仿射测试、覆盖与理想。\\
+\textbf{射影与相交}\quad 先读第 7 章，再读第 9、11 至 14 章。附录 A 可随时查阅。
+
+% ===== 1 索引系统与广义空间 =====
+\clearpage
+\pdfbookmark[0]{第一编 一般索引系统}{part0}
+\begingroup
+
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\K}{\mathfrak K}
+\newcommand{\V}{\mathbb V}
+\newcommand{\W}{\mathbb W}
+\newcommand{\sS}{\mathcal S}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Sect}{\operatorname{Sect}}
+\newcommand{\Fun}{\operatorname{Fun}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\GSp}{\operatorname{GSp}}
+
+\newcommand{\G}{\mathcal G}
+\newcommand{\X}{\mathbb X}
+\newcommand{\Y}{\mathbb Y}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Aut}{\operatorname{Aut}}
+
+\newcommand{\colim}{\operatorname*{colim}}
+\newcommand{\Eq}{\operatorname{Eq}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\C}{\mathcal C}
+\newcommand{\unit}{\mathbf{1}_{\G}}
+
+\newcommand{\Sub}{\operatorname{Sub}}
+\newcommand{\HH}{\mathcal H}
+
+\renewcommand{\running}{索引系统与广义空间}
+\tagline{第一编 / 一般索引系统\hfill 空间、态射与商}
+\section[索引系统与广义空间]{\sffamily\color{ink}索引系统与广义空间}\label{ch13}
+环同态 $f:A\to B$ 给定后，怎样比较 $A$-模 $M$ 和 $B$-模 $N$？可以先把 $M$ 扩张到 $B$ 上，也可以把 $N$ 看成 $A$-模。这两种做法给出同一组态射，却分别适合检验满性和单性。下面从这个区别出发，研究取值随基对象变化的空间。
+
+\minor{索引系统与总范畴}\label{s1.1}
+\key{定义}广义空间系统是一对 $(\B,\F)$，其中 $\B$ 为基范畴，$\F:\B\to\mathbf{Cat}$ 为协变索引函子。记 $f_!=\F(f)$，先约定 $(gf)_!=g_!f_!$、$(1_B)_!=1_{\F(B)}$，第 7 节放宽到伪函子。按需扩大宇宙。广义空间和态射为
+\[
+ \boxed{\X=(B,X),\quad X\in\F(B),\qquad
+ (f,\alpha):\X\to(C,Y),\quad f:B\to C,\quad\alpha:f_!X\to Y.}
+\]
+称 $f$ 为基态射，$\alpha$ 为比较态射。总范畴为协变 Grothendieck 构造
+$\G=\GSp(\B,\F)=\int_{\B}\F$。单位是 $(1_B,1_X)$，复合为
+\[
+ (g,\beta)(f,\alpha)=(gf,\beta\circ g_!\alpha).
+\]
+三重复合的比较均为 $\gamma\circ h_!\beta\circ h_!g_!\alpha$，单位律来自函子性。特别地，
+\[
+ \Hom_{\G}(\X,(C,Y))=
+ \coprod_{f:B\to C}\Hom_{\F(C)}(f_!X,Y).
+\]
+基和纤维局部小时，总范畴也局部小。投影 $\pi:\G\to\B$ 取出 $B$ 和 $f$。严格纤维 $\pi^{-1}(B)\cong\F(B)$ 只取垂直箭头 $(1_B,a)$。若基有非恒等自态射，纤维未必是满子范畴。
+
+\key{全局点与常值系统}取 $\B=\K_1$ 为有严格终对象 $\one$ 的严格 $2$-范畴的底层范畴，令 $\F(B)=\K(\one,B)$，即恢复\hyperref[ch11]{第 3 章}的底层总范畴。一般 $\F$ 无须由终对象表示。若 $\F$ 恒取 $\mathcal D$，则 $\G=\B\times\mathcal D$；再取 $\B=\one$，便得到任意普通范畴 $\mathcal D$。
+\key{截面与单个对象}一份截面 $s:\B\to\G$ 满足 $\pi s=1_\B$。展开即为对象族 $X_B$ 和每个 $f:B\to C$ 的箭头 $a_f:f_!X_B\to X_C$，其中 $a_1=1$，$a_{gf}=a_g\circ g_!a_f$。第 5 章将把整份截面作为另一个系统中的一个对象。
+
+\topic{沿基态射的两种分解}\label{s1.2}
+\key{命题 1}投影 $\pi$ 是分裂余纤维化。每个态射有标准分解
+\[
+ (B,X)\xrightarrow{(f,1)}(C,f_!X)\xrightarrow{(1_C,\alpha)}(C,Y).
+\]
+第一箭头余笛卡尔，即给定 $g:C\to D$，每个 $(gf,\gamma)$ 都唯一经它分解为 $(g,\gamma)(f,1)$。这些提升严格保持单位和复合。同源且覆盖同一基箭头的两个余笛卡尔提升由唯一的垂直同构联系，故
+\[
+ (f,\alpha)\text{ 余笛卡尔}\iff \alpha\text{ 可逆}.
+\]
+
+\key{命题 2}若 $f_!\dashv f^*$，记单位、余单位为 $\eta,\varepsilon$，则有第二种分解
+\[
+ (B,X)\xrightarrow{(1_B,\bar\alpha)}(B,f^*Y)
+ \xrightarrow{(f,\varepsilon_Y)}(C,Y),\quad
+ \bar\alpha=f^*\alpha\circ\eta_X,\quad
+ \alpha=\varepsilon_Y\circ f_!\bar\alpha .
+\]
+末箭头笛卡尔。对 $h:A\to B$，沿它后复合给出的双射正是
+$\Hom(h_!Z,f^*Y)\cong\Hom((fh)_!Z,Y)$。故 $(f,\alpha)$ 笛卡尔当且仅当 $\bar\alpha$ 可逆。反过来，若每个 $Y$ 有沿 $f$ 的笛卡尔提升，取其源为 $(B,f^*Y)$。令 $h=1_B$ 得表示双射，关于 $Y$ 的函子性由表示对象的唯一性给出。于是
+\[
+ \boxed{\pi\text{ 为双纤维化}\iff\text{每个 }f_!\text{ 都有右伴随}.}
+\]
+右伴随自然满足 $(gf)^*\cong f^*g^*$，并不要求严格相等。
+
+\key{同构与对称性}$(f,\alpha)$ 可逆当且仅当 $f,\alpha$ 都可逆。若逆为 $(g,\beta)$，则 $g=f^{-1}$ 且 $\alpha^{-1}=f_!\beta$；反向取 $(f^{-1},(f^{-1})_!\alpha^{-1})$ 即可。因此 $(B,X)\cong(C,Y)$ 等价于存在同构 $f:B\to C$ 使 $f_!X\cong Y$。记 $S_X=\{f\in\Aut_{\B}(B):f_!X\cong X\}$，投影给出短正合列
+\[
+ 1\to\Aut_{\F(B)}(X)\to\Aut_{\G}(B,X)\to S_X\to1 .
+\]
+核恰为垂直自同构。分裂要求同时选取同构 $\alpha_f:f_!X\to X$，使 $\alpha_{1_B}=1_X$ 且 $\alpha_{gf}=\alpha_g\circ g_!\alpha_f$。
+\key{唯一性}设两条从同一对象出发的余笛卡尔提升覆盖同一箭头。用各自的泛性质分解另一条，得到两个覆盖恒等的比较。两次复合与恒等给出同一分解，故比较互逆。笛卡尔提升的论证将箭头反向。
+
+\topic{典范截面、始终对象与极限}\label{s1.3}
+若各纤维有始对象 $0_B$，且所有传递函子保持始对象，令 $s_0(B)=(B,0_B)$。每个 $f:B\to C$ 上方都有唯一从 $s_0(B)$ 到 $s_0(C)$ 的箭头，故 $s_0$ 是截面。若各纤维有终对象 $1_B$，同理得到 $s_1(B)=(B,1_B)$，此处不要求传递保持终对象。
+
+\key{定理 3}在各自的假设下分别有左、右伴随，两者同时成立时
+\[
+ \boxed{s_0\dashv\pi\dashv s_1,\qquad \pi s_0=\pi s_1=1_{\B}.}
+\]
+事实上，对每个 $f:B\to C$，从 $f_!0_B$ 到 $Y$ 及从 $f_!X$ 到 $1_C$ 的箭头各自唯一。按 $f$ 取不交并即得两组自然双射。故这两个截面都全忠实，$\pi$ 在两侧伴随均存在时保持所有已有的极限与余极限。
+
+若基有终对象 $1$，只需 $\F(1)$ 有终对象即可得总终对象 $(1,1_1)$。若基有始对象 $0$，只需 $\F(0)$ 有始对象且沿各 $0\to B$ 的传递保持它，即得总始对象 $(0,0_0)$。
+
+\key{计算法则}给小图表 $(B_i,X_i)$，写 $p_i:L\to B_i$ 和 $q_i:B_i\to Q$ 为底层极限与余极限的结构箭头。在下述存在与保持条件下，有
+\[
+ \lim_i(B_i,X_i)\cong(L,\lim_i p_i^*X_i),\qquad
+ \colim_i(B_i,X_i)\cong(Q,\colim_i(q_i)_!X_i).
+\]
+第一式需 $p_i^*$ 和所写极限存在。对图表箭头 $(f,\alpha):i\to j$，纤维箭头为 $(p_j)_!p_i^*X_i=f_!(p_i)_!p_i^*X_i\to f_!X_i\to X_j$ 的转置。第二式沿 $(q_j)_!\alpha$ 取余极限，要求之存在且被所有从 $Q$ 出发的传递函子保持。固定锥的基因子 $u:T\to L$，各腿转置为 $u_!W\to p_i^*X_i$，相容性正是纤维锥条件，故唯一给出到所写极限的箭头。对余锥固定 $v:Q\to T$，各腿成为 $v_!(q_i)_!X_i\to W$，由保持条件唯一经 $v_!$ 所送的余极限分解。再用基因子的唯一性即可。
+
+\key{推论}基和纤维都完备且余完备，且 $\pi$ 为双纤维化时，总范畴也完备且余完备，因为左伴随保持余极限。例如，若基上的纤维积为 $P=B\times_D C$，投影为 $p,q$，公共复合为 $r$，则总纤维积的截面为 $p^*X\times_{r^*Z}q^*Y$。对推出则相应取 $i_!X\amalg_{k_!Z}j_!Y$，其中 $i,j,k$ 为底层推出的结构箭头。
+
+\topic{单态射与满态射的判据}\label{s1.4}
+设 $m=(f,\alpha):(B,X)\to(C,Y)$。以下的单、满都指范畴中的左、右消去性。对 $Z\in\F(B)$ 定义
+\[
+ L_Z:\Hom(Z,X)\to\Hom(f_!Z,Y),\qquad a\mapsto\alpha\circ f_!a .
+\]
+用两条垂直箭头测试可知，$m$ 单必使每个 $L_Z$ 单射。反过来，若 $f$ 单且所有 $L_Z$ 单射，则从 $m(h,a)=m(k,b)$ 先得 $h=k$，再用 $L_{h_!T}$ 得 $a=b$，其中 $(A,T)$ 是两箭头的共同源。
+
+\key{定理 4}若各纤维有始对象且所有传递函子有右伴随，则
+\[
+ \boxed{m\text{ 单}\iff f\text{ 单且 }\bar\alpha:X\to f^*Y\text{ 单}.}
+\]
+\key{证明}伴随双射把 $L_Z$ 识别为后复合 $\bar\alpha$。只须证明 $m$ 单推出 $f$ 单。若 $fh=fk$，其中 $h,k:A\to B$，由 $s_0\dashv\pi$，它们对应从 $s_0(A)$ 到 $(B,X)$ 的两条箭头。后复合 $m$ 得到相同箭头，故 $h=k$。\hfill$\square$
+
+\key{定理 5}若各纤维有终对象，则 $m$ 满当且仅当 $f$ 满且每个 $g:C\to D$ 都使 $g_!\alpha$ 满。特别地，若传递保持满态射，则
+\[
+ \boxed{m\text{ 满}\iff f\text{ 满且 }\alpha:f_!X\to Y\text{ 满}.}
+\]
+\key{证明}若 $m$ 满，利用 $\pi\dashv s_1$，用目标 $s_1(D)$ 测试得 $f$ 满。再取任意 $b,c:g_!Y\to W$。若 $b\circ g_!\alpha=c\circ g_!\alpha$，则 $(g,b)m=(g,c)m$，故 $b=c$。反向若 $(g,b)m=(h,c)m$，先消去 $f$ 得 $g=h$，再消去 $g_!\alpha$ 即可。取 $g=1_C$ 给出简化判据中的必要性。\hfill$\square$
+
+每个左伴随都保持满态射，因伴随双射将右消去问题送回源范畴。因而当各纤维有始终对象且 $\pi$ 为双纤维化时，两条方框公式同时适用。单性在源纤维中检查转置，满性在目标纤维中检查原比较；两者一般不能交换。
+\key{为什么要再传递}取基 $[1]$，两个纤维均为阿贝尔群，非恒等传递为 $\operatorname{Hom}(\mathbb Z/2,-)$。垂直满射 $\mathbb Z\to\mathbb Z/2$ 传递后成为 $0\to\mathbb Z/2$。此时到目标群的恒等与零映射在预合成后重合。
+
+\topic{子空间的分类与包含关系}\label{s1.5}
+沿用定理 4 的假设。对子对象按源上的同构取类，在适当宇宙中为每个基子对象选取代表。一个指向 $(C,Y)$ 的单态射可以完全写成
+\[
+ f:B\hookrightarrow C,\qquad a:X\hookrightarrow f^*Y.
+\]
+\key{定理 6}有集合的双射
+\[
+ \boxed{\Sub_{\G}(C,Y)\ \cong\
+ \coprod_{[f:B\hookrightarrow C]\in\Sub_{\B}(C)}
+       \Sub_{\F(B)}(f^*Y).}
+\]
+右侧不同分量之间仍可能有包含关系。具体地，
+\[
+ (f,X)\le(g,Z)
+ \iff \exists h:B\to D,\quad gh=f,\quad X\le h^*Z
+       \text{ 于 }\Sub_{\F(B)}(f^*Y),
+\]
+其中 $g:D\hookrightarrow C$，使用 $h^*g^*Y\cong f^*Y$。
+
+\key{证明}设第二个子对象的纤维箭头为 $b:Z\hookrightarrow g^*Y$。分解箭头的基分量必满足 $gh=f$，若存在则由 $g$ 单知唯一。把该箭头转置为 $d:X\to h^*Z$ 后，复合条件正是 $a=(h^*b)d$，略去典范同构。右伴随保持单态射，因为对任意测试对象施加伴随双射后可以消去 $b$。故上述条件恰为所写的包含关系。
+
+若两个子对象相互包含，基子对象同类。换到同一代表后，分解的基分量只能是恒等，故纤维子对象也同类。反过来，每对数据由定理 4 给出单态射，换基代表仅沿同构传递，所得子对象不变。\hfill$\square$
+
+\key{两类基本子空间}取 $f=1_C$ 得垂直子对象偏序 $\Sub_{\F(C)}(Y)$。取 $a$ 为同构得笛卡尔子对象，对应 $\Sub_{\B}(C)$。一般单态射先作垂直包含，再作笛卡尔限制：
+\[
+ (B,X)\hookrightarrow(B,f^*Y)\hookrightarrow(C,Y).
+\]
+
+\key{集合与指定子集}取 $\F(B)=\Sub(B)$，传递为直接像，右伴随为逆像。$(C,Y)$ 的子空间可写成 $B\subseteq C$ 与 $X\subseteq B\cap Y$，按两个分量分别包含来排序。若 $C=Y=\{*\}$，恰有三个子对象，构成三元链。这个例子说明方框中的不交并只描述底层集合。
+
+\topic{不同索引系统之间的态射}\label{s1.6}
+取严格系统 $(\B,\F)$、$(\C,\HH)$，固定基函子 $H:\B\to\C$。以下用基箭头所在的范畴区分两套传递函子。
+
+\key{定义}一个松系统态射给出函子 $\eta_B:\F(B)\to\HH(HB)$ 和自然变换
+\[
+ \lambda_f:(Hf)_!\eta_B\Longrightarrow\eta_Cf_!
+ \qquad(f:B\to C).
+\]
+固定这一比较方向，要求 $\lambda_{1_B}=1$ 且
+\[
+ \lambda_{gf}=(\lambda_g f_!)\circ((Hg)_!\lambda_f).
+\]
+若取值函子严格交换且比较均为恒等，便得到严格系统态射，即自然变换 $\F\Rightarrow\HH H$。比较可逆时允许交换到指定同构。
+
+\key{定理 7}上述松系统态射与满足 $\pi_{\HH}K=H\pi_{\F}$ 的总范畴函子 $K:\int_{\B}\F\to\int_{\C}\HH$ 一一对应，公式为
+\[
+ \boxed{K(B,X)=(HB,\eta_BX),\qquad
+ K(f,\alpha)=(Hf,\eta_C\alpha\circ\lambda_{f,X}).}
+\]
+\key{证明}给定系统态射，单位条件保证 $K$ 保持恒等。对可复合的 $(f,\alpha),(g,\beta)$，$\lambda_g$ 关于 $\alpha$ 的自然性将复合比较化为
+\[
+ \eta_D(\beta\circ g_!\alpha)\circ
+ \lambda_{g,f_!X}\circ (Hg)_!\lambda_{f,X}
+ =\eta_D(\beta\circ g_!\alpha)\circ\lambda_{gf,X},
+\]
+其中 $g:C\to D$。这就是保持复合。
+
+反向限制 $K$ 到严格纤维得 $\eta_B$，取 $K(f,1_{f_!X})$ 的比较分量为 $\lambda_{f,X}$。将 $K$ 作用于 $(f,1)(1_B,a)=(1_C,f_!a)(f,1)$ 得自然性，其中两边的典范提升各取相应的源。典范提升的单位与复合给出两条相容律。第 2 节的标准分解迫使 $K$ 服从方框公式，故两构造互逆。\hfill$\square$
+
+\key{推论}由命题 1，$K$ 保持余笛卡尔态射当且仅当每个 $\lambda_f$ 可逆。严格保持指定提升则对应严格系统态射。因而从总范畴读出系统间的比较时，必须同时记录投影以及基函子 $H$。
+
+\topic{伪函子、代数例子与高阶形式}\label{s1.7}
+\key{伪函子}若给定满足五边形及单位相容律的自然同构
+$\mu_{g,f}:g_!f_!\xrightarrow{\sim}(gf)_!$、$\iota_B:1\xrightarrow{\sim}(1_B)_!$，则复合与单位写作
+\[
+ (g,\beta)(f,\alpha)=(gf,\beta\circ g_!\alpha\circ\mu_{g,f,X}^{-1}),
+ \qquad 1_{(B,X)}=(1_B,\iota_{B,X}^{-1}).
+\]
+结合律和单位律随之成立。反过来，在余纤维化中选取余笛卡尔提升，其目标给出传递对象，垂直箭头的传递由唯一分解给出。两次提升与直接提升之间的唯一垂直同构给出 $\mu$，唯一性也保证相容律。分裂选择对应严格函子。故可直接以余纤维化 $\pi:\E\to\B$ 为系统，以 $\E$ 中的对象和箭头为空间及态射。
+
+\key{随环变化的模}对交换幺环取 $\F(A)=\mathbf{Mod}_A$。沿 $f:A\to B$，扩张标量 $B\otimes_A-$ 左伴随于限制标量。比较 $\alpha:B\otimes_A M\to N$ 与满足 $\varphi(am)=f(a)\varphi(m)$ 的加性映射 $\varphi:M\to N$ 对应，$\alpha(b\otimes m)=b\varphi(m)$。由第 4 节，单性要求且只要求 $f,\varphi$ 均单射；满性要求且只要求 $f$ 为环范畴的满态射且 $\varphi(M)$ 生成 $B$-模 $N$。例如 $(\mathbb Z,\mathbb Z)\to(\mathbb Q,\mathbb Q)$ 两分量均为包含。两个从 $\mathbb Q$ 出发的环映射在整数上一致即相等，因为逆元的像被确定。又 $1$ 生成 $\mathbb Q$-模 $\mathbb Q$，故此箭头既单又满，却非同构。
+
+\key{箭头与子对象}若 $\C$ 有推出，令 $\F(B)=B\downarrow\C$，传递取推出。由推出泛性质，比较 $C\amalg_B X\to Y$ 在 $C$ 下恰给出以 $B\to C$ 为一边的交换方块，总范畴等价于 $\Fun([1],\C)$。若 $\C$ 正则，则可改取子对象偏序，直接像左伴随于拉回，因为像包含于目标子对象当且仅当原箭头经它分解。
+
+\key{高阶形式}对严格 $2$-函子 $\F:\B\to\mathbf{Cat}$，二阶态射为满足 $\beta\circ\F(\theta)_X=\alpha$ 的 $\theta:f\Rightarrow g$。对 $\infty$-范畴上的 $\F:\B\to\mathbf{Cat}_\infty$，反直化给出余笛卡尔纤维化。由提升的泛性质，总映射空间在 $f$ 上的同伦纤维等价于 $\Map_{\F(C)}(f_!X,Y)$。这取代了第 1 节按基箭头取不交并的集合公式。
+
+\clearpage\endgroup
+
+% ===== 2 子空间、像、商与正合性 =====
+\clearpage
+\begingroup
+
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\K}{\mathfrak K}
+\newcommand{\V}{\mathbb V}
+\newcommand{\W}{\mathbb W}
+\newcommand{\sS}{\mathcal S}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Sect}{\operatorname{Sect}}
+\newcommand{\Fun}{\operatorname{Fun}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\GSp}{\operatorname{GSp}}
+
+\newcommand{\G}{\mathcal G}
+\newcommand{\X}{\mathbb X}
+\newcommand{\Y}{\mathbb Y}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Aut}{\operatorname{Aut}}
+
+\newcommand{\colim}{\operatorname*{colim}}
+\newcommand{\Eq}{\operatorname{Eq}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\C}{\mathcal C}
+\newcommand{\unit}{\mathbf{1}_{\G}}
+
+\newcommand{\Sub}{\operatorname{Sub}}
+\newcommand{\HH}{\mathcal H}
+
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\Quot}{\operatorname{Quot}}
+\newcommand{\onto}{\twoheadrightarrow}
+\newcommand{\into}{\hookrightarrow}
+
+\renewcommand{\running}{子空间、像、商与正合性}
+\tagline{第一编 / 一般索引系统\hfill 空间、态射与商}
+\section[子空间、像、商与正合性]{\sffamily\color{ink}子空间、像、商与正合性}\label{ch14}
+平面中三条不同的过原点直线两两只交于零。把三条线的外直和映到平面，核却有一维。第 4 节将用这个差别说明，分别在基和纤维中取正则商，复合后可能丢失商的泛性质。
+
+\minor{基本假设与子空间}\label{s2.1}
+记 $\G=\int_{\B}\F$，其中 $\F:\B\to\mathbf{Cat}$ 为协变伪函子，省略典范相容同构。除另有说明，假设基和各纤维均正则，各纤维有始对象，且每个 $f_!$ 都有右伴随 $f^*$。按需扩大宇宙。正则满态射是某对箭头的余等化子；正则范畴有有限极限和正则满态射与单态射的分解，且正则满态射沿拉回稳定。强满态射指对所有单态射左正交的满态射。若交换方块左边为余等化子，右边为单态射，则顶边因右边可消去而等化原平行对，故诱导唯一对角线。另一三角形由左边满性成立。这证明了正则满蕴含强满。
+
+由\hyperref[ch13]{第 1 章}，总范畴有有限极限，投影 $\pi$ 因有左右伴随而保持已有的极限和余极限。对 $\Phi=(f,\alpha):(B,X)\to(C,Y)$，记 $\bar\alpha:X\to f^*Y$ 为转置。$\Phi$ 单当且仅当 $f,\bar\alpha$ 都单。选取基子对象代表后，有集合双射
+\[
+ \boxed{\Sub_{\G}(C,Y)\cong
+ \coprod_{[m:B\into C]}\Sub_{\F(B)}(m^*Y).}
+\]
+这里 $[m]$ 遍历 $\Sub_{\B}(C)$。子空间先作垂直包含 $(B,X)\into(B,m^*Y)$，再作笛卡尔包含。若另一子空间为 $(n:D\into C,Z)$，分解箭头的基分量 $h$ 由 $nh=m$ 唯一确定。转置其比较便得
+\[
+ (m,X)\le(n,Z)\iff\exists h:B\to D,\quad nh=m,\quad X\le h^*Z .
+\]
+因此不同分量之间也能比较。取 $P=B\times_C D$，投影为 $p,q$，$r=mp=nq$。由总范畴中的拉回公式，
+\[
+ (m,X)\wedge(n,Z)=(r,p^*X\cap q^*Z),
+\]
+其中交在 $r^*Y$ 内计算。这里及下文以纤维对象简记带有指定包含的子对象。
+
+\topic{直接像、任意交与并}\label{s2.2}
+设 $h:B\to D$，$Z\in\F(D)$。对 $i:X\into h^*Z$，记其转置为 $\widetilde i:h_!X\to Z$。定义
+\[
+ \exists_h^Z(X)=\im(\widetilde i),\qquad
+ \exists_h^Z:\Sub_{\F(B)}(h^*Z)\to\Sub_{\F(D)}(Z).
+\]
+\key{命题 1}在子对象偏序上有 $\exists_h^Z\dashv h^*$。事实上，对 $W\into Z$，
+\[
+ \exists_h^Z(X)\le W\iff
+ \widetilde i\text{ 经 }W\text{ 分解}\iff X\le h^*W.
+\]
+第一步用像的最小性，第二步用伴随转置。右伴随 $h^*$ 保持单态射，故逆像确实取值于子对象。由偏序伴随的唯一性，直接像沿复合相容。
+
+\key{定理 2}若基和各纤维中每个对象的子对象偏序均为完备格，则总范畴的每个子对象偏序也是完备格。
+
+\key{证明}给定 $(C,Y)$ 的一族子空间 $(m_i:B_i\into C,X_i)$。在基中令 $m:B\into C$ 为交，取 $m_i p_i=m$。则
+\[
+ \boxed{\bigwedge_i(m_i,X_i)=\left(m,\bigwedge_i p_i^*X_i\right).}
+\]
+右边是下界。对任意下界 $(n,Z)$，有 $n=mh$ 且 $Z\le h^*p_i^*X_i$。由命题 1，子对象上的 $h^*$ 是右伴随，保持所取的交，故 $Z\le h^*(\bigwedge_i p_i^*X_i)$。这一步使证明无须假设纤维有任意小乘积。
+
+改令 $m:B\into C$ 为基中的并，取 $mh_i=m_i$。则
+\[
+ \boxed{\bigvee_i(m_i,X_i)=
+ \left(m,\bigvee_i\exists_{h_i}^{m^*Y}(X_i)\right).}
+\]
+由伴随单位，右边是上界。若 $(n,Z)$ 为另一上界，写 $m=nk$，则
+$X_i\le h_i^*k^*Z$，故每个直接像都包含于 $k^*Z$，其并也如此。两公式对空族仍成立。\hfill$\square$
+
+\key{例}对指定子集 $Y\subseteq C$，基子集 $B_i\subseteq C$ 上给定 $X_i\subseteq B_i\cap Y$。非空族的交是 $(\bigcap_i B_i,\bigcap_i X_i)$，并是 $(\bigcup_i B_i,\bigcup_i X_i)$。空交为 $(C,Y)$。第 7 节将说明这个系统的商为何不能恢复所有内部等价关系。
+
+\topic{像分解与强商空间}\label{s2.3}
+\key{定理 3}总态射 $(f,\alpha)$ 强满当且仅当 $f$ 和 $\alpha$ 都正则满。每个总态射具有强满态射与单态射的正交分解。
+
+\key{构造}先在基中取 $f=me$，再沿 $m_!\dashv m^*$ 转置 $\alpha$，在 $\F(I)$ 中取像：
+\[
+ B\xrightarrow{e} I\xrightarrow{m} C,\qquad
+ e_!X\xrightarrow{q} Z\xrightarrow{i} m^*Y .
+\]
+这里 $e,q$ 正则满，$m,i$ 单。于是 $\Phi=(m,\widetilde i)(e,q)$，后段为单态射。前段为满态射，因为所有传递函子都是左伴随，保持正则满态射。
+
+\key{正交性}考虑左边为 $(e,q):(A,U)\to(C,V)$、右边为 $(m,\alpha):(B,X)\to(D,Y)$ 的交换方块，顶边和底边分别为 $(a,s)$、$(b,t)$。设 $e,q$ 正则满且 $m,\bar\alpha$ 单。基中有唯一填充 $h:C\to B$，满足 $he=a,mh=b$。将 $t$ 沿 $m$ 转置，交换性化为
+\[
+ \bar\alpha\circ s=\bar t\circ h_!q:
+ h_!e_!U\longrightarrow m^*Y .
+\]
+由 $h_!q$ 正则满和 $\bar\alpha$ 单，唯一存在 $d:h_!V\to X$ 使 $d\circ h_!q=s$、$\bar\alpha d=\bar t$。故 $(h,d)$ 为唯一填充。反之，若 $\Phi$ 强满，令它对自身分解的单态射部分作提升，便使该单态射有右逆，因而是同构。与同构复合保持两分量正则满，得证。\hfill$\square$
+
+\key{像与商}由正交性，$(I,Z)$ 是 $\Phi$ 所经过的最小子对象，分解在唯一同构意义下确定。按目标同构取强满态射的类，选定基商代表后，
+\[
+ \boxed{\Quot^{\mathrm{str}}_{\G}(B,X)\cong
+ \coprod_{[e:B\onto C]}\Quot^{\mathrm{reg}}_{\F(C)}(e_!X).}
+\]
+这里 $e$ 遍历基正则商。$(d,r)$ 是 $(e,q)$ 的进一步商，当且仅当 $d=he$ 且 $r=s\circ h_!q$。此时 $h$ 唯一；因 $h_!q$ 是其核对的余等化子，后一条件等价于 $h_!q$ 的核对包含于 $r$ 的核对。总范畴正则时，这同时分类全部正则商。
+
+\topic{正则商的检验与三条直线}\label{s2.4}
+有限极限范畴中的正则满态射是自身核对的余等化子，因为原来被余等化的箭头对经核对分解。每个正则满态射都强满，反向一般不成立。
+
+\key{命题 4}对 $(e,q):(B,X)\to(C,Y)$，若 $e$ 正则满，记 $R=B\times_C B$，投影为 $r_1,r_2$，$k=er_1=er_2$。置
+\[
+ S=r_1^*X\times_{k^*Y}r_2^*X .
+\]
+两条腿由 $q$ 的转置拉回。两个投影转置为 $(r_j)_!S\to X$，再施加 $e_!$ 得 $a,b:k_!S\rightrightarrows e_!X$。则
+\[
+ \boxed{(e,q)\text{ 正则满}\iff q\text{ 是 }a,b\text{ 的余等化子}.}
+\]
+若 $e$ 不正则满，则总箭头也不正则满，因为 $\pi$ 保持余等化子。
+
+\key{证明}总核对为 $(R,S)$。固定底层因子 $1_C$，从总余等化的泛性质即得 $q$ 的泛性质。反向设 $(h,\beta)$ 等化总核对，则 $h=ge$ 且 $g$ 唯一。比较 $\beta:g_!e_!X\to T$ 等化 $g_!a,g_!b$，故唯一经 $g_!q$ 分解，因为 $g_!$ 保持余等化子。\hfill$\square$
+
+\key{反例}基取集合范畴，纤维取 $\F(B)=\mathbf{Vect}_K^B$，拉回为重编号，正向传递沿集合映射的各原像取直和。令 $e:\{1,2,3\}\to *$，各 $X_i=K$，$Y=K^2$。取
+\[
+ q:K^3\to K^2,\qquad (x,y,z)\longmapsto(x+z,y+z).
+\]
+两分量均正则满，故 $(e,q)$ 强满。在 $(i,j)$ 处，$S_{ij}$ 是第 $i,j$ 条参数直线在平面上的纤维积。$i\ne j$ 时它为零空间，$i=j$ 时两个投影相同。因此 $a=b$，而 $q$ 的核由 $(-1,-1,1)$ 张成，$q$ 不是同构，不可能是这对相同箭头的余等化子。
+
+这给出一个强满但非正则满的箭头。基与各纤维均 Barr 正合，重编号还保持正则满态射。故仅检查逆像保持正则满态射仍不足以保证总范畴正则。
+
+\topic{总范畴正则性的纤维判据}\label{s2.5}
+\key{引理 5}两类基本商 $(1_B,q)$ 和 $(e,1)$ 都是正则满态射，其中 $q$、$e$ 分别是纤维和基中的正则满态射。前者沿任意基箭头传递仍是相应的余等化子，故其垂直余等化在总范畴中成立。对后者，若 $e$ 是 $u,v:A\rightrightarrows B$ 的余等化子，则 $(e,1)$ 是从 $(A,0_A)$ 出发、覆盖 $u,v$ 的两箭头的余等化子。因为 $h=ge$ 一旦确定，原比较 $h_!X\to T$ 就是所需比较 $g_!e_!X\to T$。
+
+\key{定理 6}在第 1 节假设下，$\G$ 正则当且仅当下列两条同时成立。
+
+\key{V}每个 $g^*$ 保持正则满态射。
+
+\key{C}任取基正则满态射 $e:B\onto C$ 及 $g:D\to C$，令 $P=B\times_C D$，投影为 $p:P\to B$、$r:P\to D$，记 $k=ep=gr$。对全部 $X\in\F(B)$、$Z\in\F(D)$ 及 $z:Z\to g^*e_!X$，要求
+\[
+ \boxed{r_!\left(p^*X\times_{k^*e_!X}r^*Z\right)\longrightarrow Z
+ \quad\text{正则满}.}
+\]
+两条腿分别由单位 $X\to e^*e_!X$ 和 $z$ 拉回，方框中箭头是第二投影的转置。
+
+\key{证明}垂直商的拉回是先用 $g^*$ 再在纤维内拉回。沿笛卡尔箭头测试可知，其任意拉回均强满恰等价于 V。对 $(e,1)$ 沿转置为 $z$ 的箭头拉回，基为正则满态射 $r$，比较正是方框中的箭头。由定理 3，C 也恰好要求此类拉回均强满。故引理 5 给出必要性。
+
+反向，每个强满态射写作 $ba$，其中 $a=(e,1)$、$b=(1,q)$。其拉回是两类拉回的复合，故强满。还须证明 $ba$ 正则满。写 $U\xrightarrow{a}V\xrightarrow{b}W$，若 $t$ 等化 $ba$ 的核对，先由引理 5 得 $t=sa$。映射
+\[
+ U\times_W U\longrightarrow V\times_W U\longrightarrow V\times_W V
+\]
+每步都是 $a$ 的拉回，故均满。于是 $s$ 等化 $b$ 的核对，唯一经 $b$ 分解。故 $ba$ 是其核对的余等化子。结合定理 3 即得正则性。\hfill$\square$
+\key{直接检验 C}仍取三条直线，令 $K=\mathbb Q$，$g=1_*$。在 $e_!X=K^3$ 中取 $Z=K(1,1,1)$，$z$ 为包含。三条坐标轴都与 $Z$ 交于零，故方框为 $0\to Z$。这里测试的是基本商 $(e,1)$，还没有施加平面投影 $q$。
+
+\topic{内部等价关系与有效商}\label{s2.6}
+称正则范畴为 Barr 正合的，若其每个内部等价关系都是某个箭头的核对。此时也可取该箭头的正则满态射部分作为有效商，因为后接单态射不改变核对。
+
+\key{关系的两层数据}由乘积公式及子对象分类，$(B,X)$ 上的内部关系为
+\[
+ R\into B\times B,\qquad S\into r_1^*X\times r_2^*X,
+ \qquad r_1,r_2:R\rightrightarrows B.
+\]
+若它是等价关系，投影保持有限极限且保持单态射，故 $R$ 是基等价关系。纤维条件可逐项表述如下。沿对角 $d:B\to R$ 拉回 $S$ 后须包含 $X$ 的对角；沿交换 $\sigma:R\to R$ 拉回后须等于交换两因子所得的关系。令 $P=R\times_{r_2,B,r_1}R$，投影为 $u,v$，合成为 $c:P\to R$。传递性要求
+\[
+ u^*S\times_{(r_2u)^*X}v^*S\longrightarrow
+ (r_1u)^*X\times(r_2v)^*X
+\]
+经 $c^*S$ 分解。这三项也充分，因为它们就是总范畴中自反、对称和传递的分解条件。
+
+\key{定理 7}设 $\G$ 正则，基 Barr 正合。对上述等价关系取基有效商 $e:B\onto C$，令 $k=er_1=er_2$。从 $S$ 的两个投影按命题 4 的方式得到
+$a,b:k_!S\rightrightarrows e_!X$。原关系有效当且仅当在 $\F(C)$ 中存在余等化子 $q:e_!X\to Y$，且典范箭头
+\[
+ \boxed{S\longrightarrow r_1^*X\times_{k^*Y}r_2^*X}
+\]
+为同构。因而总范畴正合恰要求每个内部等价关系都通过这一检验。
+
+\key{证明}若有效，取总正则商，投影保持核对和余等化子，故其基商可按唯一同构识别为 $e$。命题 4 于是给出所需纤维余等化子。反向，若 $q$ 存在，命题 4 的分解论证表明 $(e,q)$ 是原关系的余等化子。它的核对以 $R$ 为基，纤维正是方框右端，故比较可逆给出有效性。\hfill$\square$
+
+这里 $a,b$ 未必已是纤维内的等价关系。即使各纤维正合，仍须说明该余等化子存在；若纤维余完备，这一步自动成立。
+
+\topic{两个反例与偏序基的完整判据}\label{s2.7}
+\key{逆像失效}取基 $[1]=(0\to1)$，两纤维均为 $\mathbf{Ab}$。唯一非恒等箭头 $f$ 上取 $f_!=(-)\otimes_{\mathbb Z}\mathbb Z/2$，$f^*=\Hom(\mathbb Z/2,-)$。正则满态射 $\mathbb Z\onto\mathbb Z/2$ 被 $f^*$ 送到 $0\to\mathbb Z/2$，故 V 失败。基和纤维都正合，总范畴虽完备且余完备，却不正则。与第 4 节结合可见，V 以及跨基商的检验不可混同。
+
+\key{关系失效}基为集合，纤维为子集偏序，传递为直接像。态射 $f:(B,X)\to(C,Y)$ 满足 $f(X)\subseteq Y$。其像为 $(f(B),f(X))$，强满恰指 $f$ 满射且 $f(X)=Y$。这种箭头是核对的余等化子，因为在各原像上常值的保子集映射 $h$ 唯一下降为 $g$，且 $g(Y)=h(X)$。沿 $(D,Z)\to(C,Y)$ 拉回后，每个 $z\in Z$ 的像都来自某个 $x\in X$，故拉回仍强满，总范畴正则。
+
+取 $B=\{0,1\}$，在 $(B,B)$ 上令关系为 $(B\times B,\Delta_B)$。全关系及其中的相等关系均对自反、交换、合成封闭，故是内部等价关系。若它是核对，底层映射只能是常值。源的指定子集为整个 $B$，核对的指定子集遂为整个 $B\times B$，与 $\Delta_B$ 矛盾。故总范畴不正合，尽管基及各纤维正合，V 和 C 也都成立。
+
+\key{定理 8}若基是有限完备偏序集，各纤维有有限极限和始对象，且 $f_!\dashv f^*$，则对正则性和 Barr 正合性分别有
+\[
+ \boxed{\G\text{ 具有该性质}\iff
+ \text{各纤维具有该性质且 V 成立}.}
+\]
+\key{证明}基正则满态射只有恒等，故 C 自动成立，定理 6 给出正则性的充分性。基等价关系由自反性只能是对角，故总等价关系全在同一纤维内，其有效商可取纤维有效商。反向，若总范畴正则，投影保持正则满态射，故总正则满态射必垂直。垂直箭头的正则像分解因而留在原纤维。垂直核对与拉回逐纤维计算，余等化的泛性质限制到纤维仍成立，故纤维正则，定理 6 给出 V。若总范畴正合，纤维等价关系的总正则商同样垂直，故纤维正合。\hfill$\square$
+
+\topic{随环变化的模与箭头范畴}\label{s2.8}
+\key{随环变化的模}对象为交换幺环 $A$ 和 $A$-模 $M$。态射为环同态 $f:A\to B$ 以及 $f$-半线性映射 $\varphi:M\to N$。允许零环。该范畴是由环、加法群、标量作用及相应恒等式定义的双类代数簇。下面直接验证其正合性。
+
+有限极限在环和模的底层集合上分别计算，运算逐项诱导。任意态射分解为
+\[
+ (A,M)\longrightarrow (f(A),\varphi(M))\into(B,N).
+\]
+$\varphi(M)$ 对 $f(A)$ 的作用封闭。第一箭头两分量均满射，是自身核对的余等化子：任何等化核对的映射可逐分量下降，取原像验证下降映射保持运算。两分量满射的性质在拉回下稳定。反向，正则满态射不能经过真子对象分解，故两分量必满射。\hyperref[ch13]{第 1 章}中 $(\mathbb Z,\mathbb Z)\to(\mathbb Q,\mathbb Q)$ 虽是满态射，却不是正则满态射。
+
+\key{子对象与商}子对象由含幺子环 $A'\subseteq A$ 及 $A'$-子模 $M'\subseteq M$ 给出。正则商则由下列偏序分类，进一步取商对应两分量同时扩大：
+\[
+ \boxed{\Quot^{\mathrm{reg}}_{\G}(A,M)\cong
+ \{(I,L):I\triangleleft A,\ L\le_A M,\ IM\subseteq L\}.}
+\]
+确实，内部等价关系是两种与加法及所有运算相容的等价关系。取零元的类得理想 $I$ 和子模 $L$。由 $i\sim0$ 得 $im\sim0$，故 $IM\subseteq L$。反之，这一条件保证 $(a+I)(m+L)=am+L$ 良定义。两种关系都由差是否落入零元类判定，故恰是
+$(A,M)\to(A/I,M/L)$ 的核对。这也证明了有效性。
+
+\key{箭头范畴}若 $\C$ 为有推出的 Barr 正合范畴，令 $\F(B)=B\downarrow\C$，沿基箭头取推出。由推出泛性质，总态射对应交换方块，故总范畴等价于 $\Fun([1],\C)$。有限极限逐点计算，像之间的箭头由正交性唯一诱导。逐点正则满的箭头是逐点核对的余等化子，且拉回稳定。内部等价关系逐点取有效商，方块的相容箭头由余等化泛性质给出，故箭头范畴正合。
+
+\key{进一步的问题}哪些基变换条件能保证第 5 节的比较为正则满？沿基有效商的下降何时能保证第 6 节中的关系可恢复？两问分别涉及正则性与正合性。
+
+\clearpage\endgroup
+
+% ===== 3 全局点与松保点态射 =====
+\clearpage
+\pdfbookmark[0]{第二编 从系统到截面}{part1}
+\begingroup
+
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\K}{\mathfrak K}
+\newcommand{\V}{\mathbb V}
+\newcommand{\W}{\mathbb W}
+\newcommand{\sS}{\mathcal S}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Sect}{\operatorname{Sect}}
+\newcommand{\Fun}{\operatorname{Fun}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\GSp}{\operatorname{GSp}}
+
+\newcommand{\G}{\mathfrak G}
+\newcommand{\X}{\mathbb X}
+\newcommand{\Y}{\mathbb Y}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Aut}{\operatorname{Aut}}
+
+\renewcommand{\running}{全局点与松保点态射}
+\tagline{第二编 / 从系统到截面\hfill 可表性与取值变化}
+\section[全局点与松保点态射]{\sffamily\color{ink}全局点与松保点态射}\label{ch11}
+给定函子 $f:X\to Y$ 和两个指定对象 $x,y$，一条箭头 $fx\to y$ 就能把 $f$ 提升为带指定对象的范畴之间的态射。若 $f$ 有右伴随，提升后的态射还有右伴随吗？若提升后可左消去，$f$ 本身也可左消去吗？这两个问题分别由第 3、5 节回答。
+
+\minor{全局点与态射范畴}\label{s3.1}
+取有严格终对象 $\one$ 的严格 $2$-范畴 $\K$。记 $\Gamma(X)=\K(\one,X)$，$f_!=\Gamma(f)$ 为后复合。按需扩大宇宙。严格终性指每个 $\K(T,\one)$ 都是终范畴。先忘掉基中的二阶箭头，$\Gamma$ 就是第 1 章的索引函子。加入二阶箭头，得到松余切片
+\[
+ \G=\one\downarrow_{\mathrm{lax}}\K,\qquad
+ \X=(X,x:\one\to X),\qquad
+ (f,\alpha):\X\to\Y,\quad f:X\to Y,\quad\alpha:fx\Rightarrow y .
+\]
+从 $(f,\alpha)$ 到 $(g,\beta)$ 的二阶态射是满足 $\beta\circ(\theta x)=\alpha$ 的 $\theta:f\Rightarrow g$。单位为 $(1_X,1_x)$，复合为 $(gf,\beta\circ g\alpha)$。三重复合的比较均为 $\gamma\circ h\beta\circ hg\alpha$。二阶态射的垂直复合保持三角等式，水平复合的相容性由交换律得到。
+
+\key{命题 1}令 $\mathrm{ev}_x(f)=fx$，则有范畴的典范同构
+\[
+ \boxed{\G(\X,\Y)\cong(\mathrm{ev}_x\downarrow y)
+ \cong\K(X,Y)\times_{\Gamma(Y)}\Gamma(Y)_{/y}.}
+\]
+右边取源投影。逐项展开即得上述对象与三角等式。固定 $f$ 后，比较的集合为 $\Hom_{\Gamma(Y)}(fx,y)$。给定 $\theta:f\Rightarrow g$ 和 $(g,\beta)$，唯一以它为终点且覆盖 $\theta$ 的箭头为
+\[
+ (f,\beta\circ(\theta x))\overset{\theta}{\Longrightarrow}(g,\beta).
+\]
+故遗忘 $2$-函子 $U:\G\to\K$ 在每个态射范畴上是离散纤维化，特别地局部忠实且反映可逆二阶态射。它未必反映一阶同构。例如在 $\mathbf{Cat}$ 中固定取值范畴 $[1]=(0\to1)$，非恒等箭头给出覆盖恒等函子的不可逆态射。
+
+\topic{纤维、传递与两种分解}\label{s3.2}
+$U$ 的严格纤维只取覆盖 $1_X$ 的箭头及覆盖 $1_{1_X}$ 的二阶态射，故
+\[
+ U^{-1}(X)\cong\Gamma(X).
+\]
+其中箭头 $(1_X,a)$ 称为垂直态射，二阶态射只有恒等。取 $\K=\mathbf{Cat}$ 即得 $\Gamma(X)\cong X$。取严格切片 $\mathbf{Cat}/\B$ 即得 $\Gamma(p)=\Sect_{\B}(p)$。对投影 $\B\times\mathcal D\to\B$，再得 $\Fun(\B,\mathcal D)$。令 $\B=\mathcal A_R$、$\mathcal D=\mathbf{Set}$ 便回到集合值广义 $R$-空间。
+
+\key{约定}下文的纤维化、单态射和群均在忘去二阶态射的普通范畴中讨论，保留全部一阶态射，不按二阶同构取商。
+
+\key{命题 2}每个态射都有标准分解
+\[
+ (X,x)\xrightarrow{(f,1_{fx})}(Y,fx)
+ \xrightarrow{(1_Y,\alpha)}(Y,y).
+\]
+第一箭头余笛卡尔。事实上，在任意 $g:Y\to Z$ 上方，$(gf,\gamma)$ 经过它的分解唯一，后段只能是 $(g,\gamma)$。这些提升严格保持单位与复合，故 $U$ 是分裂余纤维化。一般的 $(f,\alpha)$ 余笛卡尔当且仅当 $\alpha$ 可逆，因为同源且覆盖同一箭头的两个余笛卡尔提升由唯一垂直同构联系，反向则可直接合成垂直同构。这就是协变函子 $\Gamma$ 的 Grothendieck 构造，第 1 节同时保留了它的二阶结构。
+
+\key{反向传递}若 $f_!:\Gamma(X)\to\Gamma(Y)$ 有右伴随 $f^*$，余单位记为 $e$，则还有分解
+\[
+ (X,x)\xrightarrow{(1_X,\bar\alpha)}(X,f^*y)
+ \xrightarrow{(f,e_y)}(Y,y),\qquad
+ \alpha=e_y\circ f_!\bar\alpha .
+\]
+末箭头笛卡尔。给定 $h:T\to X$ 与 $\gamma:fht\to y$，其唯一分解对应于伴随转置 $ht\to f^*y$。同理，$(f,\alpha)$ 笛卡尔当且仅当 $\bar\alpha$ 可逆。若所有 $f_!$ 均有右伴随，则 $U$ 为双纤维化。这里的右伴随只需在全局点范畴之间存在，未要求它来自 $\K$ 中的箭头。
+
+\topic{伴随、等价与对称性}\label{s3.3}
+固定 $\K$ 中的伴随 $f:X\rightleftarrows Y:g$，$f\dashv g$，单位为 $\eta$，余单位为 $\varepsilon$。后复合给出 $f_!\dashv g_!$。记
+\[
+ \alpha^\sharp=(g\alpha)\circ(\eta x):x\to gy .
+\]
+\key{定理 3}给定 $(f,\alpha):\X\to\Y$，它能连同指定的单位、余单位提升此伴随，当且仅当 $\alpha^\sharp$ 可逆。此时
+\[
+ \boxed{(f,\alpha)\dashv(g,(\alpha^\sharp)^{-1}).}
+\]
+\key{证明}设右侧比较为 $\beta:gy\to x$。由第 1 节的三角等式，单位和余单位分别能提升的条件为
+\[
+ \beta\circ g\alpha\circ\eta x=1_x,\qquad
+ \alpha\circ f\beta=\varepsilon y.
+\]
+后式在 $\Hom(fgy,y)\cong\Hom(gy,gy)$ 下化为 $\alpha^\sharp\circ\beta=1_{gy}$，前式为反向复合等于恒等。因此 $\beta$ 唯一且为所求逆。两条三角恒等式由 $U$ 的局部忠实性得到。\hfill$\square$
+
+取 $x=gy$、$\alpha=\varepsilon y$ 即得 $(f,\varepsilon y)\dashv(g,1_{gy})$。在偏序集的 $2$-范畴中，比较只要求 $f(x)\le y$，而提升 Galois 连接恰需 $x=g(y)$。例如 $f=g=1_{[1]}$，取 $x=0,y=1$，比较存在却不能提升伴随。
+
+\key{同构与等价}严格同构恰要求 $f$ 严格可逆且 $\alpha$ 可逆，逆为 $(f^{-1},f^{-1}\alpha^{-1})$。必要性由两侧复合公式得到。等价恰要求 $f$ 为等价且 $\alpha$ 可逆。事实上，将等价配成伴随等价后，单位可逆且 $g_!$ 反映同构，故 $\alpha^\sharp$ 与 $\alpha$ 同时可逆。对给定的总空间等价先取其伴随等价再施加 $U$，即得必要性；反向用定理 3 提升底层伴随等价。
+
+\key{严格自同构}令 $S_x=\{f\in\Aut_{\K}(X):fx\cong x\}$。有短正合列
+\[
+ 1\to\Aut_{\Gamma(X)}(x)\longrightarrow\Aut_{\G}(\X)
+ \xrightarrow{U}S_x\to1 .
+\]
+第一箭头送 $a$ 到 $(1_X,a)$，像正是核。满射性来自同构判据。给出群截面还须选择 $\alpha_f:fx\cong x$ 使 $\alpha_{gf}=\alpha_g\circ g\alpha_f$。
+
+\topic{终对象、乘积与相交}\label{s3.4}
+$\mathbf{1}_{\G}=(\one,1_{\one})$ 是严格终对象，因为指向它的结构箭头、比较及二阶态射都唯一。反向由命题 1 得
+$\G(\mathbf{1}_{\G},\X)\cong\Gamma(X)_{/x}$。这个范畴有终对象 $(x,1_x)$，却未必等价于终范畴。例如在 $\mathbf{Cat}$ 中取 $X=[1],x=1$，便得到 $[1]$。故 $\mathbf{1}_{\G}$ 一般也不是双范畴意义下的始对象。
+
+若 $\K$ 有严格 $2$-乘积，则 $\X\times\Y=(X\times Y,\langle x,y\rangle)$。结构箭头、比较及二阶态射都由两分量唯一确定。相同证明适用于任意存在的严格 $2$-乘积。
+
+\key{定理 4}考虑 $\X\xrightarrow{(f,\alpha)}\Z\xleftarrow{(g,\beta)}\Y$。设 $P=X\times_ZY$ 为严格 $2$-拉回，投影为 $p,q$，$r=fp=gq$。对 $u\in\Gamma(P)$ 定义
+\[
+ C(u)=\{(a:pu\to x,b:qu\to y):\alpha\circ fa=\beta\circ gb\}.
+\]
+按预复合，这是 $\Gamma(P)$ 上的预层。存在以 $P,p,q$ 为底层数据的普通拉回，当且仅当 $C$ 可表。此时所得拉回还是严格 $2$-拉回。
+
+\key{证明}设 $w$ 表示 $C$，取 $1_w$ 对应的通用对为投影比较。任意来自 $(T,t)$ 的锥先唯一确定 $h:T\to P$，其余数据是 $C(ht)$ 中一个元素，因而唯一给出 $ht\to w$。反过来，取 $(T,t)=(\one,u)$ 并固定底层因子为 $u$，拉回性质就给出此表示，且对 $u$ 自然。对锥间的二阶态射，底层唯一提升为 $\theta:h\Rightarrow k$。若两个因子的比较为 $c,d$，两投影上的三角等式恰说明 $c$ 与 $d\circ\theta t$ 对应同一元素，故两者相等。\hfill$\square$
+
+\key{计算}若 $\alpha,\beta$ 都是恒等，取 $w=\langle x,y\rangle$ 即可。一般若 $p_!,q_!,r_!$ 有右伴随且下列拉回存在，则
+\[
+ \boxed{w=p^*x\times_{r^*z}q^*y.}
+\]
+第一条腿由 $r_!p^*x=f_!p_!p^*x\to f_!x\xrightarrow{\alpha}z$ 转置得到，另一条同理。把 $\Hom(u,-)$ 作用于此拉回，再对三项使用伴随双射，得到的正是 $C(u)$。
+\key{表示的自然性}若 $v\to u$ 为全局点间的箭头，则预合成把以 $u$ 为参数的两个比较变为以 $v$ 为参数的比较。由唯一因子分解，所得比较就是 $v\to u\to w$。
+
+\topic{单态射与子空间}\label{s3.5}
+记 $m=(f,\alpha):\X\to\Y$。对 $u\in\Gamma(X)$ 定义
+\[
+ L_u:\Hom_{\Gamma(X)}(u,x)\longrightarrow\Hom_{\Gamma(Y)}(fu,y),
+ \qquad a\longmapsto\alpha\circ fa .
+\]
+若 $m$ 为单态射，每个 $L_u$ 都是单射，因为可用两条垂直箭头 $(1_X,a)$ 和 $(1_X,b)$ 测试。若 $f$ 也为单态射，这些单射条件就足以保证 $m$ 为单态射：从 $fh=fk$ 得 $h=k$，再用 $L_{ht}$ 消去比较。
+
+\key{定理 5}若 $\K$ 的底层普通范畴对每个 $T$ 都有余积 $T\amalg\one$，则
+\[
+ \boxed{m\text{ 为单态射}\iff
+ f\text{ 为单态射且所有 }L_u\text{ 均为单射}.}
+\]
+\key{证明}只须从 $m$ 单推出 $f$ 单。给定 $h,k:T\to X$ 满足 $fh=fk$。以第二个余积嵌入 $j:\one\to T\amalg\one$ 为指定点，构造
+\[
+ ([h,x],1_x),\quad([k,x],1_x):(T\amalg\one,j)\longrightarrow(X,x).
+\]
+两者与 $m$ 的复合相同，故二者相等。沿第一个余积嵌入限制得 $h=k$。\hfill$\square$
+
+\key{反例}取普通范畴作为局部离散 $2$-范畴。对象为 $T,X,Y,\one$，由 $h,k:T\rightrightarrows X$、$f:X\to Y$、$x:\one\to X$ 和各对象到终对象的唯一箭头生成，仅施加终对象关系与 $fh=fk$。这里 $h\ne k$，例如可在集合中令 $T$ 有两点，$X$ 有三点，$Y$ 为单点，让 $h,k$ 为不同映射。故 $f$ 不单。
+
+检查带点测试。$T$ 没有全局点。由生成箭头可见，任何经过终对象的路径都化为常值箭头，故其余三个对象各有唯一全局点。从 $\one,X,Y$ 到 $X$ 的箭头分别只有 $x$、$\{1_X,x!_X\}$、$x!_Y$。其中 $f$ 与 $fx!_X$ 不同，取 $Y=X$ 为两点集、$f$ 为恒等且 $h=k$ 即可区分。因此后复合 $f$ 对所有带点测试都单射，$(f,1_{fx}):(X,x)\to(Y,fx)$ 单。此例说明必须检查可用的测试对象。
+
+\topic{固定系统中的判据与高阶形式}\label{s3.6}
+\key{无附加条件的判据}固定 $(T,t)$ 和 $s:T\to Y$。将所有满足 $fh=s$ 的 $h:T\to X$ 同时纳入测试，得到
+\[
+ \coprod_{h:\,fh=s}\Hom_{\Gamma(X)}(ht,x)
+ \longrightarrow\Hom_{\Gamma(Y)}(st,y),\qquad
+ (h,a)\longmapsto\alpha\circ fa .
+\]
+$m$ 为单态射等价于所有这些映射均为单射，因为等式 $m(h,a)=m(k,b)$ 首先就要求底层复合相同。与单独检查 $L_u$ 相比，这里还要检查不同 $h$ 所给出的像是否相交。
+
+\key{垂直子空间}取 $f=1_X$，上述条件立即给出
+\[
+ (1_X,\alpha)\text{ 单}\iff \alpha\text{ 在 }\Gamma(X)\text{ 中单}.
+\]
+因此固定取值系统的垂直子对象偏序就是 $\operatorname{Sub}_{\Gamma(X)}(x)$（按需选取宇宙）。两条垂直单态射间的分解箭头必覆盖 $1_X$，故偏序关系也一致。若 $f_!\dashv f^*$，则 $L_u$ 在伴随双射下就是后复合 $\bar\alpha:x\to f^*y$。在定理 5 的条件下，只需检查 $f$ 和 $\bar\alpha$ 各自在所属范畴中是否单。
+
+\key{更换环境}严格保持终对象的严格 $2$-函子 $F:\K\to\mathfrak L$ 逐项作用，送 $(X,x)$ 到 $(FX,Fx)$、$(f,\alpha)$ 到 $(Ff,F\alpha)$、$\theta$ 到 $F\theta$。此构造严格保持单位和复合。它保持伴随，也保持 $F$ 所保持的严格 $2$-乘积。若 $F$ 局部全忠实，则任意像间二阶态射有唯一原像，其三角等式由 $F$ 在 $\K(\one,Y)$ 上的忠实性反映，故诱导函子也局部全忠实。
+
+\key{高阶形式}在具有\hyperref[ch10]{第 14 章}所用松余切片的 $(\infty,2)$-环境中，命题 1 改用 $\infty$-范畴的拉回。源投影 $\Gamma(Y)_{/y}\to\Gamma(Y)$ 是由 $\Map_{\Gamma(Y)}(-,y)$ 表示的右纤维化，拉回后在 $f$ 上的纤维为 $\Map_{\Gamma(Y)}(fx,y)$。三角等式因而带有指定同伦。若在固定纤维的 $\infty$-范畴中讨论子对象，需检查各测试映射空间的同伦纤维为空或可缩。仅在连通分支上检查单射不够，例如 $*\to BG$ 对非平凡离散群 $G$ 在分支上单射，但基点处同伦纤维为 $G$。
+
+\clearpage\endgroup
+
+% ===== 4 极限的提升与完备性障碍 =====
+\clearpage
+\begingroup
+
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\K}{\mathfrak K}
+\newcommand{\V}{\mathbb V}
+\newcommand{\W}{\mathbb W}
+\newcommand{\sS}{\mathcal S}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Sect}{\operatorname{Sect}}
+\newcommand{\Fun}{\operatorname{Fun}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\GSp}{\operatorname{GSp}}
+
+\newcommand{\G}{\mathfrak G}
+\newcommand{\X}{\mathbb X}
+\newcommand{\Y}{\mathbb Y}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Aut}{\operatorname{Aut}}
+
+\newcommand{\colim}{\operatorname*{colim}}
+\newcommand{\Eq}{\operatorname{Eq}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\C}{\mathcal C}
+\newcommand{\unit}{\mathbf{1}_{\G}}
+
+\renewcommand{\running}{极限的提升与完备性障碍}
+\tagline{第二编 / 从系统到截面\hfill 可表性与取值变化}
+\section[极限的提升与完备性障碍]{\sffamily\color{ink}极限的提升与完备性障碍}\label{ch12}
+集合值函子的拉回可以逐点计算。若允许同时更换取值系统，连两条平行态射的等化锥都可能不存在。原因可以从终对象看出。本章先给出总范畴的判据，再讨论单个图表何时仍能取极限或余极限。
+
+\minor{一个全局点带来的限制}\label{s4.1}
+取有严格终对象 $\one$ 的严格 $2$-范畴 $\K$，记 $\Gamma(X)=\K(\one,X)$，$f_!=\Gamma(f)$ 为后复合。记 $\K_1$ 为忘去二阶态射的普通范畴，$\G$ 为松余切片的底层普通范畴。保留全部一阶态射，不按二阶同构取商。小性相对于选定宇宙。
+\[
+ \X=(X,x:\one\to X),\qquad
+ (f,\alpha):\X\to\Y,\quad f:X\to Y,\quad\alpha:fx\Rightarrow y .
+\]
+复合为 $(gf,\beta\circ g\alpha)$。遗忘函子 $U:\G\to\K_1$ 取出结构对象及结构箭头。终对象 $\unit=(\one,1_{\one})$ 满足
+\[
+ \Hom_{\G}(\unit,\X)=\operatorname{Ob}(\Gamma(X)_{/x}).
+\]
+特别地，$(x,1_x)$ 给出每个空间的一个全局点。
+
+\key{引理 1}若 $\Gamma(X)$ 中有一条非恒等箭头 $a:u\to x$，则
+\[
+ (u,a),\ (x,1_x):\unit\rightrightarrows\X
+\]
+没有等化锥，且 $\G$ 没有始对象。
+
+\key{证明}若 $e:\mathbb E\to\unit$ 等化这两箭头，取任意全局点 $s:\unit\to\mathbb E$。由终性 $es=1$，故两箭头相等，矛盾。若存在始对象 $O$，则 $O\to\unit$ 与任一 $\unit\to O$ 由始性和终性互逆。此时 $\unit$ 为始对象，同样矛盾。\hfill$\square$
+
+即使 $a$ 是非恒等的同构，结论也成立。反过来，若所有 $\Gamma(X)$ 都离散，则从 $\unit$ 到每个对象只有指定的全局点，$\unit$ 为零对象。这里的离散要求每条箭头都是恒等，不能只要求等价于某个离散范畴。
+
+\topic{完备性与余完备性的判据}\label{s4.2}
+\key{定理 2}记条件 $(D)$ 为所有 $\Gamma(X)$ 都离散。若 $\K_1$ 完备，则
+\[
+ \G\text{ 完备}\iff\G\text{ 有限完备}
+ \iff\G\text{ 有所有等化子}\iff(D).
+\]
+若 $\K_1$ 余完备，则
+\[
+ \G\text{ 余完备}\iff\G\text{ 有限余完备}
+ \iff\G\text{ 有始对象}\iff(D).
+\]
+两种环境假设相互独立。若只讨论有限图表，相应的有限完备或有限余完备假设就够了。
+
+\key{证明}由引理 1 只须证明充分性。条件 $(D)$ 使得比较存在当且仅当 $fx=y$，且此时唯一。因此有普通范畴的同构
+\[
+ \G\cong(\one\downarrow\K_1).
+\]
+给定小图表 $D:J\to\G$，写 $D(i)=(X_i,x_i)$。设 $L=\lim_iX_i$。指定点满足严格相容性，故唯一诱导 $\ell:\one\to L$。任一锥的底层因子通过逐投影检验即保持指定点，因此 $(L,\ell)$ 是极限。
+
+对偶方向需处理所有指定点的识别。给 $J$ 自由添加一个始对象 $*$，得到 $J^{\triangleleft}$。把底层图表扩张为 $\widetilde D$，令 $\widetilde D(*)=\one$，箭头 $*\to i$ 取值为 $x_i$。于是
+\[
+ Q=\colim_{J^{\triangleleft}}\widetilde D,\qquad q:\one\to Q
+\]
+给出余极限。事实上，到 $(T,t)$ 的余锥恰好是扩张图表到 $T$ 且在 $*$ 处分量为 $t$ 的余锥。其唯一因子 $h:Q\to T$ 满足 $hq=t$。\hfill$\square$
+
+\key{楔和}取局部离散的 $\mathbf{Set}$ 或 $\mathbf{Top}$，得到带点集合或带点拓扑空间。两者均完备且余完备。二元余积为
+\[
+ (X,x)\vee(Y,y)=\big((X\amalg Y)/(x\sim y),[x]\big).
+\]
+两个单点集的楔和只有一个点，底层不交并却有两个点。故总范畴中的余极限可以存在，即使 $U$ 不把它送到底层余极限。第 5 节将专门刻画能沿给定底层余极限提升的情形。
+
+\topic{任意乘积与不存在的二元余积}\label{s4.3}
+\key{乘积}若 $\K$ 有严格 $2$-乘积 $P=\prod_iX_i$，则 $\Gamma(P)\cong\prod_i\Gamma(X_i)$。取 $\ell=\langle x_i\rangle$，以投影和恒等比较为锥，得到
+\[
+ \prod_i(X_i,x_i)=(P,\ell).
+\]
+从 $(T,t)$ 出发，结构箭头 $T\to P$、比较及二阶态射都由各分量唯一决定，故这也是严格 $2$-乘积。空族给出 $\unit$。
+
+\key{例}对 $\mathbf{Cat}$ 和 $\mathbf{Pos}$，二元链 $[1]=(0\to1)$ 给出非恒等比较。对 $\K=\mathbf{Cat}/\B$ 且 $\B$ 非空，投影 $\B\times[1]\to\B$ 的两个常值截面间有非恒等垂直变换。三种总范畴都有任意小乘积，却都不有限完备，也不有限余完备。第三种包括 $\B=\mathcal A_R$。
+
+\key{命题 3}在 $\GSp(\mathbf{Cat})$ 的底层普通范畴中，$\unit\amalg\unit$ 不存在。
+
+\key{证明}若余积为 $(P,p)$，两个嵌入对应 $a:u\to p$ 和 $b:v\to p$。对任意 $r:x\to c$ 与 $s:y\to c$，必须有唯一的 $(F:P\to C,\gamma:Fp\to c)$ 满足
+\[
+ \gamma\circ Fa=r,\qquad \gamma\circ Fb=s .
+\]
+先取 $C$ 为仅有两条非恒等箭头 $A\to D\leftarrow B$ 的范畴，$r,s$ 为这两条箭头。于是 $Fu=A,Fv=B$，而 $Fp$ 只能是 $D$。所以 $P$ 中没有 $p\to u$ 或 $p\to v$ 的箭头。
+
+再取目标 $([1],1)$。令 $F_0$ 恒为 $0$，并定义
+\[
+ F_1(w)=\begin{cases}1,&\Hom_P(p,w)\ne\varnothing,\\
+ 0,&\Hom_P(p,w)=\varnothing.\end{cases}
+\]
+从 $p$ 可达的对象沿箭头封闭，因而 $F_1$ 是函子。它把 $u,v$ 送到 $0$，把 $p$ 送到 $1$。于是 $(F_0,0\to1)$ 与 $(F_1,1_1)$ 不同，沿两个嵌入限制却都给出同一对箭头 $(0\to1,0\to1)$，违反唯一性。\hfill$\square$
+
+这个反例排除了任意候选对象，因而失效的原因不能归结为底层余积选得不当。
+\key{两个层次}固定底层范畴时，两个指定对象可在该范畴内有余积。允许改变底层后，泛性质要同时处理每个出射函子。即使原来的余积存在，出射函子也可能把它送到不再满足泛性质的对象。
+
+\topic{沿底层极限提升的可表性判据}\label{s4.4}
+给定小图表 $D:J\to\G$，写 $D(i)=(X_i,x_i)$，$D(a)=(f_a,\alpha_a)$，其中 $a:i\to j$。设底层极限为 $L$，投影为 $p_i$。定义 $\Gamma(L)$ 上的预层
+\[
+ C_D(u)=\{(\lambda_i:p_i u\to x_i)_i:
+      \alpha_a\circ f_a\lambda_i=\lambda_j\ \text{对所有 }a:i\to j\}.
+\]
+对 $v:u'\to u$，逐项预合成 $p_i v$。
+
+\key{定理 4}存在以 $L,p_i$ 为底层数据的极限，当且仅当 $C_D$ 可表。若
+$C_D\cong\Hom_{\Gamma(L)}(-,\ell)$，则极限为 $(L,\ell)$。
+
+\key{证明}取 $1_\ell$ 对应的比较族作为极限投影的比较。来自 $(T,t)$ 的任一锥先唯一确定 $h:T\to L$，剩余数据恰是 $C_D(ht)$ 的元素，故唯一给出 $ht\to\ell$。反过来，从 $\unit$ 出发固定底层因子 $u:\one\to L$，极限性质给出双射 $\Hom(u,\ell)\to C_D(u)$。它逐项由投影比较后复合得到，故对 $u$ 自然。\hfill$\square$
+
+若底层为严格 $2$-极限，锥之间的二阶态射唯一确定 $\theta:h\Rightarrow k$。设因子比较为 $c,d$，则 $c$ 与 $d\circ(\theta t)$ 逐投影对应同一比较族，故相等。这也验证了严格 $2$-极限的泛性质（普通形状 $J$）。
+
+\key{用右伴随计算}若 $(p_i)_!\dashv p_i^*$，置 $y_i=p_i^*x_i$。箭头 $y_i\to y_j$ 取下列复合的伴随转置，其中第一箭头使用余单位：
+\[
+ (p_j)_!y_i=(f_a)_!(p_i)_!p_i^*x_i
+ \longrightarrow(f_a)_!x_i\xrightarrow{\alpha_a}x_j .
+\]
+在 $\Hom(u,-)$ 上，这正对应 $\lambda_i\mapsto\alpha_a\circ f_a\lambda_i$，故由 Yoneda 引理满足函子律。于是
+\[
+ C_D(u)\cong\lim_i\Hom_{\Gamma(L)}(u,y_i),\qquad
+ \boxed{\lim D\cong(L,\lim_i y_i)}
+\]
+只要右端纤维极限存在。对平行对 $(f,\alpha),(g,\beta)$，若 $e:E\to X$ 为底层等化子且 $r=fe=ge$，则截面为 $\Eq(e^*x\rightrightarrows r^*y)$。对拉回 $P=X\times_ZY$，记投影为 $p,q$，公共复合为 $r$，则截面为 $p^*x\times_{r^*z}q^*y$，恢复\hyperref[ch11]{第 3 章}的公式。
+
+\topic{余极限与更一般的索引范畴}\label{s4.5}
+设底层余极限为 $Q$，结构箭头为 $q_i:X_i\to Q$。由 $q_j f_a=q_i$，可在 $\Gamma(Q)$ 中组成图表
+\[
+ D_!(i)=q_ix_i,\qquad D_!(a)=q_j\alpha_a:q_ix_i\to q_jx_j.
+\]
+\key{定理 5}以 $Q,q_i$ 为底层数据的余极限存在，当且仅当 $D_!$ 有余极限 $c$，且每个 $h:Q\to T$ 诱导的 $h_!$ 都保持这一余极限。此时
+\[
+ \boxed{\colim D\cong(Q,\colim_i(q_i)_!x_i).}
+\]
+\key{证明}给定候选余锥 $(q_i,\iota_i)$，固定目标 $(T,t)$ 及底层因子 $h:Q\to T$。余锥分解的存在唯一性恰要求对每个 $t$，下式是双射：
+\[
+ \Hom_{\Gamma(T)}(h_!c,t)\longrightarrow
+ \{\text{从 }h_!D_!\text{ 到 }t\text{ 的余锥}\},\qquad
+ b\longmapsto(b\circ h_!\iota_i)_i .
+\]
+取 $h=1_Q$ 得纤维余极限，取一般 $h$ 得保持条件。反向由每个底层余锥的因子唯一即得。\hfill$\square$
+
+对推出 $Q=X\amalg_ZY$，记三个结构箭头为 $i,j,k$，在定理条件下截面为
+$i_!x\amalg_{k_!z}j_!y$。对离散图表则为 $\coprod_i(q_i)_!x_i$。这里仅需保持当前的余极限。
+
+\key{定理 6}设 $\F:\C\to\mathbf{Cat}$ 为协变函子。若 $\C$ 及各 $\F(X)$ 均完备且余完备，且每个 $f_!=\F(f)$ 有右伴随，则 $\int_{\C}\F$ 完备且余完备。
+
+\key{证明}对象为 $(X,x\in\F(X))$，箭头为 $(f,\alpha:f_!x\to y)$。第 4 节的充分性证明只用底层极限和纤维内的表示，故仍适用。第 5 节的保持条件由 $h_!$ 是左伴随保证。对伪函子也可在公式中插入给定的复合相容同构，或先作严格化。\hfill$\square$
+
+\key{与定理 2 的关系}这里无需 $\F(X)=\K(\one,X)$。若仍取全局点函子，定理 6 的假设迫使每个 $\Gamma(X)$ 只有一个对象和一条箭头。事实上 $\Gamma(\one)$ 是终范畴，任何 $x:\one\to X$ 给出的 $x_!$ 有右伴随，故 $x$ 是始对象；又由定理 2 知纤维离散，故各纤维只能是单点。
+
+\topic{模、截面与高阶极限}\label{s4.6}
+\key{随环变化的模}令 $\C=\mathbf{CRing}$ 为含零环的交换幺环范畴，$\F(A)=\mathbf{Mod}_A$。扩张标量 $B\otimes_A-$ 与限制标量伴随，按典范结合约束组成伪函子。环与各模范畴均完备且余完备，故定理 6 给出
+\[
+ \begin{aligned}
+ (A,M)\times(B,N)&\cong(A\times B,M\times N),\\
+ (A,M)\amalg(B,N)&\cong
+ (A\otimes_{\mathbb Z}B,\,(M\otimes_{\mathbb Z}B)\oplus(A\otimes_{\mathbb Z}N)).
+ \end{aligned}
+\]
+第一式沿投影限制标量再取积，第二式沿两条典范环映射扩张标量再取直和。始对象为 $(\mathbb Z,0)$，终对象为 $(0,0)$。例如 $(A,M)$ 未必有从终对象出发的箭头，故第 1 节的障碍不适用。
+
+\key{固定取值系统}固定 $X$ 时，只讨论 $\Gamma(X)$ 内的垂直箭头。若 $X$ 是投影 $\B\times\mathcal D\to\B$，则纤维为 $\Fun(\B,\mathcal D)$，若 $\mathcal D$ 具有某一形状的极限或余极限，则可逐点计算该形状的极限或余极限。特别地，集合值广义 $R$-空间在适当宇宙中完备且余完备。
+
+更一般地，设 $p:\E\to\B$ 为余笛卡尔纤维化，考虑所有截面。若各纤维完备，对截面图表 $x_i$ 取 $L_b=\lim_i x_{i,b}$。对 $u:b\to c$，复合
+\[
+ u_!L_b\to u_!x_{i,b}\to x_{i,c}
+\]
+诱导 $u_!L_b\to L_c$，无须 $u_!$ 保持极限。若各纤维余完备且传递保持余极限，则 $C_b=\colim_i x_{i,b}$ 满足
+$u_!C_b\cong\colim_i u_!x_{i,b}\to C_c$。两种构造的截面相容性与泛性质均由逐纤维唯一性得到。
+
+\key{同伦相容的版本}在\hyperref[ch10]{第 14 章}的 $(\infty,2)$-环境中取松余切片的底层 $\infty$-范畴。从 $\unit$ 到 $(X,x)$ 的映射空间为 $(\Gamma(X)_{/x})^\simeq$，上标表示最大子群胚。若有始对象，它与 $\unit$ 等价。若有所有同伦等化子，取任意两全局点的等化子，再取该等化子的指定全局点，即得原两点间的路径。两种情形均使上述映射空间连通，故每条 $u\to x$ 都在切片中等价于 $1_x$，从而可逆。反之，若所有 $\Gamma(X)$ 都是 $\infty$-群胚，比较自动可逆，得到底层 $\infty$-范畴的余切片，按第 2 节的锥与扩张图表构造继承相应的小极限与余极限。此结论不涉及一般加权松极限。
+
+\clearpage\endgroup
+
+% ===== 5 截面范畴与系统变换 =====
+\clearpage
+\begingroup
+
+\newcommand{\B}{\mathcal A_R}
+\newcommand{\E}{\mathcal E}
+\newcommand{\F}{\mathcal F}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\V}{\mathbb V}
+\newcommand{\W}{\mathbb W}
+\newcommand{\X}{\mathbb X}
+\newcommand{\Set}{\mathbf{Set}}
+\newcommand{\Sys}{\mathbf{Sys}_R}
+\newcommand{\Tot}{\mathsf{Sp}^{\mathrm{tot}}_R}
+\newcommand{\Sp}{\mathsf{Sp}_R}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Nat}{\operatorname{Nat}}
+\newcommand{\Fun}{\operatorname{Fun}}
+\newcommand{\Sect}{\operatorname{Sect}}
+
+\renewcommand{\running}{截面范畴与系统变换}
+\tagline{第二编 / 从系统到截面\hfill 可表性与取值变化}
+\section[截面范畴与系统变换]{\sffamily\color{ink}截面范畴与系统变换}\label{ch6}
+同一族映射 $x\mapsto x^2$，在集合中是自然的，在模中通常不线性，在射影化后还会改变标量的作用。要说明它是哪一种态射，先要说清楚源和目标各自保留什么结构，以及如何比较这两种结构。
+
+\minor{固定取值与广义点}\label{s5.1}
+环与代数均交换含幺，允许零环，同态保幺。记 $\B$ 为 $R$-代数范畴。选定集合宇宙，形成函子范畴或总范畴时按需扩大。本章先在普通范畴中工作。
+
+\key{定义}固定范畴 $\C$，令 $\Sp(\C)=\Fun(\B,\C)$。对象为协变函子 $\V$，态射为自然变换。取 $\C=\Set$ 即得集合值的 $\Sp$。若 $\C$ 局部小，定义
+\[
+ \V(A;T)=\Hom_\C(T,\V(A)),\qquad
+ (\varphi:A\to B,\ u:S\to T)_*x=\V(\varphi)xu .
+\]
+这给出 $\B\times\C^{\op}$ 上的集合值函子。对每个 $A$ 应用 Yoneda 引理，关于 $T$ 的自然映射唯一来自 $\V(A)\to\W(A)$，关于 $A$ 的自然性恰使这些分量组成空间态射。因此取全部广义点是全忠实的。只取终对象可能丢失信息，例如阿贝尔群的终对象只能探测零元。
+
+\key{表示广义点}若所需余积存在，令
+\[
+ h_{A,T}(B)=\coprod_{\varphi:A\to B}T,\qquad
+ \Nat(h_{A,T},\V)\simeq\V(A;T).
+\]
+换环按后复合重标分支。双射取恒等分支上的限制，逆映射在 $\varphi$ 分支取 $\V(\varphi)x$。取单点集作 $T$ 即得\hyperref[ch1]{第 7 章}的仿射测试空间。
+
+\key{逐点构造}固定取值时，若图表在每个测试代数处均有相应极限或余极限，则它们逐对象给出函子范畴中的极限或余极限，因为换环箭头由各点上的泛性质唯一给出。特别地，阿贝尔范畴值空间的核、余核与正合性均可逐点检验。
+
+\key{阅读路径}第 2 节将取值改为随代数变化的范畴。第 3--5 节建立跨系统的态射与复合。第 6--8 节分别用多项式律、理想系统、射影化检验这些定义。第 \ref{pointed}--\ref{retract} 节将整套定义压缩为带基点对象与松保点态射。
+
+\topic{一般取值系统与截面}\label{s5.2}
+\key{定义}本章把取值系统和它的一份截面合称为一般取值的广义 $R$-空间。它们组成收缩图 $\B\xrightarrow{\V}\E\xrightarrow{p}\B$，满足 $p\V=\id_{\B}$。其中取值系统是函子 $p:\E\to\B$。纤维 $\E_A$ 的对象满足 $pX=A$，箭头满足 $p(f)=\id_A$，这样的箭头称为垂直箭头。规定
+\[
+ \Sp(p)=\Sect(p)=\mathfrak C_R(\mathbf1_R,p)\qquad\text{（见第 \ref{pointed} 节）}.
+\]
+即空间为截面 $\V:\B\to\E$，态射为垂直自然变换 $F:\V\Rightarrow\W$，即 $p(F_A)=\id_A$。此时 $\V(\varphi)$ 位于 $\varphi$ 之上。取 $p=\mathrm{pr}_1:\B\times\C\to\B$ 恢复第 1 节。一般 $p$ 未必提供任意对象的扩张标量函子。
+
+\key{余纤维化}若对每个 $\varphi:A\to B$ 和 $X\in\E_A$ 可选提升
+$i_{\varphi,X}:X\to\varphi_!X$，使位于 $\psi\varphi$ 上的每个 $X\to Z$ 唯一经它分解为其与位于 $\psi$ 上的箭头的复合，则称 $p$ 为余纤维化，所选提升称余笛卡尔箭头。唯一分解给出函子 $\varphi_!:\E_A\to\E_B$ 及相干同构
+\[
+ c_{\psi,\varphi}:\psi_!\varphi_!\simeq(\psi\varphi)_!,
+ \qquad e_A:(\id_A)_!\simeq\id_{\E_A}.
+\]
+反过来，给定这样的伪函子，取对象 $(A,X)$，箭头取 $(\varphi,f:\varphi_!X\to Y)$。复合的纤维分量为 $g\circ\psi_!f\circ c_{\psi,\varphi,X}^{-1}$。这就是 Grothendieck 构造。
+
+\key{截面的具体数据}写 $V_A=\V(A)$。唯一分解把 $\V(\varphi)$ 写成提升后接 $\theta_\varphi:\varphi_!V_A\to V_B$，且
+\[
+ \theta_{\id_A}=e_{A,V_A},\qquad
+ \theta_{\psi\varphi}c_{\psi,\varphi,V_A}=\theta_\psi\,\psi_!\theta_\varphi .
+\]
+态射满足 $F_B\theta^\V_\varphi=\theta^\W_\varphi\,\varphi_!F_A$。当所有 $\theta_\varphi$ 可逆时，称 $\V$ 为余笛卡尔截面。
+
+\key{始对象的作用}在余笛卡尔截面构成的满子范畴上，于 $R$ 取值给出到 $\E_R$ 的等价。事实上，写 $a_A:R\to A$，逆向把 $X$ 送到 $A\mapsto(a_A)_!X$，用 $c$ 给出结构同构。任一余笛卡尔截面的 $\theta_{a_A}$ 给出与此构造的自然同构，态射由其在 $R$ 处的分量唯一决定。
+
+\key{变取值的点}此时测试对象也要指明纤维。给定 $T\in\E_A$ 和 $x:T\to V_A$，沿 $\varphi$ 得到
+\[
+ \varphi_!T\xrightarrow{\varphi_!x}\varphi_!V_A
+ \xrightarrow{\theta_\varphi} V_B.
+\]
+相继换环时由 $c$ 比较两种测试对象。若没有余纤维化，仍可谈纤维内的点，但未必能这样输送它们。
+
+\topic{不同取值系统之间的态射}\label{s5.3}
+\key{取值系统态射}记 $\Sys=\mathbf{Cat}/\B$。从 $p:\E\to\B$ 到 $q:\F\to\B$ 的箭头是满足 $qH=p$ 的函子 $H:\E\to\F$。后复合给出
+\[
+ H_*:\Sp(p)\longrightarrow\Sp(q),\qquad
+ \V\longmapsto H\V,\qquad f\longmapsto Hf .
+\]
+有 $(KH)_*=K_*H_*$ 且 $(\id_p)_*=\id$。因此 $p\mapsto\Sect(p)$ 是 $\Sys$ 上的协变函子。
+
+\key{定义}从 $(p,\V)$ 到 $(q,\W)$ 的态射为一对 $(H,F)$，其中 $H:p\to q$，$F:H_*\V\Rightarrow\W$ 是垂直自然变换。记
+\[
+ \Hom_H(\V,\W)=\Hom_{\Sp(q)}(H_*\V,\W).
+\]
+总态射集是这些集合按 $H:p\to q$ 标记的不交并。具体地，$F_A:H_A V_A\to W_A$ 在 $\F_A$ 中，并满足
+\[
+ \W(\varphi)F_A=F_B H(\V(\varphi)).
+\]
+此处 $H_A$ 表示 $H$ 在纤维上的限制。即使两端取值系统相同，仍需指定是否只允许 $H=\id_p$。
+
+\key{换环公式}若两系统都是余纤维化，分别以 $p,q$ 标记提升。把 $H(i^p_{\varphi,X})$ 沿 $q$ 的提升唯一分解，得到比较态射
+\[
+ \lambda_{\varphi,X}:\varphi_!^q H_A X\longrightarrow H_B\varphi_!^p X .
+\]
+唯一性保证其自然性与复合相容性。反过来，给定纤维函子及满足单位、复合相容性的 $\lambda$，把 $(\varphi,f)$ 送到 $(\varphi,H_B(f)\lambda_{\varphi,X})$ 即恢复 $H$。截面态射的公式成为
+\[
+ F_B H_B(\theta^\V_\varphi)\lambda_{\varphi,V_A}
+ =\theta^\W_\varphi\,\varphi_!^q(F_A).
+\]
+$H$ 保持余笛卡尔箭头当且仅当所有 $\lambda$ 可逆，因为同源且覆盖同一基箭头的两个余笛卡尔提升间的比较必可逆。
+
+\key{例}从模到集合的遗忘函子有比较映射 $m\mapsto1\otimes m$。取域 $k$ 上的 $k\to k[t]$ 和 $M=k$，其像只有常数。这说明允许不可逆的比较映射才能容纳通常的遗忘操作。
+
+\key{点的像}给定 $x:T\to V_A$，$(H,F)$ 把它送至 $F_A H_A(x):H_A T\to W_A$。若先送点再换环，测试对象为 $\varphi_!^qH_AT$。若先换环再送点，则为 $H_B\varphi_!^pT$。后一条点映射预合成 $\lambda_{\varphi,T}$ 就等于前一条，这是上式与 $\lambda$ 自然性的直接推论。
+
+\topic{总范畴与态射分解}\label{s5.4}
+给定 $(p,\V)\xrightarrow{(H,F)}(q,\W)\xrightarrow{(K,G)}(r,\X)$，定义
+\[
+ (K,G)(H,F)=(KH,G\circ K_*F),\qquad
+ 1_{(p,\V)}=(\id_p,\id_\V).
+\]
+再复合 $(L,J)$，两种顺序均得空间分量 $J\circ L_*G\circ L_*K_*F$，单位律也直接成立。所得总范畴及投影为
+\[
+ \Tot=\int_{p\in\Sys}\Sect(p),\qquad
+ \Pi:\Tot\to\Sys,\quad (H,F)\mapsto H.
+\]
+
+\key{命题 1}投影 $\Pi$ 是分裂余纤维化，纤维为 $\Sp(p)$。任意态射有标准分解
+\[
+ (p,\V)\xrightarrow{(H,1)}(q,H_*\V)
+ \xrightarrow{(\id_q,F)}(q,\W).
+\]
+第一箭头是指定的余笛卡尔提升。一般地，$(H,F)$ 为 $\Pi$-余笛卡尔箭头当且仅当 $F$ 可逆。
+
+\key{证明}沿 $KH$ 的任一箭头 $(KH,G)$ 经第一箭头的分解只能取 $(K,G)$，且它确实给出分解。指定提升严格保持复合与单位。由提升的唯一比较同构，另一个提升的垂直分量必可逆，反向由泛性质即得。\hfill$\square$
+
+\key{两个层次}第 2 节的提升改变代数 $A$，本节的提升改变取值系统 $p$。后者的存在无需 $p$ 本身是余纤维化。固定 $p$ 后，纤维只取覆盖 $\id_p$ 的箭头，一般不是满子范畴。例如固定集合取值，恒等函子和常单点函子都给出终空间到自身的总态射，它们的系统分量不同。
+
+\key{命题 2}$(H,F)$ 是严格同构当且仅当 $H$ 是系统同构且所有 $F_A$ 可逆。事实上，投影保持同构，故必要时 $H$ 可逆。此时标准分解的第一箭头可逆，第二箭头的逆由逐点逆组成。总逆为
+\[
+ (H^{-1},(H^{-1})_*F^{-1}).
+\]
+若 $H$ 只给出范畴等价，不能直接将准逆代入严格逆的公式。第 6 节给出相应的二维表述。
+
+\topic{消去律、伴随与共同取值}\label{s5.5}
+\key{单性}若 $H$ 在 $\Sys$ 中为单态射，$F$ 在 $\Sp(q)$ 中为单态射，则 $(H,F)$ 在总范畴中为单态射。先说明 $H$ 忠实。若 $Hu=Hv$，则 $p(u)=p(v)$，故 $u,v$ 给出从同一基箭头上的行走箭头范畴 $[1]$ 到 $\E$ 的两个系统态射。由单性得 $u=v$。于是 $H_*$ 逐分量忠实。现由
+\[
+ HK_1=HK_2,\qquad F H_*G_1=F H_*G_2
+\]
+依次消去 $H,F,H_*$，得到两条被比较的箭头相同。
+
+\key{满性}若 $H$ 在 $\Sys$ 中为满态射，且对每个 $K:q\to r$，$K_*F$ 都在 $\Sp(r)$ 中为满态射，则 $(H,F)$ 为满态射。事实上，先由 $K_1H=K_2H$ 得 $K_1=K_2=K$，再从 $G_1K_*F=G_2K_*F$ 消去 $K_*F$。若 $F$ 有右逆，则任意 $K_*$ 保留该右逆。以上两条均为充分条件。
+
+\key{伴随}设 $H:p\to q$ 与 $U:q\to p$ 在基上伴随 $H\dashv U$，即单位 $\eta$、余单位 $\varepsilon$ 均垂直。则 $H_*\dashv U_*$，具体双射为
+\[
+ \Hom_{\Sp(q)}(H_*\V,\W)\simeq\Hom_{\Sp(p)}(\V,U_*\W),
+\]
+\[
+ F\mapsto U_*F\circ\eta_\V,\qquad
+ G\mapsto\varepsilon_\W\circ H_*G .
+\]
+垂直性使两式落在所需纤维中，三角恒等式保证互逆。例如把集合值空间逐点自由群化后映入群值空间，等价于映入后者的底层集合值空间。
+
+\key{共同取值}也可预先固定 $s$，并为每个系统指定 $U_p:p\to s$。令几何态射为 $\Sp(s)$ 中的 $U_{p*}\V\to U_{q*}\W$，直接在那里复合。若只对每一对空间临时挑选比较系统，中间对象的两个像可能不同，复合便无从定义。要将 $(H,F)$ 送到这种几何态射，可指定比较 $U_p\Rightarrow U_q H$ 后接 $U_qF$。若希望此操作保持复合，比较还须与单位和复合相容。
+
+\key{为什么须记录系统分量}设 $p$ 为固定集合系统，$H$ 为常单点函子，$\V=\W=1$。虽有 $H_*\V=\W$，箭头 $(H,1)$ 却不能左消去。覆盖恒等函子与覆盖 $H$ 的两个终空间自态射，经它后复合都变成 $(H,1)$。纤维分量为同构仍不足以保证总箭头为单态射。
+
+\topic{二阶态射与多项式律}\label{s5.6}
+\key{定义}给定同源同目标的 $(H,F),(K,G)$，二阶态射是垂直自然变换 $\alpha:H\Rightarrow K$ 满足
+\[
+ F=G\circ\alpha_\V.
+\]
+故固定 $\alpha$ 后，预复合给出 $\Hom_K(\V,\W)\to\Hom_H(\V,\W)$。纵向复合取通常复合。若下一对箭头之间有 $\beta:(L,J)\Rightarrow(M,N)$，横向复合取 $\beta_H\circ L\alpha$。确实，由 $\beta$ 对 $G$ 的自然性，
+\[
+ J\,L F=N\beta_\W\,L G\,L\alpha_\V
+ =N\,M G\,\beta_{K\V}\,L\alpha_\V .
+\]
+单位律、结合律和交换律均继承自函子与自然变换，故得到严格 $2$-范畴。若 $H$ 有基上的伴随等价准逆 $U$ 且 $F$ 可逆，则 $(U,\eta_\V^{-1}\circ U F^{-1})$ 给出准逆，两侧的比较由单位和余单位给出，所需等式即自然性与三角恒等式。
+
+\key{模与映射}取 $\E_A=A\text{-}\mathbf{Mod}$，$\varphi_!=B\otimes_A-$。第 2 节给出余笛卡尔截面范畴与 $R$-模范畴的等价，$X$ 对应 $\V_X(A)=A\otimes_R X$。垂直态射 $\V_X\to\V_Y$ 对应 $R$-线性映射。沿遗忘系统 $U$ 映到 $U_*\V_Y$ 则得到\hyperref[ch4]{附录 A}的多项式律，即在所有测试代数上自然的集合映射族。
+
+\key{齐次律}记 $\Gamma^d_A$ 为除幂模函子，$d\ge 0$。用其标准泛性质，$\gamma^d:X\to\Gamma_R^d X$ 是通用的 $d$ 次齐次多项式律。由除幂与扩张标量的典范同构，$\Gamma^d_*\V_X\simeq\V_{\Gamma_R^d X}$，所以
+\[
+ \Hom_{\Gamma^d}(\V_X,\V_Y)
+ \simeq\Hom_{R\text{-Mod}}(\Gamma_R^d X,Y)
+ \simeq\operatorname{Pol}^d_R(X,Y).
+\]
+此处齐次性对所有标量成立。两个次数为 $d,e$ 的态射复合，系统分量是 $\Gamma^e\Gamma^d$。通用律的复合 $x\mapsto\gamma^e(\gamma^d(x))$ 为 $de$ 次，诱导自然比较 $\Gamma^{de}\Rightarrow\Gamma^e\Gamma^d$。沿它预复合就得到通常的 $de$ 次复合律，未将两个函子等同。
+
+\key{检验}在秩一自由模上，平方律对应于把 $\gamma^2(1)$ 送到 $1$ 的线性映射。同样的律若要求系统分量为恒等，就必须满足 $P_A(t\cdot1)=tP_A(1)$。取 $A=R[t]$ 且 $R\ne0$ 得 $t^2\ne t$，即使在特征二也如此。
+\key{检验次数}在 $\mathbb F_p$ 上，恒等与 $p$ 次幂作为底域上的函数相同。取泛标量 $t$ 和向量 $1$，两种律给出 $t$ 与 $t^p$，因而不同。除幂的表示定理在此按 Roby 的多项式律约定使用。
+
+\topic{理想、商代数与零点闭包}\label{s5.7}
+\key{从偏序到截面}把 $\mathbf{Idl}_R(A)$ 看作按包含排序的范畴，令 $\varphi_!I=B\varphi(I)$。给定集合值空间 $\X$，其元素范畴的对象是 $(A,x)$，箭头为 $\varphi:A\to B$ 使 $y=\X(\varphi)x$。把理想系统沿 $(A,x)\mapsto A$ 拉回。在这个基上，截面恰是一族理想满足
+\[
+ B\varphi(J_x)\subseteq J_y .
+\]
+偏序中平行箭头至多一个，故不必另验复合。余笛卡尔截面恰要求上式为等号，亦即\hyperref[ch4]{附录 A}的严格相容理想系统 $\X\to\mathbf{Idl}_R$。
+
+\key{不能省略的区别}取基域 $k$，$\X$ 为终空间，$J_A$ 为幂零根。幂零元换环后仍幂零，故给出截面。但 $k\to k[\epsilon]/(\epsilon^2)$ 把零理想扩张为零，目标的幂零根为 $(\epsilon)$。因而这是一般截面而非余笛卡尔截面。
+
+\key{商代数}由 $I\subseteq J$ 得 $A/I\to A/J$。对应的系统态射 $Q_A(I)=A/I$ 保持余笛卡尔提升，因为
+\[
+ B\otimes_A(A/I)\simeq B/B\varphi(I).
+\]
+在一般截面上，结构箭头是 $B/B\varphi(J_x)\twoheadrightarrow B/J_y$。它是否可逆恰好检验了该箭头上的严格相容性。
+
+\key{一般方程}在有有限极限的截面范畴内，取带零截面 $0:1\to D$ 的对象。方程 $f=g$ 用等化子，$Z(f)$ 用沿 $0$ 的拉回。若所需子对象交存在，对 $S\subseteq\Hom(\V,D)$ 与 $i:X\hookrightarrow\V$ 令
+\[
+ Z(S)=\bigcap_{f\in S}Z(f),\qquad I(X)=\{f:fi=0\}.
+\]
+由拉回的泛性质，$X\le Z(S)\iff S\subseteq I(X)$，故 $ZI,IZ$ 是闭包算子。若 $D$ 是内部交换环，所取零截面为其加法零元，则 $I(X)$ 是限制同态的核理想。一般截面范畴须另验极限存在；若取值系统变换保持所用极限和零截面，它也保持这些零点构造。
+
+\key{与原零点定理的关系}以上反序对应只给出闭包。要由方程的零点恢复给定理想，还须证明该理想已闭。\hyperref[ch4]{附录 A}的全局消失理想、逐点消失系统和最大严格相容消失系统仍需分别处理。
+
+\topic{射影化保留了哪些信息}\label{s5.8}
+令 $X_A=A\otimes_R X$。对单位群在 $X_A$ 上的作用取作用群胚
+\[
+ \mathfrak P_{0,X}(A)=[X_A/\!/A^\times],\qquad
+ \Hom(x,y)=\{u\in A^\times:ux=y\}.
+\]
+换环把 $x$ 送至其像，把 $u$ 送至 $\varphi(u)$。于是得到群胚值空间。沿取连通分支的函子 $\pi_0$，有总态射
+\[
+ (\pi_0,1):\mathfrak P_{0,X}\longrightarrow\mathbb P_{0,X},
+ \qquad \pi_0\mathfrak P_{0,X}(A)=X_A/A^\times .
+\]
+省略了固定取值系统的标记。这是第 4 节的余笛卡尔箭头，通常不是同构。
+
+\key{稳定子}自同构群为 $A^\times\cap(1+\operatorname{Ann}_A x)$。在域 $k$ 上非零向量的稳定子平凡，零向量的稳定子是 $k^\times$。若 $X=R$，$A=k[\epsilon]/(\epsilon^2)$，则 $\epsilon$ 的稳定子是 $1+k\epsilon$，乘法对应 $k$ 的加法。只取轨道后，三种情形中的自同构均被遗忘。
+
+\key{次数的检验}正次数齐次律 $P$ 诱导群胚函子 $x\mapsto P_A(x)$、$u\mapsto u^d$，因为 $P_A(ux)=u^dP_A(x)$。在零向量处得到单位群上的幂映射。当 $R\ne0$ 时取 $A=R[t,t^{-1}]$ 和 $u=t$ 即可区分所有次数，甚至当对象映射恒为零时也如此。相比之下，单看一个域上的一维轨道集，所有正次幂都固定零轨道和唯一的非零轨道。但在 $A=k[t]$ 上考察 $[t]$，幂映射给出 $[t^d]$。由于 $k[t]^\times=k^\times$，不同次数的幂不可能相差单位。因此一维幂映射在全体代数上的轨道函子中已经可区分。群胚额外给出的是每一点上稳定子之间的同态。
+
+\key{局部化的范围}对固定取值的普通范畴，给定覆盖 $A\to A_i$，层条件要求 $\V(A)$ 是 $\prod_i\V(A_i)\rightrightarrows\prod_{i,j}\V(A_i\otimes_A A_j)$ 的等化子。群胚下降则用交叠上的同构及三重交叠上的余循环条件。以 $X=R^{n+1}$ 为例，Zariski 叠化后，局部向量由单位过渡函数粘成可逆模的 $n+1$ 个截面。反向局部平凡化可逆模即得下降数据。要求这些截面生成可逆模，便得到通常的射影空间。在叠化以前，作用群胚只直接描述可平凡化的情形。
+
+\key{推广的边界}若进一步取值于同伦类型，方程的纤维应使用同伦拉回，一个零点还包括从函数值到零的路径。仅改变取值并未引入导出测试代数。这里的普通截面与严格 $2$-范畴论证没有预设高阶下降。
+
+\topic{切片中的带基点对象}\label{s5.9}
+\label{pointed}
+第 2、3、6 节的定义可以合并。取严格切片 $2$-范畴 $\mathfrak C_R=\mathbf{Cat}/\B$。其对象与一阶态射同 $\Sys$，二阶态射 $\alpha:H\Rightarrow K$ 是满足 $q\alpha=\id_p$ 的自然变换，其中 $H,K:p\to q$。令 $\mathbf1_R=(\id_{\B}:\B\to\B)$。从 $p$ 到 $\mathbf1_R$ 只有 $p$ 本身，且只有恒等二阶自态射，故 $\mathbf1_R$ 是严格终对象。
+
+\key{简化定义}广义 $R$-空间是 $\mathfrak C_R$ 中的带基点对象，即一个系统 $p$ 连同一个全局点 $\V:\mathbf1_R\to p$。这里的点同时为每个代数选取对象、为每个换环选取箭头。它与第 1 节中单个测试代数上的广义点不同。
+
+\key{命题 3}固定 $p$ 时有范畴的典范识别
+\[
+ \boxed{\quad\Sp(p)=\Sect(p)=\mathfrak C_R(\mathbf1_R,p).\quad}
+\]
+事实上，右端 Hom 范畴的对象满足 $p\V=\id_{\B}$，箭头满足 $pF=\id_{\id_{\B}}$，逐项就是第 2 节的条件。因而全局截面构成可表 $2$-函子 $\Gamma_R=\mathfrak C_R(\mathbf1_R,-)$，把 $H$ 送到后复合 $H_*$，把 $\alpha$ 送到分量为 $\alpha_\V$ 的自然变换。取 $p=\mathrm{pr}_1:\B\times\C\to\B$，投影到第二分量便得 $\Gamma_R(p)\cong\Fun(\B,\C)$。
+
+\key{为什么允许松保点}从 $(p,\V)$ 到 $(q,\W)$ 取下列数据，比较胞腔无须可逆：
+\[
+ H:p\to q,\qquad F:H\V\Rightarrow\W .
+\]
+若强制 $H\V=\W$ 且只取恒等比较，则当 $H=\id_p$ 时只剩恒等映射。例如从常单点空间到常两点空间的两种选点都将丢失。取上述方向恰好恢复全部垂直态射。
+
+\key{与总范畴的核对}粘合两个三角形得到 $(KH,G\circ KF)$。两个平行三角形之间的二阶态射是 $\alpha:H\Rightarrow K$ 满足 $G\circ\alpha_\V=F$。因此，以 $\mathbf1_R$ 为顶点、比较方向如上的松余切片 $2$-范畴，逐项给出第 4、6 节的结构。遗忘二阶态射便得到 $\Tot$，这里不把二阶同构的箭头合并。
+
+\topic{收缩图、幂等分裂与结构函子}\label{s5.10}
+\label{retract}
+\key{命题 4}给定总范畴 $\E$，第 2 节的收缩图等价于以下数据：一个严格幂等自函子 $P:\E\to\E$ 和一个指定同构 $\iota:\B\xrightarrow{\sim}\operatorname{Fix}(P)$。这里 $\operatorname{Fix}(P)$ 取满足 $PX=X$ 的对象与满足 $Pf=f$ 的箭头。
+
+\key{证明}令 $P=\V p$，则
+\[
+ P^2=\V(p\V)p=P,\qquad P\V=\V,\qquad pP=p .
+\]
+幂等性说明固定对象和固定箭头正是严格像中的对象和箭头。$\V$ 的余限制与 $p$ 的限制互逆，给出所需同构。反过来，令 $j:\operatorname{Fix}(P)\to\E$ 为包含，$\overline P$ 为 $P$ 到固定范畴的余限制。因 $\overline Pj=\id$，取
+\[
+ \V=j\iota,\qquad p=\iota^{-1}\overline P,
+ \qquad p\V=\id_{\B},\qquad \V p=P .
+\]
+两次构造依次施行恢复原数据。此结论比较的是空间的对象数据，跨系统的态射仍按第 9 节定义。\hfill$\square$
+
+\key{严格像一般不满}由 $p\V=\id$ 知 $\V$ 忠实且在对象上单射。取 $\E=\B\times\Set$，$p=\mathrm{pr}_1$，$\V(A)=(A,S)$，其中 $S$ 为固定两点集，$\V(\varphi)=(\varphi,\id_S)$。交换 $S$ 两点的置换给出固定对象上的自同构，却不被 $P$ 固定。因此不能把所有固定对象张成的满子范畴当作严格像。
+
+\key{仅保留截面会怎样}设 $R\ne0$，取 $\E=\B\sqcup\mathbf1$，令 $\V$ 为第一分支的包含。定义 $p_R,p_0$ 在第一分支上都为恒等，把孤立对象分别送到 $R$ 与零环。二者有同一个截面，但在 $R$ 上的纤维分别为离散两点与单点，连等价都不存在。故仅凭 $\V$ 不能恢复取值系统。
+
+\key{任意基范畴}把 $\B$ 换成任意范畴 $\mathcal B$，收缩图、松保点态射和幂等分裂仍然成立。第 2 节从一个纤维恢复余笛卡尔截面的论证另需始对象。取 $\mathcal B=\mathbf1$ 时，空间就是带指定对象 $x$ 的范畴，态射就是函子 $H$ 连同箭头 $Hx\to y$。
+
+\clearpage\endgroup
+
+% ===== 6 从基箭头到截面分类 =====
+\clearpage
+\begingroup
+
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\F}{\mathcal F}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\V}{\mathbb V}
+\newcommand{\W}{\mathbb W}
+\newcommand{\X}{\mathbb X}
+\newcommand{\Set}{\mathbf{Set}}
+\newcommand{\Sp}{\mathsf{Sp}_R}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Nat}{\operatorname{Nat}}
+\newcommand{\Fun}{\operatorname{Fun}}
+\newcommand{\Sect}{\operatorname{Sect}}
+\newcommand{\Vect}{\mathbf{Vect}_k}
+\newcommand{\Sub}{\operatorname{Sub}}
+\newcommand{\Mod}{\mathbf{Mod}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\A}{\mathcal A_R}
+\newcommand{\ex}[2]{\par\smallskip\hypertarget{ex#1}{}{\sffamily\bfseries\color{accent}例 #1\quad #2}\quad}
+\newcommand{\go}[2]{\hyperlink{ex#1}{#2}}
+
+\renewcommand{\running}{从基箭头到截面分类}
+\tagline{第二编 / 从系统到截面\hfill 可表性与取值变化}
+\section[从基箭头到截面分类]{\sffamily\color{ink}从基箭头到截面分类}\label{ch7}
+给每个向量空间选一个子空间很容易。若要求所有线性映射都保持这种选择，还剩多少可能？同样的问题换到群扩张上，甚至可能没有一种选择。下面用 29 个例子考察基范畴中的箭头怎样约束空间。
+
+\minor{从截面到普通函子}\label{s6.1}
+固定基范畴 $\B$。一个广义 $\B$-空间是收缩图
+\[
+ \B\xrightarrow{\V}\E\xrightarrow{p}\B,\qquad p\V=\id_\B .
+\]
+固定取值系统 $p$ 时，$\Sect(p)$ 的箭头是满足 $p(F_b)=\id_b$ 的自然变换。跨系统的箭头为 $(H,F)$，其中 $qH=p$，$F:H\V\Rightarrow\W$ 垂直。下文的分类均在指定系统内进行。按需扩大集合宇宙。
+
+\ex{1}{平凡空间}取 $p=\V=\id_\B$。截面范畴为终范畴。这个空间也是总范畴的终对象，因为任一 $(p,\V)$ 到它的系统函子只能是 $p$，垂直比较只能取恒等。
+
+\ex{2}{任意函子}取 $p=\mathrm{pr}_1:\B\times\C\to\B$。截面的第一分量已固定，第二分量可以是任意函子 $D:\B\to\C$。同理，垂直自然变换只需给出第二分量，故
+\[
+ \Sect(\mathrm{pr}_1)\cong\Fun(\B,\C).
+\]
+以下称之为固定 $\C$ 取值，直接写第二分量。
+
+\ex{3}{常值空间}固定 $X\in\C$，取 $\Delta X(b)=X$，$\Delta X(f)=\id_X$。从 $\Delta X$ 到 $D$ 的态射就是以 $X$ 为顶点的锥。若极限存在，这些态射由 $X\to\lim D$ 表示。
+
+\key{选读}从 \go{4}{小范畴}、\go{8}{群作用}、\go{11}{局部几何}、\go{15}{代数}、\go{20}{关联几何}、\go{24}{典范构造} 或 \go{27}{广义空间上的函子} 进入。末节比较限制与延拓。
+
+\topic{基范畴中有多少箭头}\label{s6.2}
+\ex{4}{一个对象，只有恒等箭头}若 $\B=\one$，函子 $\E\to\one$ 唯一，截面选择一个 $X\in\E$，所以 $\Sect(p)\cong\E$。变动取值系统，就得到带指定对象的范畴。一个跨系统态射 $(\E,X)\to(\F,Y)$ 包含函子 $H:\E\to\F$ 和箭头 $HX\to Y$。若把这支箭头强制为恒等，便无法恢复一般的 $X\to Y$。
+
+\ex{5}{离散基}令 $\B=I_{\rm disc}$。每条总范畴的箭头都落在某个纤维内，于是
+\[
+ \E\cong\coprod_{i\in I}\E_i,\qquad
+ \Sect(p)\cong\prod_{i\in I}\E_i.
+\]
+截面可以逐纤维独立选取。以下只增加一条基箭头，独立性就会消失。
+
+\ex{6}{箭头范畴}取 $\B=[1]=(0\xrightarrow{u}1)$。截面要在 $X_i\in\E_i$ 之外再选取一条覆盖 $u$ 的箭头 $a:X_0\to X_1$。固定 $\C$ 取值时，$\Fun([1],\C)$ 就是箭头范畴。两条箭头之间的态射是交换方块
+\[
+ \begin{array}{ccc}
+ X_0&\xrightarrow{a}&X_1\\
+ \downarrow f_0&&\downarrow f_1\\
+ Y_0&\xrightarrow{b}&Y_1
+ \end{array}
+ \qquad f_1a=bf_0.
+\]
+若取 $\C=\Vect$，每个对象就是一个线性映射。对一般 $p$，两个纤维即使各有一个对象，也可能没有覆盖 $u$ 的箭头，因而没有截面。
+
+\ex{7}{偏序与过滤}把偏序集 $P$ 看成范畴，$i\le j$ 时有唯一的 $i\to j$。固定取值时，截面由 $X_i$ 和 $f_{ij}:X_i\to X_j$ 组成，满足
+\[
+ f_{ii}=\id,\qquad f_{jk}f_{ij}=f_{ik}\quad(i\le j\le k).
+\]
+在 $\mathbb N$ 上，一列子空间及包含构成递增过滤。允许一般线性映射便得到离散参数的持久模。例如 $k\to0\to0\to\cdots$ 中，首项的向量在下一步消失，不能把所有结构映射都理解成包含。换成反偏序即得到逆向系统。
+
+\topic{群作用、群表示与分裂}\label{s6.3}
+记 $BG$ 为只有一个对象的群胚，其自同构群为 $G$，约定先 $h$ 后 $g$ 的复合为 $gh$。基范畴虽只有一个对象，所有群关系都约束着截面。
+
+\ex{8}{群作用}函子 $BG\to\Set$ 给出集合 $X$ 和双射 $\rho(g)$，满足 $\rho(gh)=\rho(g)\rho(h)$。反之，左作用给出这样的函子。自然性恰为 $f(gx)=gf(x)$，故 $\Fun(BG,\Set)\cong G\text{-}\Set$。
+
+\ex{9}{群表示}把取值换成域 $k$ 上的向量空间，得到
+\[
+ \Fun(BG,\Vect)\cong\operatorname{Rep}_k(G).
+\]
+分量 $T:V\to W$ 必须满足 $T\rho_V(g)=\rho_W(g)T$。例如特征不为二时，从二阶循环群的平凡表示到一维符号表示的交织算子满足 $T=-T$，只能为零。
+
+\ex{10}{群扩张}设 $1\to N\to E\xrightarrow{\pi}G\to1$ 正合，取 $p=B\pi:BE\to BG$。截面就是群同态 $s:G\to E$ 满足 $\pi s=\id_G$。因此截面存在当且仅当扩张分裂。例如 $\mathbb Z/4\to\mathbb Z/2$ 不分裂，因为非零类的两个提升都有四阶。
+
+固定一个分裂并写 $E=N\rtimes G$，用 $g\cdot n$ 表示作用。任意截面写成 $s_c(g)=(c(g),g)$。由乘法与自然性分别得到
+\[
+ c(gh)=c(g)(g\cdot c(h)),\qquad
+ n\,c(g)=c'(g)(g\cdot n) .
+\]
+第二式中的 $n$ 属于 $N$，因为垂直箭头在 $G$ 中投影到单位元。反过来，每个满足第二式的 $n$ 都给出 $s_c\Rightarrow s_{c'}$，且可逆。故截面范畴是余循环在 $N$ 作用下的作用群胚，特别地
+\[
+ \pi_0\Sect(p)\cong H^1(G,N),\qquad
+ \operatorname{Aut}(s_c)=C_N(s_c(G)).
+\]
+这里的上同调一般只是带基点集合，右式表示 $N$ 中与 $s_c(G)$ 逐个交换的元素。若 $N$ 阿贝尔且作用平凡，余循环就是同态 $G\to N$，两个不同同态间没有箭头，而各自的自同构群仍为 $N$。
+
+\topic{开集、模层与平行移动}\label{s6.4}
+\ex{11}{预层与层}令 $\B=\operatorname{Open}(X)^{\op}$。取反范畴是为了让 $V\subseteq U$ 给出基箭头 $U\to V$。集合值函子就是预层。它成为层的额外条件是，对每个开覆盖 $U=\bigcup_i U_i$，下图为等化图：
+\[
+ \V(U)\longrightarrow\prod_i\V(U_i)
+ \rightrightarrows\prod_{i,j}\V(U_i\cap U_j).
+\]
+两支平行箭头分别限制第 $i$ 与第 $j$ 个分量。例 3 的常值预层若取值有两个元素，则在空集上也有两个截面，违反空覆盖的层条件。相应的局部常值函数层在空集上只有一个截面，在两个不交非空开集上则允许分别取不同常数。
+
+\ex{12}{模预层}在交换环空间 $(X,\mathcal O_X)$ 上，纤维取 $\mathcal O_X(U)\text{-}\Mod$，覆盖 $U\to V$ 的箭头取满足
+\[
+ f(am)=a|_V f(m)
+\]
+的加性映射。截面是模预层。要求底层集合预层满足例 11 的条件即得模层，因为加法、标量乘法可逐个开集检验。
+
+\ex{13}{向量丛}光滑向量丛 $E\to M$ 给出 $U\mapsto\Gamma(U,E)$，这是 $C^\infty_M$-模层。平凡化下截面由一组光滑函数给出，局部粘合保持光滑性。取 $TM$ 得向量场，取 $\bigwedge^r T^*M$ 得微分形式。外微分与限制相容，但 $d(af)=a\,df+f\,da$，故通常仅给出底层实向量空间预层的态射。
+
+\ex{14}{局部系统}将基换成基本群胚 $\Pi_1(X)$。函子向每个点赋予 $V_x$，向每条定端同伦类赋予 $T_\gamma:V_x\to V_y$。反向路径给出逆映射。若 $X$ 道路连通，选基点 $x_0$ 得
+\[
+ \Fun(\Pi_1(X),\Vect)\simeq\operatorname{Rep}_k(\pi_1(X,x_0)),
+\]
+因为单对象满子群胚的包含是等价。若再假设局部道路连通且半局部单连通，则这些函子对应向量空间局部系统。在小开集上两点间的路径在 $X$ 中给出相同移动，故可用平行截面构造局部常值层；反向沿路径接续局部常值截面即可。
+
+\topic{交换代数与仿射开集}\label{s6.5}
+环与代数均交换含幺，允许零环，同态保幺。$\A$ 表示 $R$-代数范畴。
+
+\ex{15}{集合值广义空间}取 $\B=\A$，例 2 给出 $\Sp=\Fun(\A,\Set)$。第 7、11 章的模函子、朴素射影化、零点函子与\hyperref[ch3]{第 10 章}的理想空间分别给出
+\[
+ A\otimes_R X,\quad (A\otimes_R X)/A^\times,\quad
+ \{x:\forall f\in I,\ f_A(x)=0\},\quad\operatorname{Id}(A).
+\]
+最后一项的换环是扩张理想 $J\mapsto B\varphi(J)$。
+
+\ex{16}{环模对}在全部交换环或 $\A$ 上取对象 $(A,M)$，跨纤维箭头为环同态 $\varphi:A\to B$ 及 $\varphi$-半线性映射。于是截面的结构映射可写成
+\[
+ B\otimes_A M_A\longrightarrow M_B.
+\]
+恒取 $M_A=A^n$ 时它是同构。在 $\A$ 上，若所有结构映射都是同构，则沿 $R\to A$ 得 $M_A\simeq A\otimes_R M_R$，即\hyperref[ch6]{第 5 章}的余笛卡尔情形。
+
+\ex{17}{微分模}取 $M_A=\Omega_{A/R}$，换环由 $da\mapsto d\varphi(a)$ 给出。由微分的泛性质，把来自 $A$ 的微分全部置零恰好得到相对微分模，故有正合列
+\[
+ B\otimes_A\Omega_{A/R}\longrightarrow\Omega_{B/R}
+ \longrightarrow\Omega_{B/A}\longrightarrow0 .
+\]
+首箭头未必单。例如 $A=R[t]\to B=R$ 令 $t\mapsto0$，它成为 $R\,dt\to0$。反向取 $R\to R[t]$ 得 $0\to R[t]\,dt$。两例均设 $R\ne0$。
+
+\ex{18}{幂零根}把理想按包含排序。因幂零元换环后仍幂零，$J_A=\sqrt{(0)_A}$ 满足 $B\varphi(J_A)\subseteq J_B$，给出截面。域 $k$ 到 $k[\epsilon]/(\epsilon^2)$ 的扩张使左边为零，右边为 $(\epsilon)$。此截面一般不满足例 15 所要求的理想扩张等式。
+
+\ex{19}{拟凝聚层}取概形 $X$ 的仿射开集偏序的反范畴，沿用例 12 的模系统。余笛卡尔截面恰对应拟凝聚层。事实上，每个仿射 $U$ 上以 $M_U$ 构造 $\widetilde M_U$；换环同构使这些层在交集的仿射开覆盖上相容，复合律保证粘合。反向取仿射开集上的截面，仿射模层对应给出换环同构。态射也在这些开集上唯一粘合。
+
+\topic{线性映射决定哪些关联得以保持}\label{s6.6}
+\ex{20}{张量与线性相关}取 $\B=\Vect$。底层集合、张量幂、对称幂和外幂都随线性映射协变。遗忘到集合后，自然变换
+\[
+ (v_1,\ldots,v_d)\longmapsto v_1\wedge\cdots\wedge v_d
+\]
+的零点恰为线性相关组。相关时由交错性得零；独立时扩充到基，所得外积是外幂的一支基向量。映射对每个变量线性，但 $d>1$ 时一般不对整个直积线性。
+
+\ex{21}{朴素射影空间}令 $\mathbb P_0(V)=V/k^\times$。由 $f(av)=af(v)$ 有 $[v]\mapsto[f(v)]$，包括 $f(v)=0$ 的情形。删去零轨道后，这个公式要在每个点上有定义，就需 $\ker f=0$。故通常射影化可取单射线性映射为基箭头。
+
+\ex{22}{子空间、旗与关联}令 $\mathbb L(V)=\Sub(V)$，沿 $f$ 取直接像。包含关系 $U\subseteq W$ 送到 $f(U)\subseteq f(W)$，故嵌套对构成 $\mathbb L^2$ 的子函子。固定维数的 Grassmann 空间及固定维数列的旗空间在单射下封闭，一般映射下则可用 $\dim U\le r$ 等上界。还要留意
+\[
+ f(U\cap W)\subseteq f(U)\cap f(W).
+\]
+例如 $k^2\to k$ 取 $(x,y)\mapsto x+y$，两坐标轴交于零，像却都是 $k$。因此直接像保持包含，却未必保持交点的构造。
+
+\ex{23}{自然选取子空间}取总范畴对象 $(V,U\le V)$，箭头为满足 $f(U)\subseteq U'$ 的线性映射，投影到 $V$。例 22 记录所有候选子空间，本例要求为每个 $V$ 选定一个 $U_V$，且所有 $f:V\to W$ 均满足 $f(U_V)\subseteq U_W$。
+
+\key{刚性}这样的截面只有零截面和全空间截面。若 $0\ne v\in U_V$，任取 $W$ 和 $w\in W$，选线性泛函 $\ell$ 使 $\ell(v)=1$。则 $x\mapsto\ell(x)w$ 把 $v$ 送到 $w$，故 $w\in U_W$。这也解释了为什么一旦限制允许的箭头，结论就可能改变。末节给出单射情形的完整有限维分类。
+
+\topic{从基范畴自身出发}\label{s6.7}
+\ex{24}{可表空间}设 $\B$ 局部小，固定 $b\in\B$，令 $h_b(x)=\Hom_\B(b,x)$，换基取后复合。对集合值空间 $D$，
+\[
+ \Nat(h_b,D)\simeq D(b),\qquad \eta\longmapsto\eta_b(\id_b).
+\]
+逆映射将 $v\in D(b)$ 送到 $f\mapsto D(f)v$。令 $D=h_c$ 得 $\Nat(h_b,h_c)\simeq\Hom_\B(c,b)$，所以全忠实嵌入的源是 $\B^{\op}$。基箭头 $c\to b$ 通过预合成产生 $h_b\to h_c$。
+
+\ex{25}{定义域和余域投影}令 $\E=\Fun([1],\B)$。对余域投影，截面在 $b$ 处选取 $\eta_b:Fb\to b$，在 $f:b\to c$ 处选取方块
+\[
+ \begin{array}{ccc}
+ Fb&\xrightarrow{Ff}&Fc\\
+ \downarrow\eta_b&&\downarrow\eta_c\\
+ b&\xrightarrow{f}&c .
+ \end{array}
+\]
+上边的复合律给出自函子 $F$，方块的交换性给出自然变换 $\eta:F\to\id_\B$。垂直态射恰为满足 $\eta'\alpha=\eta$ 的 $\alpha:F\to F'$。对定义域投影交换上下两行，记 $\mathcal D=\Fun(\B,\B)$，则
+\[
+ \Sect(\operatorname{cod})\cong\mathcal D/\id_\B,\qquad
+ \Sect(\operatorname{dom})\cong\id_\B/\mathcal D .
+\]
+余单子的余单位、单子的单位分别提供这样的截面。只给截面还没有指定余乘法或乘法。
+
+\ex{26}{子对象的两个方向}若 $\B$ 良幂且有拉回，子对象的同构类构成偏序集。拉回给出 $\Sub:\B^{\op}\to\mathbf{Pos}$。若 $\B$ 为良幂正则范畴，沿 $f:a\to b$ 还可取复合 $U\hookrightarrow a\to b$ 的像 $\exists_fU$，得到协变函子。由像的最小性及拉回泛性质，
+\[
+ \exists_f U\le V\quad\Longleftrightarrow\quad
+ U\le f^*V .
+\]
+于是 $\exists_f\dashv f^*$。复合的左伴随由偏序中的唯一性确定。例 22 的直接像正是此处的协变方向。
+
+\topic{以广义空间为基的函子}\label{s6.8}
+以下令 $\B=\Sp^{\op}$，其中 $\Sp=\Fun(\A,\Set)$。为避免大小歧义，在更大的宇宙中形成函数环、子对象集及理想系统集。写 $F:\V\to\W$ 时使用原空间范畴中的方向。
+
+\ex{27}{函数环}把 $\mathbb A^1_R(A)=A$ 看成环对象。逐点运算使
+\[
+ \mathcal O(\V)=\Nat(\V,\mathbb A^1_R)
+\]
+成为交换 $R$-代数。预合成 $f\mapsto fF$ 保持运算，给出 $\mathcal O(\W)\to\mathcal O(\V)$。对可表空间 $h_A$，例 24 的双射与运算相容，故 $\mathcal O(h_A)\cong A$。
+
+\ex{28}{理想系统}令 $\mathbb J(\V)$ 为逐点包含排序的相容理想系统。即每个 $x\in\V(A)$ 有 $J_x\triangleleft A$，沿 $\varphi:A\to B$ 要求 $B\varphi(J_x)\subseteq J_{\V(\varphi)x}$。处处取等号给出严格系统子偏序。定义
+\[
+ (F^*J)_x=J_{F_A(x)}.
+\]
+自然性使两种相容条件都保留，且 $(GF)^*=F^*G^*$。这给出两个偏序集值广义 $\B$-空间。
+
+\ex{29}{零点与消失理想}令 $\mathbb S(\V)=\Sub(\V)$，沿 $F$ 取逆像。规定 $Z_\V(J)(A)=\{x:J_x=0\}$。对一般相容系统，仅由 $0\subseteq J_{\V(\varphi)x}$ 无法推出右端为零。例如例 18 在终空间上选出约化代数，不能沿 $k\to k[\epsilon]/(\epsilon^2)$ 保持成员关系。
+
+\key{修正}对严格系统，零点确为子函子，且由定义逐点有
+\[
+ F^{-1}Z_\W(J)=Z_\V(F^*J).
+\]
+对一般系统须取在所有后续换环下仍为零的点，即
+\[
+ Z^{\rm st}_\V(J)(A)=
+ \{x:\ \forall\,\varphi:A\to B,\ J_{\V(\varphi)x}=0\}.
+\]
+后复合保证它是逐点零集内最大的子函子。由 $F$ 的自然性，上述拉回等式对 $Z^{\rm st}$ 仍成立。两种构造均反转理想包含，故把相应的取值偏序逐一反转后才给出保序自然变换。
+
+\key{消失系统}对 $U\subseteq\V$，沿用\hyperref[ch4]{附录 A}的 $K_x(U)=\bigcap_{\V(\varphi)x\in U}\ker\varphi$，空交取全环。则
+\[
+ U\subseteq Z^{\rm st}_\V(J)\quad\Longleftrightarrow\quad J\le K(U).
+\]
+向右用 $\varphi(J_x)\subseteq J_{\V(\varphi)x}=0$；反向在 $U$ 中每个点取恒等箭头，再用 $U$ 对换环封闭。交核的指标还给出 $K(F^{-1}U)=F^*K(U)$，此式中 $U\subseteq\W$。
+
+\topic{截面的存在、分类、恢复、延拓与刚性}\label{s6.9}
+\key{存在与分类}例 6 的障碍是没有可选的提升。例 10 中每个群元素都有提升，但群关系可能阻止这些提升组成截面。即使可以分裂，也要区分截面集合、同构类集合和保留自同构的截面群胚。
+
+\key{恢复与延拓}对包含 $i:\B_0\hookrightarrow\B$，把 $p$ 拉回后得到限制函子
+\[
+ i^*:\Sect(p)\longrightarrow\Sect(i^*p).
+\]
+全忠实性检验态射能否唯一恢复，本质满性检验给定截面能否在同构意义下延拓。例 16 中只看 $R$ 即可恢复余笛卡尔截面，例 17 的微分模和零模截面却在 $R$ 上相同、在 $R[t]$ 上不同。
+
+\key{限制箭头后的分类}回到例 23，取有限维空间，先只允许同构。由于 $\operatorname{GL}(V)$ 在非零向量上传递，不变子空间只能是零或全空间。同维空间之间有同构，所以在每个正维数上可独立选择。截面由子集
+\[
+ S=\{n\ge1:U_{k^n}=k^n\}\subseteq\mathbb N_{>0}
+\]
+唯一确定。零维上两种选择重合。
+
+加入所有单射后，若 $n\in S$ 且 $m\ge n$，则单射 $k^n\to k^m$ 的像非零，迫使 $m\in S$。反之，上闭性足以保证每个单射保持所选子空间。于是所有截面都具有形式
+\[
+ U_V=\begin{cases}
+ 0,&\dim V<d,\\
+ V,&\dim V\ge d,
+ \end{cases}
+ \qquad d\in\mathbb N_{>0}\cup\{\infty\}.
+\]
+再加入所有线性映射，例 23 说明只剩 $d=1,\infty$。特别地，阈值 $d=2$ 的截面无法继续延拓，障碍已由任一满射 $k^2\to k$ 检出。
+
+\key{结论}同一组基对象、同一批纤维，只改变基箭头，分类便依次从任意子集缩小为上闭子集，再缩小为零与全空间两种选择。研究一个取值系统时，指定允许的箭头与指定纤维同样重要。
+\key{检验一个延拓}把离散的两点嵌入 $[1]$。对常值系统 $\mathbf{Set}$，端点给定 $X,Y$ 后，延拓的选择恰是函数 $X\to Y$。若 $X$ 非空而 $Y$ 为空，延拓不存在。若只给起点，且要求结构箭头可逆，则取终点也为 $X$、箭头为恒等即可，且相对于起点在唯一同构意义下确定。
+
+\clearpage\endgroup
+
+% ===== 7 点函子与仿射测试 =====
+\clearpage
+\pdfbookmark[0]{第三编 交换代数上的几何}{part2}
+\begingroup
+\newcommand{\V}{\mathbb V}\newcommand{\W}{\mathbb W}\newcommand{\U}{\mathbb U}
+\newcommand{\A}{\mathbb A}\newcommand{\G}{\mathbb G_m}
+\newcommand{\PP}{\mathbb P}\newcommand{\Q}{\mathbb P_0}
+\newcommand{\OO}{\mathcal O}\newcommand{\Z}{\mathcal Z}\newcommand{\I}{\mathcal I}
+\newcommand{\J}{\mathcal J}\newcommand{\C}{\mathcal A}
+\newcommand{\Sp}{\mathsf{Sp}}\newcommand{\one}{\mathbf 1}
+\newcommand{\Hom}{\operatorname{Hom}}\newcommand{\Nat}{\operatorname{Nat}}
+\newcommand{\Spec}{\operatorname{Spec}}\newcommand{\im}{\operatorname{Im}}
+\newcommand{\cl}{\operatorname{cl}}\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\HH}{\underline{\Hom}}
+
+\renewcommand{\running}{点函子与仿射测试}
+\tagline{第三编 / 交换代数上的几何\hfill 点、理想与下降}
+\section[点函子与仿射测试]{\sffamily\color{ink}点函子与仿射测试}\label{ch1}
+在 $\mathbb F_p$ 上，$t$ 与 $t^p$ 给出同一个集合映射。在 $\mathbb F_p[t]$ 上，把这两个映射作用于 $t$ 就能区分它们。若希望从映射恢复形式多项式，应该让自变量在哪些环里取值？
+\par
+本章同时考察所有交换 $R$-代数上的点。由此引出两个方向相反的问题。给定方程，怎样从所有解恢复定义理想？给定映射，怎样从它对各个参数族的作用恢复表达式？第 11 章将在朴素射影空间上合并这两个问题。
+\key{约定}环及代数均交换含幺，允许零环，同态保幺。$\C_R=\mathrm{CAlg}_R$，$\Sp_R=\operatorname{Fun}(\C_R,\mathbf{Set})$。必要时扩大集合论宇宙。$h_B(A)=\Hom_{\C_R}(B,A)$，$\one=h_R$。记 $\varphi_*x=\V(\varphi)(x)$。下文用 $\Nat$ 表示广义空间的态射，模同态另行注明。
+\blocktitle{本章索引}
+\nav{s7.1}{7.1\quad 广义点与万有元}
+\nav{s7.2}{7.2\quad 仿射生成、映射空间与仿射化}
+\nav{s7.3}{7.3\quad 态射、纤维与无穷小结构}
+\nav{s7.4}{7.4\quad 全局方程与相对零点闭包}
+\nav{s7.5}{7.5\quad 在每个仿射测试空间上恢复理想}
+\nav{s7.6}{7.6\quad 基变换与三重伴随}
+\nav{s7.7}{7.7\quad 全局函数的比较与忠实平坦下降}
+
+\topic{广义点与万有元}\label{s7.1}
+\key{定义}广义 $R$-空间是协变函子 $\V:\C_R\to\mathbf{Set}$。元素 $x\in\V(A)$ 称为 $A$-值点。态射 $F:\V\to\W$ 是一族满足
+\[
+ F_B(\varphi_*x)=\varphi_*F_A(x)\qquad(\varphi:A\to B)
+\]
+的映射。因 $\mathbf{Aff}_R=\C_R^{\mathrm{op}}$，这也是仿射概形上的集合值预层。暂不要求局部拼接。
+\key{例}仿射直线 $\A^1(A)=A$，乘法群 $\G(A)=A^\times$，模空间 $\V_X(A)=A\otimes_R X$。任意 $R$-概形 $Y$ 给出 $A\mapsto\Hom_{R\text{-}\mathrm{Sch}}(\Spec A,Y)$。若 $Y=\Spec B$，得到 $h_B$。称同构于某个 $h_B$ 的空间为仿射可表空间。
+\key{Yoneda 引理}有自然双射
+\[
+ \Nat(h_A,\V)\simeq\V(A),\qquad F\longmapsto F_A(\mathrm{id}_A).
+\]
+逆映射把 $x$ 送到族 $(\varphi:A\to B)\mapsto\varphi_*x$。自然性保证两次操作互逆。特别地，$\Nat(h_A,h_B)=\Hom_{\C_R}(B,A)$，所以仿射可表空间完整记录表示代数。
+\key{万有点}若 $\xi\in\V(B)$ 使 $\varphi\mapsto\varphi_*\xi$ 对每个测试代数都为双射，则 $\V\simeq h_B$。例如令 $P=R[t_1,\ldots,t_n]$，$\xi=(t_1,\ldots,t_n)$。给定 $F:\A^n\to\A^m$，令 $F_P(\xi)=(f_1,\ldots,f_m)$。沿 $t_i\mapsto a_i$ 特化，得到
+\[
+ F_A(a)=(f_1(a),\ldots,f_m(a)),\qquad
+ \Nat(\A^n,\A^m)\simeq P^m.
+\]
+若再要求 $I\triangleleft P$ 中的方程成立，万有点改为 $\bar\xi\in(P/I)^n$，故 $\Z(I)=h_{P/I}$。这个论证对有限域及含幂零元的环同样有效。
+\key{线性结构}若 $F:\V_X\to\V_Y$ 的每个分量均为 $A$-线性，则由 $R\to A$ 的自然性，$F_A(a\otimes x)=a\otimes F_R(x)$，故这类态射恰为 $R$-模同态的标量扩张。放宽线性条件就得到多项式律；对一般模不预设统一的次数上界。
+
+\topic{仿射生成、映射空间与仿射化}\label{s7.2}
+\key{由所有点组装空间}令 $D$ 为所有 $h_A\to\V$ 组成的范畴，箭头为交换三角形。从 $(A,x)$ 到 $(B,y)$ 的箭头对应 $\psi:B\to A$ 且 $\psi_*y=x$。有
+\[
+ \V\simeq\varinjlim_{(A,x)\in D}h_A,\qquad
+ \Nat(\V,\W)\simeq\varprojlim_{D^{\mathrm{op}}}\W(A).
+\]
+事实上，在测试代数 $T$ 上，代表元 $((A,x),\varphi:A\to T)$ 与 $((T,\varphi_*x),\mathrm{id}_T)$ 等价。后者仅依赖于所得的点，给出了第一式的逆。第二式来自余极限的泛性质。指定态射时，可以逐个给出仿射参数族的像，再检查它们之间的关系。
+\key{内部映射空间}令
+\[
+ \HH_R(\V,\W)(A)=\Nat(h_A\times\V,\W).
+\]
+有 $\Nat(\U,\HH_R(\V,\W))\simeq\Nat(\U\times\V,\W)$。对 $\U=h_A$ 由定义即知，一般情形用上式的仿射生成及集合中乘固定集合保持余极限。赋值与复合都成为态射，内自同态构成幺半群对象。特别地
+\[
+ \HH_R(\A^n,\A^m)(A)=A[t_1,\ldots,t_n]^m.
+\]
+次数不超过 $d$ 的子函子是维数 $m\binom{n+d}{d}$ 的仿射空间。
+\key{全局函数}记 $C=\OO(\V)=\Nat(\V,\A^1)$，逐点加乘。每个 $x\in\V(A)$ 给出 $e_x:C\to A$，$f\mapsto f_A(x)$。相容性给出 $C\simeq\varprojlim_{D^{\mathrm{op}}}A$。更一般地
+\[
+ \Nat(\V,h_B)\simeq\Hom_{\C_R}(B,C).
+\]
+两边都指定了 $b\in B$ 在点 $x$ 处的值，要求对 $b$ 为代数同态，对 $x$ 自然。
+\key{仿射化}设 $C$ 属于测试代数范畴。取 $B=C$ 和恒等同态，得到 $\eta_\V:\V\to h_C$，$x\mapsto e_x$。所有指向仿射可表空间的态射唯一经它分解。因 $\OO(h_C)=C$，仿射化幂等，且 $\eta_\V$ 为同构当且仅当 $\V$ 仿射可表。
+\key{例}幂零元函子 $N=\varinjlim_n h_{R[t]/(t^{n+1})}$ 满足 $\OO(N)=R[[t]]$。在每个幂零元上级数自动截断。这里的无限次数来自定义域的余极限。
+
+\topic{态射、纤维与无穷小结构}\label{s7.3}
+\key{逐点运算}极限与余极限都在每个测试代数上计算。单态射、满态射、同构分别等价于逐点单射、满射、双射。单射由 $h_A$ 检验。满射可用推出 $\W\amalg_\V\W$ 检验，两条典范映射相等当且仅当 $F_A$ 对每个 $A$ 满射。故有
+\[
+ \V\twoheadrightarrow\V/{\sim_F}\simeq\im F\hookrightarrow\W,\qquad
+ x\sim_F y\iff F_A(x)=F_A(y).
+\]
+核关系为 $\V\times_\W\V$。像与任意拉回相容。对子空间有 $F_*(\U)\subseteq Z\iff\U\subseteq F^{-1}(Z)$。逐点补集未必是子函子，因为非零元素可能特化为零。
+\key{纤维与对角}对 $y:h_A\to\W$，纤维 $\V_y=\V\times_\W h_A$ 在 $A$-代数 $\varphi:A\to T$ 上给出方程 $F_T(x)=\varphi_*y$ 的解。仿射情形
+\[
+ h_B\times_{h_D}h_A=h_{B\otimes_D A}.
+\]
+相对对角 $\Delta_F:\V\to\V\times_\W\V$ 是同构当且仅当 $F$ 单。称 $\Delta_F$ 为闭浸入时 $F$ 分离。若 $\W$ 分离，则图像 $(\mathrm{id},F)$ 与任意两条指向 $\W$ 的态射的等化子均为闭浸入，因为它们由对角拉回得到。这里的闭浸入见第 5 节。
+\key{微分}令 $D_A=A[\epsilon]/(\epsilon^2)$，$T\V(A)=\V(D_A)$。投影到 $\V(A)$ 在 $x$ 上的纤维 $T_x\V$ 带有常值提升给出的基点，一般只得到带基点集合。对 $x:B\to A$，
+\[
+ T_xh_B=\operatorname{Der}_R(B,A)
+ \simeq\Hom_{A\text{-}\mathrm{Mod}}(A\otimes_B\Omega_{B/R},A).
+\]
+这是因为提升形如 $x+\epsilon D$，乘法相容恰为 Leibniz 法则。$F_{D_A}$ 诱导 $dF_x$，复合给出链式法则。多项式情形展开一次项即得 Jacobian 矩阵。相对切空间为 $dF_x$ 的零纤维。
+\key{提升问题}对平方零扩张 $A'\twoheadrightarrow A$，考察
+$\V(A')\to\V(A)\times_{\W(A)}\W(A')$。单射表示提升至多有一个，双射表示存在且唯一。讨论形式光滑时须说明要求全局提升还是只要求局部提升。
+
+\key{由函数恢复态射}设 $\OO(\W)$ 属于测试范围。给定 $F:\V\to\W$，$F^*:g\mapsto g\circ F$ 对应 $\eta_\W F$。允许 $\V$ 变化，$F\mapsto F^*$ 总为单射当且仅当 $\eta_\W$ 单，总为满射当且仅当 $\eta_\W$ 有截面（取 $\V=\W^{\mathrm{aff}}$ 提升恒等态射）。因此总为双射当且仅当 $\W$ 仿射可表。
+\key{切空间检验}在域 $k$ 上取 $xy=0$。把点写成 $(a+\epsilon u,b+\epsilon v)$，其中 $\epsilon^2=0$，便得到 $ab=0$ 和 $av+bu=0$。原点的切空间为整个平面，其余有理点的切空间为一条直线。
+
+\topic{全局方程与相对零点闭包}\label{s7.4}
+记 $C=\OO(\V)$。对 $I\triangleleft C$ 与子函子 $\U\subseteq\V$，定义
+\[
+ \Z_\V(I)(A)=\{x:I\subseteq\ker e_x\},\qquad
+ \I_\V(\U)=\bigcap_{A,\,x\in\U(A)}\ker e_x.
+\]
+于是 $I\subseteq\I_\V(\U)\iff\U\subseteq\Z_\V(I)$。两次反向操作给出闭包 $\cl_\V(I)=\I_\V\Z_\V(I)$，它单调、扩张且幂等。两个理想给出同一零点函子当且仅当其闭包相等。
+\key{相对零点公式}对任意广义空间成立
+\[
+ \boxed{\displaystyle
+ \cl_\V(I)=\bigcap_{A,\,x\in\V(A)}e_x^{-1}(A e_x(I)).}
+\]
+若 $f$ 在所有零点上消失，取 $q:A\to A/Ae_x(I)$。因 $q_*x$ 是零点，$q(f_A(x))=0$。反向只须在零点处代入，此时 $Ae_x(I)=0$。
+\key{恢复准则}当 $C$ 可作测试代数时有 $\Z_\V(I)=\V\times_{h_C}h_{C/I}$。能精确恢复 $I$ 当且仅当 $C/I\to\OO(\Z_\V(I))$ 单射。若商同态 $C\to C/I$ 来自某个 $\V(C/I)$ 中的点，则它本身就能检测每个非零剩余类。特别地，仿射可表空间及仿射化有截面的空间均可恢复所有全局理想。
+\key{穿孔平面}设 $B=k[x,y]$，$U=D(x)\cup D(y)$。其 $A$-点满足 $aA+bA=A$。由 $B_x\cap B_y=B$ 得 $\OO(U)=B$。在两张仿射图上分别用商代数检验，得到
+\[
+ \cl_U(I)=(IB_x\cap B)\cap(IB_y\cap B)=I:(x,y)^\infty.
+\]
+最后一步用到若 $x^af,y^bf\in I$，则 $(x,y)^{a+b}f\subseteq I$。故 $(x,y)$ 的闭包为 $B$，$(x^2,xy)$ 的闭包为 $(x)$，而 $(x^2)$ 已闭。这里损失的是支撑在原点的信息。
+\key{测试代数的影响}在 $h_B$ 上允许所有代数得到 $I$。只允许既约代数得到 $\sqrt I$，可用 $B/\sqrt I$ 检验。只允许所有域也得到 $\sqrt I$，因为每个素理想都是映入某个域的同态的核。这与穿孔造成的饱和是两种不同现象。
+
+\key{层化的影响}对 Zariski、étale 或 fpqc 拓扑，仿射可表空间为层，故由层化泛性质 $\OO(a\V)=\OO(\V)$。对上面的纤维积公式使用层化保持有限极限，得 $a\Z_\V(I)=\Z_{a\V}(I)$。再取函数限制的核，知层化不改变全局零点闭包。
+\key{开覆盖上的检测}在去原点平面的例子中，任一点 $(a,b)$ 满足 $(a,b)A=A$。若函数在两个标准开集上都为零，它在该点的值同时被某个 $a^m$ 和 $b^n$ 杀死。二者生成单位理想，故该值为零。反过来，两开集上相容的值由局部化的等化子唯一粘合，唯一性保证换环自然。
+
+\topic{在每个仿射测试空间上恢复理想}\label{s7.5}
+\key{定义}称 $\U\hookrightarrow\V$ 为闭浸入，如果对任意 $x:h_A\to\V$，在 $h_A$ 上有 $\U\times_\V h_A\simeq h_{A/J_x}$。一个理想系统给每个这样的 $x$ 指定 $J_x\triangleleft A$。以下要求严格的基变换条件
+\[
+ J_{\varphi_*x}=B\varphi(J_x)\qquad(\varphi:A\to B).
+\]
+只要求右侧包含于左侧，不能保证零点随代数同态传递。
+\key{定理}满足上述等式的理想系统与 $\V$ 的闭子空间反序一一对应。两个方向的公式是
+\[
+ \Z(\J)(A)=\{x:J_x=0\},\qquad
+ \I(\U)_x=\bigcap_{\varphi:A\to B,\,\varphi_*x\in\U(B)}\ker\varphi .
+\]
+\key{证明}固定 $x$，有 $\varphi_*x\in\Z(\J)(B)\iff J_x\subseteq\ker\varphi$。所以拉回由 $A/J_x$ 表示。取商同态本身，得到 $\I(\Z(\J))_x=J_x$。反过来，闭子空间在 $x$ 上给出唯一的 $J_x$。拉回到 $B$ 得
+\[
+ B\otimes_A(A/J_x)=B/B\varphi(J_x),
+\]
+这正是所需等式。最后 $x\in\U(A)$ 等价于恒等同态经过 $A/J_x$ 分解，即 $J_x=0$。对任意子函子，交核公式仍有意义，但所得系统未必满足等式。
+\key{与全局理想的关系}令 $\widetilde I_x=Ae_x(I)$，$\Gamma(\J)=\{f:\forall x,\ e_x(f)\in J_x\}$。则
+\[
+ \widetilde I\subseteq\J\iff I\subseteq\Gamma(\J),\qquad
+ \Gamma(\widetilde I)=\cl_\V(I),\qquad
+ \widetilde{\Gamma(\J)}\subseteq\J.
+\]
+最后的包含可严格，例如射影直线上的一个有理点无法由全局常数切出。对概形，系统在仿射开集上给出相容理想，粘合成拟凝聚理想层；反向取理想层拉回到结构层中的像。
+\key{沿态射拉回}对 $F:\V\to\W$，有 $(F^\star\J)_x=J_{F(x)}$ 及 $\Z(F^\star\J)=F^{-1}\Z(\J)$。全局函数满足 $e_{F(x)}=e_xF^*$，从而 $\I_\W(F_*\U)=(F^*)^{-1}\I_\V(\U)$。闭子空间的理想系统可精确拉回。
+
+\topic{基变换与三重伴随}\label{s7.6}
+给定 $\rho:R\to S$，遗忘函子 $U:\C_S\to\C_R$ 有左伴随 $A\mapsto S\otimes_R A$。定义 $\rho^*\V=\V_S=\V\circ U$。由于只是把测试对象限制到指定了 $S$-结构的代数，所有逐点极限和余极限都保持。对 $R\to S\to T$ 有 $(\V_S)_T\simeq\V_T$。
+\[
+ (h_B)_S\simeq\Spec_S(S\otimes_R B),\qquad
+ (\V_X)_S\simeq\V_{S\otimes_R X}.
+\]
+第二式由张量积结合律得到。它不蕴含 $S\otimes_R-$ 保持模的核，因为 $X\mapsto\V_X$ 本身未必保持核。
+\key{几何解释}一个 $S$-代数就是一对 $(A,s)$，其中 $s\in h_S(A)$。给定广义 $S$-空间 $\W$，令
+\[
+ (\rho_!\W)(A)=\coprod_{s:S\to A}\W(A,s),\qquad(s,w)\mapsto s.
+\]
+逆向对 $\U\to h_S$ 取各个 $s$ 上的纤维。由此得到
+\[
+ \Sp_S\simeq\Sp_R/h_S,\qquad
+ \V_S\longleftrightarrow(\V\times h_S\to h_S).
+\]
+故基变换就是沿 $h_S\to\one$ 拉回。仿射可表性、闭浸入和分离性等对基变换稳定的性质随之保持。
+\key{左右伴随}另设 $(\rho_*\W)(A)=\W(S\otimes_R A)$，称为 Weil 限制。则
+\[
+ \rho_!\dashv\rho^*\dashv\rho_* .
+\]
+左边由逐个 $s$ 指定映射得到。右边将 $F:\V_S\to\W$ 送到 $x\mapsto F_{S\otimes_R A}((a\mapsto1\otimes a)_*x)$；逆向在 $S$-代数 $B$ 处沿 $S\otimes_R B\to B$，$s\otimes b\mapsto sb$ 推送。由自然性互逆。
+\key{映射空间}切片解释给出 $\HH_R(\V,\W)(A)=\Nat_{\C_A}(\V_A,\W_A)$。由传递律
+\[
+ (\HH_R(\V,\W))_S\simeq\HH_S(\V_S,\W_S).
+\]
+同理，切空间函子与 $A\mapsto\V(A[t]/(t^{n+1}))$ 等喷射函子均与基变换交换。对闭子空间，$A/J_x$ 自动继承 $S$-结构，故理想系统也精确交换。
+
+\key{例}平方映射 $\A^1\to\A^1$ 在非零底环上不是逐点满射，因为 $t$ 在 $R[t]$ 中没有平方根。但每个 $a\in A$ 在有限自由忠实平坦扩张 $A[z]/(z^2-a)$ 中有平方根。因此它是 fppf 局部满射。区分这两种满射性是使用下降的第一步。
+
+\topic{全局函数的比较与忠实平坦下降}\label{s7.7}
+\key{比较同态}令 $C=\OO_R(\V)$，有
+\[
+ \beta:S\otimes_R C\longrightarrow\OO_S(\V_S),\qquad s\otimes f\longmapsto sf_S.
+\]
+右边是内部函数空间的 $S$-点。它由右伴随同构于 $\Nat(\V,\V_{S_R})$，其中 $S_R$ 表示底层模，右侧描述取值于 $A\mapsto A\otimes_R S$ 的自然变换。若 $\V$ 仿射可表，$\beta$ 为同构。若 $S$ 是有限生成投射 $R$-模，也为同构，因为有限自由模情形逐分量成立，再取直和因子即可。若 $\V$ 是有限图表的仿射余极限且 $S$ 平坦，函数代数是有限极限，亦可交换。
+\key{反例}取 $\V=\coprod_{n\ge0}\one$，$R=k$ 为域，$S=k[t]$。此时
+\[
+ k[t]\otimes_k\prod_{n\ge0}k\longrightarrow\prod_{n\ge0}k[t]
+\]
+的像只有次数统一有界的多项式族，不含 $(1,t,t^2,\ldots)$。即使忠实平坦，仿射化也可能不与基变换交换。
+\key{零点}记 $I^S=(f_S:f\in I)$，则 $\Z(I)_S=\Z(I^S)$。但 $\I(\U)^S\subseteq\I(\U_S)$ 可严格。例取 $\Spec\mathbb Z[1/p]\to\Spec\mathbb Z$，原限制同态单射，模 $p$ 后目标环变成零环。
+\key{下降}若 $S/R$ 忠实平坦且 $\V$ 是 fpqc 层，令 $A'=S\otimes_R A$，则
+\[
+ \V(A)\longrightarrow\V(A')\rightrightarrows\V(A'\otimes_A A')
+\]
+是等化子图。故两个这样的层之间的态射在基变换后为同构就已是同构。若仅值域为层，给定基变换后的态射，只要它沿 $S\rightrightarrows S\otimes_R S$ 的两次拉回相同，就可以逐点唯一下降。下降空间本身还须给出两次拉回间的同构并在三重张量积上满足余循环条件。
+\key{预层的局限}令 $\U\subseteq\one$ 在实代数 $A$ 上有点当且仅当存在 $\mathbb C\to A$。则 $\U_\mathbb C=\one_\mathbb C$，但 $\U(\mathbb R)=\varnothing$。反之，若 $\rho$ 有环同态左逆，则由传递律，在全部预层上也能反映同构。
+
+\clearpage\endgroup
+
+% ===== 8 代数值函子与自然标量 =====
+\clearpage
+\begingroup
+
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\F}{\mathcal F}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\V}{\mathbb V}
+\newcommand{\W}{\mathbb W}
+\newcommand{\X}{\mathbb X}
+\newcommand{\Set}{\mathbf{Set}}
+\newcommand{\Sp}{\mathsf{Sp}_R}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Nat}{\operatorname{Nat}}
+\newcommand{\Fun}{\operatorname{Fun}}
+
+\newcommand{\A}{\mathcal A_R}
+\newcommand{\Lr}{\mathbb A}
+\newcommand{\I}{\mathcal I}
+\newcommand{\AS}{\mathbf{ASp}_R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Q}{\mathbb Q}
+
+\renewcommand{\running}{代数值函子与自然标量}
+\tagline{第三编 / 交换代数上的几何\hfill 点、理想与下降}
+\section[代数值函子与自然标量]{\sffamily\color{ink}代数值函子与自然标量}\label{ch8}
+给定测试代数 $A$，考虑 $A\otimes_R A$。它自带两个从 $A$ 出发的结构映射，但沿其中任何一个扩张标量都未必得到下一层的取值。这个例子贯穿本章，用来区分取值的代数结构、标量的选择和换环的相容性。
+
+\minor{固定取值与内部代数}\label{s8.1}
+设 $R$ 为交换幺环，$\A$ 为交换含幺 $R$-代数范畴，允许零环，同态保幺。按需扩大集合宇宙。沿用\hyperref[ch6]{第 5 章}的固定取值约定，记
+\[
+ \Sp=\Fun(\A,\Set),\qquad \AS=\Fun(\A,\A).
+\]
+空间 $\V$ 给每个 $\varphi:A\to B$ 指定 $R$-代数同态 $\V(\varphi):\V(A)\to\V(B)$，保持恒等与复合。态射 $F:\V\to\W$ 是一族 $R$-代数同态，满足
+$\W(\varphi)F_A=F_B\V(\varphi)$。记 $\Lr=\id_{\A}$，$\underline C$ 表示常值空间。此处取值系统的投影为 $\A\times\A\to\A$ 的第一投影。
+
+\key{内部描述}记 $U$ 为逐点遗忘，$|\V|=U\V$。有自然等价
+\[
+ \AS\simeq \operatorname{CAlg}_{U\underline R}(\Sp).
+\]
+右端指笛卡尔范畴中的内部交换环，配有从常值环 $U\underline R$ 出发的环态射。事实上，逐点加法、乘法、取负和常元都是集合值自然变换。反过来，把这些运算的公理在每个 $A$ 处求值便得到一个 $R$-代数，运算的自然性保证换环映射保持所有运算。两边的态射也逐点一致。加法本身一般不属于 $\AS$ 的态射，例如在非零环上它把 $(1,1)$ 送到 $2$。
+
+\key{自由构造}对 $\X\in\Sp$ 令 $R[\X](A)=R[T_x:x\in\X(A)]$，换环把 $T_x$ 送到 $T_{\X(\varphi)x}$。指定生成元的像给出
+\[
+ \Hom_{\AS}(R[\X],\V)\simeq\Nat(\X,|\V|).
+\]
+这里使用固定的系数环 $R$。若换用 $A$ 作系数，还须在目标中指定 $A$ 的自然作用，见第 4 节。
+
+\topic{广义点与逐点构造}\label{s8.2}
+\key{两种测试}写 $\Hom_{\mathcal A_R}$ 表示 $R$-代数同态。给定 $A,T\in\A$，令
+\[
+ \V(A;T)=\Hom_{\mathcal A_R}(T,\V(A)),\qquad
+ (\varphi:A\to B,\ u:S\to T)_*x=\V(\varphi)xu.
+\]
+这对 $A$ 协变，对 $T$ 逆变。固定 $A$ 后用 Yoneda 引理，再要求关于 $A$ 自然，便知全部双变量广义点全忠实地描述 $\V$。若 $T=R[t_1,\ldots,t_n]/I$，则
+\[
+ \V(A;T)\simeq\{x\in\V(A)^n:\ f(x)=0\text{ 对一切 }f\in I\}.
+\]
+特别地，取 $T=R[t]$ 可读出元素，取 $T=R$ 永远只得到单点。
+
+\key{表示求值}在 $\AS$ 中令
+\[
+ H_{A,T}(B)=\bigotimes_{\varphi:A\to B}T,\qquad
+ \Hom_{\AS}(H_{A,T},\V)\simeq\V(A;T).
+\]
+张量积为 $R$-代数的余积，空积在此指空张量积 $R$。沿 $B\to C$ 后复合重标各分支。把态射限制到 $\id_A$ 分支即得右侧的点 $x$。反过来在 $\varphi$ 分支取 $\V(\varphi)x$，余积泛性质给出唯一的逆构造。若 $h_A(B)=\Hom_{\mathcal A_R}(A,B)$，则 $H_{A,R[t]}=R[h_A]$，与第 1 节的伴随一致。
+
+\key{极限和余极限}小图的极限与余极限在各个 $A$ 处计算，换环映射由泛性质唯一诱导。始、终对象分别为 $\underline R,\underline 0$。具体地，
+\[
+\begin{aligned}
+ (\V\times_{\mathbb S}\W)(A)&=\V(A)\times_{\mathbb S(A)}\W(A),\\
+ (\V\otimes_{\mathbb S}\W)(A)&=\V(A)\otimes_{\mathbb S(A)}\W(A).
+\end{aligned}
+\]
+第一行对应拉回，第二行对应推出。对平行态射 $F,G:\V\to\W$，等化子取满足 $F_A(x)=G_A(x)$ 的子代数，余等化子把 $\W(A)$ 按所有差 $F_A(x)-G_A(x)$ 生成的理想取商。
+
+\key{常值测试}利用 $R\to A\to0$ 的唯一性得到
+\[
+ \Hom_{\AS}(\underline C,\V)\simeq\Hom_{\mathcal A_R}(C,\V(R)),\qquad
+ \Hom_{\AS}(\V,\underline C)\simeq\Hom_{\mathcal A_R}(\V(0),C).
+\]
+例如 $C\ne0$ 时不存在 $\Lr\to\underline C$，因为在零环处无法保幺。
+
+\topic{子代数、相容理想与商}\label{s8.3}
+\key{子对象}逐点选取含幺 $R$-子代数 $\W(A)\subseteq\V(A)$，要求换环把它送进 $\W(B)$，便得到子空间。反过来，单态射逐点单射，这可用 $H_{A,R[t]}$ 检验。因此所有子对象都可这样表示。交与生成子代数均可逐点进行。
+
+\key{理想系统}选取 $\I(A)\triangleleft\V(A)$，要求对每个 $\varphi:A\to B$ 有
+\[
+ \V(\varphi)(\I(A))\V(B)\subseteq\I(B).
+\]
+左侧表示扩张理想。理想一般不含单位元，因而应把它看成加法子函子。所有系统按包含组成完备格，交、和、乘积及根理想均可逐点取。相容性来自同态保持有限和、乘积和幂，理想乘法对任意理想和分配。
+
+\key{与理想空间的联系}令 $\mathbf{Idl}_{\V}=\mathbf{Idl}_R\circ\V$，按扩张理想换环，取值于偏序集。上述包含给出从单点函子出发的松截面，方向约定为沿箭头推送后的值小于等于目标值。若要求严格自然，则所有包含都成为等式。取 $R\to A$ 即知严格系统恰为
+\[
+ \I(A)=\V(R\to A)(J)\V(A),\qquad J\triangleleft\V(R).
+\]
+例如 $R=k$ 为域、$\V=\Lr$ 时，幂零根系统在 $k$ 处为零，在 $k[e]/(e^2)$ 处为 $(e)$，故相容性严格弱于自然等式。
+
+\key{商与像}相容性使 $(\V/\I)(A)=\V(A)/\I(A)$ 的换环映射良定义。态射 $F:\V\to\W$ 经过该商唯一分解当且仅当逐点有 $\I(A)\subseteq\ker F_A$。由此得到
+\[
+ \V/\ker F\simeq\operatorname{im} F,\qquad
+ (\operatorname{im} F)(A)=F_A(\V(A)).
+\]
+这里的核是理想系统。逐点满射恰为正则满态射，即某对平行箭头的余等化子。一个方向见第 2 节，另一方向取核对 $\V\times_{\W}\V\rightrightarrows\V$，逐点对同像元素作等同即可。一般满态射可能不满射，例如在 $R=\mathbb Z$ 时取常值的 $\mathbb Z\to\mathbb Q$，因为同态对分母之逆的取值已被唯一确定。
+
+\topic{自然标量与扩张标量}\label{s8.4}
+\key{附加数据}选择 $\eta:\Lr\to\V$ 等价于给每个 $\V(A)$ 指定 $A$-代数结构，使 $\V(\varphi)$ 位于 $\varphi$ 之上，即 $\V(\varphi)\eta_A=\eta_B\varphi$。态射须满足 $F\eta=\eta'$，故得到余切片范畴 $(\Lr\downarrow\AS)$。用\hyperref[ch6]{第 5 章}的语言，这也是箭头范畴 $\A^{[1]}$ 按定义域投影到 $\A$ 的截面范畴。每个箭头 $\varphi:A\to B$ 诱导
+\[
+ \theta_\varphi:B\otimes_A\V(A)\to\V(B),\qquad
+ b\otimes x\longmapsto\eta_B(b)\V(\varphi)(x).
+\]
+上面的自然性正好保证张量关系得到保持。
+
+\key{命题}令 $\T_C(A)=A\otimes_R C$，取 $a\mapsto a\otimes1$。下列条件等价：
+\begin{enumerate}
+ \item 对所有 $\varphi$，$\theta_\varphi$ 都是同构；
+ \item 只对所有 $R\to A$，$\theta_{R\to A}$ 是同构；
+ \item 在余切片中有 $\V\simeq\T_{\V(R)}$。
+\end{enumerate}
+第一条推出第二条。第二条给出的同构关于 $A$ 自然，且保持标量，故得第三条。最后利用 $B\otimes_A(A\otimes_R C)\simeq B\otimes_R C$ 即回到第一条。此外有
+\[
+ \Hom_{(\Lr\downarrow\AS)}(\T_C,\V)\simeq\Hom_{\mathcal A_R}(C,\V(R)).
+\]
+给定 $g:C\to\V(R)$，对应分量为 $a\otimes c\mapsto\eta_A(a)\V(R\to A)g(c)$。自然性与保标量性强制此公式。故 $C\mapsto\T_C$ 全忠实，其本质像正是满足上述条件的对象。
+
+\key{反例}取 $\Q(A)=A\otimes_R A$，两个结构映射分别为 $a\mapsto a\otimes1$ 和 $a\mapsto1\otimes a$。乘法 $m_A$ 是它们的共同收缩。若 $R\ne0$，取 $A=R[t]$，则
+\[
+ A\otimes_R\Q(R)\simeq R[t]\longrightarrow\Q(A)\simeq R[x,y]
+\]
+把 $t$ 送到 $x$ 或 $y$，均不满射。相反，$\T_{R[t_1,\ldots,t_n]}$ 给出多项式扩张，$\T_{R/I}$ 给出 $A\mapsto A/IA$，二者都满足命题。
+\key{一个失败的比较}取 $R=k$ 为域，$A=k$，$B=k[t]$，在 $A\otimes_k A$ 上采用第一因子。扩标量比较为 $k[t]\to k[t_1,t_2]$，$t\mapsto t_1$。第二变量不在像中。可见给定自然标量还不足以使截面余笛卡尔。
+
+\topic{由一个泛元素分类结构映射}\label{s8.5}
+\key{泛元素判据}给定 $u\in\V(R[t])$ 和 $a\in A$，记 $u(a)=\V(t\mapsto a)(u)$。底层集合值自然变换 $|\Lr|\to|\V|$ 恰为 $a\mapsto u(a)$，因为在 $R[t]$ 上对 $t$ 求值便恢复 $u$。它提升为 $\Lr\to\V$ 当且仅当
+\[
+ u(x+y)=u(x)+u(y),\qquad u(xy)=u(x)u(y),\qquad u(r)=r\quad(r\in R).
+\]
+前两式在 $\V(R[x,y])$ 中检验，末式在 $\V(R)$ 中按结构映射解释。必要性显然，充分性由代入任意 $x\mapsto a,y\mapsto b$ 得到。
+
+\key{定理}恒等空间的每个自态射唯一写成有限支撑的形式
+\[
+ P(t)=\sum_{m\ge1}e_mt^m,\qquad
+ e_m^2=e_m,\quad e_me_n=0\ (m\ne n),\quad \sum_m e_m=1.
+\]
+其中 $e_1$ 不受额外限制。若 $m>1$ 且 $e_m\ne0$，则 $m=p^s$ 为素数幂，$e_mR$ 的特征为 $p$，并且其中每个 $b$ 都满足 $b^{p^s}=b$。反过来这些条件充分。
+
+\key{证明}由 $P(0)=0$ 去掉常数项。比较 $P(xy)=P(x)P(y)$ 的系数得到幂等性与正交性，$P(1)=1$ 给出和式。在非零分量 $e_mR$ 上只剩 $t^m$。若 $m>1$，加法恒等式迫使所有中间二项式系数为零，特别是 $m\cdot1=0$。取该分量的任一剩余域，设其特征为 $p$，写 $m=p^s d$，$p\nmid d$。在此域上
+\[
+ 1+z^m=(1+z)^m=(1+z^{p^s})^d.
+\]
+若 $d>1$，右边 $z^{p^s}$ 的系数非零，矛盾。故 $m=p^s$。再在整数中用
+$\binom{p^s}{p^{s-1}}=p\binom{p^s-1}{p^{s-1}-1}$，后一个二项式系数模 $p$ 非零（展开 $(1+z^{p^s})/(1+z)$）。故分量特征整除 $p$，只能为 $p$。保标量给出所述幂恒等式。反向逐分量应用 Frobenius 即可。
+
+\key{域的情形}无限域上只有恒等，因为非零多项式 $t^m-t$ 不能处处为零。有限域 $\mathbb F_q$ 上恰有 $t^{q^n}$（$n\ge0$），由乘法群的循环性，若 $q=p^f$ 则 $q-1\mid p^s-1$ 等价于 $f\mid s$。这些态射在基域上一致，在自由代数上两两不同。
+
+\topic{复合、迭代与单子}\label{s8.6}
+$\AS$ 有三种幺半运算。逐点积与逐点张量积分别以 $\underline0$ 和 $\underline R$ 为单位，均对称。函子复合以 $\Lr$ 为单位，严格结合，通常不交换，例如 $\underline B\circ\underline C=\underline B$。右复合 $(-)\circ\W$ 保持所有小极限与余极限，因为它只改变求值对象。左复合则取决于外层函子的保持性质。例如非零常值函子不保持终对象。
+
+\key{扩张的复合}有 $\T_C\circ\T_D\simeq\T_{D\otimes_R C}$。特别地，多项式扩张的变量数相加，商扩张满足 $\T_{R/I}\circ\T_{R/J}\simeq\T_{R/(I+J)}$。
+
+\key{单子}复合下的幺半群对象由 $\eta:\Lr\to\T$、$\mu:\T\circ\T\to\T$ 给出，满足
+\[
+ \mu\circ\T\mu=\mu\circ\mu\T,\qquad
+ \mu\circ\T\eta=\mu\circ\eta\T=\id_{\T}.
+\]
+反向所有箭头得到余单子。对 $\T_C$ 取第 4 节的单位，以及
+$\mu_A(a\otimes c\otimes d)=a\otimes cd$，公理来自 $C$ 的结合律和单位律。
+
+一个 $\T_C$-代数是带有 $R$-代数同态 $\alpha:A\otimes_R C\to A$ 的 $A$，满足 $\alpha\eta_A=\id_A$ 和 $\alpha\T_C(\alpha)=\alpha\mu_A$。第一式强制
+\[
+ \alpha(a\otimes c)=a\,g(c),\qquad g(c)=\alpha(1\otimes c).
+\]
+反之任一 $g:C\to A$ 按此式定义的 $\alpha$ 自动满足第二式。态射恰为保持 $g$ 的同态，故单子代数范畴等价于 $\mathcal A_C$。
+
+\key{幂等与过滤}约化函子 $A\mapsto A_{\mathrm{red}}=A/\sqrt{(0)}$ 以商映射为单位，二次约化的典范同构为乘法，给出幂等单子。每个到约化代数的同态唯一经过该商，这说明约化代数构成反射子范畴。一般仅给出 $\V\circ\V\simeq\V$ 还缺少单位和相容公理。
+
+当 $R=\mathbb F_p$，Frobenius 的逐点像 $\mathbb F(A)=A^p$ 是子代数空间。迭代给出 $A\supseteq A^p\supseteq A^{p^2}\supseteq\cdots$。在 $A=R[t]$ 上每一步都严格，因为 $t^{p^n}$ 不属于 $R[t^{p^{n+1}}]$。
+
+\topic{可表示性与几何变换}\label{s8.7}
+\key{可表示的底层空间}设 $|\V|\simeq h_B$。由 $h_B\times h_B\simeq h_{B\otimes_R B}$ 和 Yoneda 引理，加法与乘法分别对应
+\[
+ \Delta_+,\Delta_\times:B\longrightarrow B\otimes_R B.
+\]
+取负对应 $B\to B$，每个标量（包括零和一）对应 $B\to R$。把全部代数公理反向写成这些映射的交换图，所得结构称为 $R$-$R$ 双环（biring）。反向用 $\Hom_{\mathcal A_R}(-,A)$ 即恢复运算。保持运算的自然变换对应反方向的双环同态，故这类空间的满子范畴与双环范畴反等价。例如 $\Lr$ 由 $R[t]$ 表示，两个余运算把 $t$ 分别送到 $t\otimes1+1\otimes t$ 和 $t\otimes t$。在双环一侧研究代入乘法时须注意反变性，plethory 对应可表示函子一侧的余单子。
+
+\key{作用}对 $\X\in\Sp$ 定义 $\X^{\V}=\X\circ\V$。于是 $(\X^\V)^\W=\X^{\V\circ\W}$，$\X^{\Lr}=\X$，且 $h_B^\V(A)=\V(A;B)$。例如设 $\mathbb D_n(A)=A[e]/(e^{n+1})$，则 $\X^{\mathbb D_n}$ 为喷射函子，取常数项给出到 $\X$ 的投影，常数嵌入给出截面。对 $\X=h_B$，一阶投影在 $x:B\to A$ 上的纤维为
+\[
+ \{b\mapsto x(b)+eD(b)\}\simeq\operatorname{Der}_R(B,A_x).
+\]
+这里 $A_x$ 经 $x$ 成为 $B$-模。比较乘积的 $e$ 项正好得到 Leibniz 律。
+
+\key{对角线的另一种描述}回到第 4 节，令 $\I_\Delta=\ker(m:\Q\to\Lr)$。商 $\Q/\I_\Delta^{n+1}$ 描述对角线的 $n$ 阶邻域。两种标量作用在 $\I_\Delta/\I_\Delta^2$ 上一致，因为它们之差乘以 $\I_\Delta$ 落入平方。自然地有
+\[
+ \Omega_{A/R}\simeq\I_\Delta(A)/\I_\Delta(A)^2,\qquad
+ da\longmapsto[1\otimes a-a\otimes1].
+\]
+右侧的差模平方满足导数法则，且这些差生成对角理想，因为将它们置零便得到 $A$。对任意导子 $D:A\to M$，映射 $a\otimes b\mapsto aD(b)$ 在该理想上消去平方（对乘积展开即得），给出唯一分解。故这里与一阶喷射所检测的是同一个导子泛性质。
+
+\clearpage\endgroup
+
+% ===== 9 局部几何与消失理想 =====
+\clearpage
+\begingroup
+\newcommand{\V}{\mathbb V}\newcommand{\W}{\mathbb W}\newcommand{\U}{\mathbb U}
+\newcommand{\A}{\mathbb A}\newcommand{\G}{\mathbb G_m}
+\newcommand{\PP}{\mathbb P}\newcommand{\Q}{\mathbb P_0}
+\newcommand{\OO}{\mathcal O}\newcommand{\Z}{\mathcal Z}\newcommand{\I}{\mathcal I}
+\newcommand{\J}{\mathcal J}\newcommand{\C}{\mathcal A}
+\newcommand{\Sp}{\mathsf{Sp}}\newcommand{\one}{\mathbf 1}
+\newcommand{\Hom}{\operatorname{Hom}}\newcommand{\Nat}{\operatorname{Nat}}
+\newcommand{\Spec}{\operatorname{Spec}}\newcommand{\im}{\operatorname{Im}}
+\newcommand{\cl}{\operatorname{cl}}\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\HH}{\underline{\Hom}}
+
+\newcommand{\K}{\mathcal K}
+\newcommand{\Bcl}{C_{\mathrm{sys}}}
+\newcommand{\Fcl}{C_{\mathrm{glob}}}
+\newcommand{\Idl}{\mathbf{Idl}_R}
+
+\renewcommand{\running}{局部几何与消失理想}
+\tagline{第三编 / 交换代数上的几何\hfill 点、理想与下降}
+\section[局部几何与消失理想]{\sffamily\color{ink}局部几何与消失理想}\label{ch2}
+在仿射直线上，$t$ 在 $D(t)$ 上可逆。限制映射 $k[t]\to k[t,t^{-1}]$ 是单射，因而在这个开集上消失的多项式只有零。但原点无法靠开覆盖变成可逆点。若只记录消失理想，我们在何处丢掉了覆盖信息？
+
+\key{约定}承接\hyperref[ch1]{第 7 章}第 4--6 节。交换幺环允许零环，固定宇宙处理大小。记 $\C_R$ 为交换幺 $R$-代数范畴，$h_A(B)=\Hom_{\C_R}(A,B)$。广义空间 $\V:\C_R\to\mathbf{Set}$ 是 $\C_R^{\mathrm{op}}$ 上的预层。子空间指子函子 $\U\subseteq\V$。写 $x_B=\varphi_*x$ 时，所用的 $\varphi:A\to B$ 由上下文指定。
+
+\key{两种局部化}固定 $x:h_A\to\V$，可以在 $\Spec A$ 的开集上限制它，也可以换用其他覆盖。固定素点 $\mathfrak p$ 后，还可以研究局部环、剩余域与无穷小邻域。前者回答能否拼接，后者分辨点附近保留了多少信息。
+
+\key{主要结论}若每个覆盖族都联合检测零元，则
+\[
+ \U\subseteq L_J\U\subseteq\Bcl\U\subseteq\Fcl\U.
+\]
+从左至右依次加入局部属于 $\U$ 的点、满足在给定子空间上成立的全部相容闭条件的点、满足在给定子空间上成立的全部全局方程的点。三个包含都可能严格。判定中间两项相等，只需在每个测试环的一个特定商环上检查局部成员关系。
+
+\key{阅读路线}第 1--2 节从筛和广义点建立局部结构。第 3--5 节证明闭包比较与商环判据。第 6 节分离各类障碍。第 7 节讨论层化与下降。第 8 节反过来考察哪些筛可安全地指定为覆盖。
+\blocktitle{本章索引}
+\nav{s9.1}{9.1\quad 覆盖、筛与局部成员关系}
+\nav{s9.2}{9.2\quad 广义点附近的开集、芽与无穷小邻域}
+\nav{s9.3}{9.3\quad 逐点交核与零元检测}
+\nav{s9.4}{9.4\quad 相容理想系统与三个闭包}
+\nav{s9.5}{9.5\quad 商环上的局部恢复判据}
+\nav{s9.6}{9.6\quad 四个例子分辨不同的障碍}
+\nav{s9.7}{9.7\quad 层化、理想下降与闭包交换}
+\nav{s9.8}{9.8\quad 反向构造：能够检测零元的最细拓扑}
+
+\topic{覆盖、筛与局部成员关系}\label{s9.1}
+在 $\C_R^{\mathrm{op}}$ 上，$h_A$ 的筛 $S\subseteq h_A$ 是一族从 $A$ 出发、对后复合封闭的代数同态。沿 $\varphi:A\to B$ 的拉回为
+\[
+ \varphi^*S=\{\psi:B\to D\mid\psi\varphi\in S\}.
+\]
+Grothendieck 拓扑 $J$ 为每个 $h_A$ 指定覆盖筛，要求极大筛覆盖，拉回保持覆盖，且若 $S$ 覆盖、每个 $\varphi\in S$ 都使 $\varphi^*T$ 覆盖，则 $T$ 覆盖。范畴连同 $J$ 称为景（site）。态射族生成的筛由所有经过某个族成员的同态构成。
+
+\key{层条件}预层 $F$ 对每个覆盖筛满足 $F(A)\simeq\Nat(S,F)$ 时称为层。对生成拓扑的预拓扑覆盖族，等价条件为
+\[
+ F(A)\xrightarrow{\sim}\operatorname{Eq}\left(
+ \prod_iF(A_i)\rightrightarrows\prod_{i,j}F(A_i\otimes_A A_j)\right).
+\]
+两箭头沿两个典范同态限制。即便覆盖只有一项，仍须比较自身重叠。只要求相容族至多有一个拼接时称为分离预层。
+
+\key{成员筛}定义 $S_x(\U)=h_A\times_\V\U$，即
+\[
+ S_x(\U)(B)=\{\varphi:A\to B\mid \varphi_*x\in\U(B)\}.
+\]
+它满足 $S_{\varphi_*x}=\varphi^*S_x$，且 $x\in\U(A)$ 当且仅当 $\mathrm{id}_A\in S_x$。反之，任何满足上述拉回等式的筛系统都由此恢复为子函子，因为 $\varphi\in S_x$ 等价于 $\mathrm{id}_B\in S_{\varphi_*x}$。
+
+\key{局部闭包}规定 $x\in L_J\U(A)$ 当且仅当 $S_x(\U)$ 覆盖。拉回稳定性保证函子性，传递性给出幂等性。覆盖筛向上封闭且对有限交封闭，故 $L_J$ 单调、扩张且保持有限交。对 $F:\W\to\V$，由 $S_y(F^{-1}\U)=S_{F(y)}(\U)$ 得
+\[
+ F^{-1}L_J\U=L_J(F^{-1}\U).
+\]
+称固定点为 $J$-饱和子空间。当环境 $\V$ 已是层时，饱和性与子函子为层等价，此时相容族可先在 $\V$ 内拼接再检查成员关系。
+\key{方向检查}若 $a,b$ 生成 $A$ 的单位理想，则 $A\to A_a,A_b$ 给出覆盖。换环 $A\to B$ 后，$B\otimes_A A_a=B_{\varphi(a)}$，且原来的单位分解仍成立。仿射图上的拉回由环上的推出计算，这也解释了为何使用协变点函子。
+
+\topic{广义点附近的开集、芽与无穷小邻域}\label{s9.2}
+\key{相容开集}给每个 $x\in\V(A)$ 指定开集 $O_x\subseteq\Spec A$，要求
+$O_{\varphi_*x}=(\Spec\varphi)^{-1}O_x$。令 $\U(A)=\{x:O_x=\Spec A\}$。则 $S_x(\U)$ 恰由开子概形 $O_x$ 表示，因为映射落入开集等价于其逆像等于整个源。反之，每个在仿射测试上拉回为开浸入的子空间都给出这样的系统。由开覆盖的满性，这种子空间是 Zariski 饱和的。
+
+\key{固定测试上的局部环}给定 $\mathfrak p\in\Spec A$，有
+\[
+ A\longrightarrow A_{\mathfrak p}\longrightarrow
+ A_{\mathfrak p}/\mathfrak m^{n+1}\longrightarrow\kappa(\mathfrak p),
+ \qquad\mathfrak m=\mathfrak p A_{\mathfrak p}.
+\]
+沿这些同态可取得 $x$ 的各阶限制。这里的局部环属于测试空间。不同测试即使产生同一域值点，所携带的高阶数据也可能不同。
+
+\key{芽与局部环值点}自然映射
+\[
+ \varinjlim_{f\notin\mathfrak p}\V(A_f)\longrightarrow\V(A_{\mathfrak p})
+\]
+在 $\V$ 保持滤过余极限时为双射。例如 $h_B$ 中 $B$ 有限表示时，有限个生成元的像及有限条关系都可在某个共同局部化上实现，相等性也只需检查有限个生成元。若 $\U$ 也保持滤过余极限，则
+\[
+ x\in L_{\rm Zar}\U(A)\iff
+ \forall\mathfrak p,\quad x_{A_{\mathfrak p}}\in\U(A_{\mathfrak p}).
+\]
+确实，右侧逐点给出主开邻域上的提升，缩小邻域可令提升与 $x$ 相等。反向只需在覆盖中选取包含该素点的主开集。
+
+\key{反例}取 $A=\mathbb Z$，$\mathfrak p=(2)$，$\V=h_{\mathbb Z_{(2)}}$，基环为 $\mathbb Z$。局部环上的恒等点不能来自任何 $\mathbb Z[1/f]$，因为总有奇素数不整除非零的 $f$。
+
+\key{一阶方向}给 $k$-值点 $u$，令 $T_u\V$ 为 $\V(k[\epsilon]/\epsilon^2)\to\V(k)$ 在 $u$ 上的纤维。若 $\V=h_B$，写提升为 $u+\epsilon d$，乘法条件恰为 Leibniz 公式，故 $T_u\V=\operatorname{Der}_R(B,k)$。一般预层的该纤维先只视为带基点集合。
+
+\topic{逐点交核与零元检测}\label{s9.3}
+对任意 $x\in\V(A)$ 记
+\[
+ K_x(\U)=\bigcap_{\varphi\in S_x(\U)}\ker\varphi
+ \quad(\text{空交取 }A),\qquad
+ \I_\V(\U)=\bigcap_{B,\,y\in\U(B)}\ker e_y ,
+\]
+其中 $e_y:\OO(\V)=\Nat(\V,\A^1_R)\to B$ 为赋值。若 $\varphi:A\to B$，则
+\[
+ B\varphi(K_x(\U))\subseteq K_{\varphi_*x}(\U).
+\]
+事实上，右侧的每个测试后接在 $\varphi$ 上都属于 $S_x$。只取经过 $\varphi$ 的测试可能使共同核增大。全局理想满足
+\[
+ f\in\I_\V(\U)\iff \forall A,x,\quad f_A(x)\in K_x(\U).
+\]
+正向用自然性，反向在 $\U$ 的点上取恒等测试。
+
+\key{条件 (D)}每个覆盖筛 $S$ 满足 $\bigcap_{\varphi\in S}\ker\varphi=0$。这等价于 $\A^1_R$ 分离。只需对生成预拓扑的覆盖族验证，因为联合检测零元可复合，且族与所生成筛的共同核相同。通常的 Zariski、étale、fppf、fpqc 拓扑均满足此条件。
+
+\key{定理 1}条件 (D) 下，对所有子函子逐点有
+\[
+ \boxed{K_x(L_J\U)=K_x(\U),\qquad \I_\V(L_J\U)=\I_\V(\U).}
+\]
+取 $a\in K_x(\U)$。若 $\varphi_*x\in L_J\U(B)$，则覆盖筛 $S_{\varphi_*x}(\U)$ 中每个同态都杀掉 $\varphi(a)$。因此 $\varphi(a)=0$。反向包含来自 $\U\subseteq L_J\U$。全局结论由上面的赋值公式得到。
+
+\key{必要性}若对所有 $\V,\U$ 全局理想都保持不变，令 $\V=h_A$，$\U=S$ 为任一覆盖筛。则 $L_JS=h_A$，且 $\OO(h_A)=A$，故 $S$ 的共同核是零。这也证明了逐点不变性、全局不变性与 (D) 三者等价。
+
+\key{不满足 (D) 时}由所有幂零理想商 $A\to A/N$ 生成预拓扑。基变换保持幂零性，复合的核仍幂零。在 $k[\epsilon]/(\epsilon^2)\to k$ 上，$\epsilon$ 局部为零却不为零。这个拓扑下仿射直线中零截面的局部闭包恰是幂零元函子，故零点条件确实会改变。
+
+\topic{相容理想系统与三个闭包}\label{s9.4}
+\key{可表闭浸入}称 $\K$ 严格相容，若 $\K_x\triangleleft A$ 且
+$\K_{\varphi_*x}=B\varphi(\K_x)$。令 $\Z(\K)(A)=\{x:\K_x=0\}$。则
+\[
+ \varphi_*x\in\Z(\K)(B)\iff \K_x\subseteq\ker\varphi,
+ \qquad S_x(\Z(\K))=h_{A/\K_x}.
+\]
+取商同态可得 $K_x(\Z(\K))=\K_x$。反之，若各 $S_x$ 都由商环表示，则拉回商环的公式 $B\otimes_A(A/I)=B/BI$ 保证其核严格相容。这就是\hyperref[ch1]{第 7 章}的闭子空间对应。
+
+\key{从任意子空间出发}定义
+\[
+ K^{\rm str}(\U)=\sum_{\K\ \text{严格相容},\ \K\subseteq K(\U)}\K,
+ \qquad \Bcl\U=\Z(K^{\rm str}(\U)).
+\]
+逐点理想和与扩张交换。故该和是最大的严格相容子系统。对严格相容的 $\K$，由成员筛公式有
+\[
+ \U\subseteq\Z(\K)\iff\K\subseteq K(\U)
+ \iff\K\subseteq K^{\rm str}(\U).
+\]
+这证明 $\Bcl\U$ 是包含 $\U$ 的最小可表闭子空间。一般不能直接用 $K_x(\U)=0$ 定义子函子。
+
+\key{全局方程}令 $\widetilde I_x=Ae_x(I)$，这是严格相容系统。置 $\Z_\V(I)=\Z(\widetilde I)$，$\Fcl\U=\Z_\V(\I_\V(\U))$。有
+\[
+ \widetilde{\I_\V(\U)}\subseteq K^{\rm str}(\U)\subseteq K(\U).
+\]
+第一个包含为等号等价于两个代数闭包相同，由严格系统的唯一性可知。若 $\V=h_B$，每个系统由恒等点上的理想扩张而来，故自动相等。
+
+\key{定理 2}条件 (D) 下，
+\[
+ \boxed{\U\subseteq L_J\U\subseteq\Bcl\U\subseteq\Fcl\U.}
+\]
+事实上，若 $\K_x$ 在覆盖后变成零，则由 (D) 已为零，故所有可表闭子空间均饱和。其余包含由最小性得到。任两闭包 $P\le Q$ 都满足 $PQ=QP=Q$，因为 $Q\le PQ\le Q^2$ 且 $Q\le QP\le Q^2$。
+
+\topic{商环上的局部恢复判据}\label{s9.5}
+固定 $x\in\V(A)$，简记 $K_x=K_x(\U)$，令
+\[
+ q_x:A\to A/K_x,\qquad \bar x=(q_x)_*x.
+\]
+$S_x(\U)$ 的每个成员都经过 $q_x$ 分解。在单张测试空间上，$h_{A/K_x}$ 是包含成员筛的最小闭子空间。问题在于这些仿射闭包能否同时给出给定子空间的局部闭包。
+
+\key{定理 3}在 (D) 下，以下命题等价。
+\begin{enumerate}
+\item $L_J\U=\Bcl\U$。
+\item $L_J\U\hookrightarrow\V$ 是可表闭浸入。
+\item 对所有 $A,x$，有 $\bar x\in (L_J\U)(A/K_x)$。
+\item 对所有 $A,x$，有 $S_x(L_J\U)=h_{A/K_x}$。
+\item $K(\U)$ 严格相容，且 $K_x=0$ 蕴含 $S_x(\U)$ 覆盖。
+\end{enumerate}
+\key{证明}第一项推出第二项。若第二项成立，定理 1 表明拉回闭浸入的理想就是 $K_x$，故第四项成立。第四项显然推出第三项。
+
+设第三项成立。若 $\varphi:A\to B$ 使 $\varphi_*x$ 局部属于 $\U$，定理 1 给出 $K_x\subseteq\ker\varphi$。反之若该包含成立，写 $\varphi=\psi q_x$，则 $\varphi_*x=\psi_*\bar x$ 仍局部属于 $\U$。这证明第四项。由第四项和商环基变换得严格相容性，再取恒等测试就有第五项。
+
+最后，(D) 给出 $S_x(\U)$ 覆盖必有 $K_x=0$。配合第五项得到 $L_J\U=\Z(K(\U))=\Bcl\U$，证毕。
+
+\key{怎样使用}先算共同核，再把 $x$ 送入商环，最后在商环上寻找覆盖。只验证共同核为零不够。第三项同时检验严格相容性与覆盖性，因而无须逐一比较所有基变换下的理想。
+
+\key{理想侧}全局理想的闭包为 $\cl_\V(I)=\I_\V(\Z_\V(I))$。代入 $A\to A/Ae_x(I)$ 得
+$\cl_\V(I)=\bigcap_x e_x^{-1}(Ae_x(I))$。这里保留全部测试代数，包括非既约代数，故无需自动取根理想。
+
+\topic{四个例子分辨不同的障碍}\label{s9.6}
+\key{一、换覆盖会改变成员关系}基环为 $\mathbb R$，取 $\V=\one$，令 $\U(A)$ 在存在 $\mathbb C\to A$ 时为单点，否则为空。对每个 $A$，$A\to A\otimes_{\mathbb R}\mathbb C$ 是有限 étale 覆盖，也是单射。因此
+\[
+ K_x(\U)=0,\qquad L_{\text{ét}}\U=\one,\qquad
+ (L_{\rm Zar}\U)(\mathbb R)=\varnothing .
+\]
+最后一式因为域的开覆盖必有一项为整个空间。这里系统严格相容，Zariski 覆盖性却失败。复数上的一个平方根也未必下降为实数上的根，成员条件只问根是否存在。
+
+\key{二、开条件与交核}取 $\G\subseteq\A^1_k$。由局部化泛性质，
+\[
+ K_a(\G)=\ker(A\to A_a)=\{b:\exists n\ge0,\ a^nb=0\}.
+\]
+在 $k[t]$ 上 $K_t=0$，沿 $t\mapsto0$ 到 $k$ 后 $K_0=k$。因此零核点不组成子函子。可逆性在 fpqc 覆盖下可检测，因为覆盖后模 $A/aA$ 为零即可推出其为零。于是对从 Zariski 到 fpqc 的常用拓扑，
+\[
+ L_J\G=\G\subsetneq\Bcl\G=\Fcl\G=\A^1_k .
+\]
+取零截面 $E$。$\G\cap E=h_0$ 是空概形的点函子，在零环上有一点。故 $\Bcl(\G\cap E)=h_0$，而 $\Bcl\G\cap\Bcl E=E$。两个代数闭包都不保持有限交，也不与沿 $E$ 的逆像交换。
+
+\key{三、全局函数不足}在 $\PP^1_k$ 取有理点 $p=[1:0]$ 的闭子概形。两张仿射图上的函数在交上相等，故全局函数环为 $k[t]\cap k[t^{-1}]=k$。于是 $\Bcl p=p$，但 $\Fcl p=\PP^1_k$。第一张图上用坐标 $t$ 切出该点，另一张图上用单位理想，两者在交上相容。
+
+\key{四、无穷小测试}在 $\A^1_k$ 中，$\Z(t)$ 与 $\Z(t^2)$ 的域值点相同。取 $A=k[\epsilon]/(\epsilon^2)$ 和 $x=\epsilon$，两个拉回理想分别是 $(\epsilon)$ 和零。由 (D)，任何覆盖都不能消除这一差别。只测试域与更换覆盖是两种独立操作。
+
+\topic{层化、理想下降与闭包交换}\label{s9.7}
+设 $a=a_J$，$\eta:\V\to a\V$ 为单位。层化保持有限极限，特别地保持子对象。对任意拓扑有
+\[
+ \boxed{L_J\U=\V\times_{a\V}a\U.}
+\]
+事实上局部属于 $\U$ 的点在层化后落入子层。反之，$a\U$ 中的截面局部来自 $\U$，且原预层中两截面经层化后相等当且仅当局部相等。细化两次覆盖即得结论。这些层化性质可由两次加号构造得到。
+
+\key{理想函子}令 $\Idl(A)$ 为 $A$ 的理想集，沿 $\varphi$ 取扩张。严格相容系统就是 $\V\to\Idl$，其零点为沿零理想截面的拉回。对忠实平坦 $A\to B$，若 $H\subseteq B$ 在 $B\otimes_A B$ 中两次扩张相同，则 $H$ 唯一下降为 $A$ 的理想。
+
+具体地，平坦性使两个拉回模嵌入 $B\otimes_A B$，像相同给出典范同构，三重交上的余循环条件由相同的嵌入保证。由拟凝聚模的 fpqc 有效下降，包含映射下降为 $M\to A$。忠实平坦性反映单射，其像即所求理想。一般 fpqc 族用同一下降定理逐张处理。由此 $\Idl$ 是 fpqc 层。
+
+\key{定理 4}若 $\Idl$ 与 $\A^1_R$ 均为 $J$-层，则层化保持严格相容系统和全局函数，且
+\[
+ a(\Bcl^{\V}\U)\simeq\Bcl^{a\V}(a\U),\qquad
+ a(\Fcl^{\V}\U)\simeq\Fcl^{a\V}(a\U).
+\]
+确实，层化伴随给出 $\Nat(a\V,\Idl)\simeq\Nat(\V,\Idl)$。系统的包含等价于逐点和等于较大者，故该双射保持并反映次序。一个系统在 $\U$ 上为零等价于其延拓在 $a\U$ 上为零，故对应的最大系统相同。再对零截面拉回使用左正合性，得第一式。第二式同理，注意任意多方程可用单个态射到层 $\prod_{f\in I}\A^1_R$ 同时表达，无须假定层化保持无限积。
+\par
+当 $C$ 可作测试代数时，在通常拓扑中亦可用 $\V\times_{h_C}h_{C/I}$ 表示全局零点，$C=\OO(\V)$。因此在函数环的典范识别下，$\cl_\V(I)=\cl_{a\V}(I)$。
+
+\topic{反向构造：能够检测零元的最细拓扑}\label{s9.8}
+仅要求筛的共同核为零不能定义拓扑。第 6 节中的 $D(t)$ 在原点拉回后就失去这一性质。为使检测条件在所有测试上有效，考虑下列规则：
+\[
+ S\in J_{\rm det}(h_A)
+ \quad\Longleftrightarrow\quad
+ \forall\varphi:A\to B,\qquad
+ \bigcap_{\psi\in\varphi^*S}\ker\psi=0 .
+\]
+
+\key{命题}这是满足 (D) 的最细 Grothendieck 拓扑。
+
+\key{证明}极大筛显然满足条件，拉回公理来自复合。设 $S$ 覆盖且每个 $\alpha\in S$ 都使 $\alpha^*T$ 覆盖。任取 $\varphi:A\to B$，设 $b\in B$ 被 $\varphi^*T$ 中所有同态消灭。对每个 $\psi:B\to D$ 属于 $\varphi^*S$，元素 $\psi(b)$ 被 $(\psi\varphi)^*T$ 中所有同态消灭，故为零。由 $\varphi^*S$ 检测零元得 $b=0$。这证明传递性。取 $\varphi=\mathrm{id}$ 可知 (D) 成立。任一满足 (D) 的拓扑都要求其覆盖筛的所有拉回检测零元，故包含于 $J_{\rm det}$。
+
+\key{计算公式}由成员筛的拉回等式直接得到
+\[
+ \boxed{x\in(L_{J_{\rm det}}\U)(A)
+ \iff \forall\varphi:A\to B,\quad K_{\varphi_*x}(\U)=0.}
+\]
+右端是在逐点零核条件内所能保留的最大子函子。若 $K(\U)$ 严格相容，则只需检验恒等同态，故 $L_{J_{\rm det}}\U=\Bcl\U$。反之若两闭包相等，定理 3 给出严格相容性。此处未用理想函子的下降，也没有断言这个最细拓扑等于 fpqc 拓扑。
+
+\key{回到开头}在 $D(t)$ 的例子中，恒等测试的共同核为零，原点测试的共同核却是整个域。即使允许一切保持零元检测的覆盖，仍无法把原点拼入。全局方程遗漏的正是这种基变换后的差别。
+
+\key{参考}\hyperref[ch1]{第 7 章}第 4--6 节；The Stacks Project，
+\href{https://stacks.math.columbia.edu/tag/00VG}{Sites}、
+\href{https://stacks.math.columbia.edu/tag/00YW}{Topologies}、
+\href{https://stacks.math.columbia.edu/tag/00VL}{Sheaves}、
+\href{https://stacks.math.columbia.edu/tag/00W1}{Sheafification}、
+\href{https://stacks.math.columbia.edu/tag/023R}{Fpqc descent of quasi-coherent sheaves}。
+
+\clearpage\endgroup
+
+% ===== 10 理想空间与自然运算 =====
+\clearpage
+\begingroup
+\newcommand{\V}{\mathbb V}\newcommand{\W}{\mathbb W}\newcommand{\U}{\mathbb U}
+\newcommand{\A}{\mathbb A}\newcommand{\G}{\mathbb G_m}
+\newcommand{\PP}{\mathbb P}\newcommand{\Q}{\mathbb P_0}
+\newcommand{\OO}{\mathcal O}\newcommand{\Z}{\mathcal Z}\newcommand{\I}{\mathcal I}
+\newcommand{\J}{\mathcal J}\newcommand{\C}{\mathcal A}
+\newcommand{\Sp}{\mathsf{Sp}}\newcommand{\one}{\mathbf 1}
+\newcommand{\Hom}{\operatorname{Hom}}\newcommand{\Nat}{\operatorname{Nat}}
+\newcommand{\Spec}{\operatorname{Spec}}\newcommand{\im}{\operatorname{Im}}
+\newcommand{\cl}{\operatorname{cl}}\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\HH}{\underline{\Hom}}
+
+\newcommand{\K}{\mathcal K}
+\newcommand{\Bcl}{C_{\mathrm{sys}}}
+\newcommand{\Fcl}{C_{\mathrm{glob}}}
+\newcommand{\Idl}{\mathbf{Idl}_R}
+
+\newcommand{\D}{\mathbb I}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\N}{\mathbb N}
+\newcommand{\nil}{\mathbb N}
+\newcommand{\cs}{\operatorname{ClSub}}
+
+\renewcommand{\running}{理想空间与自然运算}
+\tagline{第三编 / 交换代数上的几何\hfill 点、理想与下降}
+\section[理想空间与自然运算]{\sffamily\color{ink}理想空间与自然运算}\label{ch3}
+设 $R$ 为交换幺环，$\V:\C_R\to\mathbf{Set}$ 为广义 $R$-空间。沿用第 7、9 章的仿射测试约定，记 $h_A(B)=\Hom_{R\text{-alg}}(A,B)$，$\one=h_R$。固定宇宙以处理指标集。下文的开、闭浸入均要求在每个 $h_A$ 上拉回为相应的概形浸入。
+
+\key{出发点}把方程 $f=0$ 改写为主理想 $(f)=0$，就能把任意多个方程合并成一个理想值条件。令
+\[
+ \D=\Idl,\qquad
+ \D(A)=\{I\triangleleft A\},\qquad \D(\varphi)(I)=B\varphi(I)
+ \quad(\varphi:A\to B).
+\]
+扩张理想可复合。\hyperref[ch2]{第 9 章}的严格相容理想系统恰为态射 $\J:\V\to\D$，即 $\J_B(\varphi_*x)=B\varphi(\J_A(x))$。下文省略取值环下标时记作 $\J_x$。
+
+\key{一个测试例}在 $A=k[t]/(t^3)$ 中，$I=(t)$ 与 $J=(t^2)$ 在每个剩余域上都变成零。平方运算却能区分二者，因为 $I^2=J\ne0$ 而 $J^2=0$。这提示我们分别考察开集、全局函数和理想值函数能分辨哪些广义点。
+
+\key{主要结论}域上只有两个域值点，开集只记录这两点的特化关系。任意基环上，所有概形值态射都经过 $\one$ 分解。特征零域上，全部一元自然理想运算都是幂运算或常零运算。第 5 节同时证明有限多元版本。
+
+\key{阅读顺序}第 1、2 节建立分类性质及仿射参数化。第 3、4 节研究开集与概形值态射。第 5、6 节分类闭子空间并比较特征。第 7、8 节讨论切函子和形式邻域。第 9 节联系平坦下降与朴素射影化。
+\blocktitle{本章索引}
+\nav{s10.1}{10.1\quad 闭子空间的分类对象}
+\nav{s10.2}{10.2\quad 运算、生成族与仿射测试}
+\nav{s10.3}{10.3\quad 可表开子空间与两个截面}
+\nav{s10.4}{10.4\quad 全局函数与概形值态射}
+\nav{s10.5}{10.5\quad 特征零域上的自然理想运算}
+\nav{s10.6}{10.6\quad 闭子空间链与正特征的分歧}
+\nav{s10.7}{10.7\quad 平方零扩张上的切函子}
+\nav{s10.8}{10.8\quad 形式邻域与仿射直线收缩}
+\nav{s10.9}{10.9\quad 平坦下降与朴素射影化}
+
+\topic{闭子空间的分类对象}\label{s10.1}
+由 Yoneda 引理，$\D$ 的截面对应于 $R$ 的理想。记 $e_0,e_1:\one\to\D$ 为零理想和单位理想截面。对 $\J:\V\to\D$，定义
+\[
+ \Z(\J)=\V\times_{\D,e_0}\one,\qquad
+ \Z(\J)(A)=\{x\in\V(A):\J_x=0\}.
+\]
+\key{命题 1}有关于 $\V$ 自然的反序双射
+\[
+ \cs(\V)\simeq\Nat(\V,\D)^{\mathrm{op}}.
+\]
+右边按逐点包含取反序。给定 $x:h_A\to\V$，有
+\[
+ \varphi_*x\in\Z(\J)(B)\iff \J_x\subseteq\ker\varphi,
+ \qquad h_A\times_\V\Z(\J)=h_{A/\J_x}.
+\]
+反过来，闭子空间在 $x$ 上拉回为 $h_{A/J_x}$。这个商的核唯一，因为它等于所有使 $x$ 落入该子空间的同态之核的交。公式 $B\otimes_A(A/J_x)=B/B\varphi(J_x)$ 保证严格相容。两构造互逆，沿 $F:\W\to\V$ 拉回对应于预合成 $\J\circ F$。
+
+\key{任意子空间}对 $\U\subseteq\V$，\hyperref[ch2]{第 9 章}的最大严格相容消失系统可直接写为
+\[
+ K^{\rm str}(\U)=\sum_{\J:\V\to\D,\ \J|_\U=0}\J.
+\]
+理想扩张与任意和交换。于是 $\U\subseteq\Z(\J)$ 当且仅当 $\J\subseteq K^{\rm str}(\U)$，且 $K^{\rm str}(\Z(\J))=\J$。故 $\Z(K^{\rm str}(\U))$ 是包含 $\U$ 的最小可表闭子空间。这里保留 $\I_\V(\U)$ 表示全局函数环里的消失理想。
+
+\key{与成员筛的关系}预层范畴的子对象分类子 $\Omega$ 在 $A$ 上取从 $A$ 出发的筛。把 $I$ 送到 $\{\varphi:I\subseteq\ker\varphi\}$ 得单态射 $\D\hookrightarrow\Omega$，取交核即可恢复 $I$。故子空间为可表闭子空间当且仅当其特征态射经 $\D$ 分解。
+
+\topic{运算、生成族与仿射测试}\label{s10.2}
+\key{内部运算}理想的和与积使 $\D$ 成为加法幂等的交换半环对象，零元为 $e_0$，乘法单位为 $e_1$。偏序由 $I+J=J$ 刻画。任意小族的和给出上确界，且
+\[
+ \Z\Bigl(\sum_\lambda\J_\lambda\Bigr)=\bigcap_\lambda\Z(\J_\lambda).
+\]
+主理想态射 $\A^1_R\to\D$ 把 $a$ 送到 $(a)$。因而全局函数族 $(f_\lambda)$ 给出系统 $x\mapsto\sum_\lambda Af_\lambda(x)$。第 4 节将看到这种构造在 $\D$ 本身上遗漏了许多系统。
+
+\key{三个限制}取 $A=k[x,y]$，$B=A/(x-y)$。理想 $(x),(y)$ 先交后扩张得 $(x^2)$，先扩张后交得 $(x)$。在同一例中，$((x):(y))=(x)$，扩张后再取商却得 $B$。又从 $k$ 扩张到 $k[\epsilon]/(\epsilon^2)$，零理想的根由零变为 $(\epsilon)$。故逐点交、理想商、根理想均不普遍给出自然运算。
+
+\key{参数化}设 $B_\Lambda=R[T_\lambda:\lambda\in\Lambda]$，$\m_\Lambda=(T_\lambda)_\lambda$。泛理想 $\m_\Lambda$ 对应
+\[
+ \pi_\Lambda:h_{B_\Lambda}=\A_R^\Lambda\longrightarrow\D,\qquad
+ (a_\lambda)_\lambda\longmapsto\sum_\lambda Aa_\lambda.
+\]
+每个理想都来自某组生成元。有限的 $\Lambda$ 只覆盖有限生成理想子函子
+\[
+ \D_{\le0}\subseteq\D_{\le1}\subseteq\cdots,\qquad
+ \D_{\rm fg}=\bigcup_{n\ge0}\D_{\le n},\qquad \D_{\le n}=\im\pi_n .
+\]
+这里取逐点像。例如无限变量多项式环的变量理想不在此并中，因为任意有限组多项式只涉及有限多个变量，将这些变量置零即可检验。
+
+\key{研究自态射}命题 1 给出 $\cs(\D)\simeq\Nat(\D,\D)^{\rm op}$。若 $F$ 是自态射，则每个 $F_{B_\Lambda}(\m_\Lambda)$ 都在保持 $\m_\Lambda$ 的环自同构下不变。以下将用这一点从泛理想恢复自然运算。
+
+\topic{可表开子空间与两个截面}\label{s10.3}
+设 $I\triangleleft A$，$p:\Spec A\to\Spec R$。在 $\mathfrak p\in\Spec A$ 的剩余域上，$I$ 在 $V(I)$ 处变为零，在 $D(I)=\bigcup_{a\in I}D(a)$ 处变为单位理想。因此 $e_0$ 拉回为 $\Spec(A/I)$，$e_1$ 拉回为开集 $D(I)$。后一个断言也可由 $IB=B$ 当且仅当 $\Spec B\to\Spec A$ 落在 $D(I)$ 中直接验证。
+
+\key{定理 2}可表开子空间 $\U\subseteq\D$ 与 $\Spec R$ 中的开集对 $U_0\subseteq U_1$ 一一对应，其中 $U_i=e_i^{-1}\U$。在 $I$ 上的拉回开集为
+\[
+ \boxed{U_I=p^{-1}U_0\ \cup\ (p^{-1}U_1\cap D(I)).}
+\]
+
+\key{证明}取 $s\in U_0$，沿 $\A^1_{\kappa(s)}\to\D$，$t\mapsto(t)$ 拉回。所得开集包含原点，故包含泛点。泛点处 $(t)$ 是单位理想，于是 $s\in U_1$。再逐一考察 $\Spec A$ 的剩余域即得公式。
+
+反之，给定这样的开集对，规定 $I\in\U(A)$ 当且仅当 $U_I=\Spec A$。对 $A\to B$，$D(IB)$ 是 $D(I)$ 的逆像，故 $U_{IB}$ 是 $U_I$ 的逆像。于是 $\U$ 为子函子，且在 $I$ 上的成员条件恰由开集 $U_I$ 表示。
+
+\key{拓扑解释}令 $\mathbb S=\{0,1\}$ 的开集为 $\varnothing,\{1\},\mathbb S$。上述对应保序且逆也保序，故可表开集格同构于 $\Spec R\times\mathbb S$ 的开集格。域上得到一条特化 $1\rightsquigarrow0$，相应拓扑空间拟紧、连通、不可约，Krull 维数为一。这里的维数只涉及开集格。
+
+\key{补集的区别}在 $k[t]$ 上，$(t)$ 既非零也非单位理想。尽管两个截面在所有域值点上互补，其逐点并仍小于 $\D$。域值点也无法区分具有相同根理想的两个广义点在开集上的表现。
+
+\topic{全局函数与概形值态射}\label{s10.4}
+\key{定理 3}对任意 $R$-概形 $X$，沿 $e_1$ 限制给出双射
+\[
+ \Nat(\D,h_X)\simeq X(R).
+\]
+特别地 $\OO(\D)=R$，仿射化为 $\one$。若 $R\ne0$，则 $\D$ 不能由概形表示。
+
+\key{标量情形}设 $f:\D\to\A^1_R$，$c=f_R(R)$。对任意 $I\triangleleft A$ 取
+\[
+ J=(1-t)+tIA[t]\ \triangleleft A[t].
+\]
+在 $1-t$ 可逆处 $J$ 为单位理想，故 $f_{A[t]}(J)$ 在局部化后等于 $c$ 的像。因 $1-t$ 是非零因子，局部化映射单射。令 $t=1$ 得 $f_A(I)=c$ 的像。由仿射目标的坐标函数可知，结论对所有仿射 $X$ 成立。
+
+\key{一般目标}给定 $F:\D\to h_X$，写 $s_i=F e_i$。对每个 $s\in\Spec R$，考察 $\A^1_{\kappa(s)}\to X_s$，$t\mapsto F((t))$。在 $D(t)$ 上其值为有理点 $s_1(s)$。域上概形的有理点是闭点，因为在每个含该点的仿射开集中它对应满射到基域的核。由连续性，原点的像也是此点。此处无须假设 $X$ 分离。
+
+取仿射开集 $W\subseteq X$。两截面给出相同的逆像开集 $U\subseteq\Spec R$。由定理 2，$F^{-1}(W)$ 恰为 $\D$ 在 $U$ 上的限制。用主开集 $D(r)$ 覆盖这些 $U$，在 $R_r$ 上对仿射目标 $W\times_R R_r$ 应用上段结论。由概形态射的局部性，$F$ 处处等于 $s_1$ 与结构态射之复合。
+
+若 $\D$ 可表，取恒等态射便推出 $\D\simeq\one$，与 $R\ne0$ 时两个截面不同矛盾。
+
+\key{闭包的差异}零截面上消失的全局函数只有零，故其全局零点闭包为整个 $\D$。但恒等理想值函数的零点正是零截面，其系统闭包仍为自身。
+\key{从点函子回到概形}若理想空间由概形 $X$ 表示，恒等变换会对应恒等态射。这里可直接在每个仿射开集上应用 Yoneda，再在重叠的仿射开覆盖上比较并粘合。因此上面的常值结论会迫使两个不同的域值点相同，矛盾。
+
+\topic{特征零域上的自然理想运算}\label{s10.5}
+\key{定理 4}设 $k$ 为特征零域，$r\ge1$，$\D=\mathbf{Idl}_k$。每个自然变换 $F:\D^r\to\D$ 唯一对应一个按分量偏序向上封闭的集合 $E\subseteq\N_0^r$，公式为
+\[
+ \boxed{F_A(I_1,\ldots,I_r)=\sum_{\alpha\in E}\prod_{i=1}^r I_i^{\alpha_i}.}
+\]
+约定 $I^0=A$，空和为零。这里允许每个 $I_i$ 有无限多个生成元。
+
+\key{证明一：泛理想}每组取非空指标集 $\Lambda_i$，令
+\[
+ B=k[X_{ij}:1\le i\le r,\ j\in\Lambda_i],\quad
+ \m_i=(X_{ij})_j,\quad K=F_B(\m_1,\ldots,\m_r).
+\]
+组内任意可逆线性换元均保持 $K$。特别地，单独将任一变量乘以非零常数，$K$ 不变。若 $f\in K$ 关于此变量的次数为 $d$，取 $d+1$ 个不同的非零倍数并反演 Vandermonde 矩阵，可逐次取出每个次数的项。对 $f$ 中有限多个变量重复操作，得 $f$ 的每个单项式项均在 $K$ 中。
+
+\key{证明二：组内转移}若一个单项式含同组变量的因子 $X^aY^b$，用 $X\mapsto X+Y$ 并提取单项式，可将其替换成 $X^{a-j}Y^{b+j}$，$0\le j\le a$。这是因为 $\binom aj$ 在 $k$ 中可逆。先把各组次数集中于一个变量，再分配到任意有限多个变量，故只要某个多次数为 $\alpha$ 的单项式属于 $K$，就有 $\prod_i\m_i^{\alpha_i}\subseteq K$。单变量组无须转移。由理想性，出现的多次数形成上集。
+
+\key{证明三：统一指标}每组保留一个变量 $t_i$，其余置零。由自然性，$K$ 的像为 $F_{k[t_1,\ldots,t_r]}((t_1),\ldots,(t_r))$。上段保证投影后出现的多次数恰为原上集，故它与各组大小无关。最后将变量送到任意生成族，零理想可用单个零生成。反向构造由扩张与和、积交换得到，唯一性由 $t^\alpha$ 的成员条件给出。
+
+\topic{闭子空间链与正特征的分歧}\label{s10.6}
+\key{一元分类}非空的 $\N_0$ 上集由最小元决定。故特征零域上，自态射恰为 $P_n(I)=I^n$ 及 $P_\infty(I)=0$。对有限指标有
+\[
+ P_m+P_n=P_{\min(m,n)},\quad P_m P_n=P_{m+n},\quad
+ P_m\circ P_n=P_{mn}.
+\]
+前两式按吸收元约定延至无穷指标。复合须区分 $P_0\circ P_\infty=P_0$ 与 $P_\infty\circ P_0=P_\infty$。唯一自同构是 $P_1$。
+
+令 $\nil_n=\Z(P_n)$。由命题 1，特征零域上的可表闭子空间恰为
+\[
+ \nil_0\subsetneq\nil_1=e_0(\one)\subsetneq\nil_2
+ \subsetneq\cdots\subsetneq\nil_\infty=\D .
+\]
+相邻严格性由 $k[t]/(t^{n+1})$ 中的 $(t)$ 见证。$\nil_0$ 是空概形的点函子。若允许零环，它在零环上有一个点，区别于处处空的初始预层。对所有有限 $n\ge1$，$\nil_n$ 的域值点都只有零。
+
+\key{正特征}设 $\operatorname{char}k=p>0$。Frobenius 幂 $I^{[q]}=(a^q:a\in I)$，$q=p^s$，与扩张交换，因为和的 $q$ 次幂等于各项 $q$ 次幂之和。记 $\mathcal N^{[p^{s}]}=\Z(I\mapsto I^{[p^s]})$。则
+\[
+ \nil_p\subsetneq\mathcal N^{[p^{1}]},\qquad
+ \mathcal N^{[p^{1}]}\ \text{与}\ \nil_{p+1}\ \text{不可比较}.
+\]
+在 $k[x,y]/(x^p,y^p)$ 中，$(x,y)^{[p]}=0$，但 $x^{p-1}y\ne0$。在 $k[t]/(t^{p+1})$ 中，$(t)$ 属于 $\nil_{p+1}$ 而不属于 $\mathcal N^{[p^{1}]}$。在 $k[x_1,\ldots,x_{p+1}]/(x_i^p:1\le i\le p+1)$ 中，变量理想属于 $\mathcal N^{[p^{1}]}$，而 $x_1\cdots x_{p+1}\ne0$。
+
+下一页给出正特征情形的有限生成证明。
+
+\clearpage\phantomsection\label{frobenius}\pdfbookmark[3]{正特征的有限生成}{frobeniusproof}
+\lead{正特征的自然理想运算}
+\key{补充定理（B01）}设 $k$ 是任意特征 $p>0$ 的域。沿用 \refsec{10.5} 的有限元数与全部 $k$-代数同态。每个自然运算都是有限个下式的和：
+\[
+ P_w(I_1,\ldots,I_r)=\prod_{(i,j)\in w} I_i^{[p^j]},
+ \qquad 1\le i\le r,\quad j\ge0 .
+\]
+$w$ 为允许重复的有限词，空积为单位理想，空和为零。此处只断言存在表达式。
+
+\key{单项式分离}取上一节证明中的泛环 $B$ 与理想 $K$。在 $B[t,t^{-1}]$ 中，包含映射和将单个变量 $X$ 送到 $tX$ 的映射给出的各组扩张理想相同。因此 $f\in K$ 时 $f(\ldots,tX,\ldots)$ 属于 $K B[t,t^{-1}]$。在商环上比较 $t$ 的系数，各个 $X$ 次数的分量均属 $K$。逐变量重复即可。此法对有限域也有效。
+
+\key{增添变量}向各组添加任意小族新变量，令所得泛理想运算值为 $K'$。将新变量置零的满射把 $K'$ 映满到 $K$。对 $K$ 中单项式取任一提升并分离各项，原单项式仍在 $K'$ 中。这里用的是投影与分次，尚未假定运算保持包含。
+
+\key{按数位分裂}若单项式中 $X$ 的次数为 $a=\sum_j d_jp^j$，为每个 $j$ 新添 $d_j$ 个同组变量 $Y_{j,l}$。以 $X+\sum Y_{j,l}$ 替代 $X$ 是保持各组理想的自同构。在其 $a$ 次幂的展开中，
+\[
+ \prod_{j,l}Y_{j,l}^{p^j}\quad\text{的系数为}\quad\prod_j d_j!\ne0.
+\]
+因为在每个数位的 $d_j$ 次选择中没有进位，目标指数要求恰好选遍该位的变量。分离各项并对原单项式每个变量重复，便得到不同变量的素数幂的乘积。记其组别与数位为词 $w$。
+
+\key{回到任意输入}再补足未用变量，使之可映到每个 $I_i$ 的一组生成元。分裂所得的变量可独立地映到 $I_i$ 的任意元素。由自然性 $P_w(I)\subseteq F_A(I)$。反过来，任一输入均由某组泛理想扩张而来，每个原单项式已属于它所产生的 $P_w$，故所有出现的词给出的和等于 $F$。
+
+\clearpage
+\lead{为何只需有限多个词}
+\key{删去冗余}若 $u$ 可按顺序嵌入 $w$，且配对字母的组别相同、数位不下降，记 $u\preceq w$。因为 $a^{p^{j+1}}$ 是 $a^{p^j}$ 的倍数，且多乘理想只会缩小结果，所以 $P_w\subseteq P_u$。只须找出有限个出现的词，使任一出现的词都在它们中某个词的上方。
+
+\key{有限词引理}任何无限词序列都有一对先后项满足 $w_i\preceq w_j$。反设存在没有这种词对的坏序列。逐次选择每个位置的词，使已选前缀仍可延伸为无限坏序列，并在可选者中使该词最短。所得序列没有空词。写 $w_n=v_na_n$，$a_n$ 为末字母。取无限子列 $n_1<n_2<\cdots$，使末字母组别相同，数位不降。这样的子列存在，因为组别有限，且自然数序列可反复选取剩余尾段的最小值。
+
+考察序列
+\[
+ w_1,\ldots,w_{n_1-1},v_{n_1},v_{n_2},\ldots .
+\]
+前段中的词若嵌入后段某项，也会嵌入原来的整词。后段有可比较对时，添回末字母就给出原序列的可比较对。故仍是坏序列，与第 $n_1$ 项选择最短矛盾。这证明了此处所需的 Higman 引理。
+
+若不存在所需有限族，每次选一个不在已选各词上方的出现词，便构成坏序列。故和可取有限。反向由 Frobenius 幂、和与积都与扩张交换即得。\hfill$\square$
+
+\key{检验与边界}例如 $p=2$ 时 $X^3$ 可分成 $Y^2Z$，但 $X^2$ 不能分成 $YZ$。例如在 $\mathbb F_2[x,y]$ 中，$(x,y)$ 的元素立方所生成理想的三次部分由 $x^3,y^3,x^2y+xy^2$ 张成，并不含 $x^2y$。扩张到 $\mathbb F_2(t)$ 上后，取 $(x+ty)^3$ 与 $(x+y)^3$ 即能分离两个混合项。故逐环取元素立方生成的理想不满足所需的自然性。
+
+\key{表达式的非唯一性}有 $I^{[p]}\subseteq I^p$，同时写入这两项与只写后一项效果一样。在 $k[x,y]$ 取 $I=(x,y)$，$x^{p-1}y$ 说明这一包含通常严格。一般基环的系数与混合特征问题仍见 B02。
+
+\topic{平方零扩张上的切函子}\label{s10.7}
+给定 $I\triangleleft A$ 和 $A$-模 $M$，赋予 $A\oplus M$ 乘法
+$(a,u)(b,v)=(ab,av+bu)$。沿投影取纤维
+\[
+ T_I\D(M)=\{J\triangleleft A\oplus M:\operatorname{pr}_A(J)=I\}.
+\]
+\key{定理 5}存在典范双射
+\[
+ \boxed{T_I\D(M)\simeq
+ \bigsqcup_{IM\subseteq N\subseteq M}\Hom_{A/I}(I/I^2,M/N).}
+\]
+其中 $N$ 遍历 $A$-子模。
+
+\key{证明}给定 $J$，令 $N=\{u:(0,u)\in J\}$。若 $(a,m)\in J$，则 $(a,m)(0,v)=(0,av)\in J$，故 $IM\subseteq N$。对 $a\in I$ 选取提升 $(a,m)\in J$。两个提升之差在 $0\oplus N$ 中，故 $\delta(a)=m+N$ 良定义。加法及乘以 $(b,0)$ 给出 $A$-线性。因 $I(M/N)=0$，$\delta$ 经 $I/I^2$ 分解。
+
+反之，给定 $(N,\delta)$，取
+\[
+ J=\{(a,m):a\in I,\ m+N=\delta(a\bmod I^2)\}.
+\]
+乘以 $(b,v)$ 时第二分量为 $bm+av$，模 $N$ 等于 $bm$，故 $J$ 是理想。两构造互逆。沿 $M\to M'$ 扩张时，新子模为 $N$ 的像加上 $IM'$，新映射由商模映射诱导。
+
+\key{三个特例}当 $I=A$，纤维只有一个元素。当 $M=A$ 且固定 $N=I$，得到嵌入变形中常见的 $\Hom_A(I,A/I)$。当 $A=k$ 为域、$I=0$ 时，
+\[
+ T_0\D(k^n)=\{\text{$k^n$ 的线性子空间}\}
+ \simeq\bigsqcup_{d=0}^n\operatorname{Gr}(d,n)(k).
+\]
+取 $n=2$，对角线和全平面在两个坐标投影下的像都为 $k$。故到 $T_0\D(k)^2$ 的比较映射不单射。普通线性切空间无法记录这里的全部提升。
+
+\topic{形式邻域与仿射直线收缩}\label{s10.8}
+\key{两种邻域}零截面由恒等理想系统定义，逐点取幂得到各阶加厚 $\nil_n$。考虑两个子函子
+\[
+ \begin{aligned}
+ \widehat{\D}_0^{\,\mathrm{nilp}}(A)
+ &=\bigcup_{n\ge1}\nil_n(A)=\{I:\exists n,\ I^n=0\},\\
+ \widehat{\D}_0^{\,\mathrm{red}}(A)
+ &=\{I:IA_{\mathrm{red}}=0\}=\{I:I\subseteq\sqrt{(0)}\}.
+ \end{aligned}
+\]
+前者要求统一的幂零次数，后者只要求每个元素分别幂零。后一条件也等价于所有域值特化为零，因为素理想的交是幂零根。
+
+若 $I=(a_1,\ldots,a_r)$ 且 $a_i^{d_i}=0$，则 $I^{1+\sum_i(d_i-1)}=0$，因为每个该次数的单项式都含某个 $a_i^{d_i}$。故在有限生成理想上两者相同，特别是在 Noether 环上相同。
+
+\key{无限生成反例}取
+\[
+ A=k[x_1,x_2,\ldots]/(x_1^2,x_2^2,\ldots),\qquad I=(x_i)_{i\ge1}.
+\]
+每个元素只涉及有限多个变量，故 $I$ 是幂零元组成的理想。但平方自由单项式 $x_1\cdots x_n$ 非零，故对每个 $n$ 都有 $I^n\ne0$。
+
+\key{闭包}在特征零域上，包含全部有限阶加厚的可表闭子空间只有 $\D$。因此上述两个子函子的系统闭包都为整个 $\D$，尽管它们在域上都只有零点。这个例子也区分了逐点并与可表闭子空间格中的上确界。
+
+\key{收缩}两个自然态射 $\A^1_R\times\D\to\D$ 为
+\[
+ H(t,I)=tI,\qquad H'(t,I)=(1-t)+tI.
+\]
+在 $t=1$ 时二者都是恒等，在 $t=0$ 时分别为零截面和单位截面。由于 $(tI)^n=t^nI^n$，第一个同伦也收缩每个 $\nil_n$（$n\ge1$）及上述两个邻域到零截面。这里仅使用朴素 $\A^1$-同伦。
+
+\topic{平坦下降与朴素射影化}\label{s10.9}
+\key{理想的下降}沿忠实平坦映射 $A\to B$ 有等化子
+\[
+ \D(A)\longrightarrow\D(B)\rightrightarrows\D(B\otimes_A B).
+\]
+若 $J\triangleleft B$ 的两次扩张相同，平坦性使两次拉回都嵌入 $B\otimes_A B$。相同的像给出满足余循环条件的典范同构。由拟凝聚模的忠实平坦下降，包含映射下降为单射 $I\hookrightarrow A$，且 $I$ 为 $J$ 的收缩。对覆盖族同理，详见\hyperref[ch2]{第 9 章}。故 $\D$ 是 fpqc 层。对 Zariski、étale、fppf 或 fpqc 层化 $a$，由伴随性有
+\[
+ \Nat(a\V,\D)\simeq\Nat(\V,\D).
+\]
+此对应保持并反映逐点包含，因为包含关系可以用理想和表示。
+
+\key{一维朴素射影化}态射 $\mathbb P_{0,R}(A)=A/A^\times\to\D(A)$ 把 $[a]$ 送到 $(a)$。在局部环中，若 $a=rb,\ b=sa$ 且 $a\ne0$，则 $(1-rs)a=0$，故 $1-rs$ 非单位，$rs$ 为单位，从而 $r$ 为单位。若 $a=0$ 则 $b=0$。所以同一主理想的两个生成元局部相差单位。局部环中的单位及等式可在某个主开邻域上实现，故该态射经 Zariski 层化后给出局部主理想子层。
+
+\key{高维情形}对 $n\ge1$，令 $\rho:\mathbb P_{0,R^n}\to\D$ 把 $[a_1:\cdots:a_n]$ 送到 $(a_1,\ldots,a_n)$。其沿 $e_1$ 的纤维为幺模向量的单位轨道。各 $D(a_i)$ 覆盖底空间，在其上可将第 $i$ 个坐标唯一归一化为 $1$。交叠处的坐标变换恰为射影坐标变换。反之，每个标准仿射图的点都给出这样的向量，故
+\[
+ a_{\mathrm{Zar}}\bigl(\mathbb P_{0,R^n}\times_{\D,e_1}\one\bigr)
+ \simeq h_{\mathbb P_R^{n-1}}.
+\]
+这样，同一个理想值态射既记录坐标生成的理想，也给出了从朴素射影化中选出经典射影图的条件。
+
+\clearpage\endgroup
+
+% ===== 11 朴素射影化与齐次方程 =====
+\clearpage
+\pdfbookmark[0]{第四编 射影几何与相交}{part3}
+\begingroup
+\newcommand{\V}{\mathbb V}\newcommand{\W}{\mathbb W}\newcommand{\U}{\mathbb U}
+\newcommand{\A}{\mathbb A}\newcommand{\G}{\mathbb G_m}
+\newcommand{\PP}{\mathbb P}\newcommand{\Q}{\mathbb P_0}
+\newcommand{\OO}{\mathcal O}\newcommand{\Z}{\mathcal Z}\newcommand{\I}{\mathcal I}
+\newcommand{\J}{\mathcal J}\newcommand{\C}{\mathcal A}
+\newcommand{\Sp}{\mathsf{Sp}}\newcommand{\one}{\mathbf 1}
+\newcommand{\Hom}{\operatorname{Hom}}\newcommand{\Nat}{\operatorname{Nat}}
+\newcommand{\Spec}{\operatorname{Spec}}\newcommand{\im}{\operatorname{Im}}
+\newcommand{\cl}{\operatorname{cl}}\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\HH}{\underline{\Hom}}
+
+\renewcommand{\running}{朴素射影化与齐次方程}
+\tagline{第四编 / 射影几何与相交\hfill 轨道、关联与重数}
+\section[朴素射影化与齐次方程]{\sffamily\color{ink}朴素射影化与齐次方程}\label{ch15}
+齐次方程在单位缩放下保持零点。反过来，若一个自然变换只要求保持轨道，它何时来自齐次多项式？先在每个代数上作商，再比较加入局部粘合条件后得到的空间。
+\key{沿用记号}令 $\C_R$ 为测试代数范畴，$\V_X(A)=A\otimes_R X$，$\G(A)=A^\times$。仿射点与消失理想见 \refsec{7.1} 和 \refsec{7.5}。
+\card{先看一个轨道}{在域上，非零向量的单位轨道由它张成的直线决定。在 $A=k[\epsilon]/(\epsilon^2)$ 上，$\epsilon e_1$ 和 $0$ 的约化相同，但前者的坐标理想为 $(\epsilon)$。这说明只取域值点会丢失射影化之后仍然可见的信息。}
+\blocktitle{本章索引}
+\nav{s11.1}{11.1\quad 朴素射影化与轨道商}
+\nav{s11.2}{11.2\quad 齐次函数与射影闭子空间}
+\nav{s11.3}{11.3\quad 齐次零点定理与通常射影空间}
+\nav{s11.4}{11.4\quad 射影态射的提升、分类与恢复}
+
+\topic{朴素射影化与轨道商}\label{s11.1}
+\key{作用}给定态射 $\G\times\V\to\V$，要求 $1x=x$、$u(vx)=(uv)x$。自然性表示 $\varphi_*(ux)=\varphi(u)\varphi_*x$。若作用延拓到乘法幺半群 $\A^1$，且 $0x$ 恒为指定零截面，称为带顶点的锥。在未指定作用时，空间本身不决定一种非平凡射影化。
+\key{构造}定义
+\[
+ \Q(\V)(A)=\V(A)/A^\times,\qquad
+ \varphi_*[x]=[\varphi_*x],\qquad\pi(x)=[x].
+\]
+单位元的像仍为单位元，故定义良好。$X$ 为模时记 $\PP_{0,X}=\Q(\V_X)$。域上得到普通射影点外加零轨道。一般环上删除零向量会破坏函子性，例如 $(2,4)$ 模 $2$ 后为零。
+\key{泛性质}投影是作用与第二投影的余等化子。故从 $\Q(\V)$ 到 $\W$ 的态射恰为满足 $F_A(ux)=F_A(x)$ 的 $F:\V\to\W$，分解由 $[x]\mapsto F_A(x)$ 给出。对等变态射，$\Q$ 是平凡作用函子的左伴随，保持余极限。又有
+\[
+ \Q(\V)_S\simeq\Q(\V_S),\qquad
+ (\PP_{0,X})_S\simeq\PP_{0,S\otimes_R X}.
+\]
+\key{哪些映射可射影化}给定 $f:\V\to\W$，公式 $[x]\mapsto[f_A(x)]$ 良定义当且仅当 $f_A(ux)\in A^\times f_A(x)$。权重 $d$ 的关系 $f_A(ux)=u^d f_A(x)$ 足够，复合的权重相乘。对权重一的等变态射，单射性与满射性都保持。若 $f_A(x)=uf_A(y)$，则 $f_A(x)=f_A(uy)$，这说明了单射情形。
+\key{子空间与积}逆像 $\pi^{-1}$ 与取轨道给出商的子函子和原空间不变子函子之间的保序双射，故相容于任意交并。但对角作用只允许两个分量同时缩放，
+\[
+ \Q(\V\times\W)\longrightarrow\Q(\V)\times\Q(\W)
+\]
+一般只是满态射。例如在 $\mathbb Q$ 上，$(1,1)$ 与 $(1,2)$ 的轨道不同，分量各自取轨道后却相同。
+\key{对偶的位置}在有限局部自由情形，幺模向量 $v$ 给出分裂包含 $A\to V_A$。对偶满射的公式为 $\lambda\mapsto\lambda(v)$，源是 $V_A^\vee$。模掉单位只忘记所选自由生成元。若线仅局部自由，必须在覆盖上选取生成元，再作下降。
+
+\topic{齐次函数与射影闭子空间}\label{s11.2}
+\key{权重}定义 $C_d=\{f\in\OO(\V): f_A(ux)=u^df_A(x)\}$，$d\in\mathbb Z$。有 $C_dC_e\subseteq C_{d+e}$。若有限和 $\sum f_d=0$，在 $A[t,t^{-1}]$ 上代入 $tx$ 比较系数，知每个 $f_d=0$。故 $\bigoplus C_d$ 是分次子代数。一般不要求它等于全部函数代数。
+\key{锥上的不变量}商的泛性质给出 $\OO(\Q(\V))=C_0$。若 $\V$ 为带顶点的锥，则 $C_0=R$。事实上，给定 $f\in C_0$，$f_{A[t]}(tx)$ 在 $A[t,t^{-1}]$ 中等于常数 $f_A(x)$。因 $A[t]\hookrightarrow A[t,t^{-1}]$ 单射，令 $t=0$ 即得 $f_A(x)=f_A(0)$。零截面的自然性给出结论。因此到任意仿射可表空间的态射均经过 $\one$。
+\key{闭子空间的下降}满足\refsec{7.5}等式的理想系统可沿 $\pi$ 下降当且仅当 $J_{ux}=J_x$。此时直接令 $K_{[x]}=J_x$，反向取 $J_x=K_{[x]}$。所以商的闭子空间恰对应于原空间的不变闭子空间。确实，若子空间不变，则对任意 $\varphi:A\to B$，$\varphi_*x$ 与 $\varphi_*(ux)$ 同时属于或不属于它，\refsec{7.5}交核公式给出所需等式。
+\key{仿射锥}若 $\V=h_B$，作用对应余作用 $\delta:B\to B[t,t^{-1}]$。写 $\delta(b)=\sum b_dt^d$，由 $t=1$ 与两次作用的相容性得 $b=\sum b_d$、$\delta(b_d)=b_dt^d$，故 $B=\bigoplus B_d$。给变量赋正权 $w_i$ 即得加权作用 $x_i\mapsto u^{w_i}x_i$。
+\par
+闭子空间 $h_{B/I}$ 不变当且仅当 $I$ 齐次。充分性显然。必要性取万有点 $B\to B/I$，在 $(B/I)[t,t^{-1}]$ 上乘以 $t$，则对 $b\in I$ 有 $\sum\bar b_dt^d=0$，故 $b_d\in I$。综上得到反序双射
+\[
+ \boxed{\{\text{$B$ 的齐次理想}\}\ \longleftrightarrow\
+ \{\Q(h_B)\text{ 的可表闭子空间}\}.}
+\]
+这也解释了为何全局函数即使只有常数，闭子空间仍会十分丰富。
+
+\topic{齐次零点定理与通常射影空间}\label{s11.3}
+令 $B=R[x_1,\ldots,x_n]$，各变量次数为一。对齐次理想 $I$ 设
+\[
+ Z_0(I)=\Q(h_{B/I})\subseteq\Q(\A^n),\quad
+ I_0(Z)=\bigoplus_{d\ge0}\{f\in B_d:\forall A,\ [a]\in Z(A),\ f_A(a)=0\}.
+\]
+齐次性保证消失条件与代表元无关。取 $A=B/I$，$[\bar x]\in Z_0(I)(A)$。若 $f$ 在此点消失，则 $f\in I$，反向显然。因此
+\[
+ \boxed{I_0(Z_0(I))=I.}
+\]
+正次数齐次式在缩放后数值通常变化，故这里用的是消失条件。它们一般不能当作商上的标量值函数。
+\key{对比例}在 $k[x,y]$ 中取 $I=(x^2,xy)$，$J=(x)$。由\refsec{7.4}计算，去掉锥顶后两者相同，因而定义相同的射影闭子概形。在 $A=k[\epsilon]/(\epsilon^2)$ 中，$[(\epsilon,0)]$ 属于 $Z_0(I)(A)$ 却不属于 $Z_0(J)(A)$。保留锥顶及其无穷小邻域，使得上述公式无需饱和。
+\key{坐标理想}令 $c([a])=(a_1,\ldots,a_n)$，则 $c(\varphi_*[a])=Bc([a])$，这里 $\varphi:A\to B$。它的零点就是零截面。条件 $c([a])=A$ 也保持，给出幺模向量的轨道子函子 $P_{\mathrm{uni}}$。它由满射 $A^n\twoheadrightarrow A$ 模目标自同构描述。通常射影空间允许目标为任意可逆模 $L$。由 $L$ 的局部平凡性，
+\[
+ a_{\mathrm{Zar}}P_{\mathrm{uni}}\simeq\PP_R^{n-1}.
+\]
+\key{逐点商未必是层}取 $A=k[t,\epsilon]/(\epsilon^2,t^2\epsilon)$。在 $D(t)$ 上 $\epsilon=0$，在 $D(1+t)$ 上 $1+t$ 可逆。因此 $[\epsilon]$ 与 $[(1+t)\epsilon]$ 在这个覆盖上相等。但 $t\epsilon\ne0$，而任何单位模 $\epsilon$ 都属于 $k^\times$，只能把 $\epsilon$ 乘以常数，故二者全局不同。整个轨道预层甚至可能不满足分离公理。
+\par
+层化会识别局部相等的轨道。若还要记住稳定子，可考虑商叠 $[\A^n/\G]$，其对象为可逆模和 $n$ 个截面；要求截面生成该模才回到通常射影空间。
+
+\topic{射影态射的提升、分类与恢复}\label{s11.4}
+\key{提升}设 $\V=h_B$，$\W$ 带标量作用。每个 $F:\Q(h_B)\to\Q(\W)$ 都可由保持轨道的 $f:h_B\to\W$ 诱导。事实上，$F\pi$ 对应于 $\W(B)/B^\times$ 的一个元素。选取代表元，利用 Yoneda 引理得到 $f$。任意两个提升相差 $B^\times$ 的作用；若稳定子非平凡，所用单位元未必唯一。
+\key{分类定理}设 $k$ 为域，$n,m\ge1$。从 $\Q(\A_k^n)$ 到 $\Q(\A_k^m)$ 的态射恰由零映射或同次齐次多项式组给出。非零组的次数唯一，两个非零组诱导同一态射当且仅当它们相差一个非零常数倍。
+\key{证明}令 $B=k[x_1,\ldots,x_n]$。由提升结论得到 $f\in B^m$。若 $f\ne0$，在 $B[t,t^{-1}]$ 上的两个代表元 $x,tx$ 给出同一轨道，故有
+\[
+ f(tx)=u f(x),\qquad u\in B[t,t^{-1}]^\times .
+\]
+整环上非零 Laurent 多项式相乘时，最高与最低指数分别相加。因而单位必为 $ct^d$，其中 $c\in B^\times=k^\times$。令 $t=1$ 得 $c=1$。比较次数知 $d\ge0$，各非零分量均为 $d$ 次齐次式。最后用提升的唯一性模 $B^\times$ 即可。此论证也适用于整环，常数倍须取底环的单位。
+\par
+若 $\PP(E)=(E\setminus\{0\})/k^\times$，则上面的态射集合为
+\[
+ \{0\}\ \amalg\ \coprod_{d\ge0}\PP\bigl((B_d)^m\bigr).
+\]
+其中 $d=0$ 给出非零常值态射。允许公共零点，因为它们可映到零轨道。
+\key{恢复}对非零有限维 $k$-空间 $X,Y$，若两个互逆态射的提升次数为 $d,e$，则复合提升相差于恒等映射一个非零常数因子，故 $de=1$。两者均为线性同构。于是
+\[
+ \PP_{0,X}\simeq\PP_{0,Y}\iff X\simeq Y,\qquad
+ \Aut_k(\PP_{0,X})\simeq\mathrm{GL}(X)/k^\times.
+\]
+这里说的是自然自同构群。一般作用空间没有这种恢复性，例如乘法群作用于自身取商也得到单点。底环有幂零元时，$1+\epsilon t$ 可逆而未必是单项式，故上述分类证明不能直接照搬。
+
+\clearpage\endgroup
+
+% ===== 12 线性关联与高阶构造 =====
+\clearpage
+\begingroup
+\newcommand{\V}{\mathbb V}\newcommand{\W}{\mathbb W}\newcommand{\U}{\mathbb U}
+\newcommand{\A}{\mathbb A}\newcommand{\G}{\mathbb G_m}
+\newcommand{\PP}{\mathbb P}\newcommand{\Q}{\mathbb P_0}
+\newcommand{\OO}{\mathcal O}\newcommand{\Z}{\mathcal Z}\newcommand{\I}{\mathcal I}
+\newcommand{\J}{\mathcal J}\newcommand{\C}{\mathcal A}
+\newcommand{\Sp}{\mathsf{Sp}}\newcommand{\one}{\mathbf 1}
+\newcommand{\Hom}{\operatorname{Hom}}\newcommand{\Nat}{\operatorname{Nat}}
+\newcommand{\Spec}{\operatorname{Spec}}\newcommand{\im}{\operatorname{Im}}
+\newcommand{\cl}{\operatorname{cl}}\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\HH}{\underline{\Hom}}
+
+\newcommand{\K}{\mathcal K}
+\newcommand{\Bcl}{C_{\mathrm{sys}}}
+\newcommand{\Fcl}{C_{\mathrm{glob}}}
+\newcommand{\Idl}{\mathbf{Idl}_R}
+
+\newcommand{\F}{\mathbb F}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\Inc}{\mathsf{Inc}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\X}{\mathbb X}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Conf}{\mathbb C}
+
+\renewcommand{\running}{线性关联与高阶构造}
+\tagline{第四编 / 射影几何与相交\hfill 轨道、关联与重数}
+\section[线性关联与高阶构造]{\sffamily\color{ink}线性关联与高阶构造}\label{ch5}
+两束直线的对应交点可以描出一条圆锥曲线。反过来，给定满足二次方程的点，能否找回生成它的那一对直线？把交点和辅助直线一起保留下来，就能区分方程成立、辅助对象存在和辅助对象唯一这三个问题。
+
+\minor{对象与测试范围}\label{s12.1}
+固定域 $\F$ 及 $N$ 维 $\F$-线性空间 $V$，$1\le N<\infty$，记 $n=N-1$。在约定的集合宇宙内取
+\[
+ \Sp_{\F}=\operatorname{Fun}(\C_{\F},\mathbf{Set}),\qquad
+ V_A=A\otimes_{\F}V,\qquad \V_V(A)=V_A .
+\]
+$\C_{\F}$ 为含幺交换 $\F$-代数范畴。换环沿 $A\to B$ 正向进行。只取 $A=\F$ 看到底域点，取所有扩张域 $K$ 可检测分裂与几何存在性，取全部 $A$ 还可检测无穷小条件。下文的域值计算指任意指定的域 $K/\F$，除非另有限定。
+
+\key{三种点}记 $\Gr_r(V)(A)$ 为 $V_A$ 中常秩 $r$ 的局部直和因子全体。写
+\[
+ \PP_{0,V}(A)=V_A/A^\times,\qquad
+ \PP_V^{\rm uni}(A)=\{v:\exists f\in V_A^\vee,\ f(v)=1\}/A^\times .
+\]
+有自然单射
+\[
+ \PP_{0,V}\ \longleftarrow\ \PP_V^{\rm uni}
+       \ \xrightarrow{[v]\mapsto Av}\ \Gr_1(V).
+\]
+右射的像由全局自由的线子模组成。一般线丛可能没有全局生成元。左端还保留零轨道和非幺模向量，如 $\F[\varepsilon]/(\varepsilon^2)$ 上的 $\varepsilon e_1$。在域上，右射为双射，左端只多出零点。经典射影 $k$ 维子空间由 $\Gr_{k+1}$ 参数化。
+
+\key{阅读路径}第 2--4 节研究线性张成、关联构型和退化。第 5--7 节从直线束出发构造曲线、曲面及行列式簇。第 8 节比较闭包，第 9--10 节按底域与维数分类问题。
+
+\topic{固定子空间与一次零点闭包}\label{s12.2}
+每个 $U\le V$ 给出 $\PP_{0,U}\subseteq\PP_{0,V}$。包含关系在 $\F$-点上即可检验。以固定子空间中的最小上界为联结，则
+\[
+ \PP_{0,U}\wedge\PP_{0,W}=\PP_{0,U\cap W},\qquad
+ \PP_{0,U}\vee\PP_{0,W}=\PP_{0,U+W}.
+\]
+选取 $A$ 的一组 $\F$-基，$A\otimes U$ 就是若干份 $U$ 的直和，故任意交也保持。各子模对单位作用稳定，取轨道后仍保持交。这给出与 $\operatorname{Sub}_{\F}(V)$ 的完备格同构。最小元为零截面，约定其射影维数为 $-1$。维数公式为
+\[
+ \dim(X\vee Y)+\dim(X\wedge Y)=\dim X+\dim Y .
+\]
+
+\key{自然线性形式}逐点 $A$-线性的自然变换 $\V_V\to\A$ 恰来自 $f\in V^*$。由 $\F\to A$ 的自然性先确定 $1\otimes v$ 的值，再作 $A$-线性延拓即可。$f_A(ux)=u f_A(x)$，所以消失条件下降到轨道，函数值本身一般不下降。
+
+\key{命题}对任意子函子 $\X\subseteq\PP_{0,V}$ 及 $E\subseteq V^*$，置
+\begin{align*}
+ I_1(\X)&=\{f\in V^*: f_A(x)=0\text{ 对所有 }A,\ [x]\in\X(A)\},\\
+ Z_1(E)(A)&=\{[x]: f_A(x)=0\text{ 对所有 }f\in E\}.
+\end{align*}
+则 $\X\subseteq Z_1(E)\iff E\subseteq I_1(\X)$，且
+\[
+ Z_1I_1(\X)=\bigcap_{\X\subseteq\PP_{0,U}}\PP_{0,U},
+ \qquad I_1Z_1(E)=\spn_{\F} E .
+\]
+
+\key{证明}写 $x=\sum_i a_i\otimes v_i$，取 $a_i$ 在 $\F$ 上线性无关。则 $f_A(x)=0$ 等价于所有 $f(v_i)=0$。子空间 $\langle v_i\rangle$ 是使 $x\in A\otimes U$ 的最小 $U$，乘以单位不改变它。把所有测试点的这些子空间相加得到 $L$，便有 $I_1(\X)=L^\perp$。由 $Z_1(E)=\PP_{0,E^\perp}$ 和有限维双零化子公式即得。
+
+\key{例}在 $\PP_{0,\F^2}$ 上令 $y^2=0$。所有域值点都在 $y=0$ 上，但双数点 $[1:\varepsilon]$ 已使 $L=\F^2$。仅用扩张域点计算一次闭包会漏掉这个方向。
+
+\topic{变动子空间、对偶与经典构型}\label{s12.3}
+\key{关联函子}对 $r\le s$ 定义
+\begin{align*}
+ \Inc_{r,s}(A)&=\{(U,W)\in\Gr_r(V)(A)\times\Gr_s(V)(A):U\subseteq W\},\\
+ \J_r(A)&=\{([x],U)\in\PP_{0,V}(A)\times\Gr_r(V)(A):x\in U\}.
+\end{align*}
+$U\subseteq W$ 等价于复合 $U\to V_A\to V_A/W$ 为零。直和因子的包含在换环后保持单射。嵌套的 $U$ 也是 $W$ 的直和因子，因为到 $U$ 的收缩限制在 $W$ 上仍为收缩。故固定 $U$ 后，上方的 $W$ 由 $V_A/U$ 中秩 $s-r$ 的直和因子参数化。多重嵌套给出旗空间，如
+\[
+ \mathbb{Fl}_{1,2,3}=\Inc_{1,2}\times_{\Gr_2(V)}\Inc_{2,3}.
+\]
+
+\key{对偶}取 $U^\perp=(V_A/U)^\vee\subseteq V_A^\vee$。分裂正合列保证对偶与任意换环相容，且 $U^{\perp\perp}=U$。于是
+\[
+ \Gr_r(V)\simeq\Gr_{N-r}(V^*),\qquad
+ \Inc_{r,s}(V)\simeq\Inc_{N-s,N-r}(V^*).
+\]
+在平面中，点列与线束、共线与共点互换。对朴素点与协向量轨道，配对方程 $f(x)=0$ 仍有意义，但零协向量不能定义超平面。
+
+\key{构型与蕴含}在各对象参数空间的乘积中，将指定关联子函子沿坐标投影拉回再取交，得构型空间 $\Conf$。需要唯一交点时还要加入相应的开条件。若假设和结论使用同一批变量，关联蕴含就是子函子包含。
+
+\key{Desargues 的一个坐标证明}在域值非退化构型中，若 $AA',BB',CC'$ 经过 $O$，选择代表使 $a'=a+\alpha o$，$b'=b+\beta o$，$c'=c+\gamma o$。对应边的交点由
+\[
+ x=\beta a-\alpha b,\quad y=\gamma b-\beta c,\quad
+ z=\alpha c-\gamma a
+\]
+表示。例如 $x=\beta a'-\alpha b'$。由 $\gamma x+\alpha y+\beta z=0$ 得三点共线。更强地，这三列相对于 $(a,b,c)$ 的系数矩阵行列式恒为零，故外积恒等式对任意 $A$ 仍成立。交点的唯一性则需另验。
+
+\key{Pappus 构型}两列点取 $[1:0:a_i]$ 与 $[0:1:b_i]$，$1\le i\le3$。对 $i<j$，把第 $i$ 对和第 $j$ 对交叉连线，两线交点可取代表
+\[
+ p_{ij}=(b_i-b_j,\ a_i-a_j,\ a_ib_i-a_jb_j).
+\]
+直接代入两线方程可验。因 $p_{12}+p_{23}=p_{13}$，三个交点共线。这里采用两列都避开原两线交点的非退化情形。
+
+\topic{交、联结与共线的退化}\label{s12.4}
+\key{固定与变动的区别}在 $A=\F[t]$ 上取
+\[
+ U=Ae_1,\qquad W=A(e_1+te_2)\subset A^2 .
+\]
+两者都是直和因子。此时 $U\cap W=0$，但令 $t=0$ 后二者相同。又 $A^2/(U+W)\simeq A/(t)$，故和也未必是直和因子。第 2 节中固定子空间从域出发，此处的子空间则随 $t$ 变动。
+
+\key{常秩分层}考察 $\delta:U\oplus W\to V_A$，$(u,w)\mapsto u-w$。若其 $d+1$ 阶子式全为零且 $d$ 阶子式生成单位理想，则在每个可逆子式所在开集上，初等变换把矩阵化为 $\operatorname{diag}(I_d,0)$ 的矩形形式。因此核与像均与任意换环相容，并分别给出
+\[
+ U\cap W\in\Gr_{r+s-d}(V)(A),\qquad U+W\in\Gr_d(V)(A).
+\]
+只检查各剩余域的秩会漏掉幂零元，例如矩阵 $(\varepsilon)$。
+
+\key{两个共线条件}三点 $[v_i]\in\PP_{0,V}(A)$ 可要求
+\[
+ \exists U\in\Gr_2(V)(A),\quad v_i\in U\ (1\le i\le3),
+ \qquad\text{或}\qquad v_1\wedge v_2\wedge v_3=0 .
+\]
+前者蕴含后者。若 $v_1,v_2$ 构成秩二直和因子的一组基，局部补成基后可知反向成立，且公共直线唯一。
+
+\key{反例}在 $A=\F[\varepsilon]/(\varepsilon^2)$ 上取 $V=\F^3$，令
+\[
+ v_1=e_1,\qquad v_2=e_1+\varepsilon e_2,\qquad
+ v_3=e_1+\varepsilon e_3 .
+\]
+三点均为幺模点，外积因 $\varepsilon^2=0$ 消失。若有公共直线，则因 $A$ 局部，该直线可写成某个幺模行 $(a,b,c)$ 的核。代入得 $a=0$ 和 $\varepsilon b=\varepsilon c=0$，故所有坐标均在极大理想内，矛盾。
+
+这三个点约化后重合，两个一阶偏移却指向不同方向。即使把域值点全部换成幺模点，方程与实际关联的差别仍然存在。
+
+\key{保留所有解}对任意 $A$-代数 $B$，可取所有满足 $T\subseteq U_B,W_B$ 的 $T\in\Gr_k(V)(B)$，或所有同时包含 $U_B,W_B$ 的 $T$。两者都是自然的解函子。即便不能自然选出某个固定秩的交或联结，这些解函子仍记录全部公共下界和上界。
+
+\topic{从两束直线到有理正规曲线}\label{s12.5}
+设 $\Conf\subseteq\X\times\T$ 记录目标对象与辅助对象的一切关联。投影 $q:\Conf\to\X$ 的逐点像为
+\[
+ \im(q)(A)=\{x\in\X(A):\exists t\in\T(A),\ (x,t)\in\Conf(A)\}.
+\]
+本章称由线性构型经参数化、关联复合、投影及指定闭包生成的对象为高阶关联几何的研究对象。“高阶”不指定某个次数。
+
+\key{Steiner 构造}在域上用同一参数 $[s:t]$ 配对两个不同中心的直线束。对应直线的方程为 $sL_0+tL_1=sM_0+tM_1=0$。消去参数得到
+\[
+ L_0M_1-L_1M_0=0 .
+\]
+若两中心的连线不对应自身，以它的方程为 $y$，分别将两束中给出此线的参数取作两个坐标点。适当缩放后两式为
+\[
+ tx-sy=0,\qquad ty-sz=0 .
+\]
+这里 $x,y,z$ 独立，因为两束中心不同。于是交点是 $[s^2:st:t^2]$，轨迹为 $xz-y^2=0$。若公共线对应自身，两式可写成 $sy+tx=sy+tz=0$，消去式为 $y(z-x)=0$。在 $t=0$ 时保留全部交点才会得到整条公共线。
+
+\key{高维构造}在通常射影空间中取 $n$ 束超平面（$n\ge1$）
+\[
+ tx_i=sx_{i+1}\quad(0\le i<n).
+\]
+这给出 $[s:t]\mapsto[s^n:s^{n-1}t:\cdots:t^n]$，像为有理正规曲线 $C_n$。其方程是下列矩阵的所有二阶子式
+\[
+ H=\begin{pmatrix}x_0&x_1&\cdots&x_{n-1}\\
+ x_1&x_2&\cdots&x_n\end{pmatrix}.
+\]
+在 $x_0$ 可逆的坐标片上，子式给出 $x_i/x_0=(x_1/x_0)^i$。在 $x_n$ 可逆处反向递推。两片覆盖该零点空间，因为在每个剩余域上若首尾同时为零，关系 $x_i^2=x_{i-1}x_{i+1}$ 迫使所有坐标为零。故在 $\Gr_1$ 模型下逆参数能局部求出并唯一粘合。这个证明不适用于带零轨道的朴素射影空间。
+
+\topic{投影、扫掠与高维线性化}\label{s12.6}
+\key{次数的三种含义}在 $C_n$ 上限制超平面方程，得到二元 $n$ 次形式，故曲线次数为 $n$。参数化次数也是 $n$，而 $n\ge2$ 时上一节的定义方程只有二次。特别地，$C_3$ 是扭三次曲线，投影到三个坐标 $[s^3:s^2t:t^3]$ 得尖点三次曲线 $y^3=x^2z$。一般地，同次且无几何公共零点的二元形式都是标准单项式列的线性组合，故相应参数化分解为 $\nu_d$ 后接线性投影。
+
+\key{双重直纹}在 $\PP^3$ 中连接异面直线上的对应点 $[s:t:0:0]$ 与 $[0:0:s:t]$，得到
+\[
+ [us:ut:vs:vt],\qquad x_0x_3=x_1x_2.
+\]
+在域上，任意满足方程的非零矩阵都是秩一矩阵，可分解为一列乘一行，故没有漏掉曲面上的点。分别固定两个参数之一得到两族母线。一般地，Segre 映射 $([v],[w])\mapsto[v\otimes w]$ 的像由全部二阶子式刻画，局部可利用可逆坐标恢复两个因子。
+
+\key{三次卷轴}将第二条直线换成互补平面上的圆锥曲线。连接对应点后，在选定 $s,t$ 的代表下写成
+\[
+ [us:ut:vs^2:vst:vt^2],\qquad
+ \rk\begin{pmatrix}x_0&x_2&x_3\\x_1&x_3&x_4\end{pmatrix}\le1 .
+\]
+反过来，在域上把非零矩阵的三列写为 $(s,t)^t$ 的倍数 $u,a,b$。中间坐标给出 $at=bs$，故 $(a,b)=v(s,t)$，即得上述表示。改变 $(s,t)$ 的缩放时，两个系数须按不同权重调整。这一族直线的自然参数空间为射影丛。类似地，连接两条有理正规曲线的对应点得到卷轴 $S(a,b)$。
+
+\key{Veronese 线性化}以所有 $d$ 次单项式为坐标定义 $\nu_d([x])=[x^\alpha]_{|\alpha|=d}$。每个 $d$ 次方程都化为像空间的超平面条件。若有次数 $d_i\le d$ 的若干方程，可各自乘遍 $d-d_i$ 次单项式再截取。在通常射影空间中，局部有一个坐标可逆，故能反向约去相应幂。朴素轨道上不能照搬这一步，例如 $x=0$ 与 $x^2=0$ 在对偶数环上不同。
+
+\key{再作联结}对射影簇 $X$，取 $r$ 个点的张成空间之并再取几何闭包，得割线簇 $\sigma_r(X)$。对 Segre 簇，该构造给出几何边界秩至多 $r$ 的张量所成的射影簇。实际张成与闭包仍须区分。
+
+\topic{公共截线与行列式方程}\label{s12.7}
+\key{把直线当作参数点}在四维空间中，直线 $\PP(\langle u,v\rangle)$ 确定 $[p]=[u\wedge v]$。Plücker 坐标满足
+\[
+ p_{01}p_{23}-p_{02}p_{13}+p_{03}p_{12}=0.
+\]
+在 $p_{01}=1$ 的坐标片上取 $u=(1,0,-p_{12},-p_{13})$、$v=(0,1,p_{02},p_{03})$ 即可验证充分性，其余片由置换坐标得到。这样全部直线组成 $\PP^5$ 内的 Klein 二次超曲面。在域上，与固定直线 $[q]$ 相交等价于 $p\wedge q=0$，这是关于 $p$ 的线性条件。
+
+四条给定直线若给出四个独立条件，所得线性截面先是一条射影直线。再限制二次方程，若它非零且有两个不同几何根，则有两条几何公共截线。底域上能看到几条，取决于二次式是否分裂。若限制式恒零，则整条参数直线都给出解。
+
+\key{三次曲线}令 $X=[x:y:z]$，用矩阵的三行给出关于辅助点 $Y$ 的三条直线。在特征零时取
+\[
+ M(X)=\begin{pmatrix}x&y&2z\\2y&z&x\\z&2x&y\end{pmatrix},
+ \qquad \det M=10xyz-2(x^3+y^3+z^3).
+\]
+三线共点的域值轨迹为 $x^3+y^3+z^3=5xyz$。若有几何奇点，三个偏导给出 $3x^2=5yz$ 及另两式。任一坐标为零会迫使全为零，否则三式相乘得 $27=125$。故曲线光滑。由光滑平面曲线亏格公式，其亏格为一。以 $[1:-1:0]$ 为原点即得椭圆曲线。允许辅助对象受约束后，所得曲线可以超出有理曲线的范围。
+
+\key{一般机制}对 $d$ 阶一次形式矩阵，域上存在非零核向量等价于 $\det M=0$，行列式若非零便为 $d$ 次齐次式。更一般地，存在 $k$ 维核子空间等价于所有 $d-k+1$ 阶子式消失。若只用朴素辅助点且允许零轨道，任何矩阵都有零解，存在条件就失去了内容。若在对偶数环上取 $M=\varepsilon I_2$，行列式为零，核却不含幺模向量。
+
+\key{作图与存在量词}选定仿射标架后，无穷远直线可用来作平行线。把 $(b,0)$ 沿斜率 $-1$ 的方向移到 $(0,b)$。过 $(a,0)$ 作平行于 $(1,0)$ 与 $(0,b)$ 连线的直线，与纵轴交于 $(0,ab)$。类似地，从 $(a,b)$ 沿斜率 $-1$ 的方向投到横轴得到 $(a+b,0)$。逐步记录辅助点线即可在此坐标片上编码多项式等式，所用常数需预先指定。
+\key{环上须区分两种相交}在 $A=k[\epsilon]/(\epsilon^2)$ 上取 $A^2\oplus A^2$ 中的第一因子与 $\epsilon\,1_{A^2}$ 的图。两者拼成的矩阵行列式为 $\epsilon^2=0$，交却只有 $\epsilon A^2\oplus0$，不含幺模向量。故行列式轨迹上的点未必附带一条公共直和因子线。
+
+\topic{实际像、局部像与代数闭包}\label{s12.8}
+\key{复合}给定 $\mathbb R\subseteq\X\times\mathbb Y$ 与 $\mathbb S\subseteq\mathbb Y\times\mathbb Z$，取
+\[
+ \mathbb S\circ\mathbb R=
+ \im\bigl(\mathbb R\times_{\mathbb Y}\mathbb S\to\X\times\mathbb Z\bigr).
+\]
+这正是消去共同辅助对象的存在量词。若要问解是否唯一，应回到投影的纤维。对构型投影 $q:\Conf\to\X$ 记 $\U=\im(q)$。采用\hyperref[ch2]{第 9 章}的条件 (D)，即覆盖筛内的映射能联合检测标量为零，则
+\[
+ \U\subseteq L_J\U\subseteq\Bcl\U\subseteq\Fcl\U .
+\]
+第一步允许局部求解，第二步使用相容理想系统，第三步只保留全局标量方程。覆盖能检测消失，故局部可解的点满足所有沿测试相容的消失条件。全局方程给出这类系统中的特例。
+
+\key{射影上的警告}在 $\PP_{0,V}$ 上，全局标量函数拉回为仿射空间上的单位不变多项式。用泛单位 $t$ 在 $\F[x_1,\ldots,x_N,t,t^{-1}]$ 中比较 $f(tx)=f(x)$，可知只有常数项。因此对含底域点的子函子，$\Fcl$ 是整个空间。若要保留齐次方程，应在仿射锥上计算，或用取值理想沿换环延拓的系统。齐次式更换代表时乘以单位，生成的理想不变。
+
+\key{仿射消元}在坐标片上令 $S=\F[x,y]$，其中 $x$ 为保留变量，$y$ 为辅助变量。设构型由理想 $I$ 和 $h$ 可逆定义。对 $g\in\F[x]$，有
+\[
+ g|_{\U}=0
+ \iff g=0\ \text{于 }(S/I)_h
+ \iff g\in (I:h^\infty)\cap\F[x].
+\]
+第一步取泛解并用自然性，第二步用局部化的定义。若只测试所有扩张域，则把右端理想取根，因为任意素理想都可通过其剩余域检测。
+
+\key{即使域上也可能漏点}投影 $xy=1$ 到 $x$ 轴，实际像为 $A^\times$，消去理想却为零，因为 $\F[x]\to\F[x,x^{-1}]$ 单射。原点属于方程闭包，但在任何域扩张中都没有辅助解。这与第 4 节的幂零退化是两种不同的障碍。
+
+\topic{底域、特征与维数的交叉分类}\label{s12.9}
+把问题写成“给定何种构型，在何种测试范围内，要求什么结论”。先记 $\kappa=|\F|$、$p=\operatorname{char}\F$、$N=\dim V$，再记录各对象的秩、点数 $m$、次数 $d$、参数维数及非退化条件。有限域有 $q=p^e$。无限域即使基数和特征相同，分裂性也可不同。
+\par\smallskip
+{\small\renewcommand{\arraystretch}{1.28}
+\begin{tabular}{@{}p{.20\linewidth}p{.32\linewidth}p{.40\linewidth}@{}}
+\hline
+环境 & 初等关联问题 & 高阶问题及额外条件\\ \hline
+$N=1,2$ & 单点、点列及交比 & 二元形式的根与分裂域\\
+$N=3$ & 共点、共线、完全四点形 & 平面曲线、核点、有限弧\\
+$N=4$ & 异面直线、公共截线 & 扭三次曲线、二次曲面母线\\
+$N\ge5$ & 旗、秩条件、公共截空间 & 卷轴、割线簇、线性截面\\ \hline
+\end{tabular}}
+
+\key{维数}域上的 $a,b$ 维射影子空间交的维数至少为 $\max(-1,a+b-n)$，一般位置取等。$n+2$ 个任意 $n+1$ 个都独立的点组成标架（$n\ge1$）。固定有序标架后，其余 $m-n-2$ 个点各有 $n$ 个自由参数。对有限域，开条件还需验证有域值解。无限域上有限个真线性子空间不能覆盖 $V$，因为相应非零线性形式之积不能处处消失。可数域的点集却可按点列举。
+
+\key{特征}完全四点形可化为三个坐标点与 $[1:1:1]$。三个对角点的坐标行为 $(1,1,0),(1,0,1),(0,1,1)$，行列式为 $-2$，故恰在特征二共线。同一特征下，$xz=y^2$ 在 $[s^2:st:t^2]$ 的切线 $t^2X-2stY+s^2Z=0$ 全过 $[0:1:0]$。在正特征中还须检查 $p\mid d$ 和 $p\le d$，分别影响 Euler 恒等式中能否除以 $d$ 和极化中能否除以 $d!$。
+
+\key{分裂性}射影对应 $[x:y]\mapsto[-y:x]$ 的不动点满足 $x^2+y^2=0$。实域上没有，复域上有两个，特征二时只有一个不同的点。基数与特征不能单独决定答案。
+
+\key{问题的交叉索引}固定底域与维数后，存在性问投影有无原像，唯一性问纤维是否单点，蕴含性问构型空间是否包含，分类问射影群轨道，计数问域值点数。若改问变换刚性，还要指定保持哪种关系。射影直线上任意点置换均保持共线性，而维数至少二时，经典射影几何基本定理把双向保直线的双射限制为半线性同构所诱导的变换。这一域值结论并未分类朴素轨道函子的自然自同构。
+
+\topic{有限域上的检测、极值与恢复}\label{s12.10}
+\key{形式检测的临界次数}设 $n\ge1$。在 $\F_q$ 上，非零齐次形式在所有向量上消失的最小次数为 $q+1$。上界由 $x_0^qx_1-x_0x_1^q$ 给出。若 $d<q$，逐变量插值可证结论；若 $d=q$，先代入各坐标向量，排除所有纯 $q$ 次幂，剩余每个变量的次数都小于 $q$，再插值即可。这里检测的是形式是否为零；仅知道一个形式的零点集通常不能恢复其重数。
+
+\key{插值}取 $m$ 个点的代表 $v_i$。令 $D=\binom{n+d}{d}$，$\rho$ 为评价映射
+\[
+ \F[x_0,\ldots,x_n]_d\longrightarrow\F^m,\qquad
+ F\longmapsto (F(v_i))_{i=1}^m
+\]
+的秩。更换代表不改变秩。过这些点的非零方程模标量后组成 $\PP^{D-\rho-1}$，维数 $-1$ 表示空。有限域上共有 $(q^{D-\rho}-1)/(q-1)$ 个方程类。五点定二次曲线、九点定三次曲线都要求评价条件独立。由第 6 节，这就是 Veronese 像上点组的线性秩问题。
+
+\key{无三点共线的极值}在 $\PP^2(\F_q)$ 中，过弧上一点的 $q+1$ 条直线各至多容纳另一个弧点，故弧至多有 $q+2$ 点。若取等，过任一弧点的每条线都是割线，故从弧外一点看去，弧点两两配对，$q+2$ 必为偶数。非退化标准圆锥曲线有 $q+1$ 点，任一直线限制为非零二元二次式，故无三点共线。偶特征时对 $[s^2:st:t^2]$ 可加入核点 $[0:1:0]$。过核点的线限制为 $as^2+ct^2=0$，由平方映射双射可知仅有一个不同交点。于是最大值为
+\[
+ M(2,q)=\begin{cases}q+1,&q\text{ 奇},\\q+2,&q\text{ 偶}.\end{cases}
+\]
+
+\key{进一步的问题}极值构型在射影变换下有多少类？已知关联像，能否恢复辅助对象，还是只能恢复其消去理想？限定只用交、联结及固定标架时，最少需要多少辅助对象？这些分别是分类、恢复与构造复杂度问题。提出问题时还须写明允许的系数、扩域及退化情形。
+\key{检测层次再例}正特征 $p$ 下，坐标逐项取 $p$ 次幂给出射影映射。在完全域的点上它是保关联双射，在 $\F_p$ 上甚至逐点恒等。但 $[1:\varepsilon]$ 映为 $[1:0]$。比较关联变换时，应先说明所比较的是底域点、扩张域点还是全部代数上的自然变换。
+
+\clearpage\endgroup
+
+% ===== 13 相交、重数与参数退化 =====
+\clearpage
+\begingroup
+
+\newcommand{\X}{\mathbb X}
+\newcommand{\Y}{\mathbb Y}
+\newcommand{\M}{\mathbb M}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathcal Z}
+\newcommand{\I}{\mathcal I}
+\newcommand{\J}{\mathcal J}
+\newcommand{\A}{\mathbb A}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\K}{K^{\rm str}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Tor}{\operatorname{Tor}}
+
+\renewcommand{\running}{相交、重数与参数退化}
+\tagline{第四编 / 射影几何与相交\hfill 轨道、关联与重数}
+\section[相交、重数与参数退化]{\sffamily\color{ink}相交、重数与参数退化}\label{ch9}
+在平面上让直线 $y=0$ 与曲线 $y=x^d$ 相交。对每个正整数 $d$，在任意扩域上都只看到原点。怎样从相交空间读出 $d$？若把直线移动到 $y=b$，原点的重数又去了哪里？这两个问题分别需要观察无穷小点和整族交点。
+
+\minor{公共点的泛性质}\label{s13.1}
+沿用\hyperref[ch6]{第 5 章}的记号。固定取值系统 $p:\mathcal E\to\mathcal B$，以截面为对象、垂直自然变换为态射，得范畴 $\mathcal G$。假定所用有限极限存在。给定 $f:\X\to\M$ 与 $g:\Y\to\M$，定义相交空间 $P=\X\times_{\M}\Y$。对每个测试空间 $\T$，自然地有
+\[
+ \Hom(\T,P)\simeq
+ \{(u,v)\in\Hom(\T,\X)\times\Hom(\T,\Y):fu=gv\}.
+\]
+若 $f,g$ 均为单态射，$P$ 是子对象偏序中的交。一般情形还记录公共像点的两个来源。例如两个二元集合都映向单点，纤维积有四个元素。多重相交同样取切片范畴 $\mathcal G/\M$ 中的积，无限族需另验极限存在。
+
+\key{把相交写成方程}令 $\Delta:\M\to\M\times\M$ 为对角线，则
+\[
+ P\simeq(f\times g)^{-1}(\Delta)
+ \simeq\operatorname{Eq}(f\operatorname{pr}_1,g\operatorname{pr}_2).
+\]
+若 $\M$ 为内部交换群，还可写成 $\Z(f\operatorname{pr}_1-g\operatorname{pr}_2)$。反过来，给定零截面 $0:1\to D$，方程 $F:\X\to D$ 的零点即 $\X\times_D1$。三种描述由同一泛性质给出。
+
+\key{阅读顺序}第 2 至 4 节讨论存在性、理想与闭包。第 5 至 8 节研究维数、无穷小结构、参数与射影化。第 9 至 10 节讨论自相交、计数与取值变换。
+
+\topic{在哪些测试对象上存在交点}\label{s13.2}
+以下取交换幺环 $R$，令 $\mathcal A_R$ 为交换含幺 $R$-代数范畴，允许零环，同态保幺。集合值广义空间为协变函子 $\mathcal A_R\to\mathbf{Set}$。记 $h_C(A)=\Hom_{R\text{-Alg}}(C,A)$。由逐点极限，
+\[
+ P(A)=\{(x,y)\in\X(A)\times\Y(A):f_A(x)=g_A(y)\}.
+\]
+特别地，对子函子有 $P(A)=\X(A)\cap\Y(A)$。一般截面范畴没有预设这样的逐点公式。
+
+\key{存在性判据}以下条件等价。
+\begin{enumerate}
+\item 某个非零 $R$-代数 $A$ 上有交点。
+\item 某个带 $R$-代数结构的域上有交点。
+\item 某个带 $R$-代数结构的代数闭域上有交点。
+\end{enumerate}
+从第一条出发，取极大理想 $\mathfrak m$，沿 $A\to A/\mathfrak m\to\overline{A/\mathfrak m}$ 传送交点即可。逆向显然。此处只判断是否有点，传送可能合并不同的点。若允许零环充当唯一见证，则每个 $h_C$ 在零环上都有一点，甚至 $h_0$ 也如此。$h_0$ 与空函子不同。
+
+\key{有理点与局部点}在 $\A_{\mathbb R}^2$ 中取 $y=0$ 与 $y=x^2+1$。其交由 $\mathbb R[x]/(x^2+1)\simeq\mathbb C$ 表示。没有实交点，却有两个复交点。对指定 $A$，还可以问是否存在覆盖 $\{A\to A_i\}$ 使每个 $P(A_i)$ 非空。即使 $P$ 是层，也要选择在重叠上相容的点才能粘合。上述复点在忠实平坦覆盖 $\mathbb R\to\mathbb C$ 上存在，复共轭交换两点，没有一个能下降到实点。
+
+\key{仿射计算}若 $B\leftarrow C\to D$ 是代数图，则
+\[
+ h_B\times_{h_C}h_D\simeq h_{B\otimes_C D}.
+\]
+因为给出从张量积到 $A$ 的同态，等于给出在 $C$ 上相同的两个同态。故相交有非零代数上的点当且仅当 $B\otimes_C D\ne0$。特别地，两闭子空间 $h_{C/I},h_{C/J}$ 相交的判据是 $I+J\ne C$。
+
+\topic{定义理想相加，消失理想如何恢复}\label{s13.3}
+记 $C=\mathcal O_R(\M)=\Hom(\M,\A_R^1)$，$e_x:C\to A$ 为在 $x\in\M(A)$ 处的赋值。对任意理想族有
+\[
+ \bigcap_\lambda\Z_\M(I_\lambda)
+ =\Z_\M\Bigl(\sum_\lambda I_\lambda\Bigr),
+\]
+因为 $\ker e_x$ 包含各项当且仅当包含它们的和。反取全局消失理想时，右侧给出的是 $\I_\M(\Z_\M(\sum I_\lambda))$。在 $\M=h_C$ 上，商映射 $C\to C/\sum I_\lambda$ 本身是测试点，故恰好恢复原和。
+
+\key{逐点商环判据}依\hyperref[ch4]{附录 A}，严格相容理想系统 $\J$ 给每个 $x$ 指定 $\J_x\triangleleft A$，且沿 $\varphi:A\to B$ 有 $\J_{\varphi_*x}=B\varphi(\J_x)$。令 $\Z(\J)(A)=\{x:\J_x=0\}$。逐点和仍严格相容。对商映射 $q_L:A\to A/L$，
+\[
+ q_{L*}x\in\Z(\I)\cap\Z(\J)
+ \iff (\I_x+L)/L=(\J_x+L)/L=0
+ \iff \I_x+\J_x\subseteq L .
+\]
+所以相交恰为 $\Z(\I+\J)$，且使 $x$ 落入相交的最小商核就是 $\I_x+\J_x$。这里使用了严格相容性，单向包含不足以推出逆向判别。
+
+\key{一般子空间的精确判据}记 $\K(U)$ 为在 $U$ 上消失的所有严格系统之和，$C_{\rm sys}U=\Z(\K(U))$。上式取 $\J=0$ 表明 $\K(\Z(\I))=\I$。对任意 $U,V\subseteq\M$ 有
+\[
+ \K(U)+\K(V)\subseteq\K(U\cap V).
+\]
+两侧相等当且仅当
+\[
+ C_{\rm sys}(U\cap V)=C_{\rm sys}U\cap C_{\rm sys}V .
+\]
+事实上，先取零点即得一个方向，再用严格系统可恢复性得到反向。特别地，当 $U,V$ 都是系统闭子空间时必有等号。全局理想 $I$ 诱导的系统是 $x\mapsto Ae_x(I)$，恢复这个系统与恢复 $I\subseteq C$ 是两个问题。
+
+\topic{相交与局部闭包}\label{s13.4}
+给定闭包算子 $C_*$，由单调性总有
+\[
+ C_*(U\cap V)\subseteq C_*U\cap C_*V .
+\]
+反向包含要求两边分别得到的见证能同时使用。以下比较第 9 章与附录 A中的三种闭包。
+
+\key{局部闭包保持有限交}在仿射测试范畴上选取 Grothendieck 拓扑 $J$。令 $S_U(x)$ 由所有使 $\varphi_*x\in U(B)$ 的 $\varphi:A\to B$ 组成。按定义，$x\in L_J U(A)$ 当且仅当此筛覆盖。由于
+\[
+ S_{U\cap V}(x)=S_U(x)\cap S_V(x),
+ \qquad L_J(U\cap V)=L_JU\cap L_JV ,
+\]
+第二个等式只需用到两个覆盖筛的交仍覆盖，以及包含覆盖筛的筛仍覆盖。相应地，集合值预层的层化左正合，故 $a_J P\simeq a_J\X\times_{a_J\M}a_J\Y$。
+
+\key{两种方程闭包的共同反例}在 $\M=\A_k^1$ 上取 $U(A)=A^\times$，$V(A)=\{0\}$。全局函数环是 $k[t]$，在通用单位 $t\in k[t,t^{-1}]$ 处赋值是单射。故 $C_{\rm glob}U=\M$。另一方面，任一严格系统由通用点 $t\in k[t]$ 处的理想决定，因为每个 $a\in A$ 都来自 $t\mapsto a$。所以在该仿射空间上 $C_{\rm sys}=C_{\rm glob}$。
+
+对这两种闭包中的任一种，均有
+\[
+ C_*(U\cap V)=h_0\subsetneq V=C_*U\cap C_*V .
+\]
+确实，$U\cap V$ 仅在零环上有一点，由方程 $1=0$ 切出，而 $V$ 由 $t=0$ 切出。理想侧对应 $0+(t)\subsetneq(1)$，也给出了上一节包含严格的例子。
+
+\key{局部方法的边界}独立地局部满足两个条件，可以通过共同加细同时满足。独立地取方程闭包却可能先加入新点，再产生原来没有的交点。比较参数像与其闭包时尤其要注意这一点。
+
+\topic{期望维数与横截性}\label{s13.5}
+\key{线性原型}设 $U,W$ 为域 $k$ 上 $n$ 维空间 $V$ 的子空间，维数分别为 $r,s$。差映射 $(u,w)\mapsto u-w$ 给出正合列
+\[
+ 0\to U\cap W\to U\oplus W\to V\to V/(U+W)\to0 .
+\]
+故 $\dim(U\cap W)=r+s-n+\dim V/(U+W)$。由于域上的张量积正合，这个交也表示相应向量点函子的交。一般环上须重新检查张量后单射是否保留。
+
+\key{几何维数}任意截面未必自带维数。以下取代数闭域上的光滑 $n$ 维环境簇 $M$ 与维数为 $r,s$ 的不可约闭子簇 $X,Y$。每个不可约交分支 $Z$ 的超额维数满足
+\[
+ e_Z=\dim Z-(r+s-n)\ge0 .
+\]
+这是因为 $X\cap Y$ 是 $X\times Y$ 上对角线的逆像，而光滑环境的对角线局部由 $n$ 个方程切出，故由高度定理得界。每个分支均取等称为恰当相交（proper intersection）。这个论证并不保证存在交点，例如仿射平面中的两条平行直线。
+
+\key{切空间计算}对 $x\in\X(k)$，令 $T_x\X$ 为 $\X(k[\varepsilon]/(\varepsilon^2))\to\X(k)$ 在 $x$ 上的纤维，基点来自常值提升。若 $f(x)=g(y)=m$，逐点计算得到
+\[
+ T_{(x,y)}P=T_x\X\times_{T_m\M}T_y\Y .
+\]
+对一般函子这是带基点集合的等式。若切空间和微分具有通常的线性结构，令 $\delta(u,v)=df_x(u)-dg_y(v)$，$E=\operatorname{coker}\delta$。于是 $T_{(x,y)}P=\ker\delta$。在有限维时，
+\[
+ \dim T_{(x,y)}P=\dim T_x\X+\dim T_y\Y-\dim T_m\M+\dim E .
+\]
+$E=0$ 称为横截。对子空间，这等价于两个切空间之和为整个环境切空间。当 $X,Y,M$ 都光滑时，横截保证交在该点光滑且具有期望维数。下一节中 $e_Z=0$ 却可以有 $\dim E=1$。
+\key{局部计算}在光滑环境的几何点处，若两组局部定义方程的微分合在一起线性无关，则其像能扩充为极大理想模平方的一组基。在正则局部环中相应提升构成正则参数系，除去其中这些参数后仍正则，维数恰减去方程总数。这里要求方程确实生成局部定义理想。
+
+\topic{高阶接触与相交重数}\label{s13.6}
+令 $X=V(y)$，$Y_d=V(y-x^d)$，其中 $d\ge1$。记 $P_d$ 为两者在 $\A_k^2$ 中的交。直接消去 $y$ 得
+\[
+ P_d\simeq h_{k[x]/(x^d)},\qquad
+ P_d(A)=\{(a,0):a^d=0\}.
+\]
+每个域上都只有原点。对偶数环上，$a=c\varepsilon$ 满足 $a^d=0$ 的条件在 $d=1$ 时为 $c=0$，在 $d\ge2$ 时没有限制。于是所有 $d\ge2$ 的切空间都是同一条直线。
+
+\key{逐阶测试}令 $D_n=k[t]/(t^{n+1})$，$J_n(\X)_x$ 为 $\X(D_n)\to\X(k)$ 在 $x$ 上的纤维。同切空间一样，
+\[
+ J_n(P)_{(x,y)}\simeq J_n(\X)_x\times_{J_n(\M)_m}J_n(\Y)_y .
+\]
+若 $a\in(t)\subset D_n$ 的首个非零项为 $c_jt^j$，则 $a^d$ 的首项在 $dj\le n$ 时为 $c_j^dt^{dj}$，在 $dj>n$ 时整个幂为零。故
+\[
+ J_n(P_d)_0\simeq (t^{\lceil(n+1)/d\rceil})\subseteq D_n .
+\]
+特别地，在给定坐标下，$d$ 是 $(t,0)$ 首次不属于 $P_d(D_n)$ 的正整数 $n$。若只知道 $n\le N$ 的喷射，所有 $d>N$ 都给出相同的测试结果。
+
+\key{为什么长度等于重数}在原点的平面局部环中，先除去 $y$ 得 $k[x]_{(x)}$，第二个方程变为非零因子 $-x^d$。这是孤立完全相交。商环按 $(x)$ 的幂过滤，恰有 $d$ 个一维相继商，故
+\[
+ i_0(X,Y_d)=\ell_{k[x]_{(x)}}(k[x]_{(x)}/(x^d))=d .
+\]
+这里的坐标测试依赖于给定的嵌入，长度则由局部代数本身决定。一般相交不能仅凭一条指定的参数曲线恢复全部无穷小结构。
+
+\topic{参数族、判别轨迹与基变换}\label{s13.7}
+给定 $\X\subseteq\M\times S$、$\Y\subseteq\M\times T$，取关联空间
+\[
+ \pi:\X\times_\M\Y\longrightarrow S\times T .
+\]
+参数 $(s,t)\in(S\times T)(A)$ 给出 $h_A\to S\times T$。沿它拉回得到整个参数纤维，记录所有 $A$-代数上的交点。\hyperref[ch5]{第 12 章}的实际像、局部像与方程闭包分别回答是否有见证、能否局部找到见证、哪些方程在全部见证上成立。
+
+\key{移动直线}把第 6 节的直线改为 $y=b$，交代数 $k[b,x]/(x^d-b)$ 以 $1,x,\ldots,x^{d-1}$ 为自由基。故每个域值纤维的代数维数为 $d$。在代数闭域上，若特征不整除 $d$，则 $b\ne0$ 时有 $d$ 个单点，$b=0$ 时合为一个长度 $d$ 的点。若特征 $p$ 整除 $d$，写 $d=p^am$ 且 $p\nmid m$，则非零纤维只有 $m$ 个不同几何点，每点长度 $p^a$。
+
+\key{相切轨迹}令直线 $y=ax+b$ 与 $y=x^2$ 相交。交代数由 $F=x^2-ax-b$ 给出，秩恒为二。联立 $F=0$ 与 $2x-a=0$，在特征异于二时消去 $x$ 得 $a^2+4b=0$。特征二时，几何重根条件为 $a=0$。此时判别式方程为 $a^2=0$，而联立方程投影的方程闭包由 $(a)$ 定义，因为 $k[b]\to k[x]$，$b\mapsto x^2$ 为单射。相同的几何点未必给出相同的参数子空间。
+
+\key{维数跳跃}沿 $R\to R'$ 限制测试代数保持逐点极限，故 $P_{R'}\simeq\X_{R'}\times_{\M_{R'}}\Y_{R'}$。但在 $\A^2_{\mathbb Z}$ 中，$y=0$ 与 $y=px$ 的交代数是 $\mathbb Z[x]/(px)$。素数 $p$ 在域中可逆时纤维是一个点，在特征 $p$ 时是整条直线。这里 $x$ 是非零的 $p$-挠元，不能沿用自由族中的计数论证。
+
+\key{进一步的问题}在哪些假设下，维数跳跃、重合、包含、奇异或高阶接触的参数构成闭子空间？应先说明条件能否沿测试代数同态保持。例如两点不同可能在取商时失效。
+
+\topic{射影相交与锥顶}\label{s13.8}
+设 $V$ 为 $R$-模，$\mathbb V_V(A)=A\otimes_R V$。给定两个在单位群作用下稳定的子函子 $C,D\subseteq\mathbb V_V$。依第 11 章记 $\PP_0(C)(A)=C(A)/A^\times$。在 $\PP_0(\mathbb V_V)$ 中有
+\[
+ \PP_0(C\cap D)=\PP_0(C)\cap\PP_0(D).
+\]
+确实，若同一轨道有代表 $c\in C(A)$ 和 $d\in D(A)$，则 $d=uc$，由稳定性 $d$ 同时属于两者。此论证要求两者是同一环境中的稳定子集。
+
+\key{平凡公共点}若两个锥都含零截面，则 $[0]$ 总在交中。取 $k^2$ 的两条坐标轴，锥交为零空间，朴素射影交只有 $[0]$，通常射影直线上的两个坐标点却不相交。若在 $k^{n+1}$ 中取维数为 $r+1,s+1$ 的子空间，线性维数公式表明，$r+s\ge n$ 时存在非零公共向量，对应的通常射影交维数至少为 $r+s-n$。
+
+\key{非零条件的困难}在 $A=k[t]$ 中，向量 $(t,0)$ 非零，沿 $t\mapsto0$ 变为零。直接逐环删除零轨道无法定义协变子函子。对自由模可改取幺模向量，即坐标生成单位理想的向量。这个条件保持于任意换环。这样的向量生成一个自由秩一直和因子，因为其坐标的某个线性组合为 $1$，给出了收缩映射。
+
+\key{从向量到直线}幺模向量模单位只描述有全局生成元的直线直和因子。允许局部生成元按单位粘合，就能描述一般局部自由秩一直和因子。若选取通常射影概形，还须比较齐次理想之和及其关于无关理想的饱和。例如 $k[X,Y]$ 中 $(X)+(Y)=(X,Y)$ 的饱和是单位理想，恰好反映两个坐标点在通常射影直线中没有交点。
+
+\key{需要固定的约定}做射影计数之前，要说明保留锥顶、取幺模轨道还是允许局部生成元。三种选择对应不同的交点问题。
+
+\topic{自相交与同调信息}\label{s13.9}
+对任意单态射 $i:\X\hookrightarrow\M$，对角映射 $\X\to\X\times_\M\X$ 是同构，因为 $iu=iv$ 蕴含 $u=v$。故只观察普通自交所得的空间，无法区分一条直线嵌入平面与嵌入三维空间时的法向方向。
+
+\key{第一阶同调}设 $B=C/I$。普通自交对应 $B\otimes_C B=B$。对短正合列 $0\to I\to C\to B\to0$ 施行 $-\otimes_C B$，由长正合列得到
+\[
+ 0\to\Tor_1^C(B,B)\to I\otimes_C B\to B\to B\to0.
+\]
+末端映射是同构，故 $\Tor_1^C(B,B)\simeq I/I^2$，即余法模。对平面直线 $(y)$ 和三维空间直线 $(y,z)$，所得模分别为 $k[x]$ 和 $k[x]^2$。取对角嵌入时，$I=\ker(C'\otimes_R C'\to C')$，余法模就是\hyperref[ch8]{第 8 章}中的 $\Omega^1_{C'/R}$。
+
+\key{正则序列}若 $I$ 由长度 $c$ 的正则序列生成，则 Koszul 复形给出 $B$ 的自由分解。张量到 $B$ 后所有微分为零，故
+\[
+ \Tor_i^C(B,B)\simeq\bigwedge_B^i(I/I^2).
+\]
+一般仿射相交的导出张量积 $B\otimes_C^{\mathbf L}D$ 在同调分次下满足 $H_i=\Tor_i^C(B,D)$。第零项恢复普通交代数。要把这个构造几何化，需引入导出代数等额外结构。仅把普通代数上的集合换成离散群胚，仍看不到这些高阶项。
+
+\key{相切不必产生高阶同调}回到 $C=k[x,y]$，取 $B=C/(y)$ 与 $D=C/(y-x^d)$。用乘以 $y$ 的两项自由分解计算，张量后得到
+\[
+ k[x]\xrightarrow{\ \cdot x^d\ } k[x].
+\]
+它的核为零，余核为 $k[x]/(x^d)$。即使 $d>1$ 不横截，所有正次 $\Tor$ 仍然消失。接触重数已经保存在普通交代数中。
+\key{长度与交数}若一方由正则序列切出，用 Koszul 复形作自由分解。限制到另一方后，若该序列仍正则且交为零维，正次同调全消，交替长度和只剩商环长度。自交时微分可全为零，因而不能省去这项检查。
+
+\topic{计数与取值变换}\label{s13.10}
+\key{局部到整体}在代数闭域上的光滑环境簇中，设两个闭子簇恰当相交。对交分支 $Z$，在其泛点取环境局部环 $C$ 和两个子簇的局部商环 $B,D$。Serre 重数公式给出
+\[
+ i_Z(X,Y;M)=\sum_{j\ge0}(-1)^j\ell_C\Tor_j^C(B,D).
+\]
+此处 $C$ 正则局部，有限生成模有有限自由分解，各同调支集至多为闭点，故长度与求和均有限。交换两因子不改变结果。两光滑子簇的孤立横截交点贡献 $1$。第 9 节的两项计算说明第 6 节为何只需取第零项的长度。
+
+若交为有限个闭点，则在底域 $k$ 上取次数时，每个点还要乘 $[\kappa(z):k]$。例如第 2 节的实数域上的闭点剩余域为 $\mathbb C$，长度一而次数二。对代数闭域上没有公共分支的两条射影平面曲线，Bézout 定理给出
+\[
+ \sum_z i_z(X,Y;\PP^2)=\deg X\deg Y .
+\]
+第 7 节中总长度守恒直接来自有限自由性。一般形变要检验有限平坦性等假设，仿射计数还可能因交点移向无穷远而变化。
+
+\key{更换取值系统}依\hyperref[ch6]{第 5 章}，基上的函子 $H$ 诱导截面变换 $H_*$。把拉回方块送到目标系统，得到自然比较态射
+\[
+ H_*(\X\times_\M\Y)\longrightarrow
+ H_*\X\times_{H_*\M}H_*\Y .
+\]
+它可逆恰表示保持这一次拉回。例如逐点遗忘代数结构保持拉回。反例取集合上的自由向量空间函子，令两个二元集合都映到单点。左侧维数为四，右侧是两个二维空间到一维空间的增广映射的纤维积，维数为三。核由 $e_{11}-e_{12}-e_{21}+e_{22}$ 张成。
+
+\key{后续问题}可分别研究哪些取值变换保持交、哪些参数轨迹可由严格系统切出，以及何种有限性保证有限阶喷射足以恢复重数。三者分别涉及极限、方程和局部代数。
+
+{\small\textsf{参阅}\quad 经典相交理论见
+\href{https://stacks.math.columbia.edu/tag/0AZR}{The Stacks Project, Intersection multiplicities using Tor formula}
+及 Fulton, Intersection Theory, 2nd ed., Chapters 7--8.}
+
+\clearpage\endgroup
+
+% ===== 14 同伦截面与导出几何 =====
+\clearpage
+\pdfbookmark[0]{第五编 高阶几何}{part4}
+\begingroup
+
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\K}{\mathfrak K}
+\newcommand{\V}{\mathbb V}
+\newcommand{\W}{\mathbb W}
+\newcommand{\sS}{\mathcal S}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Sect}{\operatorname{Sect}}
+\newcommand{\Fun}{\operatorname{Fun}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\GSp}{\operatorname{GSp}}
+
+\renewcommand{\running}{同伦截面与导出几何}
+\tagline{第五编 / 高阶几何\hfill 同伦相容与导出结构}
+\section[同伦截面与导出几何]{\sffamily\color{ink}同伦截面与导出几何}\label{ch10}
+在集合范畴里，从单点集到两点集有两个映射。若把集合看成范畴 $\mathbf{Set}$ 中指定的对象，并要求同一取值系统内的映射严格保持指定对象，这两个映射都会消失。怎样在抽象定义中保留它们？
+
+\minor{全局点与松保点态射}\label{s14.1}
+取具有严格终对象 $\one$ 的严格 $2$-范畴 $\K$。按需扩大宇宙。
+
+\key{定义}一个抽象广义空间是带指定全局点的对象。两个空间之间的态射由一个改变取值系统的箭头和一个比较胞腔组成：
+\[
+\boxed{\quad (X,x:\one\to X),\qquad
+ (f,\alpha):(X,x)\to(Y,y),\quad f:X\to Y,\quad\alpha:fx\Rightarrow y.\quad}
+\]
+取上述方向，允许 $\alpha$ 不可逆。从 $(f,\alpha)$ 到 $(g,\beta)$ 的二阶态射是满足
+$\beta\circ(\theta x)=\alpha$ 的 $\theta:f\Rightarrow g$。恒等态射为 $(1_X,1_x)$，复合为
+\[
+ (g,\beta)(f,\alpha)=(gf,\beta\circ(g\alpha)).
+\]
+两种三重复合的比较均为 $\gamma\circ(h\beta)\circ(hg\alpha)$。二阶态射沿用 $\K$ 的复合，水平复合保持三角等式由交换律得到。称所得 $2$-范畴为松余切片，记作
+\[
+ \GSp(\K)=\one\downarrow_{\mathrm{lax}}\K .
+\]
+\key{固定系统}只取 $f=1_X$ 且二阶比较在系统上为恒等，得到普通范畴 $\Gamma(X)=\K(\one,X)$。它通常不是总范畴中取值对象为 $X$ 的满子范畴。允许系统变化时，上述公式正是 $2$-函子 $\Gamma$ 的 Grothendieck 构造。
+
+\key{回到开头}在 $\K=\mathbf{Cat}$ 中取 $X=\mathbf{Set}$，则 $\Gamma(X)\cong\mathbf{Set}$。令 $x=*$、$y=\{0,1\}$。当 $f=1_X$ 时，$\alpha$ 可选两种；若只许可逆比较，则一种也没有。若把普通范畴视作局部离散的 $2$-范畴，比较只能是恒等，便得到通常的带点对象和保点映射。
+
+\topic{从基对象恢复截面}\label{s14.2}
+设 $\mathfrak C$ 为严格 $2$-范畴，$B$ 为其中任意对象。取严格切片 $\K=\mathfrak C/B$，其终对象为 $1_B:B\to B$。将上一页的定义展开，得到
+\[
+ \boxed{ B\xrightarrow{x}X\xrightarrow{p}B,\qquad px=1_B. }
+\]
+事实上，从 $1_B$ 到 $p$ 的切片箭头恰为这样的 $x$。从 $(p,x)$ 到 $(q,y)$ 的态射和二阶态射分别满足
+\[
+ qf=p,\quad \alpha:fx\Rightarrow y,\quad q\alpha=1_{1_B},
+ \qquad q\theta=1_p,\quad \beta\circ(\theta x)=\alpha .
+\]
+因此取 $\mathfrak C=\mathbf{Cat}$、$B=\B$ 就逐项恢复\hyperref[ch6]{第 5 章}的定义。再取 $\B=\mathcal A_R$ 即回到广义 $R$-空间。这里的全局点是一个完整截面，包含对所有换环箭头的选择。
+
+\key{高阶截面}现在让 $\B,\E$ 为 $\infty$-范畴。对任意 $p:\E\to\B$，在 $\mathbf{Cat}_\infty$ 中取拉回
+\[
+ \boxed{\Sect_{\B}(p)=
+ \Fun(\B,\E)\times_{\Fun(\B,\B)}\{\id_{\B}\}.}
+\]
+两条腿分别是后复合 $p$ 和选取恒等函子。对象为 $(\V,\varepsilon)$，其中 $\varepsilon:p\V\simeq\id_\B$ 是指定的自然等价。箭头是带有基上相容性的自然变换。此处保留整个函子范畴，若换成其最大子群胚，就只能看到截面之间的等价。
+
+\key{乘积系统}若 $p:\B\times\mathcal D\to\B$ 为投影，则
+\[
+ \Fun(\B,\B\times\mathcal D)\simeq\Fun(\B,\B)\times\Fun(\B,\mathcal D).
+\]
+沿 $\id_\B$ 取纤维即得 $\Sect_{\B}(p)\simeq\Fun(\B,\mathcal D)$。例如取 $\B=[1]$，截面就是 $\mathcal D$ 中一条任意箭头，截面间的映射就是同伦相容的交换方块。
+
+\key{严格与弱的差别}严格截面给出弱截面，反向严格化需要条件。例如令 $\B$ 为两个不同对象之间恰有唯一同构且自同构平凡的群胚，$p:*\to\B$ 选取其中之一。它是等价，具有弱截面，却没有严格截面。因此上面的严格恢复结论专指严格切片。
+
+\topic{高阶态射与可变取值}\label{s14.3}
+\key{两个阶数}取值的截断阶数决定一个点上能看到多少层自同构。环境中允许不可逆胞腔的最高阶数决定可以使用哪些比较。即使取值全是集合，也可能需要不可逆的自然变换。
+
+在以 $\infty$-范畴、函子、自然变换为对象、一阶和二阶态射的 $(\infty,2)$-范畴中，取基比较可逆的切片 $\K$。假定使用具有相应松余切片的模型。取 $x:\one\to X$、$y:\one\to Y$，则松保点映射的整个 Hom $\infty$-范畴可写为
+\[
+ \boxed{\K(X,Y)\times_{\K(\one,Y)}
+                  \K(\one,Y)_{/y}.}
+\]
+左腿为 $f\mapsto fx$，右腿取箭头的源。故其对象是 $(f,\alpha:fx\to y)$，箭头给出 $\theta:f\to g$ 及指定同伦 $\beta\circ(\theta x)\simeq\alpha$。更高相容性包含在拉回中。复合由作用与粘合给出。三阶起的胞腔均可逆。若还要允许更高阶不可逆比较，须另选相应的 $(\infty,n)$-环境和松切片约定。
+
+\key{系统随基变化}若 $p$ 为余笛卡尔纤维化，由直化定理得到 $\mathcal D:\B\to\mathbf{Cat}_\infty$。选取余笛卡尔提升后，截面给出 $V_b\in\mathcal D(b)$ 以及
+\[
+ \theta_u:u_!V_b\to V_c\quad(u:b\to c),\qquad
+ \theta_{vu}\simeq\theta_v\circ v_!(\theta_u).
+\]
+这里用到 $(vu)_!\simeq v_!u_!$。公式只展示低阶数据，完整定义仍用第 2 节的拉回。
+
+\key{何时一个纤维就够}所有 $\theta_u$ 都是等价时称为余笛卡尔截面。由极限的截面描述，若 $b_0$ 为始对象，则
+\[
+ \Sect^{\mathrm{coCart}}_{\B}(p)\simeq\lim_{\B}\mathcal D
+ \simeq\mathcal D(b_0).
+\]
+最后一步因始对象的包含对极限为初始函子。具体地，$V_b$ 由沿 $b_0\to b$ 的传递确定。对一般截面结论失效。在上一页的 $[1]$ 例中，取 $\mathcal D=\mathbf{Set}$，箭头 $*\to *$ 与 $*\to\{0,1\}$ 起点相同却不等价。只有要求箭头可逆时才可由起点恢复。
+
+\topic{截断、重构与群上同调}\label{s14.4}
+记 $\sS$ 为同伦类型范畴。固定取值 $\sS_{\le n}$ 时称 $\V:\B\to\sS_{\le n}$ 为 $n$ 阶同伦类型值空间。零阶对应集合，一阶对应群胚。对一般 $\V:\B\to\sS$ 逐点截断，得到
+\[
+ \cdots\to\tau_{\le2}\V\to\tau_{\le1}\V\to\pi_0\V .
+\]
+若 $\W$ 逐点 $n$-截断，则 $\Map(\tau_{\le n}\V,\W)\simeq\Map(\V,\W)$，因为截断伴随逐点诱导函子范畴的伴随。又有
+$\V\simeq\lim_n\tau_{\le n}\V$，因为极限逐点计算且同伦类型的 Postnikov 塔收敛。重构需要塔的连接映射；仅列各阶同伦群会遗漏基本群作用和粘合各层的 Postnikov 不变量。
+
+\key{先取截面还是先截断}令 $G$ 为离散群，$M$ 为平凡作用的阿贝尔群，$n\ge1$。取投影 $p:BG\times K(M,n)\to BG$。因目标因子为群胚，
+\[
+ \Sect(p)\simeq\Map(BG,K(M,n)),\qquad
+ \pi_0\Sect(p)\cong H^n(G;M).
+\]
+后一式由上同调的可表性得到。以加法平移任一截面到零，利用环路与映射空间的相容性，对 $1\le i\le n$ 得
+\[
+ \pi_i(\Sect(p),s)\cong
+ \pi_0\Map(BG,\Omega^i K(M,n))\cong H^{n-i}(G;M).
+\]
+更高同伦群消失。取 $G=C_2=\langle t\rangle$，$M=\mathbb F_2$，$n=2$。标准周期自由分解的微分交替为 $1-t$ 与 $1+t$，对平凡模 $\mathbb F_2$ 取 Hom 后均为零。故第 $0,1,2$ 阶各得一个 $\mathbb F_2$。
+
+两个分支对应中心扩张 $C_2\times C_2$ 和 $C_4$。具体地，提升生成元为 $a$，则 $a^2$ 在核中，换提升不改变它。平方为单位时扩张分裂，否则 $a$ 阶为四。若先把取值 $K(\mathbb F_2,2)$ 截断到一阶，所得取值可缩，截面也可缩。故
+\[
+ \tau_{\le1}\Map(BG,K(\mathbb F_2,2))
+ \not\simeq\Map(BG,\tau_{\le1}K(\mathbb F_2,2)).
+\]
+
+\topic{射影化的零轨道能看见什么}\label{s14.5}
+设 $R$ 为交换环，$X$ 为连通 $R$-模谱，$A$ 为连通交换 $R$-代数谱。普通环和模通过 Eilenberg--Mac Lane 构造嵌入。记
+\[
+ U=\Omega^\infty(A\otimes_R^{\mathbf L}X),\qquad G=\mathrm{GL}_1(A),
+ \qquad P(A)=U_{hG}=EG\times_G U .
+\]
+这里取标量作用的同伦商，称为导出朴素射影化。尚未限制生成条件，也未作叠化。普通 $A,X$ 的情形有
+\[
+ \pi_0 P(A)=(A\otimes_R X)/A^\times .
+\]
+这是因为同伦商的连通分支是 $\pi_0G$ 对 $\pi_0U$ 的轨道。若先以普通张量积为离散取值再作同伦商，就得到\hyperref[ch6]{第 5 章}的作用群胚。
+
+\key{零轨道的分裂}零向量给出同伦不动点，故纤维序列 $U\to P(A)\to BG$ 有截面。以零为基点，长正合列的连接同态消失，在每个正阶得到分裂短正合列。由于 $G$ 是 $\Omega^\infty A$ 的可逆分支之并，在正阶可用加法平移比较单位与零处的同伦群。因此
+\[
+ \begin{aligned}
+ \pi_1(P(A),0)&\cong\pi_1(A\otimes_R^{\mathbf L}X)\rtimes(\pi_0 A)^\times,\\
+ \pi_i(P(A),0)&\cong\pi_i(A\otimes_R^{\mathbf L}X)\oplus\pi_{i-1}A
+ \qquad(i\ge2).
+ \end{aligned}
+\]
+半直积作用来自标量作用。这里的分裂只断言同伦群的分解，不推出整个纤维序列为乘积。
+
+\key{只有两个轨道却有无穷多层}取域 $k$，令 $R=k[\epsilon]/(\epsilon^2)$、$A=X=k$。在自由分解
+\[
+ \cdots\xrightarrow{\epsilon}R\xrightarrow{\epsilon}R\xrightarrow{\epsilon}R\to k\to0
+\]
+中，乘 $\epsilon$ 的核和像均为 $(\epsilon)$。张量 $k$ 后微分全为零，故 $\Tor_i^R(k,k)=k$ 对所有 $i\ge0$ 成立。于是 $\pi_0P(k)=\{[0],[1]\}$，零点处 $\pi_1=k\rtimes k^\times$，每个 $i\ge2$ 都有 $\pi_i=k$。用普通张量积作作用群胚只给出零点稳定子 $k^\times$。差异来自导出张量积，即便测试代数本身是普通域也能出现。
+\key{离散检验}若群与被作用的集合均离散，作用群胚的每个连通分支等价于一个选定代表元的稳定子所成的单对象群胚。取骨架即得此等价。对零向量，整群都是稳定子，故普通轨道集的一个点在此变为一个分类空间。
+
+\topic{零点、相交与局部粘合}\label{s14.6}
+设 $\V,\W:\B\to\sS$，给定 $f:\V\to\W$ 与 $0:*\to\W$。在函子范畴中定义
+\[
+ Z^h(f)=\V\times^h_{\W}*,\qquad
+ \mathbb X\cap^h_{\V}\mathbb Y=\mathbb X\times^h_{\V}\mathbb Y .
+\]
+在 $b$ 处，一个零点是 $x\in\V(b)$ 连同一条路径 $f_b(x)\simeq0_b$。当取值离散时，路径存在即唯一，故恢复\hyperref[ch9]{第 13 章}的普通拉回。若只把集合值函子嵌入空间值函子，原有交点不会凭空增加高阶结构。
+
+\key{恒零方程}若 $f$ 经指定零点分解，则 $Z^h(f)\simeq\V\times\Omega_0\W$。取常值 $\W=K(M,n)$，$n\ge1$，额外因子为 $K(M,n-1)$。特别地，$n=1$、$M\ne0$、$\V=*$ 时，零点到原空间的投影就是 $M\to *$，并非单态射。
+
+\key{消失的两种问法}对 $i:T\to\V$，由拉回的泛性质，
+\[
+ \Map_{/\V}(T,Z^h(f))
+ \simeq
+ \operatorname{Path}_{\Map(T,\W)}(fi,0_T).
+\]
+右边是指定端点的路径空间。只问其是否非空，就得到零同伦存在性；保留左边则同时记录所有零同伦及其比较。上例说明，沿用子对象偏序来描述后一种问题会损失信息。
+
+\key{下降}在 $\B^{\mathrm{op}}$ 上指定 Grothendieck 拓扑。以 $h_b=\Map_{\B}(b,-)$ 表示可表预层。对每个覆盖筛 $S\hookrightarrow h_b$，要求 $\V(b)\simeq\Map(S,\V)$，其中比较由限制给出。若覆盖族有相应的切赫图，这等价于从各重交叠的值取全化。集合值情形只需相等，群胚值情形要给出过渡同构及余循环条件。超覆盖下降是进一步的要求。第 4 节的逐点论证适用于预层，移到层内截断时须另验塔的收敛性。
+
+\key{进一步的问题}给定轨道函子和零点处的同伦群系统，哪些作用与连接数据足以恢复导出射影化？对高阶零点，保留所有测试对象上的提升空间，能恢复方程表示中的哪些关系？本文的计算没有给出这两类恢复定理。
+
+{\small\raggedright\textsf{延伸阅读}\quad J. Lurie, \href{https://www.math.ias.edu/~lurie/papers/HTT.pdf}{Higher Topos Theory}，第 2、3、6 章；D. Gepner, R. Haugseng, T. Nikolaus, \href{https://arxiv.org/abs/1501.02161}{Lax colimits and free fibrations in $\infty$-categories}。\par}
+
+\clearpage\endgroup
+
+% ===== A 定义与记号速查 =====
+\clearpage
+\pdfbookmark[0]{附录}{appendixstart}\appendix
+\begingroup
+\newcommand{\V}{\mathbb V}\newcommand{\W}{\mathbb W}\newcommand{\U}{\mathbb U}
+\newcommand{\A}{\mathbb A}\newcommand{\G}{\mathbb G_m}
+\newcommand{\PP}{\mathbb P}\newcommand{\Q}{\mathbb P_0}
+\newcommand{\OO}{\mathcal O}\newcommand{\Z}{\mathcal Z}\newcommand{\I}{\mathcal I}
+\newcommand{\J}{\mathcal J}\newcommand{\C}{\mathcal A}
+\newcommand{\Sp}{\mathsf{Sp}}\newcommand{\one}{\mathbf 1}
+\newcommand{\Hom}{\operatorname{Hom}}\newcommand{\Nat}{\operatorname{Nat}}
+\newcommand{\Spec}{\operatorname{Spec}}\newcommand{\im}{\operatorname{Im}}
+\newcommand{\cl}{\operatorname{cl}}\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\HH}{\underline{\Hom}}
+
+\newcommand{\K}{\mathcal K}
+\newcommand{\Bcl}{C_{\mathrm{sys}}}
+\newcommand{\Fcl}{C_{\mathrm{glob}}}
+\newcommand{\Idl}{\mathbf{Idl}_R}
+
+\newcommand{\D}{\mathbb I}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\N}{\mathbb N}
+\newcommand{\nil}{\mathbb N}
+\newcommand{\cs}{\operatorname{ClSub}}
+\newcommand{\src}[1]{{\small\sffamily\color{accent}参见原始笔记 #1}\par}
+\newcommand{\entry}[3]{\par\noindent\hyperref[#1]{\textsf{#2}}\quad #3\hfill\hyperref[#1]{第 \pageref*{#1} 页}\par}
+
+\renewcommand{\running}{定义与记号速查}
+\tagline{附录 A}
+\section[定义与记号速查]{\sffamily\color{ink}定义与记号速查}\label{ch4}
+本附录汇集原始笔记 01--03 的常用定义。各节可独立查阅，节首给出原文位置。下列标题可点击。公式中的环、代数均交换含幺，允许零环，同态保幺。选定集合论宇宙，必要时扩大宇宙。
+
+\key{按对象查找}
+\entry{pts}{空间与广义点}{测试代数、可表性、子空间与纤维}
+\entry{maps}{函数与映射空间}{多项式律、赋值、仿射化与基变换}
+\entry{ideals}{方程与理想空间}{零点、消失理想、相容理想系统}
+\entry{site}{覆盖与局部成员关系}{筛、层化、饱和与零元检测}
+\entry{closure}{开闭浸入与闭包}{交核、严格系统、三种几何闭包}
+\entry{jets}{芽与无穷小结构}{局部环、喷射、切函子与提升}
+\entry{proj}{朴素射影化}{轨道、权重、齐次方程与坐标理想}
+
+\key{先看取值所在的环}给定子空间 $\U\subseteq\V$ 和广义点 $x\in\V(A)$，下列三个对象都描述消失条件。
+\[
+\begin{array}{ll}
+ \I_\V(\U)\triangleleft\OO(\V)&\text{在整个子空间上消失的全局函数}\\
+ K_x(\U)\triangleleft A&\text{使点落入子空间的所有同态的共同核}\\
+ K^{\rm str}(\U)_x\triangleleft A&\text{最大严格相容消失系统在该点的值}
+\end{array}
+\]
+三者的联系见第 \ref{closure} 节。记 $\C_R=\mathrm{CAlg}_R$，$\varphi:A\to B$ 为测试代数同态，$\varphi_*x$ 为点沿它的像。若 $J\triangleleft A$，则 $BJ$ 简记扩张理想 $B\varphi(J)$。记 $\one=h_R$ 为终对象，$0$ 与 $1$ 作为理想分别指零理想与单位理想。
+
+\topic{空间与广义点}\label{sA.1}
+\label{pts}
+\src{01 第 1--3 节}
+\key{广义空间}广义 $R$-空间是协变函子 $\V:\C_R\to\mathbf{Set}$，也就是 $\C_R^{\rm op}$ 上的预层。记
+\[
+ \Sp_R=\operatorname{Fun}(\C_R,\mathbf{Set}),\qquad
+ \Hom_{\Sp_R}(\V,\W)=\Nat(\V,\W).
+\]
+$A$-值点是 $x\in\V(A)$。态射 $F:\V\to\W$ 是映射族 $F_A:\V(A)\to\W(A)$，满足 $F_B(\varphi_*x)=\varphi_*F_A(x)$。同构要求每个 $F_A$ 都是双射。
+
+\key{仿射测试与万有点}令 $h_A(B)=\Hom_{\C_R}(A,B)$，沿同态作后复合。Yoneda 对应把 $x\in\V(A)$ 视为态射
+\[
+ x:h_A\to\V,\qquad (\varphi:A\to B)\longmapsto\varphi_*x.
+\]
+若此态射为同构，称 $(A,x)$ 表示 $\V$，称 $x$ 为万有点，$\V$ 为仿射可表空间。对 $R$-概形 $X$，另记 $h_X(A)=\Hom_{R\text{-概形}}(\Spec A,X)$，于是 $h_{\Spec A}=h_A$。
+
+\key{常用空间}仿射直线 $\A_R^1(A)=A$，乘法群 $\G(A)=A^\times$，仿射 $n$ 维空间 $\A_R^n=h_{R[t_1,\ldots,t_n]}$。给定 $R$-模 $X$，模函子 $\V_X(A)=A\otimes_R X$ 沿 $\varphi$ 作用为 $\varphi\otimes\mathrm{id}_X$。
+
+\key{子空间与像}子空间是子函子 $\U\subseteq\V$，即各 $\U(A)$ 在所有换环映射下保持成员关系。态射的逐点像是 $A\mapsto F_A(\V(A))$，逆像逐点取原像。逐点补集未必是子函子，非零元素可能映成零。
+
+\key{纤维积}给定 $\V\to\W\leftarrow\U$，定义
+\[
+ (\V\times_\W\U)(A)=\V(A)\times_{\W(A)}\U(A).
+\]
+沿 $y:h_A\to\W$ 的纤维为 $\V\times_\W h_A$，在指定 $\varphi:A\to B$ 上取所有满足 $F_B(x)=\varphi_*y$ 的 $x$。核关系为 $\V\times_\W\V$。
+
+\topic{函数与映射空间}\label{sA.2}
+\label{maps}
+\src{01 第 1--3、6--7 节}
+\key{映射集合与内部映射空间}前者为自然变换集，后者本身也是广义空间，定义为
+\[
+ \HH_R(\V,\W)(A)=\Nat(h_A\times\V,\W).
+\]
+它的 $R$-值点是 $\Nat(\V,\W)$。例如 $\HH_R(\A_R^n,\A_R^m)(A)=A[t_1,\ldots,t_n]^m$，因此形式多项式保留了在所有扩张代数上的取值规则。
+
+\key{多项式律}在模函子之间，$X\to Y$ 的多项式律是自然变换 $P:\V_X\to\V_Y$。若对一切 $A$、$a\in A$、$x\in\V_X(A)$ 都有 $P_A(ax)=a^dP_A(x)$，称其为 $d$ 次齐次律，$d\ge0$。若各分量均为 $A$-线性，则称为线性态射。对一般模不预设统一的次数界。
+
+\key{全局函数与赋值}令 $C=\OO_R(\V)=\Nat(\V,\A_R^1)$，其环运算逐点定义。点 $x\in\V(A)$ 给出 $R$-代数同态 $e_x:C\to A$，$f\mapsto f_A(x)$。态射 $F:\V\to\W$ 给出反向的函数拉回 $F^*g=g\circ F$。
+
+\key{仿射化}设 $C$ 属于测试代数范畴。称 $\eta_\V:\V\to\V^{\rm aff}=h_C$，$x\mapsto e_x$ 为仿射化态射。每个指向仿射可表空间的态射都唯一经它分解。特别地 $\OO_R(h_B)\simeq B$。
+
+\key{基变换}固定 $\rho:R\to S$。对 $S$-代数 $(A,s)$，令 $(\rho^*\V)(A,s)=\V(A)$，右侧忘去指定的 $S$-结构，记 $\V_S=\rho^*\V$。例如 $(h_B)_S=h_{S\otimes_R B}$。对广义 $S$-空间 $\W$，在 $R$-代数 $A$ 上有
+\[
+ (\rho_!\W)(A)=\coprod_{s:S\to A}\W(A,s),\qquad
+ (\rho_*\W)(A)=\W(S\otimes_R A).
+\]
+这里 $s$ 遍历 $R$-代数同态。前者保留所有结构映射的选择，后者称 Weil 限制。三者满足 $\rho_!\dashv\rho^*\dashv\rho_*$。全局函数有比较映射 $S\otimes_R C\to\OO_S(\V_S)$，$b\otimes f\mapsto b f_S$，一般不预设为同构。
+
+\topic{方程与理想空间}\label{sA.3}
+\label{ideals}
+\src{01 第 4--5 节，02 第 4 节，03 第 1--2、6 节}
+\key{全局方程}令 $C=\OO_R(\V)$，$I\triangleleft C$，$\U\subseteq\V$。定义
+\[
+ \Z_\V(I)(A)=\{x\in\V(A):I\subseteq\ker e_x\},\qquad
+ \I_\V(\U)=\bigcap_{A,\ x\in\U(A)}\ker e_x .
+\]
+前者为零点函子，后者为全局消失理想。二者满足 $I\subseteq\I_\V(\U)\iff\U\subseteq\Z_\V(I)$。理想侧的相对零点闭包为
+$\cl_\V(I)=\I_\V(\Z_\V(I))$。这里对所有测试代数取点，不能直接将闭包换成根理想。
+
+\key{理想空间}记 $\D=\Idl$，规定
+\[
+ \D(A)=\{J:J\triangleleft A\},\qquad \D(\varphi)(J)=B\varphi(J).
+\]
+零截面 $e_0$ 和单位截面 $e_1$ 分别选取 $(0)$ 和 $A$。理想和、理想积以及任意小族的和都与扩张交换。主理想态射 $\A_R^1\to\D$ 把 $a$ 送到 $(a)$。记 $\D_{\le n}$ 为至多 $n$ 个元素生成的理想子函子，$\D_{\rm fg}=\bigcup_n\D_{\le n}$。
+
+\key{严格相容理想系统}这是态射 $\J:\V\to\D$。写 $\J_x=\J_A(x)\triangleleft A$，则严格相容性为 $\J_{\varphi_*x}=B\varphi(\J_x)$。定义
+\[
+ \Z(\J)=\V\times_{\D,e_0}\one,\qquad
+ \Z(\J)(A)=\{x:\J_x=0\}.
+\]
+全局理想给出系统 $\widetilde I_x=Ae_x(I)$，故 $\Z_\V(I)=\Z(\widetilde I)$。沿 $F:\W\to\V$ 的系统拉回是 $F^\star\J=\J\circ F$。
+
+\key{理想空间上的方程}令 $P_n(J)=J^n$，$J^0=A$，$P_\infty(J)=0$，$\nil_n=\Z(P_n)$。若基环特征为素数 $p$，另记 $J^{[p^s]}=(a^{p^s}:a\in J)$，$\mathbb F_s=\Z(J\mapsto J^{[p^s]})$。例如 $(x,y)^{[p]}=(x^p,y^p)$，普通的 $p$ 次幂还含混合项。
+
+\topic{覆盖与局部成员关系}\label{sA.4}
+\label{site}
+\src{02 第 1、3、7--8 节}
+\key{筛}在仿射测试对象 $h_A$ 上，筛是子函子 $S\subseteq h_A$。它由一族从 $A$ 出发的同态组成，且对后复合封闭。沿 $\varphi:A\to B$ 的拉回是
+\[
+ \varphi^*S=\{\psi:B\to D:\psi\varphi\in S\}.
+\]
+一族 $A\to A_i$ 生成的筛由所有经某个 $A_i$ 分解的同态构成。
+
+\key{Grothendieck 拓扑与景}拓扑 $J$ 为每个 $h_A$ 指定一族覆盖筛 $J(h_A)$，要求极大筛 $h_A$ 覆盖，覆盖筛的任意拉回仍覆盖，且满足传递性。传递性指若 $S$ 覆盖，且对每个 $\varphi\in S$，$\varphi^*T$ 覆盖，则 $T$ 覆盖。带此拓扑的范畴 $(\C_R^{\rm op},J)$ 称为景（site）。
+
+\key{层与层化}对每个覆盖筛 $S\subseteq h_A$，考察限制映射
+\[
+ \V(A)=\Nat(h_A,\V)\longrightarrow\Nat(S,\V).
+\]
+若总为单射，称 $\V$ 为 $J$-分离预层。若总为双射，称为 $J$-层。层化 $\V\to a_J\V$ 是从 $\V$ 到层的万有态射。分离性控制粘合的唯一性，层条件同时要求存在性。
+
+\key{成员筛与局部闭包}给定 $x\in\V(A)$，令
+\[
+ S_x(\U)=h_A\times_\V\U,\quad
+ S_x(\U)(B)=\{\varphi:A\to B:\varphi_*x\in\U(B)\}.
+\]
+当且仅当 $S_x(\U)\in J(h_A)$ 时，规定 $x\in(L_J\U)(A)$。称 $L_J\U$ 为局部闭包，称 $L_J\U=\U$ 的子空间为 $J$-饱和子空间。此运算在原空间内判断成员关系，层化则可给原预层增加新的粘合点。
+
+\key{零元检测条件 (D)}要求每个覆盖筛 $S$ 都满足 $\bigcap_{\varphi\in S}\ker\varphi=0$，即 $\A_R^1$ 为分离预层。记 $J_{\rm det}$ 为所有满足下述条件的筛构成的拓扑：对每个 $\varphi:A\to B$，$\varphi^*S$ 的共同核为零。它是满足 (D) 的最细拓扑。
+
+\topic{开闭浸入与三种几何闭包}\label{sA.5}
+\label{closure}
+\src{01 第 4--5 节，02 第 2--6 节，03 第 1、3--4 节}
+\key{仿射测试}子空间 $\U\hookrightarrow\V$ 称为可表开浸入，若对每个 $x:h_A\to\V$，成员筛 $S_x(\U)$ 都由开子概形 $O_x\subseteq\Spec A$ 表示。即 $\varphi\in S_x(\U)$ 当且仅当 $\Spec B\to\Spec A$ 落入 $O_x$。称为可表闭浸入，若每个成员筛在 $h_A$ 上都形如 $h_{A/J_x}$。此时成员条件为 $J_x\subseteq\ker\varphi$。
+
+\key{逐点交核}任意子空间均给出
+\[
+ K_x(\U)=\bigcap_{\varphi\in S_x(\U)}\ker\varphi\triangleleft A.
+\]
+空交取 $A$。总有 $B\varphi(K_x)\subseteq K_{\varphi_*x}$，但等号未必成立。若 $\U$ 可表闭，则 $K_x=J_x$，且这些理想严格相容。
+
+\key{最大严格相容消失系统}对任意 $\U$，取逐点理想和
+\[
+ K^{\rm str}(\U)=\sum_{\J:\V\to\D,\ \J|_\U=e_0|_\U}\J .
+\]
+这里 $e_0|_\U$ 表示 $\U\to\one\xrightarrow{e_0}\D$。三种理想的比较为
+\[
+ Ae_x(\I_\V(\U))\subseteq K^{\rm str}(\U)_x\subseteq K_x(\U).
+\]
+\key{三种闭包}局部闭包 $L_J\U$ 由覆盖筛定义。另两个闭包为
+\[
+ \Bcl\U=\Z(K^{\rm str}(\U)),\qquad
+ \Fcl\U=\Z_\V(\I_\V(\U)).
+\]
+它们分别是包含 $\U$ 的最小可表闭子空间和最小全局方程零点空间。在条件 (D) 下有 $\U\subseteq L_J\U\subseteq\Bcl\U\subseteq\Fcl\U$。
+
+\key{例}在域 $k$ 上取 $\V=\mathbf{Idl}_k$，$\U=e_0(\one)$。对 Zariski 覆盖，理想局部为零即为零，故 $L_J\U=\U$。恒等理想系统切出 $\U$，故 $\Bcl\U=\U$。由\hyperref[ch3]{第 10 章}定理 3，所有全局函数都是常数，故 $\Fcl\U=\V$。
+
+\topic{芽与无穷小结构}\label{sA.6}
+\label{jets}
+\src{01 第 3 节，02 第 2 节，03 第 7--8 节}
+\key{固定测试上的局部对象}给定 $x\in\V(A)$ 和 $\mathfrak p\in\Spec A$，置 $\mathfrak m=\mathfrak p A_{\mathfrak p}$。把 $x$ 沿以下同态依次送出，得到局部环值点、第 $n$ 阶邻域上的点和剩余域值点：
+\[
+ A\to A_{\mathfrak p}\to A_{\mathfrak p}/\mathfrak m^{n+1}\to\kappa(\mathfrak p).
+\]
+这些环依赖所选测试。主开邻域上的芽取值于 $\varinjlim_{f\notin\mathfrak p}\V(A_f)$，其中两个代表在某个更小主开邻域上相同即等价。到 $\V(A_{\mathfrak p})$ 的自然映射一般不保证双射。
+
+\key{喷射与切向量}令 $J_n\V(A)=\V(A[t]/(t^{n+1}))$，$T\V=J_1\V$。在 $t=0$ 取值得到投影，纤维 $T_x\V$ 的基点为常值提升。微分 $dF_x$ 是 $F_{A[t]/(t^2)}$ 在此纤维上的限制。这里 $J_n$ 表示喷射，与覆盖拓扑 $J$ 无关。
+
+\key{平方零扩张}指核的平方为零的满射 $A'\to A$。给定 $F:\V\to\W$，提升问题由比较映射
+\[
+ \V(A')\longrightarrow\V(A)\times_{\W(A)}\W(A')
+\]
+描述。对所有此类扩张，单射称形式非分歧，双射称形式 étale，满射给出全局提升意义的形式光滑。使用局部提升时须另指明覆盖拓扑。
+
+\key{模方向}平凡平方零扩张 $A\oplus M$ 的乘法为 $(a,u)(b,v)=(ab,av+bu)$。定义 $T_x\V(M)$ 为 $\V(A\oplus M)\to\V(A)$ 在 $x$ 上的纤维。取 $M=A$ 得通常的一阶纤维。对理想空间，$T_{(0)}\D(M)$ 对应 $M$ 的全部 $A$-子模，一般只是带基点集合。
+
+\key{零截面的两种邻域}在理想空间中，$\bigcup_{n\ge1}\nil_n$ 要求 $I^n=0$ 对某个统一的 $n$ 成立。沿 $A\to A_{\rm red}$ 变为零的条件仅为 $I\subseteq\sqrt{(0)}$。对有限生成理想二者等价，对任意理想须加区分。
+
+\topic{朴素射影化与齐次方程}\label{sA.7}
+\label{proj}
+\src{01 第 8--11 节，03 第 9 节}
+\key{乘法群作用}在 $\V$ 上指定态射 $\G\times\V\to\V$，使每个 $A^\times$ 在 $\V(A)$ 上作用。记作用为 $ux$，自然性要求 $\varphi_*(ux)=\varphi(u)\varphi_*x$。对模函子使用标量乘法。
+
+\key{朴素射影化}定义逐点轨道商及其投影
+\[
+ \Q(\V)(A)=\V(A)/A^\times,\qquad
+ \pi_A(x)=[x],\qquad \varphi_*[x]=[\varphi_*x].
+\]
+记 $\PP_{0,X}=\Q(\V_X)$。零轨道保留在内，因为非零向量可能在换环后变成零。轨道商一般还需层化才能粘合。
+
+\key{权重与不变量}对 $d\in\mathbb Z$，令
+\[
+ C_d=\{f\in\OO_R(\V):f_A(ux)=u^df_A(x)\ \text{对所有 }A,u,x\}.
+\]
+$C_0$ 是不变函数环，即 $\OO_R(\Q(\V))$。权重只测试单位，区别于本附录第 2 节对任意标量的齐次律。若 $f\in C_d$，则 $f_A(x)=0$ 与轨道代表无关，但 $f_A(x)$ 本身一般不能作为轨道上的标量值。
+
+\key{下降与射影态射}严格系统 $\J$ 能降到轨道商当且仅当 $\J_{ux}=\J_x$，此时取 $\J_{[x]}=\J_x$。例如由齐次函数族生成的理想满足此条件。给定带作用空间之间的态射 $F$，公式 $[x]\mapsto[F_A(x)]$ 良定义当且仅当 $F_A(ux)\in A^\times F_A(x)$ 对所有测试成立。
+
+\key{坐标理想与通常射影空间}对 $n\ge1$，定义
+\[
+ c:\PP_{0,R^n}\to\D,\qquad [a_1:\cdots:a_n]\longmapsto(a_1,\ldots,a_n).
+\]
+零纤维是零轨道，单位纤维 $P_{\rm uni}$ 是坐标生成单位理想的向量轨道。后者对应满射 $A^n\to A$ 模目标自同构。通常射影空间允许目标为任意可逆模，取满射的同构类。由可逆模的局部平凡性，$a_{\rm Zar}P_{\rm uni}\simeq h_{\PP_R^{n-1}}$。
+
+\clearpage\endgroup
+\clearpage\renewcommand{\running}{研究纲领}\phantomsection\label{plan}\pdfbookmark[0]{研究纲领与待研究问题}{planstart}
+\lead{研究纲领与待研究问题}
+清单以原稿 01–14 的指定快照为界。逐项拆分原稿明确提出的问题，合并重复表述，另列已知结果的边界及建议延伸。保留 42 个编号。B01 已在本版给出证明，余下 41 项含原题 13 项、边界 11 项、延伸 17 项。编号固定，优先次序是编者建议。这里的待研究指本项目尚未给出完整处理，包含需要先查证已有结果的任务。
+\key{第一阶段　核对自然性与测试范围}以 B01 为例，并行从 B02、C01、F01 入手。分别固定特征、平方零底环和基拉回方块。提交一个可复用的引理或击破候选结论的具体对象，并列出每条假设用在何处。
+
+\key{第二阶段　从局部见证到全局方程}用 A04、A05 检查成员条件如何拼接，再研究 C05 与 D01 至 D04。以带参数的关联投影为共同例子，同时写出实际像、局部像、闭包与一条退化纤维。
+
+\key{第三阶段　从商恢复关系}F01 与 F02 分开推进。先用三直线和指定子集检验判据，再比较 F03、F04 的取商与完备化。验收时既给出商箭头，又计算它的核对。
+
+\key{第四阶段　高阶恢复}以 E03、E04 说明可保留的相容信息，再处理 E01、E02。每个例子都要给出截断前后的比较映射，说明新增信息能否恢复原对象。
+
+\key{完成标准}每项记录输入、等价方式、假设、证明或反例及对应的稿件位置。已有文献解决的问题应标明出处和适用范围。只把问题改写成等价条件时，须说明还缺哪一步。
+\blocktitle{按主题查找}
+\nav{groupA}{A01–A07\quad 测试代数、消失理想与局部化}
+\nav{groupB}{B01–B07\quad 理想运算、代数值与截面}
+\nav{groupC}{C01–C07\quad 朴素射影化与关联几何}
+\nav{groupD}{D01–D07\quad 相交、退化与取值变化}
+\nav{groupE}{E01–E07\quad 高阶截面与导出零点}
+\nav{groupF}{F01–F07\quad 索引系统、正则性与正合性}
+\clearpage\renewcommand{\running}{问题清单 / A}\phantomsection\label{groupA}\pdfbookmark[1]{A 测试代数、消失理想与局部化}{agendaA}
+\lead{A\quad 测试代数、消失理想与局部化}
+\tagline{关联原稿\quad 01（\hyperref[ch1]{7}、\hyperref[ch15]{11} 章）\quad \hyperref[ch2]{02}\quad \hyperref[ch4]{04}}
+把可表空间的商环证明逐步移到非仿射对象。每次缩小测试族，都记录失去的见证。
+\barline
+\par\medskip{\sffamily\bfseries\color{ink}A01\quad 足够的测试族}\hfill{\small\sffamily\color{accent}边界\quad \hyperref[ch1]{01} §4–5}\par
+对有限表示的 $B$ 和有限生成 $I$，商环测试可直接恢复 $I$。若只准有限维局部代数或固定阶 Artin 代数，分别计算交核。给出次数或长度有界时的有效阶数和超界反例。
+\par\medskip{\sffamily\bfseries\color{ink}A02\quad 全局理想恢复}\hfill{\small\sffamily\color{accent}边界\quad \hyperref[ch1]{01} §4–5}\par
+穿孔平面说明全局函数不足。对有限仿射覆盖的拟仿射对象，把 $\Gamma(\widetilde I)=I$ 改写成可由覆盖及交叠环计算的条件，区分单个理想与所有理想同时成立。
+\par\medskip{\sffamily\bfseries\color{ink}A03\quad 换环与仿射化}\hfill{\small\sffamily\color{accent}边界\quad \hyperref[ch1]{01} §6–7}\par
+无限余积已排除只靠忠实平坦的结论。找出有限表示条件，使 $S\otimes_R\mathcal O(V)\to\mathcal O(V_S)$ 为同构；分别测试单射性、满射性和非平坦换环。
+\par\medskip{\sffamily\bfseries\color{ink}A04\quad 严格相容的有限检验}\hfill{\small\sffamily\color{accent}延伸\quad \hyperref[ch2]{02} §3–5}\par
+最大严格系统与逐点交核未必相同。对由有限个仿射对象及关系给出的预层，能否只在生成图和有限个交叠上求最大系统？给出终止证明或反例。
+\par\medskip{\sffamily\bfseries\color{ink}A05\quad 局部闭包的有效计算}\hfill{\small\sffamily\color{accent}边界\quad \hyperref[ch2]{02} §4–6}\par
+第 9 章已有逐点商环判据。对有限表示的成员条件，给出能验证全部商环点局部隶属的有限证书；分别考察 Zariski 与 fppf 覆盖。
+\par\medskip{\sffamily\bfseries\color{ink}A06\quad 零元检测与理想下降}\hfill{\small\sffamily\color{accent}延伸\quad \hyperref[ch2]{02} §7–8}\par
+最细检测拓扑已构造。判定理想函子在该拓扑下能否下降。若不能，给出具体覆盖筛与不能粘合的相容理想，比较 fpqc 与检测拓扑。
+\par\medskip{\sffamily\bfseries\color{ink}A07\quad 统一的闭包比较}\hfill{\small\sffamily\color{accent}延伸\quad \hyperref[ch2]{02} §4、\hyperref[ch9]{09} §4}\par
+对给定对象，刻画何时每个子函子的局部闭包、系统闭包和全局闭包都相等。分别给出每对相等的可检验条件，保留开子函子与射影点作为反例。
+\clearpage\renewcommand{\running}{问题清单 / B}\phantomsection\label{groupB}\pdfbookmark[1]{B 理想运算、代数值与截面}{agendaB}
+\lead{B\quad 理想运算、代数值与截面}
+\tagline{关联原稿\quad \hyperref[ch3]{03}\quad \hyperref[ch6]{06}\quad \hyperref[ch7]{07}\quad \hyperref[ch8]{08}}
+先研究有限生成的泛理想，再核验任意基变换和无限生成理想。自然性必须覆盖指定基范畴中的全部箭头。
+\barline
+\par\medskip{\sffamily\bfseries\color{ink}B01\quad 正特征自然理想运算}\hfill{\small\sffamily\color{accent}已证\quad \hyperref[ch3]{03} §5–6}\par
+见第 10 章第 6 节补充定理。对特征为素数的任意域，有限元数、任意生成族、对全部代数同态自然时，有限和与积及各阶 Frobenius 幂连同零、单位已足够。表达式的唯一性未作要求。
+\par\medskip{\sffamily\bfseries\color{ink}B02\quad 一般底环的系数理想}\hfill{\small\sffamily\color{accent}原题\quad \hyperref[ch3]{03} §6}\par
+分类任意交换底环上的自然理想运算。先对含平方零元的环和混合特征商环，判定系数理想加权的幂和能描述哪些运算；给出所需附加生成元或反例。
+\par\medskip{\sffamily\bfseries\color{ink}B03\quad 小测试与全部生成族}\hfill{\small\sffamily\color{accent}边界\quad \hyperref[ch3]{03} §2、5}\par
+仅在主理想或至多 $m$ 个生成元的理想上知道运算，何时决定全部取值？比较普通幂与 Frobenius 幂，给出可检测生成元数的上下界。
+\par\medskip{\sffamily\bfseries\color{ink}B04\quad 理想空间的高阶邻域}\hfill{\small\sffamily\color{accent}延伸\quad \hyperref[ch3]{03} §7–8}\par
+平方零方向和两类幂零邻域已知。对三阶截断环描述理想提升的存在、纤维和迭代相容性，识别有限生成假设在比较两类邻域时的作用。
+\par\medskip{\sffamily\bfseries\color{ink}B05\quad 自然标量的分类}\hfill{\small\sffamily\color{accent}延伸\quad \hyperref[ch8]{08} §4–5}\par
+恒等函子的自态射已有分类。对 $A\mapsto A^{\otimes_R n}$ 分类自然标量及其在置换作用下的轨道，判定哪些给出扩张标量相容的系统。
+\par\medskip{\sffamily\bfseries\color{ink}B06\quad 代数值函子的迭代}\hfill{\small\sffamily\color{accent}延伸\quad \hyperref[ch8]{08} §6–7}\par
+给定幂等自函子及复合同构，判定哪些自然单位能使其成为幂等单子。以约化和 Frobenius 像为测试，区分逐点稳定与统一有限步稳定。
+\par\medskip{\sffamily\bfseries\color{ink}B07\quad 从少量基箭头恢复截面}\hfill{\small\sffamily\color{accent}延伸\quad \hyperref[ch6]{06} §2、\hyperref[ch7]{07} §9}\par
+超出余笛卡尔截面的情形，寻找限制函子全忠实或本质满的具体假设。对有限维向量空间比较只准同构、单射与增加一种降秩映射后的自然子空间。
+\clearpage\renewcommand{\running}{问题清单 / C}\phantomsection\label{groupC}\pdfbookmark[1]{C 朴素射影化与关联几何}{agendaC}
+\lead{C\quad 朴素射影化与关联几何}
+\tagline{关联原稿\quad 01（\hyperref[ch1]{7}、\hyperref[ch15]{11} 章）\quad \hyperref[ch3]{03}\quad \hyperref[ch5]{05}\quad \hyperref[ch6]{06}}
+把轨道、生成理想、可逆模和带见证的关联空间分开。每道恢复问题写明保留的函子、允许的同构及测试域。
+\barline
+\par\medskip{\sffamily\bfseries\color{ink}C01\quad 有幂零元的射影态射}\hfill{\small\sffamily\color{accent}边界\quad \hyperref[ch15]{01} §11}\par
+整环上的齐次分类已知。对 $k[\epsilon]/(\epsilon^2)$，模掉多项式单位的作用，分类可沿缩放下降的向量多项式，给出齐次代表存在与唯一的障碍。
+\par\medskip{\sffamily\bfseries\color{ink}C02\quad 由轨道恢复模}\hfill{\small\sffamily\color{accent}边界\quad \hyperref[ch15]{01} §11、\hyperref[ch3]{03} §9}\par
+非零有限维域情形成立。对有限生成投射模和有挠模分别考察 $X\mapsto\mathbb P_{0,X}$ 反映同构的范围；再加入坐标理想或稳定子，比较恢复能力。
+\par\medskip{\sffamily\bfseries\color{ink}C03\quad 局部生成元与层化}\hfill{\small\sffamily\color{accent}延伸\quad \hyperref[ch15]{01} §10、\hyperref[ch3]{03} §9、\hyperref[ch6]{06} §8}\par
+一维层化与幺模部分已经辨认。对不生成单位理想的多列坐标，描述轨道预层的层化及其到坐标理想空间的纤维，检验哪些局部向量可粘合。
+\par\medskip{\sffamily\bfseries\color{ink}C04\quad 极值构型的轨道}\hfill{\small\sffamily\color{accent}原题\quad \hyperref[ch5]{05} §9–10}\par
+有限射影平面的最大弧大小已知。按 $q$ 及特征列出达到上界的构型在射影线性群下的等价类，再比较半线性群。先核对已有分类，再计算小域的代表和稳定子。
+\par\medskip{\sffamily\bfseries\color{ink}C05\quad 从关联像恢复见证}\hfill{\small\sffamily\color{accent}原题\quad \hyperref[ch5]{05} §5–8、10}\par
+固定关联图和遗忘投影。何时由实际像恢复辅助对象、何时仅恢复消去理想？分别要求逐点唯一、局部唯一和自然截面，以直线束及退化秩为测试。
+\par\medskip{\sffamily\bfseries\color{ink}C06\quad 线性作图的最少辅助对象}\hfill{\small\sffamily\color{accent}原题\quad \hyperref[ch5]{05} §10}\par
+固定标架、系数域、允许的交与联结及退化规则。对圆锥曲线、有理正规曲线给出构造上界和相同模型下的下界，区分辅助对象数与步骤数。
+\par\medskip{\sffamily\bfseries\color{ink}C07\quad 有限域上的检测层次}\hfill{\small\sffamily\color{accent}延伸\quad \hyperref[ch5]{05} §8–10}\par
+单个齐次形式的临界次数已知。对多方程关联像，比较有限扩域点、有限阶无穷小点和全部代数点。给出限制维数和次数下的检测界或不可区分的构型。
+\clearpage\renewcommand{\running}{问题清单 / D}\phantomsection\label{groupD}\pdfbookmark[1]{D 相交、退化与取值变化}{agendaD}
+\lead{D\quad 相交、退化与取值变化}
+\tagline{关联原稿\quad \hyperref[ch5]{05}\quad \hyperref[ch8]{08}\quad \hyperref[ch9]{09}}
+同一参数族先算普通拉回，再算局部长度与高阶同调。区分条件本身的可表性和其像的闭性。
+\barline
+\par\medskip{\sffamily\bfseries\color{ink}D01\quad 维数跳跃轨迹}\hfill{\small\sffamily\color{accent}原题\quad \hyperref[ch9]{09} §7}\par
+给定有限表示的参数族，指定纤维维数的阈值。确定何种有限性或适当性保证跳跃轨迹由严格理想系统切出，并比较闭集与带重数的闭子空间。
+\par\medskip{\sffamily\bfseries\color{ink}D02\quad 重合与包含的参数}\hfill{\small\sffamily\color{accent}原题\quad \hyperref[ch9]{09} §7}\par
+对两个平坦闭子族构造表示纤维包含或相等的参数子函子；检验任意换环相容性，指出只在域点逐点比较会遗漏的无穷小条件。
+\par\medskip{\sffamily\bfseries\color{ink}D03\quad 奇异与高阶接触}\hfill{\small\sffamily\color{accent}原题\quad \hyperref[ch9]{09} §5–7}\par
+对两个变动超曲面，区分指定交点处与存在某交点处的退化。用喷射和行列式理想写出参数方程，检验正特征下普通导数失效时的替代式。
+\par\medskip{\sffamily\bfseries\color{ink}D04\quad 有限阶喷射恢复重数}\hfill{\small\sffamily\color{accent}原题\quad \hyperref[ch9]{09} §6、10}\par
+对孤立完全交，在给定次数或局部长度上界时，求足以恢复重数的喷射阶数。先给出平面曲线的界，再构造去掉界后任意固定阶均失效的族。
+\par\medskip{\sffamily\bfseries\color{ink}D05\quad 保持相交的取值变换}\hfill{\small\sffamily\color{accent}原题\quad \hyperref[ch6]{06} §7、\hyperref[ch9]{09} §10}\par
+把保持所有拉回、只保持闭浸入的拉回、仅保持某个零纤维分开。对取轨道、取连通分支、层化与换标量给出判据及最小反例。
+\par\medskip{\sffamily\bfseries\color{ink}D06\quad 非横截与高阶同调}\hfill{\small\sffamily\color{accent}边界\quad \hyperref[ch9]{09} §9}\par
+相切曲线的正次 Tor 可全为零。对正则嵌入的非正常相交，列出何种条件下由过剩法丛的外幂恢复各阶 Tor，区分逐层同构与复形分裂。
+\par\medskip{\sffamily\bfseries\color{ink}D07\quad 从局部重数到交数}\hfill{\small\sffamily\color{accent}延伸\quad \hyperref[ch9]{09} §8–10}\par
+对参数化的射影完全交，给出长度总和在基变换下不变的条件。分别计算保留锥顶、去掉锥顶与层化后的结果，追踪无穷远处的贡献。
+\clearpage\renewcommand{\running}{问题清单 / E}\phantomsection\label{groupE}\pdfbookmark[1]{E 高阶截面与导出零点}{agendaE}
+\lead{E\quad 高阶截面与导出零点}
+\tagline{关联原稿\quad \hyperref[ch6]{06}\quad \hyperref[ch9]{09}\quad \hyperref[ch10]{10}\quad \hyperref[ch11]{11}\quad \hyperref[ch12]{12}}
+所有恢复问题都先指定目标是同伦类型、模、箭头还是方程的表示。只知道同伦群与知道全部映射空间是不同输入。
+\barline
+\par\medskip{\sffamily\bfseries\color{ink}E01\quad 导出射影化的重构}\hfill{\small\sffamily\color{accent}原题\quad \hyperref[ch10]{10} §5–6}\par
+给定轨道函子和零点处各阶同伦群系统，哪些稳定子作用与 Postnikov 连接数据可恢复整个同伦商？先对平方零底环计算首个可能非平凡的不变量。
+\par\medskip{\sffamily\bfseries\color{ink}E02\quad 高阶零点恢复关系}\hfill{\small\sffamily\color{accent}原题\quad \hyperref[ch10]{10} §6}\par
+保留所有测试对象上的提升空间及其到环境的映射，确定能恢复哪些方程、关系模与高阶协同关系。比较添加冗余零方程前后的同伦纤维，明确允许的表示等价。
+\par\medskip{\sffamily\bfseries\color{ink}E03\quad 固定零阶空间的提升}\hfill{\small\sffamily\color{accent}延伸\quad \hyperref[ch10]{10} §4}\par
+固定集合值函子及各阶局部系数系统，构造逐阶提升的障碍与等价关系。先在群作用基上检验，区分逐点可提升与自然相容的提升。
+\par\medskip{\sffamily\bfseries\color{ink}E04\quad 截断与截面交换}\hfill{\small\sffamily\color{accent}边界\quad \hyperref[ch10]{10} §4}\par
+已知群基反例。给出保证某一阶截断与取截面交换的有限维或连通性假设，并在临界阶算出比较映射的纤维。
+\par\medskip{\sffamily\bfseries\color{ink}E05\quad 高阶下降与收敛}\hfill{\small\sffamily\color{accent}边界\quad \hyperref[ch2]{02} §7、\hyperref[ch10]{10} §6}\par
+对选定覆盖拓扑，区分普通下降、超下降和 Postnikov 塔收敛。先核验有一致截断界的空间，再给出能够推广到无界情形的具体条件。
+\par\medskip{\sffamily\bfseries\color{ink}E06\quad 高阶松比较的选择}\hfill{\small\sffamily\color{accent}延伸\quad \hyperref[ch10]{10} §3、\hyperref[ch11]{11} §6、\hyperref[ch12]{12} §6}\par
+固定松比较方向及模型，刻画高阶系统的映射对象与加权极限。明确底层无穷范畴的完备性结论能否提升到所选加权极限。
+\par\medskip{\sffamily\bfseries\color{ink}E07\quad 截面上同调与局部系数}\hfill{\small\sffamily\color{accent}延伸\quad \hyperref[ch7]{07} §3、\hyperref[ch10]{10} §4}\par
+从平凡群作用系数推广到非平凡作用及可变纤维，计算截面空间的同伦群，构造短正合系数列诱导的连接映射并核对自然性。
+\clearpage\renewcommand{\running}{问题清单 / F}\phantomsection\label{groupF}\pdfbookmark[1]{F 索引系统、正则性与正合性}{agendaF}
+\lead{F\quad 索引系统、正则性与正合性}
+\tagline{关联原稿\quad \hyperref[ch11]{11}\quad \hyperref[ch12]{12}\quad \hyperref[ch13]{13}\quad \hyperref[ch14]{14}}
+以第 2 章的 V、C 和有效性比较为起点。新条件应能在给定系统上独立检验，并同时解释正文的正例与反例。
+\barline
+\par\medskip{\sffamily\bfseries\color{ink}F01\quad 使 C 成立的基变换条件}\hfill{\small\sffamily\color{accent}原题\quad \hyperref[ch14]{14} §5、8}\par
+从 Beck–Chevalley 比较与 Frobenius 互反律出发，找出保证第 2 章条件 C 的充分条件。写出比较箭头的分解，并用三直线例检查删去某项假设后的结论。
+\par\medskip{\sffamily\bfseries\color{ink}F02\quad 有效商与下降}\hfill{\small\sffamily\color{accent}原题\quad \hyperref[ch14]{14} §6、8}\par
+沿基有效商 $e$ 比较 $e^*$ 的下降数据与纤维关系。找出保证关系比较为同构的假设，并解释指定子集系统中的失效；单独检验纤维余等化子存在性。
+\par\medskip{\sffamily\bfseries\color{ink}F03\quad 余等化子的存在}\hfill{\small\sffamily\color{accent}边界\quad \hyperref[ch14]{14} §4、6}\par
+基与纤维均正合但纤维不假设余完备时，描述由总等价关系诱导的箭头对。何时能在纤维内生成有效等价关系并取商？给出构造或明确的失败例。
+\par\medskip{\sffamily\bfseries\color{ink}F04\quad 正合完备化}\hfill{\small\sffamily\color{accent}延伸\quad \hyperref[ch14]{14} §7–8}\par
+为指定子集范畴构造 Barr 正合完备化的具体模型，比较它与集合箭头范畴。必须验证普遍性质，再考察逐纤维正合完备化能否给出同一结果。
+\par\medskip{\sffamily\bfseries\color{ink}F05\quad 子对象格的逻辑结构}\hfill{\small\sffamily\color{accent}延伸\quad \hyperref[ch13]{13} §5、\hyperref[ch14]{14} §2}\par
+在已得完备格上，判定有限交何时分配于任意并，直接像何时满足带参数的互反律。用基上分配律和跨纤维逆像的保并性分开检验。
+\par\medskip{\sffamily\bfseries\color{ink}F06\quad 总范畴的拓扑斯条件}\hfill{\small\sffamily\color{accent}延伸\quad \hyperref[ch12]{12} §5、\hyperref[ch13]{13} §3、\hyperref[ch14]{14} §5–8}\par
+以基和纤维均为 Grothendieck 拓扑斯为起点，逐项检验小生成族、余积不交与稳定性及等价关系有效性。给出可验证的充分条件和必要性反例。
+\par\medskip{\sffamily\bfseries\color{ink}F07\quad 系统改变与像分解}\hfill{\small\sffamily\color{accent}延伸\quad \hyperref[ch13]{13} §6、\hyperref[ch14]{14} §3}\par
+对松系统态射，判定基函子、纤维函子与比较变换分别需保持什么，才能传递强像、正则商及有效关系。先处理比较可逆的情形，再构造不可逆比较的反例。
+
+\clearpage\renewcommand{\running}{参考文献}\phantomsection\label{refs}\pdfbookmark[0]{参考文献与依赖}{bibliography}
+\lead{参考文献与依赖}
+下列资料供核对正文使用的标准结果。章节中的具体构造及反例可按正文计算。标签链接到相应条目，连同其上下文使用。
+\card{索引系统与高阶截面（第 1 至 6、14 章）}{S. Mac Lane, \emph{Categories for the Working Mathematician}，关于伴随、极限与表示。J. Lurie, \emph{Higher Topos Theory}，第 2、3、6 章。另见 \href{https://kerodon.net/tag/024T}{Kerodon, 024T}。涉及直化、截断和空间值下降时须选择相应的高阶模型。}
+\card{多项式律（第 5、7 章）}{N. Roby, \emph{Lois polynômes et lois formelles en théorie des modules}, Annales scientifiques de l’École Normale Supérieure 80 (1963), 213--348。除幂表示用于齐次多项式律。}
+\card{覆盖与下降（第 7、9、10 章）}{The Stacks Project，参看
+\href{https://stacks.math.columbia.edu/tag/00VG}{00VG}、
+\href{https://stacks.math.columbia.edu/tag/00VL}{00VL}、
+\href{https://stacks.math.columbia.edu/tag/00YW}{00YW}、
+\href{https://stacks.math.columbia.edu/tag/00W1}{00W1} 与
+\href{https://stacks.math.columbia.edu/tag/023R}{023R}。正文引用层化的左正合性及忠实平坦模下降。}
+\card{射影与相交（第 11 至 14 章）}{The Stacks Project，
+\href{https://stacks.math.columbia.edu/tag/01OA}{01OA}、
+\href{https://stacks.math.columbia.edu/tag/062D}{062D}、
+\href{https://stacks.math.columbia.edu/tag/0AZR}{0AZR}、
+\href{https://stacks.math.columbia.edu/tag/0B01}{0B01}。W. Fulton, \emph{Intersection Theory}。采用射影空间的商约定时参见导读中的对偶公式。}
+\card{版本对照}{\href{https://github.com/iH-3/General-Space/tree/main/reading/v2}{阅读稿目录}提供逐节审校记录及独立问题清单。清单中的两位数编号指原始笔记；正文引用使用本版章号。}
+\end{document}
+
