@@ -20,6 +20,7 @@
 | 09 | 广义空间框架下的相交几何 | [PDF](raw/09-intersection-geometry/intersection.pdf) · [TeX](raw/09-intersection-geometry/intersection.tex) |
 | 10 | 广义 B-空间的高阶推广与抽象定义 | [PDF](raw/10-higher-spaces/higher.pdf) · [TeX](raw/10-higher-spaces/higher.tex) |
 | 11 | 抽象广义空间及其态射的基本性质 | [PDF](raw/11-abstract-morphisms/properties.pdf) · [TeX](raw/11-abstract-morphisms/properties.tex) |
+| 12 | 抽象广义空间的极限与余极限 | [PDF](raw/12-limits-colimits/limits.pdf) · [TeX](raw/12-limits-colimits/limits.tex) |
 
 第 01 篇第 1–3 节讨论广义点、仿射化与态射，第 4–5 节讨论零点闭包和理想系统，第 6–7 节讨论基变换与下降，第 8–11 节讨论朴素射影化、齐次理想与射影态射。
 
@@ -43,6 +44,8 @@
 
 第 11 篇从态射范畴的逗号范畴描述出发，讨论垂直分解、伴随提升、等价和自同构。用可表性刻画底层拉回的提升，给出单态射判据，并以反例说明遗忘函子未必保持单态射。
 
+第 12 篇刻画底层普通范畴意义下的完备性与余完备性，给出二元余积不存在的反例和沿给定底层锥、余锥提升的判据。以随环变化的模和截面范畴说明如何逐纤维计算，并讨论同伦相容的情形。
+
 ## 编译
 
 各篇均使用 XeLaTeX，需安装 Noto Serif CJK SC 和 Noto Sans CJK SC 字体。在仓库根目录运行
@@ -59,4 +62,5 @@
 (cd raw/09-intersection-geometry && latexmk -xelatex intersection.tex)
 (cd raw/10-higher-spaces && latexmk -xelatex higher.tex)
 (cd raw/11-abstract-morphisms && latexmk -xelatex properties.tex)
+(cd raw/12-limits-colimits && latexmk -xelatex limits.tex)
 ```

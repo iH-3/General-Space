@@ -1,0 +1,209 @@
+% !TeX program = xelatex
+% UTF-8. Compile twice with XeLaTeX. Fonts: Noto Serif CJK SC, Noto Sans CJK SC.
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec,amsmath,amssymb,xcolor,fancyhdr}
+\usepackage[left=24mm,right=24mm,top=25mm,bottom=24mm,headheight=16pt]{geometry}
+\usepackage[unicode,colorlinks,urlcolor=teal,linkcolor=teal,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={抽象广义空间的极限与余极限}}
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1.6pt
+\definecolor{ink}{HTML}{18384C}
+\definecolor{accent}{HTML}{006E70}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}抽象广义空间的极限与余极限}
+\fancyhead[R]{\small\sffamily\color{accent}原始笔记\quad 12}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\linespread{1.30}\raggedbottom\emergencystretch=5em
+\newcommand{\topic}[1]{\clearpage\section[#1]{\color{ink}\sffamily #1}}
+\newcommand{\key}[1]{\par\smallskip{\sffamily\bfseries\color{accent}#1}\quad}
+
+
+
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\K}{\mathfrak K}
+\newcommand{\V}{\mathbb V}
+\newcommand{\W}{\mathbb W}
+\newcommand{\sS}{\mathcal S}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\id}{\mathrm{id}}
+\DeclareMathOperator{\Sect}{Sect}
+\DeclareMathOperator{\Fun}{Fun}
+\DeclareMathOperator{\Map}{Map}
+\DeclareMathOperator{\Tor}{Tor}
+\DeclareMathOperator{\GSp}{GSp}
+
+\newcommand{\G}{\mathfrak G}
+\newcommand{\X}{\mathbb X}
+\newcommand{\Y}{\mathbb Y}
+\newcommand{\Z}{\mathbb Z}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Aut}{Aut}
+
+\DeclareMathOperator*{\colim}{colim}
+\DeclareMathOperator{\Eq}{Eq}
+\newcommand{\F}{\mathcal F}
+\newcommand{\C}{\mathcal C}
+\newcommand{\unit}{\mathbf{1}_{\G}}
+\begin{document}
+{\sffamily\bfseries\color{ink}\LARGE 抽象广义空间的极限与余极限\par}
+{\small\sffamily\color{accent}广义空间原始笔记 12\quad 完备性与余完备性\quad 承接第 10、11 篇\par}
+
+集合值函子的拉回可以逐点计算。若允许同时更换取值系统，连两条平行态射的等化锥都可能不存在。原因可以从终对象看出。本文先给出总范畴的判据，再讨论单个图表何时仍能取极限或余极限。
+\section[一个全局点带来的限制]{\sffamily\color{ink}一个全局点带来的限制}
+取有严格终对象 $\one$ 的严格 $2$-范畴 $\K$，记 $\Gamma(X)=\K(\one,X)$，$f_!=\Gamma(f)$ 为后复合。记 $\K_1$ 为忘去二阶态射的普通范畴，$\G$ 为松余切片的底层普通范畴。保留全部一阶态射，不按二阶同构取商。小性相对于选定宇宙。
+\[
+ \X=(X,x:\one\to X),\qquad
+ (f,\alpha):\X\to\Y,\quad f:X\to Y,\quad\alpha:fx\Rightarrow y .
+\]
+复合为 $(gf,\beta\circ g\alpha)$。遗忘函子 $U:\G\to\K_1$ 取出结构对象及结构箭头。终对象 $\unit=(\one,1_{\one})$ 满足
+\[
+ \Hom_{\G}(\unit,\X)=\operatorname{Ob}(\Gamma(X)_{/x}).
+\]
+特别地，$(x,1_x)$ 给出每个空间的一个全局点。
+
+\key{引理 1}若 $\Gamma(X)$ 中有一条非恒等箭头 $a:u\to x$，则
+\[
+ (u,a),\ (x,1_x):\unit\rightrightarrows\X
+\]
+没有等化锥，且 $\G$ 没有始对象。
+
+\key{证明}若 $e:\mathbb E\to\unit$ 等化这两箭头，取任意全局点 $s:\unit\to\mathbb E$。由终性 $es=1$，故两箭头相等，矛盾。若存在始对象 $O$，则 $O\to\unit$ 与任一 $\unit\to O$ 由始性和终性互逆。此时 $\unit$ 为始对象，同样矛盾。\hfill$\square$
+
+即使 $a$ 是非恒等的同构，结论也成立。反过来，若所有 $\Gamma(X)$ 都离散，则从 $\unit$ 到每个对象只有指定的全局点，$\unit$ 为零对象。这里的离散要求每条箭头都是恒等，不能只要求等价于某个离散范畴。
+
+\topic{完备性与余完备性的判据}
+\key{定理 2}记条件 $(D)$ 为所有 $\Gamma(X)$ 都离散。若 $\K_1$ 完备，则
+\[
+ \G\text{ 完备}\iff\G\text{ 有限完备}
+ \iff\G\text{ 有所有等化子}\iff(D).
+\]
+若 $\K_1$ 余完备，则
+\[
+ \G\text{ 余完备}\iff\G\text{ 有限余完备}
+ \iff\G\text{ 有始对象}\iff(D).
+\]
+两种环境假设相互独立。若只讨论有限图表，相应的有限完备或有限余完备假设就够了。
+
+\key{证明}由引理 1 只须证明充分性。条件 $(D)$ 使得比较存在当且仅当 $fx=y$，且此时唯一。因此有普通范畴的同构
+\[
+ \G\cong(\one\downarrow\K_1).
+\]
+给定小图表 $D:J\to\G$，写 $D(i)=(X_i,x_i)$。设 $L=\lim_iX_i$。指定点满足严格相容性，故唯一诱导 $\ell:\one\to L$。任一锥的底层因子通过逐投影检验即保持指定点，因此 $(L,\ell)$ 是极限。
+
+对偶方向需处理所有指定点的识别。给 $J$ 自由添加一个始对象 $*$，得到 $J^{\triangleleft}$。把底层图表扩张为 $\widetilde D$，令 $\widetilde D(*)=\one$，箭头 $*\to i$ 取值为 $x_i$。于是
+\[
+ Q=\colim_{J^{\triangleleft}}\widetilde D,\qquad q:\one\to Q
+\]
+给出余极限。事实上，到 $(T,t)$ 的余锥恰好是扩张图表到 $T$ 且在 $*$ 处分量为 $t$ 的余锥。其唯一因子 $h:Q\to T$ 满足 $hq=t$。\hfill$\square$
+
+\key{楔和}取局部离散的 $\mathbf{Set}$ 或 $\mathbf{Top}$，得到带点集合或带点拓扑空间。两者均完备且余完备。二元余积为
+\[
+ (X,x)\vee(Y,y)=\big((X\amalg Y)/(x\sim y),[x]\big).
+\]
+两个单点集的楔和只有一个点，底层不交并却有两个点。故总范畴中的余极限可以存在，即使 $U$ 不把它送到底层余极限。第 5 节将专门刻画能沿给定底层余极限提升的情形。
+
+\topic{任意乘积与不存在的二元余积}
+\key{乘积}若 $\K$ 有严格 $2$-乘积 $P=\prod_iX_i$，则 $\Gamma(P)\cong\prod_i\Gamma(X_i)$。取 $\ell=\langle x_i\rangle$，以投影和恒等比较为锥，得到
+\[
+ \prod_i(X_i,x_i)=(P,\ell).
+\]
+从 $(T,t)$ 出发，结构箭头 $T\to P$、比较及二阶态射都由各分量唯一决定，故这也是严格 $2$-乘积。空族给出 $\unit$。
+
+\key{例}对 $\mathbf{Cat}$ 和 $\mathbf{Pos}$，二元链 $[1]=(0\to1)$ 给出非恒等比较。对 $\K=\mathbf{Cat}/\B$ 且 $\B$ 非空，投影 $\B\times[1]\to\B$ 的两个常值截面间有非恒等垂直变换。三种总范畴都有任意小乘积，却都不有限完备，也不有限余完备。第三种包括 $\B=\mathcal A_R$。
+
+\key{命题 3}在 $\GSp(\mathbf{Cat})$ 的底层普通范畴中，$\unit\amalg\unit$ 不存在。
+
+\key{证明}若余积为 $(P,p)$，两个嵌入对应 $a:u\to p$ 和 $b:v\to p$。对任意 $r:x\to c$ 与 $s:y\to c$，必须有唯一的 $(F:P\to C,\gamma:Fp\to c)$ 满足
+\[
+ \gamma\circ Fa=r,\qquad \gamma\circ Fb=s .
+\]
+先取 $C$ 为仅有两条非恒等箭头 $A\to D\leftarrow B$ 的范畴，$r,s$ 为这两条箭头。于是 $Fu=A,Fv=B$，而 $Fp$ 只能是 $D$。所以 $P$ 中没有 $p\to u$ 或 $p\to v$ 的箭头。
+
+再取目标 $([1],1)$。令 $F_0$ 恒为 $0$，并定义
+\[
+ F_1(w)=\begin{cases}1,&\Hom_P(p,w)\ne\varnothing,\\
+ 0,&\Hom_P(p,w)=\varnothing.\end{cases}
+\]
+从 $p$ 可达的对象沿箭头封闭，因而 $F_1$ 是函子。它把 $u,v$ 送到 $0$，把 $p$ 送到 $1$。于是 $(F_0,0\to1)$ 与 $(F_1,1_1)$ 不同，沿两个嵌入限制却都给出同一对箭头 $(0\to1,0\to1)$，违反唯一性。\hfill$\square$
+
+这个反例排除了任意候选对象，因而失效的原因不能归结为底层余积选得不当。
+
+\topic{沿底层极限提升的可表性判据}
+给定小图表 $D:J\to\G$，写 $D(i)=(X_i,x_i)$，$D(a)=(f_a,\alpha_a)$，其中 $a:i\to j$。设底层极限为 $L$，投影为 $p_i$。定义 $\Gamma(L)$ 上的预层
+\[
+ C_D(u)=\{(\lambda_i:p_i u\to x_i)_i:
+      \alpha_a\circ f_a\lambda_i=\lambda_j\ \text{对所有 }a:i\to j\}.
+\]
+对 $v:u'\to u$，逐项预合成 $p_i v$。
+
+\key{定理 4}存在以 $L,p_i$ 为底层数据的极限，当且仅当 $C_D$ 可表。若
+$C_D\cong\Hom_{\Gamma(L)}(-,\ell)$，则极限为 $(L,\ell)$。
+
+\key{证明}取 $1_\ell$ 对应的比较族作为极限投影的比较。来自 $(T,t)$ 的任一锥先唯一确定 $h:T\to L$，剩余数据恰是 $C_D(ht)$ 的元素，故唯一给出 $ht\to\ell$。反过来，从 $\unit$ 出发固定底层因子 $u:\one\to L$，极限性质给出双射 $\Hom(u,\ell)\to C_D(u)$。它逐项由投影比较后复合得到，故对 $u$ 自然。\hfill$\square$
+
+若底层为严格 $2$-极限，锥之间的二阶态射唯一确定 $\theta:h\Rightarrow k$。设因子比较为 $c,d$，则 $c$ 与 $d\circ(\theta t)$ 逐投影对应同一比较族，故相等。这也验证了严格 $2$-极限的泛性质（普通形状 $J$）。
+
+\key{用右伴随计算}若 $(p_i)_!\dashv p_i^*$，置 $y_i=p_i^*x_i$。箭头 $y_i\to y_j$ 取下列复合的伴随转置，其中第一箭头使用余单位：
+\[
+ (p_j)_!y_i=(f_a)_!(p_i)_!p_i^*x_i
+ \longrightarrow(f_a)_!x_i\xrightarrow{\alpha_a}x_j .
+\]
+在 $\Hom(u,-)$ 上，这正对应 $\lambda_i\mapsto\alpha_a\circ f_a\lambda_i$，故由 Yoneda 引理满足函子律。于是
+\[
+ C_D(u)\cong\lim_i\Hom_{\Gamma(L)}(u,y_i),\qquad
+ \boxed{\lim D\cong(L,\lim_i y_i)}
+\]
+只要右端纤维极限存在。对平行对 $(f,\alpha),(g,\beta)$，若 $e:E\to X$ 为底层等化子且 $r=fe=ge$，则截面为 $\Eq(e^*x\rightrightarrows r^*y)$。对拉回 $P=X\times_ZY$，记投影为 $p,q$，公共复合为 $r$，则截面为 $p^*x\times_{r^*z}q^*y$，恢复第 11 篇的公式。
+
+\topic{余极限与更一般的索引范畴}
+设底层余极限为 $Q$，结构箭头为 $q_i:X_i\to Q$。由 $q_j f_a=q_i$，可在 $\Gamma(Q)$ 中组成图表
+\[
+ D_!(i)=q_ix_i,\qquad D_!(a)=q_j\alpha_a:q_ix_i\to q_jx_j.
+\]
+\key{定理 5}以 $Q,q_i$ 为底层数据的余极限存在，当且仅当 $D_!$ 有余极限 $c$，且每个 $h:Q\to T$ 诱导的 $h_!$ 都保持这一余极限。此时
+\[
+ \boxed{\colim D\cong(Q,\colim_i(q_i)_!x_i).}
+\]
+\key{证明}给定候选余锥 $(q_i,\iota_i)$，固定目标 $(T,t)$ 及底层因子 $h:Q\to T$。余锥分解的存在唯一性恰要求对每个 $t$，下式是双射：
+\[
+ \Hom_{\Gamma(T)}(h_!c,t)\longrightarrow
+ \{\text{从 }h_!D_!\text{ 到 }t\text{ 的余锥}\},\qquad
+ b\longmapsto(b\circ h_!\iota_i)_i .
+\]
+取 $h=1_Q$ 得纤维余极限，取一般 $h$ 得保持条件。反向由每个底层余锥的因子唯一即得。\hfill$\square$
+
+对推出 $Q=X\amalg_ZY$，记三个结构箭头为 $i,j,k$，在定理条件下截面为
+$i_!x\amalg_{k_!z}j_!y$。对离散图表则为 $\coprod_i(q_i)_!x_i$。这里仅需保持当前的余极限。
+
+\key{定理 6}设 $\F:\C\to\mathbf{Cat}$ 为协变函子。若 $\C$ 及各 $\F(X)$ 均完备且余完备，且每个 $f_!=\F(f)$ 有右伴随，则 $\int_{\C}\F$ 完备且余完备。
+
+\key{证明}对象为 $(X,x\in\F(X))$，箭头为 $(f,\alpha:f_!x\to y)$。第 4 节的充分性证明只用底层极限和纤维内的表示，故仍适用。第 5 节的保持条件由 $h_!$ 是左伴随保证。对伪函子也可在公式中插入给定的复合相容同构，或先作严格化。\hfill$\square$
+
+\key{与定理 2 的关系}这里无需 $\F(X)=\K(\one,X)$。若仍取全局点函子，定理 6 的假设迫使每个 $\Gamma(X)$ 只有一个对象和一条箭头。事实上 $\Gamma(\one)$ 是终范畴，任何 $x:\one\to X$ 给出的 $x_!$ 有右伴随，故 $x$ 是始对象；又由定理 2 知纤维离散，故各纤维只能是单点。
+
+\topic{模、截面与高阶极限}
+\key{随环变化的模}令 $\C=\mathbf{CRing}$ 为含零环的交换幺环范畴，$\F(A)=\mathbf{Mod}_A$。扩张标量 $B\otimes_A-$ 与限制标量伴随，按典范结合约束组成伪函子。环与各模范畴均完备且余完备，故定理 6 给出
+\[
+ \begin{aligned}
+ (A,M)\times(B,N)&\cong(A\times B,M\times N),\\
+ (A,M)\amalg(B,N)&\cong
+ (A\otimes_{\mathbb Z}B,\,(M\otimes_{\mathbb Z}B)\oplus(A\otimes_{\mathbb Z}N)).
+ \end{aligned}
+\]
+第一式沿投影限制标量再取积，第二式沿两条典范环映射扩张标量再取直和。始对象为 $(\mathbb Z,0)$，终对象为 $(0,0)$。例如 $(A,M)$ 未必有从终对象出发的箭头，故第 1 节的障碍不适用。
+
+\key{固定取值系统}固定 $X$ 时，只讨论 $\Gamma(X)$ 内的垂直箭头。若 $X$ 是投影 $\B\times\mathcal D\to\B$，则纤维为 $\Fun(\B,\mathcal D)$，若 $\mathcal D$ 具有某一形状的极限或余极限，则可逐点计算该形状的极限或余极限。特别地，集合值广义 $R$-空间在适当宇宙中完备且余完备。
+
+更一般地，设 $p:\E\to\B$ 为余笛卡尔纤维化，考虑所有截面。若各纤维完备，对截面图表 $x_i$ 取 $L_b=\lim_i x_{i,b}$。对 $u:b\to c$，复合
+\[
+ u_!L_b\to u_!x_{i,b}\to x_{i,c}
+\]
+诱导 $u_!L_b\to L_c$，无须 $u_!$ 保持极限。若各纤维余完备且传递保持余极限，则 $C_b=\colim_i x_{i,b}$ 满足
+$u_!C_b\cong\colim_i u_!x_{i,b}\to C_c$。两种构造的截面相容性与泛性质均由逐纤维唯一性得到。
+
+\key{同伦相容的版本}在第 10 篇的 $(\infty,2)$-环境中取松余切片的底层 $\infty$-范畴。从 $\unit$ 到 $(X,x)$ 的映射空间为 $(\Gamma(X)_{/x})^\simeq$，上标表示最大子群胚。若有始对象，它与 $\unit$ 等价。若有所有同伦等化子，取任意两全局点的等化子，再取该等化子的指定全局点，即得原两点间的路径。两种情形均使上述映射空间连通，故每条 $u\to x$ 都在切片中等价于 $1_x$，从而可逆。反之，若所有 $\Gamma(X)$ 都是 $\infty$-群胚，比较自动可逆，得到底层 $\infty$-范畴的余切片，按第 2 节的锥与扩张图表构造继承相应的小极限与余极限。此结论不涉及一般加权松极限。
+\end{document}
