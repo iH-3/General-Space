@@ -1,0 +1,220 @@
+% !TeX program = xelatex
+% UTF-8. Compile twice with XeLaTeX. Fonts: Noto Serif CJK SC, Noto Sans CJK SC.
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec,amsmath,amssymb,xcolor,fancyhdr}
+\usepackage[left=24mm,right=24mm,top=25mm,bottom=24mm,headheight=16pt]{geometry}
+\usepackage[unicode,colorlinks,urlcolor=teal,linkcolor=teal,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={代数值广义 R-空间的基本性质}}
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1.6pt
+\definecolor{ink}{HTML}{18384C}
+\definecolor{accent}{HTML}{006E70}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}代数值广义 $R$-空间}
+\fancyhead[R]{\small\sffamily\color{accent}原始笔记\quad 08}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\linespread{1.30}\raggedbottom\emergencystretch=5em
+\newcommand{\topic}[1]{\clearpage\section[#1]{\color{ink}\sffamily #1}}
+\newcommand{\key}[1]{\par\smallskip{\sffamily\bfseries\color{accent}#1}\quad}
+
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\F}{\mathcal F}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\V}{\mathbb V}
+\newcommand{\W}{\mathbb W}
+\newcommand{\X}{\mathbb X}
+\newcommand{\Set}{\mathbf{Set}}
+\newcommand{\Sp}{\mathbf{GSp}_R}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Nat}{Nat}
+\DeclareMathOperator{\Fun}{Fun}
+
+\newcommand{\A}{\mathcal A_R}
+\newcommand{\Lr}{\mathbb A}
+\newcommand{\I}{\mathcal I}
+\newcommand{\AS}{\mathbf{ASp}_R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Q}{\mathbb Q}
+\begin{document}
+{\sffamily\bfseries\color{ink}\LARGE 代数值广义 $R$-空间的基本性质\par}
+{\small\sffamily\color{accent}广义空间原始笔记 08\quad 固定取值系统 $\A\longrightarrow\A$\par}
+
+给定测试代数 $A$，考虑 $A\otimes_R A$。它自带两个从 $A$ 出发的结构映射，但沿其中任何一个扩张标量都未必得到下一层的取值。这个例子贯穿全文，用来区分取值的代数结构、标量的选择和换环的相容性。
+
+\section{固定取值与内部代数}
+设 $R$ 为交换幺环，$\A$ 为交换含幺 $R$-代数范畴，允许零环，同态保幺。按需扩大集合宇宙。沿用第 06 篇的固定取值约定，记
+\[
+ \Sp=\Fun(\A,\Set),\qquad \AS=\Fun(\A,\A).
+\]
+空间 $\V$ 给每个 $\varphi:A\to B$ 指定 $R$-代数同态 $\V(\varphi):\V(A)\to\V(B)$，保持恒等与复合。态射 $F:\V\to\W$ 是一族 $R$-代数同态，满足
+$\W(\varphi)F_A=F_B\V(\varphi)$。记 $\Lr=\id_{\A}$，$\underline C$ 表示常值空间。此处取值系统的投影为 $\A\times\A\to\A$ 的第一投影。
+
+\key{内部描述}记 $U$ 为逐点遗忘，$|\V|=U\V$。有自然等价
+\[
+ \AS\simeq \operatorname{CAlg}_{U\underline R}(\Sp).
+\]
+右端指笛卡尔范畴中的内部交换环，配有从常值环 $U\underline R$ 出发的环态射。事实上，逐点加法、乘法、取负和常元都是集合值自然变换。反过来，把这些运算的公理在每个 $A$ 处求值便得到一个 $R$-代数，运算的自然性保证换环映射保持所有运算。两边的态射也逐点一致。加法本身一般不属于 $\AS$ 的态射，例如在非零环上它把 $(1,1)$ 送到 $2$。
+
+\key{自由构造}对 $\X\in\Sp$ 令 $R[\X](A)=R[T_x:x\in\X(A)]$，换环把 $T_x$ 送到 $T_{\X(\varphi)x}$。指定生成元的像给出
+\[
+ \Hom_{\AS}(R[\X],\V)\simeq\Nat(\X,|\V|).
+\]
+这里使用固定的系数环 $R$。若换用 $A$ 作系数，还须在目标中指定 $A$ 的自然作用，见第 4 节。
+
+\topic{广义点与逐点构造}
+\key{两种测试}写 $\Hom_R$ 表示 $R$-代数同态。给定 $A,T\in\A$，令
+\[
+ \V(A;T)=\Hom_R(T,\V(A)),\qquad
+ (\varphi:A\to B,\ u:S\to T)_*x=\V(\varphi)xu.
+\]
+这对 $A$ 协变，对 $T$ 逆变。固定 $A$ 后用 Yoneda 引理，再要求关于 $A$ 自然，便知全部双变量广义点全忠实地描述 $\V$。若 $T=R[t_1,\ldots,t_n]/I$，则
+\[
+ \V(A;T)\simeq\{x\in\V(A)^n:\ f(x)=0\text{ 对一切 }f\in I\}.
+\]
+特别地，取 $T=R[t]$ 可读出元素，取 $T=R$ 永远只得到单点。
+
+\key{表示求值}在 $\AS$ 中令
+\[
+ H_{A,T}(B)=\bigotimes_{\varphi:A\to B}T,\qquad
+ \Hom_{\AS}(H_{A,T},\V)\simeq\V(A;T).
+\]
+张量积为 $R$-代数的余积，空积在此指空张量积 $R$。沿 $B\to C$ 后复合重标各分支。把态射限制到 $\id_A$ 分支即得右侧的点 $x$。反过来在 $\varphi$ 分支取 $\V(\varphi)x$，余积泛性质给出唯一的逆构造。若 $h_A(B)=\Hom_R(A,B)$，则 $H_{A,R[t]}=R[h_A]$，与第 1 节的伴随一致。
+
+\key{极限和余极限}小图的极限与余极限在各个 $A$ 处计算，换环映射由泛性质唯一诱导。始、终对象分别为 $\underline R,\underline 0$。具体地，
+\[
+\begin{aligned}
+ (\V\times_{\mathbb S}\W)(A)&=\V(A)\times_{\mathbb S(A)}\W(A),\\
+ (\V\otimes_{\mathbb S}\W)(A)&=\V(A)\otimes_{\mathbb S(A)}\W(A).
+\end{aligned}
+\]
+第一行对应拉回，第二行对应推出。对平行态射 $F,G:\V\to\W$，等化子取满足 $F_A(x)=G_A(x)$ 的子代数，余等化子把 $\W(A)$ 按所有差 $F_A(x)-G_A(x)$ 生成的理想取商。
+
+\key{常值测试}利用 $R\to A\to0$ 的唯一性得到
+\[
+ \Hom_{\AS}(\underline C,\V)\simeq\Hom_R(C,\V(R)),\qquad
+ \Hom_{\AS}(\V,\underline C)\simeq\Hom_R(\V(0),C).
+\]
+例如 $C\ne0$ 时不存在 $\Lr\to\underline C$，因为在零环处无法保幺。
+
+\topic{子代数、相容理想与商}
+\key{子对象}逐点选取含幺 $R$-子代数 $\W(A)\subseteq\V(A)$，要求换环把它送进 $\W(B)$，便得到子空间。反过来，单态射逐点单射，这可用 $H_{A,R[t]}$ 检验。因此所有子对象都可这样表示。交与生成子代数均可逐点进行。
+
+\key{理想系统}选取 $\I(A)\triangleleft\V(A)$，要求对每个 $\varphi:A\to B$ 有
+\[
+ \V(\varphi)(\I(A))\V(B)\subseteq\I(B).
+\]
+左侧表示扩张理想。理想一般不含单位元，因而应把它看成加法子函子。所有系统按包含组成完备格，交、和、乘积及根理想均可逐点取。相容性来自同态保持有限和、乘积和幂，理想乘法对任意理想和分配。
+
+\key{与第 03 篇的联系}令 $\mathbb I\mathrm d_{\V}=\mathbb I\mathrm d_R\circ\V$，按扩张理想换环，取值于偏序集。上述包含给出从单点函子出发的松截面，方向约定为沿箭头推送后的值小于等于目标值。若要求严格自然，则所有包含都成为等式。取 $R\to A$ 即知严格系统恰为
+\[
+ \I(A)=\V(R\to A)(J)\V(A),\qquad J\triangleleft\V(R).
+\]
+例如 $R=k$ 为域、$\V=\Lr$ 时，幂零根系统在 $k$ 处为零，在 $k[e]/(e^2)$ 处为 $(e)$，故相容性严格弱于自然等式。
+
+\key{商与像}相容性使 $(\V/\I)(A)=\V(A)/\I(A)$ 的换环映射良定义。态射 $F:\V\to\W$ 经过该商唯一分解当且仅当逐点有 $\I(A)\subseteq\ker F_A$。由此得到
+\[
+ \V/\ker F\simeq\operatorname{im} F,\qquad
+ (\operatorname{im} F)(A)=F_A(\V(A)).
+\]
+这里的核是理想系统。逐点满射恰为正则满态射，即某对平行箭头的余等化子。一个方向见第 2 节，另一方向取核对 $\V\times_{\W}\V\rightrightarrows\V$，逐点对同像元素作等同即可。一般满态射可能不满射，例如在 $R=\mathbb Z$ 时取常值的 $\mathbb Z\to\mathbb Q$，因为同态对分母之逆的取值已被唯一确定。
+
+\topic{自然标量与扩张标量}
+\key{附加数据}选择 $\eta:\Lr\to\V$ 等价于给每个 $\V(A)$ 指定 $A$-代数结构，使 $\V(\varphi)$ 位于 $\varphi$ 之上，即 $\V(\varphi)\eta_A=\eta_B\varphi$。态射须满足 $F\eta=\eta'$，故得到余切片范畴 $(\Lr\downarrow\AS)$。用第 06 篇的语言，这也是箭头范畴 $\A^{[1]}$ 按定义域投影到 $\A$ 的截面范畴。每个箭头 $\varphi:A\to B$ 诱导
+\[
+ \theta_\varphi:B\otimes_A\V(A)\to\V(B),\qquad
+ b\otimes x\longmapsto\eta_B(b)\V(\varphi)(x).
+\]
+上面的自然性正好保证张量关系得到保持。
+
+\key{命题}令 $\T_C(A)=A\otimes_R C$，取 $a\mapsto a\otimes1$。下列条件等价：
+\begin{enumerate}
+ \item 对所有 $\varphi$，$\theta_\varphi$ 都是同构；
+ \item 只对所有 $R\to A$，$\theta_{R\to A}$ 是同构；
+ \item 在余切片中有 $\V\simeq\T_{\V(R)}$。
+\end{enumerate}
+第一条推出第二条。第二条给出的同构关于 $A$ 自然，且保持标量，故得第三条。最后利用 $B\otimes_A(A\otimes_R C)\simeq B\otimes_R C$ 即回到第一条。此外有
+\[
+ \Hom_{(\Lr\downarrow\AS)}(\T_C,\V)\simeq\Hom_R(C,\V(R)).
+\]
+给定 $g:C\to\V(R)$，对应分量为 $a\otimes c\mapsto\eta_A(a)\V(R\to A)g(c)$。自然性与保标量性强制此公式。故 $C\mapsto\T_C$ 全忠实，其本质像正是满足上述条件的对象。
+
+\key{反例}取 $\Q(A)=A\otimes_R A$，两个结构映射分别为 $a\mapsto a\otimes1$ 和 $a\mapsto1\otimes a$。乘法 $m_A$ 是它们的共同收缩。若 $R\ne0$，取 $A=R[t]$，则
+\[
+ A\otimes_R\Q(R)\simeq R[t]\longrightarrow\Q(A)\simeq R[x,y]
+\]
+把 $t$ 送到 $x$ 或 $y$，均不满射。相反，$\T_{R[t_1,\ldots,t_n]}$ 给出多项式扩张，$\T_{R/I}$ 给出 $A\mapsto A/IA$，二者都满足命题。
+
+\topic{由一个泛元素分类结构映射}
+\key{泛元素判据}给定 $u\in\V(R[t])$ 和 $a\in A$，记 $u(a)=\V(t\mapsto a)(u)$。底层集合值自然变换 $|\Lr|\to|\V|$ 恰为 $a\mapsto u(a)$，因为在 $R[t]$ 上对 $t$ 求值便恢复 $u$。它提升为 $\Lr\to\V$ 当且仅当
+\[
+ u(x+y)=u(x)+u(y),\qquad u(xy)=u(x)u(y),\qquad u(r)=r\quad(r\in R).
+\]
+前两式在 $\V(R[x,y])$ 中检验，末式在 $\V(R)$ 中按结构映射解释。必要性显然，充分性由代入任意 $x\mapsto a,y\mapsto b$ 得到。
+
+\key{定理}恒等空间的每个自态射唯一写成有限支撑的形式
+\[
+ P(t)=\sum_{m\ge1}e_mt^m,\qquad
+ e_m^2=e_m,\quad e_me_n=0\ (m\ne n),\quad \sum_m e_m=1.
+\]
+其中 $e_1$ 不受额外限制。若 $m>1$ 且 $e_m\ne0$，则 $m=p^s$ 为素数幂，$e_mR$ 的特征为 $p$，并且其中每个 $b$ 都满足 $b^{p^s}=b$。反过来这些条件充分。
+
+\key{证明}由 $P(0)=0$ 去掉常数项。比较 $P(xy)=P(x)P(y)$ 的系数得到幂等性与正交性，$P(1)=1$ 给出和式。在非零分量 $e_mR$ 上只剩 $t^m$。若 $m>1$，加法恒等式迫使所有中间二项式系数为零，特别是 $m\cdot1=0$。取该分量的任一剩余域，设其特征为 $p$，写 $m=p^s d$，$p\nmid d$。在此域上
+\[
+ 1+z^m=(1+z)^m=(1+z^{p^s})^d.
+\]
+若 $d>1$，右边 $z^{p^s}$ 的系数非零，矛盾。故 $m=p^s$。再在整数中用
+$\binom{p^s}{p^{s-1}}=p\binom{p^s-1}{p^{s-1}-1}$，后一个二项式系数模 $p$ 非零（展开 $(1+z^{p^s})/(1+z)$）。故分量特征整除 $p$，只能为 $p$。保标量给出所述幂恒等式。反向逐分量应用 Frobenius 即可。
+
+\key{域的情形}无限域上只有恒等，因为非零多项式 $t^m-t$ 不能处处为零。有限域 $\mathbb F_q$ 上恰有 $t^{q^n}$（$n\ge0$），由乘法群的循环性，若 $q=p^f$ 则 $q-1\mid p^s-1$ 等价于 $f\mid s$。这些态射在基域上一致，在自由代数上两两不同。
+
+\topic{复合、迭代与单子}
+$\AS$ 有三种幺半运算。逐点积与逐点张量积分别以 $\underline0$ 和 $\underline R$ 为单位，均对称。函子复合以 $\Lr$ 为单位，严格结合，通常不交换，例如 $\underline B\circ\underline C=\underline B$。右复合 $(-)\circ\W$ 保持所有小极限与余极限，因为它只改变求值对象。左复合则取决于外层函子的保持性质。例如非零常值函子不保持终对象。
+
+\key{扩张的复合}有 $\T_C\circ\T_D\simeq\T_{D\otimes_R C}$。特别地，多项式扩张的变量数相加，商扩张满足 $\T_{R/I}\circ\T_{R/J}\simeq\T_{R/(I+J)}$。
+
+\key{单子}复合下的幺半群对象由 $\eta:\Lr\to\T$、$\mu:\T\circ\T\to\T$ 给出，满足
+\[
+ \mu\circ\T\mu=\mu\circ\mu\T,\qquad
+ \mu\circ\T\eta=\mu\circ\eta\T=\id_{\T}.
+\]
+反向所有箭头得到余单子。对 $\T_C$ 取第 4 节的单位，以及
+$\mu_A(a\otimes c\otimes d)=a\otimes cd$，公理来自 $C$ 的结合律和单位律。
+
+一个 $\T_C$-代数是带有 $R$-代数同态 $\alpha:A\otimes_R C\to A$ 的 $A$，满足 $\alpha\eta_A=\id_A$ 和 $\alpha\T_C(\alpha)=\alpha\mu_A$。第一式强制
+\[
+ \alpha(a\otimes c)=a\,g(c),\qquad g(c)=\alpha(1\otimes c).
+\]
+反之任一 $g:C\to A$ 按此式定义的 $\alpha$ 自动满足第二式。态射恰为保持 $g$ 的同态，故单子代数范畴等价于 $\mathcal A_C$。
+
+\key{幂等与过滤}约化函子 $A\mapsto A_{\mathrm{red}}=A/\sqrt{(0)}$ 以商映射为单位，二次约化的典范同构为乘法，给出幂等单子。每个到约化代数的同态唯一经过该商，这说明约化代数构成反射子范畴。一般仅给出 $\V\circ\V\simeq\V$ 还缺少单位和相容公理。
+
+当 $R=\mathbb F_p$，Frobenius 的逐点像 $\mathbb F(A)=A^p$ 是子代数空间。迭代给出 $A\supseteq A^p\supseteq A^{p^2}\supseteq\cdots$。在 $A=R[t]$ 上每一步都严格，因为 $t^{p^n}$ 不属于 $R[t^{p^{n+1}}]$。
+
+\topic{可表示性与几何变换}
+\key{可表示的底层空间}设 $|\V|\simeq h_B$。由 $h_B\times h_B\simeq h_{B\otimes_R B}$ 和 Yoneda 引理，加法与乘法分别对应
+\[
+ \Delta_+,\Delta_\times:B\longrightarrow B\otimes_R B.
+\]
+取负对应 $B\to B$，每个标量（包括零和一）对应 $B\to R$。把全部代数公理反向写成这些映射的交换图，所得结构称为 $R$-$R$ 双环（biring）。反向用 $\Hom_R(-,A)$ 即恢复运算。保持运算的自然变换对应反方向的双环同态，故这类空间的满子范畴与双环范畴反等价。例如 $\Lr$ 由 $R[t]$ 表示，两个余运算把 $t$ 分别送到 $t\otimes1+1\otimes t$ 和 $t\otimes t$。在双环一侧研究代入乘法时须注意反变性，plethory 对应可表示函子一侧的余单子。
+
+\key{作用}对 $\X\in\Sp$ 定义 $\X^{\V}=\X\circ\V$。于是 $(\X^\V)^\W=\X^{\V\circ\W}$，$\X^{\Lr}=\X$，且 $h_B^\V(A)=\V(A;B)$。例如设 $\mathbb D_n(A)=A[e]/(e^{n+1})$，则 $\X^{\mathbb D_n}$ 为喷射函子，取常数项给出到 $\X$ 的投影，常数嵌入给出截面。对 $\X=h_B$，一阶投影在 $x:B\to A$ 上的纤维为
+\[
+ \{b\mapsto x(b)+eD(b)\}\simeq\operatorname{Der}_R(B,A_x).
+\]
+这里 $A_x$ 经 $x$ 成为 $B$-模。比较乘积的 $e$ 项正好得到 Leibniz 律。
+
+\key{对角线的另一种描述}回到第 4 节，令 $\I_\Delta=\ker(m:\Q\to\Lr)$。商 $\Q/\I_\Delta^{n+1}$ 描述对角线的 $n$ 阶邻域。两种标量作用在 $\I_\Delta/\I_\Delta^2$ 上一致，因为它们之差乘以 $\I_\Delta$ 落入平方。自然地有
+\[
+ \Omega_{A/R}\simeq\I_\Delta(A)/\I_\Delta(A)^2,\qquad
+ da\longmapsto[1\otimes a-a\otimes1].
+\]
+右侧的差模平方满足导数法则，且这些差生成对角理想，因为将它们置零便得到 $A$。对任意导子 $D:A\to M$，映射 $a\otimes b\mapsto aD(b)$ 在该理想上消去平方（对乘积展开即得），给出唯一分解。故这里与一阶喷射所检测的是同一个导子泛性质。
+
+\end{document}
