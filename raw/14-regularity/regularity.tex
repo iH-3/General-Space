@@ -1,0 +1,242 @@
+% !TeX program = xelatex
+% UTF-8. Compile twice with XeLaTeX. Fonts: Noto Serif CJK SC, Noto Sans CJK SC.
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec,amsmath,amssymb,xcolor,fancyhdr}
+\usepackage[left=24mm,right=24mm,top=25mm,bottom=24mm,headheight=16pt]{geometry}
+\usepackage[unicode,colorlinks,urlcolor=teal,linkcolor=teal,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={广义空间的子空间、商空间与像分解}}
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1.6pt
+\definecolor{ink}{HTML}{18384C}
+\definecolor{accent}{HTML}{006E70}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}广义空间的子空间、商空间与像分解}
+\fancyhead[R]{\small\sffamily\color{accent}原始笔记\quad 14}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\linespread{1.30}\raggedbottom\emergencystretch=5em
+\newcommand{\topic}[1]{\clearpage\section[#1]{\color{ink}\sffamily #1}}
+\newcommand{\key}[1]{\par\smallskip{\sffamily\bfseries\color{accent}#1}\quad}
+
+
+
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\K}{\mathfrak K}
+\newcommand{\V}{\mathbb V}
+\newcommand{\W}{\mathbb W}
+\newcommand{\sS}{\mathcal S}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\id}{\mathrm{id}}
+\DeclareMathOperator{\Sect}{Sect}
+\DeclareMathOperator{\Fun}{Fun}
+\DeclareMathOperator{\Map}{Map}
+\DeclareMathOperator{\Tor}{Tor}
+\DeclareMathOperator{\GSp}{GSp}
+
+\newcommand{\G}{\mathcal G}
+\newcommand{\X}{\mathbb X}
+\newcommand{\Y}{\mathbb Y}
+\newcommand{\Z}{\mathbb Z}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Aut}{Aut}
+
+\DeclareMathOperator*{\colim}{colim}
+\DeclareMathOperator{\Eq}{Eq}
+\newcommand{\F}{\mathcal F}
+\newcommand{\C}{\mathcal C}
+\newcommand{\unit}{\mathbf{1}_{\G}}
+
+\DeclareMathOperator{\Sub}{Sub}
+\newcommand{\HH}{\mathcal H}
+
+\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\Quot}{Quot}
+\newcommand{\onto}{\twoheadrightarrow}
+\newcommand{\into}{\hookrightarrow}
+\begin{document}
+{\sffamily\bfseries\color{ink}\LARGE 广义空间的子空间、商空间与像分解\par}
+{\small\sffamily\color{accent}广义空间原始笔记 14\quad 一般索引系统的正则性与 Barr 正合性\quad 承接第 13 篇\par}
+
+平面中三条不同的过原点直线两两只交于零。把三条线的外直和映到平面，核却有一维。第 4 节将用这个差别说明，分别在基和纤维中取正则商，复合后可能丢失商的泛性质。
+\section[基本假设与子空间]{\sffamily\color{ink}基本假设与子空间}
+记 $\G=\int_{\B}\F$，其中 $\F:\B\to\mathbf{Cat}$ 为协变伪函子，省略典范相容同构。除另有说明，假设基和各纤维均正则，各纤维有始对象，且每个 $f_!$ 都有右伴随 $f^*$。按需扩大宇宙。正则满态射是某对箭头的余等化子；正则范畴有有限极限和正则满态射与单态射的分解，且正则满态射沿拉回稳定。强满态射指对所有单态射左正交的满态射。
+
+由第 13 篇，总范畴有有限极限，投影 $\pi$ 因有左右伴随而保持已有的极限和余极限。对 $\Phi=(f,\alpha):(B,X)\to(C,Y)$，记 $\bar\alpha:X\to f^*Y$ 为转置。$\Phi$ 单当且仅当 $f,\bar\alpha$ 都单。选取基子对象代表后，有集合双射
+\[
+ \boxed{\Sub_{\G}(C,Y)\cong
+ \coprod_{[m:B\into C]}\Sub_{\F(B)}(m^*Y).}
+\]
+这里 $[m]$ 遍历 $\Sub_{\B}(C)$。子空间先作垂直包含 $(B,X)\into(B,m^*Y)$，再作笛卡尔包含。若另一子空间为 $(n:D\into C,Z)$，分解箭头的基分量 $h$ 由 $nh=m$ 唯一确定。转置其比较便得
+\[
+ (m,X)\le(n,Z)\iff\exists h:B\to D,\quad nh=m,\quad X\le h^*Z .
+\]
+因此不同分量之间也能比较。取 $P=B\times_C D$，投影为 $p,q$，$r=mp=nq$。由总范畴中的拉回公式，
+\[
+ (m,X)\wedge(n,Z)=(r,p^*X\cap q^*Z),
+\]
+其中交在 $r^*Y$ 内计算。这里及下文以纤维对象简记带有指定包含的子对象。
+
+\topic{直接像、任意交与并}
+设 $h:B\to D$，$Z\in\F(D)$。对 $i:X\into h^*Z$，记其转置为 $\widetilde i:h_!X\to Z$。定义
+\[
+ \exists_h^Z(X)=\im(\widetilde i),\qquad
+ \exists_h^Z:\Sub_{\F(B)}(h^*Z)\to\Sub_{\F(D)}(Z).
+\]
+\key{命题 1}在子对象偏序上有 $\exists_h^Z\dashv h^*$。事实上，对 $W\into Z$，
+\[
+ \exists_h^Z(X)\le W\iff
+ \widetilde i\text{ 经 }W\text{ 分解}\iff X\le h^*W.
+\]
+第一步用像的最小性，第二步用伴随转置。右伴随 $h^*$ 保持单态射，故逆像确实取值于子对象。由偏序伴随的唯一性，直接像沿复合相容。
+
+\key{定理 2}若基和各纤维中每个对象的子对象偏序均为完备格，则总范畴的每个子对象偏序也是完备格。
+
+\key{证明}给定 $(C,Y)$ 的一族子空间 $(m_i:B_i\into C,X_i)$。在基中令 $m:B\into C$ 为交，取 $m_i p_i=m$。则
+\[
+ \boxed{\bigwedge_i(m_i,X_i)=\left(m,\bigwedge_i p_i^*X_i\right).}
+\]
+右边是下界。对任意下界 $(n,Z)$，有 $n=mh$ 且 $Z\le h^*p_i^*X_i$。由命题 1，子对象上的 $h^*$ 是右伴随，保持所取的交，故 $Z\le h^*(\bigwedge_i p_i^*X_i)$。这一步使证明无须假设纤维有任意小乘积。
+
+改令 $m:B\into C$ 为基中的并，取 $mh_i=m_i$。则
+\[
+ \boxed{\bigvee_i(m_i,X_i)=
+ \left(m,\bigvee_i\exists_{h_i}^{m^*Y}(X_i)\right).}
+\]
+由伴随单位，右边是上界。若 $(n,Z)$ 为另一上界，写 $m=nk$，则
+$X_i\le h_i^*k^*Z$，故每个直接像都包含于 $k^*Z$，其并也如此。两公式对空族仍成立。\hfill$\square$
+
+\key{例}对指定子集 $Y\subseteq C$，基子集 $B_i\subseteq C$ 上给定 $X_i\subseteq B_i\cap Y$。非空族的交是 $(\bigcap_i B_i,\bigcap_i X_i)$，并是 $(\bigcup_i B_i,\bigcup_i X_i)$。空交为 $(C,Y)$。第 7 节将说明这个系统的商为何不能恢复所有内部等价关系。
+
+\topic{像分解与强商空间}
+\key{定理 3}总态射 $(f,\alpha)$ 强满当且仅当 $f$ 和 $\alpha$ 都正则满。每个总态射具有强满态射与单态射的正交分解。
+
+\key{构造}先在基中取 $f=me$，再沿 $m_!\dashv m^*$ 转置 $\alpha$，在 $\F(I)$ 中取像：
+\[
+ B\xrightarrow{e} I\xrightarrow{m} C,\qquad
+ e_!X\xrightarrow{q} Z\xrightarrow{i} m^*Y .
+\]
+这里 $e,q$ 正则满，$m,i$ 单。于是 $\Phi=(m,\widetilde i)(e,q)$，后段为单态射。前段为满态射，因为所有传递函子都是左伴随，保持正则满态射。
+
+\key{正交性}考虑左边为 $(e,q):(A,U)\to(C,V)$、右边为 $(m,\alpha):(B,X)\to(D,Y)$ 的交换方块，顶边和底边分别为 $(a,s)$、$(b,t)$。设 $e,q$ 正则满且 $m,\bar\alpha$ 单。基中有唯一填充 $h:C\to B$，满足 $he=a,mh=b$。将 $t$ 沿 $m$ 转置，交换性化为
+\[
+ \bar\alpha\circ s=\bar t\circ h_!q:
+ h_!e_!U\longrightarrow m^*Y .
+\]
+由 $h_!q$ 正则满和 $\bar\alpha$ 单，唯一存在 $d:h_!V\to X$ 使 $d\circ h_!q=s$、$\bar\alpha d=\bar t$。故 $(h,d)$ 为唯一填充。反之，若 $\Phi$ 强满，令它对自身分解的单态射部分作提升，便使该单态射有右逆，因而是同构。与同构复合保持两分量正则满，得证。\hfill$\square$
+
+\key{像与商}由正交性，$(I,Z)$ 是 $\Phi$ 所经过的最小子对象，分解在唯一同构意义下确定。按目标同构取强满态射的类，选定基商代表后，
+\[
+ \boxed{\Quot^{\mathrm{str}}_{\G}(B,X)\cong
+ \coprod_{[e:B\onto C]}\Quot^{\mathrm{reg}}_{\F(C)}(e_!X).}
+\]
+这里 $e$ 遍历基正则商。$(d,r)$ 是 $(e,q)$ 的进一步商，当且仅当 $d=he$ 且 $r=s\circ h_!q$。此时 $h$ 唯一；因 $h_!q$ 是其核对的余等化子，后一条件等价于 $h_!q$ 的核对包含于 $r$ 的核对。总范畴正则时，这同时分类全部正则商。
+
+\topic{正则商的检验与三条直线}
+有限极限范畴中的正则满态射是自身核对的余等化子，因为原来被余等化的箭头对经核对分解。每个正则满态射都强满，反向一般不成立。
+
+\key{命题 4}对 $(e,q):(B,X)\to(C,Y)$，若 $e$ 正则满，记 $R=B\times_C B$，投影为 $r_1,r_2$，$k=er_1=er_2$。置
+\[
+ S=r_1^*X\times_{k^*Y}r_2^*X .
+\]
+两条腿由 $q$ 的转置拉回。两个投影转置为 $(r_j)_!S\to X$，再施加 $e_!$ 得 $a,b:k_!S\rightrightarrows e_!X$。则
+\[
+ \boxed{(e,q)\text{ 正则满}\iff q\text{ 是 }a,b\text{ 的余等化子}.}
+\]
+若 $e$ 不正则满，则总箭头也不正则满，因为 $\pi$ 保持余等化子。
+
+\key{证明}总核对为 $(R,S)$。固定底层因子 $1_C$，从总余等化的泛性质即得 $q$ 的泛性质。反向设 $(h,\beta)$ 等化总核对，则 $h=ge$ 且 $g$ 唯一。比较 $\beta:g_!e_!X\to T$ 等化 $g_!a,g_!b$，故唯一经 $g_!q$ 分解，因为 $g_!$ 保持余等化子。\hfill$\square$
+
+\key{反例}基取集合范畴，纤维取 $\F(B)=\mathbf{Vect}_K^B$，拉回为重编号，正向传递沿集合映射的各原像取直和。令 $e:\{1,2,3\}\to *$，各 $X_i=K$，$Y=K^2$。取
+\[
+ q:K^3\to K^2,\qquad (x,y,z)\longmapsto(x+z,y+z).
+\]
+两分量均正则满，故 $(e,q)$ 强满。在 $(i,j)$ 处，$S_{ij}$ 是第 $i,j$ 条参数直线在平面上的纤维积。$i\ne j$ 时它为零空间，$i=j$ 时两个投影相同。因此 $a=b$，而 $q$ 的核由 $(-1,-1,1)$ 张成，$q$ 不是同构，不可能是这对相同箭头的余等化子。
+
+这给出一个强满但非正则满的箭头。基与各纤维均 Barr 正合，重编号还保持正则满态射。故仅检查逆像保持正则满态射仍不足以保证总范畴正则。
+
+\topic{总范畴正则性的纤维判据}
+\key{引理 5}两类基本商 $(1_B,q)$ 和 $(e,1)$ 都是正则满态射，其中 $q$、$e$ 分别是纤维和基中的正则满态射。前者沿任意基箭头传递仍是相应的余等化子，故其垂直余等化在总范畴中成立。对后者，若 $e$ 是 $u,v:A\rightrightarrows B$ 的余等化子，则 $(e,1)$ 是从 $(A,0_A)$ 出发、覆盖 $u,v$ 的两箭头的余等化子。因为 $h=ge$ 一旦确定，原比较 $h_!X\to T$ 就是所需比较 $g_!e_!X\to T$。
+
+\key{定理 6}在第 1 节假设下，$\G$ 正则当且仅当下列两条同时成立。
+
+\key{V}每个 $g^*$ 保持正则满态射。
+
+\key{C}任取基正则满态射 $e:B\onto C$ 及 $g:D\to C$，令 $P=B\times_C D$，投影为 $p:P\to B$、$r:P\to D$，记 $k=ep=gr$。对全部 $X\in\F(B)$、$Z\in\F(D)$ 及 $z:Z\to g^*e_!X$，要求
+\[
+ \boxed{r_!\left(p^*X\times_{k^*e_!X}r^*Z\right)\longrightarrow Z
+ \quad\text{正则满}.}
+\]
+两条腿分别由单位 $X\to e^*e_!X$ 和 $z$ 拉回，方框中箭头是第二投影的转置。
+
+\key{证明}垂直商的拉回是先用 $g^*$ 再在纤维内拉回。沿笛卡尔箭头测试可知，其任意拉回均强满恰等价于 V。对 $(e,1)$ 沿转置为 $z$ 的箭头拉回，基为正则满态射 $r$，比较正是方框中的箭头。由定理 3，C 也恰好要求此类拉回均强满。故引理 5 给出必要性。
+
+反向，每个强满态射写作 $ba$，其中 $a=(e,1)$、$b=(1,q)$。其拉回是两类拉回的复合，故强满。还须证明 $ba$ 正则满。写 $U\xrightarrow{a}V\xrightarrow{b}W$，若 $t$ 等化 $ba$ 的核对，先由引理 5 得 $t=sa$。映射
+\[
+ U\times_W U\longrightarrow V\times_W U\longrightarrow V\times_W V
+\]
+每步都是 $a$ 的拉回，故均满。于是 $s$ 等化 $b$ 的核对，唯一经 $b$ 分解。故 $ba$ 是其核对的余等化子。结合定理 3 即得正则性。\hfill$\square$
+
+\topic{内部等价关系与有效商}
+称正则范畴为 Barr 正合的，若其每个内部等价关系都是某个箭头的核对。此时也可取该箭头的正则满态射部分作为有效商，因为后接单态射不改变核对。
+
+\key{关系的两层数据}由乘积公式及子对象分类，$(B,X)$ 上的内部关系为
+\[
+ R\into B\times B,\qquad S\into r_1^*X\times r_2^*X,
+ \qquad r_1,r_2:R\rightrightarrows B.
+\]
+若它是等价关系，投影保持有限极限且保持单态射，故 $R$ 是基等价关系。纤维条件可逐项表述如下。沿对角 $d:B\to R$ 拉回 $S$ 后须包含 $X$ 的对角；沿交换 $\sigma:R\to R$ 拉回后须等于交换两因子所得的关系。令 $P=R\times_{r_2,B,r_1}R$，投影为 $u,v$，合成为 $c:P\to R$。传递性要求
+\[
+ u^*S\times_{(r_2u)^*X}v^*S\longrightarrow
+ (r_1u)^*X\times(r_2v)^*X
+\]
+经 $c^*S$ 分解。这三项也充分，因为它们就是总范畴中自反、对称和传递的分解条件。
+
+\key{定理 7}设 $\G$ 正则，基 Barr 正合。对上述等价关系取基有效商 $e:B\onto C$，令 $k=er_1=er_2$。从 $S$ 的两个投影按命题 4 的方式得到
+$a,b:k_!S\rightrightarrows e_!X$。原关系有效当且仅当在 $\F(C)$ 中存在余等化子 $q:e_!X\to Y$，且典范箭头
+\[
+ \boxed{S\longrightarrow r_1^*X\times_{k^*Y}r_2^*X}
+\]
+为同构。因而总范畴正合恰要求每个内部等价关系都通过这一检验。
+
+\key{证明}若有效，取总正则商，投影保持核对和余等化子，故其基商可按唯一同构识别为 $e$。命题 4 于是给出所需纤维余等化子。反向，若 $q$ 存在，命题 4 的分解论证表明 $(e,q)$ 是原关系的余等化子。它的核对以 $R$ 为基，纤维正是方框右端，故比较可逆给出有效性。\hfill$\square$
+
+这里 $a,b$ 未必已是纤维内的等价关系。即使各纤维正合，仍须说明该余等化子存在；若纤维余完备，这一步自动成立。
+
+\topic{两个反例与偏序基的完整判据}
+\key{逆像失效}取基 $[1]=(0\to1)$，两纤维均为 $\mathbf{Ab}$。唯一非恒等箭头 $f$ 上取 $f_!=(-)\otimes_{\mathbb Z}\mathbb Z/2$，$f^*=\Hom(\mathbb Z/2,-)$。正则满态射 $\mathbb Z\onto\mathbb Z/2$ 被 $f^*$ 送到 $0\to\mathbb Z/2$，故 V 失败。基和纤维都正合，总范畴虽完备且余完备，却不正则。与第 4 节结合可见，V 以及跨基商的检验不可混同。
+
+\key{关系失效}基为集合，纤维为子集偏序，传递为直接像。态射 $f:(B,X)\to(C,Y)$ 满足 $f(X)\subseteq Y$。其像为 $(f(B),f(X))$，强满恰指 $f$ 满射且 $f(X)=Y$。这种箭头是核对的余等化子，因为在各原像上常值的保子集映射 $h$ 唯一下降为 $g$，且 $g(Y)=h(X)$。沿 $(D,Z)\to(C,Y)$ 拉回后，每个 $z\in Z$ 的像都来自某个 $x\in X$，故拉回仍强满，总范畴正则。
+
+取 $B=\{0,1\}$，在 $(B,B)$ 上令关系为 $(B\times B,\Delta_B)$。全关系及其中的相等关系均对自反、交换、合成封闭，故是内部等价关系。若它是核对，底层映射只能是常值。源的指定子集为整个 $B$，核对的指定子集遂为整个 $B\times B$，与 $\Delta_B$ 矛盾。故总范畴不正合，尽管基及各纤维正合，V 和 C 也都成立。
+
+\key{定理 8}若基是有限完备偏序集，各纤维有有限极限和始对象，且 $f_!\dashv f^*$，则对正则性和 Barr 正合性分别有
+\[
+ \boxed{\G\text{ 具有该性质}\iff
+ \text{各纤维具有该性质且 V 成立}.}
+\]
+\key{证明}基正则满态射只有恒等，故 C 自动成立，定理 6 给出正则性的充分性。基等价关系由自反性只能是对角，故总等价关系全在同一纤维内，其有效商可取纤维有效商。反向，若总范畴正则，投影保持正则满态射，故总正则满态射必垂直。垂直箭头的正则像分解因而留在原纤维。垂直核对与拉回逐纤维计算，余等化的泛性质限制到纤维仍成立，故纤维正则，定理 6 给出 V。若总范畴正合，纤维等价关系的总正则商同样垂直，故纤维正合。\hfill$\square$
+
+\topic{随环变化的模与箭头范畴}
+\key{随环变化的模}对象为交换幺环 $A$ 和 $A$-模 $M$。态射为环同态 $f:A\to B$ 以及 $f$-半线性映射 $\varphi:M\to N$。允许零环。该范畴是由环、加法群、标量作用及相应恒等式定义的双类代数簇。下面直接验证其正合性。
+
+有限极限在环和模的底层集合上分别计算，运算逐项诱导。任意态射分解为
+\[
+ (A,M)\longrightarrow (f(A),\varphi(M))\into(B,N).
+\]
+$\varphi(M)$ 对 $f(A)$ 的作用封闭。第一箭头两分量均满射，是自身核对的余等化子：任何等化核对的映射可逐分量下降，取原像验证下降映射保持运算。两分量满射的性质在拉回下稳定。反向，正则满态射不能经过真子对象分解，故两分量必满射。第 13 篇中 $(\mathbb Z,\mathbb Z)\to(\mathbb Q,\mathbb Q)$ 虽是满态射，却不是正则满态射。
+
+\key{子对象与商}子对象由含幺子环 $A'\subseteq A$ 及 $A'$-子模 $M'\subseteq M$ 给出。正则商则由下列偏序分类，进一步取商对应两分量同时扩大：
+\[
+ \boxed{\Quot^{\mathrm{reg}}_{\G}(A,M)\cong
+ \{(I,L):I\triangleleft A,\ L\le_A M,\ IM\subseteq L\}.}
+\]
+确实，内部等价关系是两种与加法及所有运算相容的等价关系。取零元的类得理想 $I$ 和子模 $L$。由 $i\sim0$ 得 $im\sim0$，故 $IM\subseteq L$。反之，这一条件保证 $(a+I)(m+L)=am+L$ 良定义。两种关系都由差是否落入零元类判定，故恰是
+$(A,M)\to(A/I,M/L)$ 的核对。这也证明了有效性。
+
+\key{箭头范畴}若 $\C$ 为有推出的 Barr 正合范畴，令 $\F(B)=B\downarrow\C$，沿基箭头取推出。由推出泛性质，总态射对应交换方块，故总范畴等价于 $\Fun([1],\C)$。有限极限逐点计算，像之间的箭头由正交性唯一诱导。逐点正则满的箭头是逐点核对的余等化子，且拉回稳定。内部等价关系逐点取有效商，方块的相容箭头由余等化泛性质给出，故箭头范畴正合。
+
+\key{进一步的问题}哪些基变换条件能保证第 5 节的比较为正则满？沿基有效商的下降何时能保证第 6 节中的关系可恢复？两问分别涉及正则性与正合性。
+\end{document}
