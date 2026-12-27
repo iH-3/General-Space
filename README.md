@@ -3,7 +3,13 @@
 ## 笔记分区
 
 - [原始笔记](raw/) 按讨论主题保存定义、推导、反例与待核问题，便于追加和修订。每篇保留同名 TeX 源文件与 PDF。
-- [阅读笔记](reading/) 将原始笔记按阅读顺序整合，统一记号，核对假设和证明，精修后收录。阅读稿注明所依据的原始笔记。
+- [阅读笔记](reading/) 按版本存放综合阅读稿，标明所依据的原稿与精修状态。
+
+## 综合阅读稿
+
+**《广义空间：从点函子到索引系统》v1 · 待精修**　[PDF](reading/v1/general-space.pdf) · [TeX](reading/v1/general-space.tex) · [章节与原稿对照](reading/v1/) · [研究纲领与问题清单](reading/v1/RESEARCH.md)
+
+以原稿 01–14 为基础，按五编十三章重排，另附记号速查。第 127–133 页列出四阶段研究纲领和六组问题。独立清单与 PDF 中的问题编号一致。
 
 ## 原始笔记索引
 
@@ -57,6 +63,7 @@
 各篇均使用 XeLaTeX，需安装 Noto Serif CJK SC 和 Noto Sans CJK SC 字体。在仓库根目录运行
 
 ```sh
+(cd reading/v1 && latexmk -xelatex general-space.tex)
 (cd raw/01-foundations && latexmk -xelatex general-spaces.tex)
 (cd raw/02-local-geometry && latexmk -xelatex local-geometry.tex)
 (cd raw/03-ideal-space && latexmk -xelatex ideal-space.tex)
