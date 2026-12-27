@@ -1,0 +1,192 @@
+% !TeX program = xelatex
+% UTF-8. Compile twice with XeLaTeX. Fonts: Noto Serif CJK SC, Noto Sans CJK SC.
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec,amsmath,amssymb,xcolor,fancyhdr}
+\usepackage[left=24mm,right=24mm,top=25mm,bottom=24mm,headheight=16pt]{geometry}
+\usepackage[unicode,colorlinks,urlcolor=teal,linkcolor=teal,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={广义 B-空间的高阶推广与抽象定义}}
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1.6pt
+\definecolor{ink}{HTML}{18384C}
+\definecolor{accent}{HTML}{006E70}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}广义 B-空间的高阶推广与抽象定义}
+\fancyhead[R]{\small\sffamily\color{accent}原始笔记\quad 10}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\linespread{1.30}\raggedbottom\emergencystretch=5em
+\newcommand{\topic}[1]{\clearpage\section[#1]{\color{ink}\sffamily #1}}
+\newcommand{\key}[1]{\par\smallskip{\sffamily\bfseries\color{accent}#1}\quad}
+
+
+
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\K}{\mathfrak K}
+\newcommand{\V}{\mathbb V}
+\newcommand{\W}{\mathbb W}
+\newcommand{\sS}{\mathcal S}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\id}{\mathrm{id}}
+\DeclareMathOperator{\Sect}{Sect}
+\DeclareMathOperator{\Fun}{Fun}
+\DeclareMathOperator{\Map}{Map}
+\DeclareMathOperator{\Tor}{Tor}
+\DeclareMathOperator{\GSp}{GSp}
+\begin{document}
+{\sffamily\bfseries\color{ink}\LARGE 广义 $\B$-空间的高阶推广与抽象定义\par}
+{\small\sffamily\color{accent}广义空间原始笔记 10\quad 承接第 06、07、09 篇\par}
+
+在集合范畴里，从单点集到两点集有两个映射。若把集合看成范畴 $\mathbf{Set}$ 中指定的对象，并要求同一取值系统内的映射严格保持指定对象，这两个映射都会消失。怎样在抽象定义中保留它们？
+\section[全局点与松保点态射]{\sffamily\color{ink}全局点与松保点态射}
+取具有严格终对象 $\one$ 的严格 $2$-范畴 $\K$。按需扩大宇宙。
+
+\key{定义}一个抽象广义空间是带指定全局点的对象。两个空间之间的态射由一个改变取值系统的箭头和一个比较胞腔组成：
+\[
+\boxed{\quad (X,x:\one\to X),\qquad
+ (f,\alpha):(X,x)\to(Y,y),\quad f:X\to Y,\quad\alpha:fx\Rightarrow y.\quad}
+\]
+取上述方向，允许 $\alpha$ 不可逆。从 $(f,\alpha)$ 到 $(g,\beta)$ 的二阶态射是满足
+$\beta\circ(\theta x)=\alpha$ 的 $\theta:f\Rightarrow g$。恒等态射为 $(1_X,1_x)$，复合为
+\[
+ (g,\beta)(f,\alpha)=(gf,\beta\circ(g\alpha)).
+\]
+两种三重复合的比较均为 $\gamma\circ(h\beta)\circ(hg\alpha)$。二阶态射沿用 $\K$ 的复合，水平复合保持三角等式由交换律得到。称所得 $2$-范畴为松余切片，记作
+\[
+ \GSp(\K)=\one\downarrow_{\mathrm{lax}}\K .
+\]
+\key{固定系统}只取 $f=1_X$ 且二阶比较在系统上为恒等，得到普通范畴 $\Gamma(X)=\K(\one,X)$。它通常不是总范畴中取值对象为 $X$ 的满子范畴。允许系统变化时，上述公式正是 $2$-函子 $\Gamma$ 的 Grothendieck 构造。
+
+\key{回到开头}在 $\K=\mathbf{Cat}$ 中取 $X=\mathbf{Set}$，则 $\Gamma(X)\cong\mathbf{Set}$。令 $x=*$、$y=\{0,1\}$。当 $f=1_X$ 时，$\alpha$ 可选两种；若只许可逆比较，则一种也没有。若把普通范畴视作局部离散的 $2$-范畴，比较只能是恒等，便得到通常的带点对象和保点映射。
+
+\topic{从基对象恢复截面}
+设 $\mathfrak C$ 为严格 $2$-范畴，$B$ 为其中任意对象。取严格切片 $\K=\mathfrak C/B$，其终对象为 $1_B:B\to B$。将上一页的定义展开，得到
+\[
+ \boxed{ B\xrightarrow{x}X\xrightarrow{p}B,\qquad px=1_B. }
+\]
+事实上，从 $1_B$ 到 $p$ 的切片箭头恰为这样的 $x$。从 $(p,x)$ 到 $(q,y)$ 的态射和二阶态射分别满足
+\[
+ qf=p,\quad \alpha:fx\Rightarrow y,\quad q\alpha=1_{1_B},
+ \qquad q\theta=1_p,\quad \beta\circ(\theta x)=\alpha .
+\]
+因此取 $\mathfrak C=\mathbf{Cat}$、$B=\B$ 就逐项恢复第 06 篇的定义。再取 $\B=\mathcal A_R$ 即回到广义 $R$-空间。这里的全局点是一个完整截面，包含对所有换环箭头的选择。
+
+\key{高阶截面}现在让 $\B,\E$ 为 $\infty$-范畴。对任意 $p:\E\to\B$，在 $\mathbf{Cat}_\infty$ 中取拉回
+\[
+ \boxed{\Sect_{\B}(p)=
+ \Fun(\B,\E)\times_{\Fun(\B,\B)}\{\id_{\B}\}.}
+\]
+两条腿分别是后复合 $p$ 和选取恒等函子。对象为 $(\V,\varepsilon)$，其中 $\varepsilon:p\V\simeq\id_\B$ 是指定的自然等价。箭头是带有基上相容性的自然变换。此处保留整个函子范畴，若换成其最大子群胚，就只能看到截面之间的等价。
+
+\key{乘积系统}若 $p:\B\times\mathcal D\to\B$ 为投影，则
+\[
+ \Fun(\B,\B\times\mathcal D)\simeq\Fun(\B,\B)\times\Fun(\B,\mathcal D).
+\]
+沿 $\id_\B$ 取纤维即得 $\Sect_{\B}(p)\simeq\Fun(\B,\mathcal D)$。例如取 $\B=[1]$，截面就是 $\mathcal D$ 中一条任意箭头，截面间的映射就是同伦相容的交换方块。
+
+\key{严格与弱的差别}严格截面给出弱截面，反向严格化需要条件。例如令 $\B$ 为两个不同对象之间恰有唯一同构且自同构平凡的群胚，$p:*\to\B$ 选取其中之一。它是等价，具有弱截面，却没有严格截面。因此上面的严格恢复结论专指严格切片。
+
+\topic{高阶态射与可变取值}
+\key{两个阶数}取值的截断阶数决定一个点上能看到多少层自同构。环境中允许不可逆胞腔的最高阶数决定可以使用哪些比较。即使取值全是集合，也可能需要不可逆的自然变换。
+
+在以 $\infty$-范畴、函子、自然变换为对象、一阶和二阶态射的 $(\infty,2)$-范畴中，取基比较可逆的切片 $\K$。假定使用具有相应松余切片的模型。取 $x:\one\to X$、$y:\one\to Y$，则松保点映射的整个 Hom $\infty$-范畴可写为
+\[
+ \boxed{\K(X,Y)\times_{\K(\one,Y)}
+                  \K(\one,Y)_{/y}.}
+\]
+左腿为 $f\mapsto fx$，右腿取箭头的源。故其对象是 $(f,\alpha:fx\to y)$，箭头给出 $\theta:f\to g$ 及指定同伦 $\beta\circ(\theta x)\simeq\alpha$。更高相容性包含在拉回中。复合由作用与粘合给出。三阶起的胞腔均可逆。若还要允许更高阶不可逆比较，须另选相应的 $(\infty,n)$-环境和松切片约定。
+
+\key{系统随基变化}若 $p$ 为余笛卡尔纤维化，由直化定理得到 $\mathcal D:\B\to\mathbf{Cat}_\infty$。选取余笛卡尔提升后，截面给出 $V_b\in\mathcal D(b)$ 以及
+\[
+ \theta_u:u_!V_b\to V_c\quad(u:b\to c),\qquad
+ \theta_{vu}\simeq\theta_v\circ v_!(\theta_u).
+\]
+这里用到 $(vu)_!\simeq v_!u_!$。公式只展示低阶数据，完整定义仍用第 2 节的拉回。
+
+\key{何时一个纤维就够}所有 $\theta_u$ 都是等价时称为余笛卡尔截面。由极限的截面描述，若 $b_0$ 为始对象，则
+\[
+ \Sect^{\mathrm{coCart}}_{\B}(p)\simeq\lim_{\B}\mathcal D
+ \simeq\mathcal D(b_0).
+\]
+最后一步因始对象的包含对极限为初始函子。具体地，$V_b$ 由沿 $b_0\to b$ 的传递确定。对一般截面结论失效。在上一页的 $[1]$ 例中，取 $\mathcal D=\mathbf{Set}$，箭头 $*\to *$ 与 $*\to\{0,1\}$ 起点相同却不等价。只有要求箭头可逆时才可由起点恢复。
+
+\topic{截断、重构与群上同调}
+记 $\sS$ 为同伦类型范畴。固定取值 $\sS_{\le n}$ 时称 $\V:\B\to\sS_{\le n}$ 为 $n$ 阶同伦类型值空间。零阶对应集合，一阶对应群胚。对一般 $\V:\B\to\sS$ 逐点截断，得到
+\[
+ \cdots\to\tau_{\le2}\V\to\tau_{\le1}\V\to\pi_0\V .
+\]
+若 $\W$ 逐点 $n$-截断，则 $\Map(\tau_{\le n}\V,\W)\simeq\Map(\V,\W)$，因为截断伴随逐点诱导函子范畴的伴随。又有
+$\V\simeq\lim_n\tau_{\le n}\V$，因为极限逐点计算且同伦类型的 Postnikov 塔收敛。重构需要塔的连接映射；仅列各阶同伦群会遗漏基本群作用和粘合各层的 Postnikov 不变量。
+
+\key{先取截面还是先截断}令 $G$ 为离散群，$M$ 为平凡作用的阿贝尔群，$n\ge1$。取投影 $p:BG\times K(M,n)\to BG$。因目标因子为群胚，
+\[
+ \Sect(p)\simeq\Map(BG,K(M,n)),\qquad
+ \pi_0\Sect(p)\cong H^n(G;M).
+\]
+后一式由上同调的可表性得到。以加法平移任一截面到零，利用环路与映射空间的相容性，对 $1\le i\le n$ 得
+\[
+ \pi_i(\Sect(p),s)\cong
+ \pi_0\Map(BG,\Omega^i K(M,n))\cong H^{n-i}(G;M).
+\]
+更高同伦群消失。取 $G=C_2=\langle t\rangle$，$M=\mathbb F_2$，$n=2$。标准周期自由分解的微分交替为 $1-t$ 与 $1+t$，对平凡模 $\mathbb F_2$ 取 Hom 后均为零。故第 $0,1,2$ 阶各得一个 $\mathbb F_2$。
+
+两个分支对应中心扩张 $C_2\times C_2$ 和 $C_4$。具体地，提升生成元为 $a$，则 $a^2$ 在核中，换提升不改变它。平方为单位时扩张分裂，否则 $a$ 阶为四。若先把取值 $K(\mathbb F_2,2)$ 截断到一阶，所得取值可缩，截面也可缩。故
+\[
+ \tau_{\le1}\Map(BG,K(\mathbb F_2,2))
+ \not\simeq\Map(BG,\tau_{\le1}K(\mathbb F_2,2)).
+\]
+
+\topic{射影化的零轨道能看见什么}
+设 $R$ 为交换环，$X$ 为连通 $R$-模谱，$A$ 为连通交换 $R$-代数谱。普通环和模通过 Eilenberg--Mac Lane 构造嵌入。记
+\[
+ U=\Omega^\infty(A\otimes_R^{\mathbf L}X),\qquad G=\mathrm{GL}_1(A),
+ \qquad P(A)=U_{hG}=EG\times_G U .
+\]
+这里取标量作用的同伦商，称为导出朴素射影化。尚未限制生成条件，也未作叠化。普通 $A,X$ 的情形有
+\[
+ \pi_0 P(A)=(A\otimes_R X)/A^\times .
+\]
+这是因为同伦商的连通分支是 $\pi_0G$ 对 $\pi_0U$ 的轨道。若先以普通张量积为离散取值再作同伦商，就得到第 06 篇的作用群胚。
+
+\key{零轨道的分裂}零向量给出同伦不动点，故纤维序列 $U\to P(A)\to BG$ 有截面。以零为基点，长正合列的连接同态消失，在每个正阶得到分裂短正合列。由于 $G$ 是 $\Omega^\infty A$ 的可逆分支之并，在正阶可用加法平移比较单位与零处的同伦群。因此
+\[
+ \begin{aligned}
+ \pi_1(P(A),0)&\cong\pi_1(A\otimes_R^{\mathbf L}X)\rtimes(\pi_0 A)^\times,\\
+ \pi_i(P(A),0)&\cong\pi_i(A\otimes_R^{\mathbf L}X)\oplus\pi_{i-1}A
+ \qquad(i\ge2).
+ \end{aligned}
+\]
+半直积作用来自标量作用。这里的分裂只断言同伦群的分解，不推出整个纤维序列为乘积。
+
+\key{只有两个轨道却有无穷多层}取域 $k$，令 $R=k[\epsilon]/(\epsilon^2)$、$A=X=k$。在自由分解
+\[
+ \cdots\xrightarrow{\epsilon}R\xrightarrow{\epsilon}R\xrightarrow{\epsilon}R\to k\to0
+\]
+中，乘 $\epsilon$ 的核和像均为 $(\epsilon)$。张量 $k$ 后微分全为零，故 $\Tor_i^R(k,k)=k$ 对所有 $i\ge0$ 成立。于是 $\pi_0P(k)=\{[0],[1]\}$，零点处 $\pi_1=k\rtimes k^\times$，每个 $i\ge2$ 都有 $\pi_i=k$。用普通张量积作作用群胚只给出零点稳定子 $k^\times$。差异来自导出张量积，即便测试代数本身是普通域也能出现。
+
+\topic{零点、相交与局部粘合}
+设 $\V,\W:\B\to\sS$，给定 $f:\V\to\W$ 与 $0:*\to\W$。在函子范畴中定义
+\[
+ Z^h(f)=\V\times^h_{\W}*,\qquad
+ \mathbb X\cap^h_{\V}\mathbb Y=\mathbb X\times^h_{\V}\mathbb Y .
+\]
+在 $b$ 处，一个零点是 $x\in\V(b)$ 连同一条路径 $f_b(x)\simeq0_b$。当取值离散时，路径存在即唯一，故恢复第 09 篇的普通拉回。若只把集合值函子嵌入空间值函子，原有交点不会凭空增加高阶结构。
+
+\key{恒零方程}若 $f$ 经指定零点分解，则 $Z^h(f)\simeq\V\times\Omega_0\W$。取常值 $\W=K(M,n)$，$n\ge1$，额外因子为 $K(M,n-1)$。特别地，$n=1$、$M\ne0$、$\V=*$ 时，零点到原空间的投影就是 $M\to *$，并非单态射。
+
+\key{消失的两种问法}对 $i:T\to\V$，由拉回的泛性质，
+\[
+ \Map_{/\V}(T,Z^h(f))
+ \simeq
+ \operatorname{Path}_{\Map(T,\W)}(fi,0_T).
+\]
+右边是指定端点的路径空间。只问其是否非空，就得到零同伦存在性；保留左边则同时记录所有零同伦及其比较。上例说明，沿用子对象偏序来描述后一种问题会损失信息。
+
+\key{下降}在 $\B^{\mathrm{op}}$ 上指定 Grothendieck 拓扑。以 $h_b=\Map_{\B}(b,-)$ 表示可表预层。对每个覆盖筛 $S\hookrightarrow h_b$，要求 $\V(b)\simeq\Map(S,\V)$，其中比较由限制给出。若覆盖族有相应的 切赫 图，这等价于从各重交叠的值取全化。集合值情形只需相等，群胚值情形要给出过渡同构及余循环条件。超覆盖下降是进一步的要求。第 4 节的逐点论证适用于预层，移到层内截断时须另验塔的收敛性。
+
+\key{进一步的问题}给定轨道函子和零点处的同伦群系统，哪些作用与连接数据足以恢复导出射影化？对高阶零点，保留所有测试对象上的提升空间，能恢复方程表示中的哪些关系？本文的计算没有给出这两类恢复定理。
+
+{\small\raggedright\textsf{延伸阅读}\quad J. Lurie, \href{https://www.math.ias.edu/~lurie/papers/HTT.pdf}{Higher Topos Theory}，第 2、3、6 章；D. Gepner, R. Haugseng, T. Nikolaus, \href{https://arxiv.org/abs/1501.02161}{Lax colimits and free fibrations in $\infty$-categories}。\par}
+\end{document}
