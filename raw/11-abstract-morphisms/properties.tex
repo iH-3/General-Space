@@ -1,0 +1,182 @@
+% !TeX program = xelatex
+% UTF-8. Compile twice with XeLaTeX. Fonts: Noto Serif CJK SC, Noto Sans CJK SC.
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec,amsmath,amssymb,xcolor,fancyhdr}
+\usepackage[left=24mm,right=24mm,top=25mm,bottom=24mm,headheight=16pt]{geometry}
+\usepackage[unicode,colorlinks,urlcolor=teal,linkcolor=teal,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={抽象广义空间及其态射的基本性质}}
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1.6pt
+\definecolor{ink}{HTML}{18384C}
+\definecolor{accent}{HTML}{006E70}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}抽象广义空间及其态射的基本性质}
+\fancyhead[R]{\small\sffamily\color{accent}原始笔记\quad 11}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\linespread{1.30}\raggedbottom\emergencystretch=5em
+\newcommand{\topic}[1]{\clearpage\section[#1]{\color{ink}\sffamily #1}}
+\newcommand{\key}[1]{\par\smallskip{\sffamily\bfseries\color{accent}#1}\quad}
+
+
+
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\K}{\mathfrak K}
+\newcommand{\V}{\mathbb V}
+\newcommand{\W}{\mathbb W}
+\newcommand{\sS}{\mathcal S}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\id}{\mathrm{id}}
+\DeclareMathOperator{\Sect}{Sect}
+\DeclareMathOperator{\Fun}{Fun}
+\DeclareMathOperator{\Map}{Map}
+\DeclareMathOperator{\Tor}{Tor}
+\DeclareMathOperator{\GSp}{GSp}
+
+\newcommand{\G}{\mathfrak G}
+\newcommand{\X}{\mathbb X}
+\newcommand{\Y}{\mathbb Y}
+\newcommand{\Z}{\mathbb Z}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Aut}{Aut}
+\begin{document}
+{\sffamily\bfseries\color{ink}\LARGE 抽象广义空间及其态射的基本性质\par}
+{\small\sffamily\color{accent}广义空间原始笔记 11\quad 承接第 06、10 篇\par}
+
+给定函子 $f:X\to Y$ 和两个指定对象 $x,y$，一条箭头 $fx\to y$ 就能把 $f$ 提升为带指定对象的范畴之间的态射。若 $f$ 有右伴随，提升后的态射还有右伴随吗？若提升后可左消去，$f$ 本身也可左消去吗？这两个问题分别由第 3、5 节回答。
+\section[全局点与态射范畴]{\sffamily\color{ink}全局点与态射范畴}
+取有严格终对象 $\one$ 的严格 $2$-范畴 $\K$。记 $\Gamma(X)=\K(\one,X)$，$f_!=\Gamma(f)$ 为后复合。按需扩大宇宙。沿用第 10 篇的松余切片方向：
+\[
+ \G=\one\downarrow_{\mathrm{lax}}\K,\qquad
+ \X=(X,x:\one\to X),\qquad
+ (f,\alpha):\X\to\Y,\quad f:X\to Y,\quad\alpha:fx\Rightarrow y .
+\]
+从 $(f,\alpha)$ 到 $(g,\beta)$ 的二阶态射是满足 $\beta\circ(\theta x)=\alpha$ 的 $\theta:f\Rightarrow g$。单位为 $(1_X,1_x)$，复合为 $(gf,\beta\circ g\alpha)$。三重复合的比较均为 $\gamma\circ h\beta\circ hg\alpha$。二阶态射的垂直复合保持三角等式，水平复合的相容性由交换律得到。
+
+\key{命题 1}令 $\mathrm{ev}_x(f)=fx$，则有范畴的典范同构
+\[
+ \boxed{\G(\X,\Y)\cong(\mathrm{ev}_x\downarrow y)
+ \cong\K(X,Y)\times_{\Gamma(Y)}\Gamma(Y)_{/y}.}
+\]
+右边取源投影。逐项展开即得上述对象与三角等式。固定 $f$ 后，比较的集合为 $\Hom_{\Gamma(Y)}(fx,y)$。给定 $\theta:f\Rightarrow g$ 和 $(g,\beta)$，唯一以它为终点且覆盖 $\theta$ 的箭头为
+\[
+ (f,\beta\circ(\theta x))\overset{\theta}{\Longrightarrow}(g,\beta).
+\]
+故遗忘 $2$-函子 $U:\G\to\K$ 在每个态射范畴上是离散纤维化，特别地局部忠实且反映可逆二阶态射。它未必反映一阶同构。例如在 $\mathbf{Cat}$ 中固定取值范畴 $[1]=(0\to1)$，非恒等箭头给出覆盖恒等函子的不可逆态射。
+
+\topic{纤维、传递与两种分解}
+$U$ 的严格纤维只取覆盖 $1_X$ 的箭头及覆盖 $1_{1_X}$ 的二阶态射，故
+\[
+ U^{-1}(X)\cong\Gamma(X).
+\]
+其中箭头 $(1_X,a)$ 称为垂直态射，二阶态射只有恒等。取 $\K=\mathbf{Cat}$ 即得 $\Gamma(X)\cong X$。取严格切片 $\mathbf{Cat}/\B$ 即得 $\Gamma(p)=\Sect_{\B}(p)$。对投影 $\B\times\mathcal D\to\B$，再得 $\Fun(\B,\mathcal D)$。令 $\B=\mathcal A_R$、$\mathcal D=\mathbf{Set}$ 便回到集合值广义 $R$-空间。
+
+\key{约定}下文的纤维化、单态射和群均在忘去二阶态射的普通范畴中讨论，保留全部一阶态射，不按二阶同构取商。
+
+\key{命题 2}每个态射都有标准分解
+\[
+ (X,x)\xrightarrow{(f,1_{fx})}(Y,fx)
+ \xrightarrow{(1_Y,\alpha)}(Y,y).
+\]
+第一箭头余笛卡尔。事实上，在任意 $g:Y\to Z$ 上方，$(gf,\gamma)$ 经过它的分解唯一，后段只能是 $(g,\gamma)$。这些提升严格保持单位与复合，故 $U$ 是分裂余纤维化。一般的 $(f,\alpha)$ 余笛卡尔当且仅当 $\alpha$ 可逆，因为同源且覆盖同一箭头的两个余笛卡尔提升由唯一垂直同构联系，反向则可直接合成垂直同构。这就是协变函子 $\Gamma$ 的 Grothendieck 构造，第 1 节同时保留了它的二阶结构。
+
+\key{反向传递}若 $f_!:\Gamma(X)\to\Gamma(Y)$ 有右伴随 $f^*$，余单位记为 $e$，则还有分解
+\[
+ (X,x)\xrightarrow{(1_X,\bar\alpha)}(X,f^*y)
+ \xrightarrow{(f,e_y)}(Y,y),\qquad
+ \alpha=e_y\circ f_!\bar\alpha .
+\]
+末箭头笛卡尔。给定 $h:T\to X$ 与 $\gamma:fht\to y$，其唯一分解对应于伴随转置 $ht\to f^*y$。同理，$(f,\alpha)$ 笛卡尔当且仅当 $\bar\alpha$ 可逆。若所有 $f_!$ 均有右伴随，则 $U$ 为双纤维化。这里的右伴随只需在全局点范畴之间存在，未要求它来自 $\K$ 中的箭头。
+
+\topic{伴随、等价与对称性}
+固定 $\K$ 中的伴随 $f:X\rightleftarrows Y:g$，$f\dashv g$，单位为 $\eta$，余单位为 $\varepsilon$。后复合给出 $f_!\dashv g_!$。记
+\[
+ \alpha^\sharp=(g\alpha)\circ(\eta x):x\to gy .
+\]
+\key{定理 3}给定 $(f,\alpha):\X\to\Y$，它能连同指定的单位、余单位提升此伴随，当且仅当 $\alpha^\sharp$ 可逆。此时
+\[
+ \boxed{(f,\alpha)\dashv(g,(\alpha^\sharp)^{-1}).}
+\]
+\key{证明}设右侧比较为 $\beta:gy\to x$。由第 1 节的三角等式，单位和余单位分别能提升的条件为
+\[
+ \beta\circ g\alpha\circ\eta x=1_x,\qquad
+ \alpha\circ f\beta=\varepsilon y.
+\]
+后式在 $\Hom(fgy,y)\cong\Hom(gy,gy)$ 下化为 $\alpha^\sharp\circ\beta=1_{gy}$，前式为反向复合等于恒等。因此 $\beta$ 唯一且为所求逆。两条三角恒等式由 $U$ 的局部忠实性得到。\hfill$\square$
+
+取 $x=gy$、$\alpha=\varepsilon y$ 即得 $(f,\varepsilon y)\dashv(g,1_{gy})$。在偏序集的 $2$-范畴中，比较只要求 $f(x)\le y$，而提升 Galois 连接恰需 $x=g(y)$。例如 $f=g=1_{[1]}$，取 $x=0,y=1$，比较存在却不能提升伴随。
+
+\key{同构与等价}严格同构恰要求 $f$ 严格可逆且 $\alpha$ 可逆，逆为 $(f^{-1},f^{-1}\alpha^{-1})$。必要性由两侧复合公式得到。等价恰要求 $f$ 为等价且 $\alpha$ 可逆。事实上，将等价配成伴随等价后，单位可逆且 $g_!$ 反映同构，故 $\alpha^\sharp$ 与 $\alpha$ 同时可逆。对给定的总空间等价先取其伴随等价再施加 $U$，即得必要性；反向用定理 3 提升底层伴随等价。
+
+\key{严格自同构}令 $S_x=\{f\in\Aut_{\K}(X):fx\cong x\}$。有短正合列
+\[
+ 1\to\Aut_{\Gamma(X)}(x)\longrightarrow\Aut_{\G}(\X)
+ \xrightarrow{U}S_x\to1 .
+\]
+第一箭头送 $a$ 到 $(1_X,a)$，像正是核。满射性来自同构判据。给出群截面还须选择 $\alpha_f:fx\cong x$ 使 $\alpha_{gf}=\alpha_g\circ g\alpha_f$。
+
+\topic{终对象、乘积与相交}
+$\mathbb 1=(\one,1_{\one})$ 是严格终对象，因为指向它的结构箭头、比较及二阶态射都唯一。反向由命题 1 得
+$\G(\mathbb 1,\X)\cong\Gamma(X)_{/x}$。这个范畴有终对象 $(x,1_x)$，却未必等价于终范畴。例如在 $\mathbf{Cat}$ 中取 $X=[1],x=1$，便得到 $[1]$。故 $\mathbb 1$ 一般也不是双范畴意义下的始对象。
+
+若 $\K$ 有严格 $2$-乘积，则 $\X\times\Y=(X\times Y,\langle x,y\rangle)$。结构箭头、比较及二阶态射都由两分量唯一确定。相同证明适用于任意存在的严格 $2$-乘积。
+
+\key{定理 4}考虑 $\X\xrightarrow{(f,\alpha)}\Z\xleftarrow{(g,\beta)}\Y$。设 $P=X\times_ZY$ 为严格 $2$-拉回，投影为 $p,q$，$r=fp=gq$。对 $u\in\Gamma(P)$ 定义
+\[
+ C(u)=\{(a:pu\to x,b:qu\to y):\alpha\circ fa=\beta\circ gb\}.
+\]
+按预复合，这是 $\Gamma(P)$ 上的预层。存在以 $P,p,q$ 为底层数据的普通拉回，当且仅当 $C$ 可表。此时所得拉回还是严格 $2$-拉回。
+
+\key{证明}设 $w$ 表示 $C$，取 $1_w$ 对应的通用对为投影比较。任意来自 $(T,t)$ 的锥先唯一确定 $h:T\to P$，其余数据是 $C(ht)$ 中一个元素，因而唯一给出 $ht\to w$。反过来，取 $(T,t)=(\one,u)$ 并固定底层因子为 $u$，拉回性质就给出此表示，且对 $u$ 自然。对锥间的二阶态射，底层唯一提升为 $\theta:h\Rightarrow k$。若两个因子的比较为 $c,d$，两投影上的三角等式恰说明 $c$ 与 $d\circ\theta t$ 对应同一元素，故两者相等。\hfill$\square$
+
+\key{计算}若 $\alpha,\beta$ 都是恒等，取 $w=\langle x,y\rangle$ 即可。一般若 $p_!,q_!,r_!$ 有右伴随且下列拉回存在，则
+\[
+ \boxed{w=p^*x\times_{r^*z}q^*y.}
+\]
+第一条腿由 $r_!p^*x=f_!p_!p^*x\to f_!x\xrightarrow{\alpha}z$ 转置得到，另一条同理。把 $\Hom(u,-)$ 作用于此拉回，再对三项使用伴随双射，得到的正是 $C(u)$。
+
+\topic{单态射与子空间}
+记 $m=(f,\alpha):\X\to\Y$。对 $u\in\Gamma(X)$ 定义
+\[
+ L_u:\Hom_{\Gamma(X)}(u,x)\longrightarrow\Hom_{\Gamma(Y)}(fu,y),
+ \qquad a\longmapsto\alpha\circ fa .
+\]
+若 $m$ 为单态射，每个 $L_u$ 都是单射，因为可用两条垂直箭头 $(1_X,a)$ 和 $(1_X,b)$ 测试。若 $f$ 也为单态射，这些单射条件就足以保证 $m$ 为单态射：从 $fh=fk$ 得 $h=k$，再用 $L_{ht}$ 消去比较。
+
+\key{定理 5}若 $\K$ 的底层普通范畴对每个 $T$ 都有余积 $T\amalg\one$，则
+\[
+ \boxed{m\text{ 为单态射}\iff
+ f\text{ 为单态射且所有 }L_u\text{ 均为单射}.}
+\]
+\key{证明}只须从 $m$ 单推出 $f$ 单。给定 $h,k:T\to X$ 满足 $fh=fk$。以第二个余积嵌入 $j:\one\to T\amalg\one$ 为指定点，构造
+\[
+ ([h,x],1_x),\quad([k,x],1_x):(T\amalg\one,j)\longrightarrow(X,x).
+\]
+两者与 $m$ 的复合相同，故二者相等。沿第一个余积嵌入限制得 $h=k$。\hfill$\square$
+
+\key{反例}取普通范畴作为局部离散 $2$-范畴。对象为 $T,X,Y,\one$，由 $h,k:T\rightrightarrows X$、$f:X\to Y$、$x:\one\to X$ 和各对象到终对象的唯一箭头生成，仅施加终对象关系与 $fh=fk$。这里 $h\ne k$，例如可在集合中令 $T$ 有两点，$X$ 有三点，$Y$ 为单点，让 $h,k$ 为不同映射。故 $f$ 不单。
+
+检查带点测试。$T$ 没有全局点。由生成箭头可见，任何经过终对象的路径都化为常值箭头，故其余三个对象各有唯一全局点。从 $\one,X,Y$ 到 $X$ 的箭头分别只有 $x$、$\{1_X,x!_X\}$、$x!_Y$。其中 $f$ 与 $fx!_X$ 不同，取 $Y=X$ 为两点集、$f$ 为恒等且 $h=k$ 即可区分。因此后复合 $f$ 对所有带点测试都单射，$(f,1_{fx}):(X,x)\to(Y,fx)$ 单。此例说明必须检查可用的测试对象。
+
+\topic{固定系统中的判据与高阶形式}
+\key{无附加条件的判据}固定 $(T,t)$ 和 $s:T\to Y$。将所有满足 $fh=s$ 的 $h:T\to X$ 同时纳入测试，得到
+\[
+ \coprod_{h:\,fh=s}\Hom_{\Gamma(X)}(ht,x)
+ \longrightarrow\Hom_{\Gamma(Y)}(st,y),\qquad
+ (h,a)\longmapsto\alpha\circ fa .
+\]
+$m$ 为单态射等价于所有这些映射均为单射，因为等式 $m(h,a)=m(k,b)$ 首先就要求底层复合相同。与单独检查 $L_u$ 相比，这里还要检查不同 $h$ 所给出的像是否相交。
+
+\key{垂直子空间}取 $f=1_X$，上述条件立即给出
+\[
+ (1_X,\alpha)\text{ 单}\iff \alpha\text{ 在 }\Gamma(X)\text{ 中单}.
+\]
+因此固定取值系统的垂直子对象偏序就是 $\operatorname{Sub}_{\Gamma(X)}(x)$（按需选取宇宙）。两条垂直单态射间的分解箭头必覆盖 $1_X$，故偏序关系也一致。若 $f_!\dashv f^*$，则 $L_u$ 在伴随双射下就是后复合 $\bar\alpha:x\to f^*y$。在定理 5 的条件下，只需检查 $f$ 和 $\bar\alpha$ 各自在所属范畴中是否单。
+
+\key{更换环境}严格保持终对象的严格 $2$-函子 $F:\K\to\mathfrak L$ 逐项作用，送 $(X,x)$ 到 $(FX,Fx)$、$(f,\alpha)$ 到 $(Ff,F\alpha)$、$\theta$ 到 $F\theta$。此构造严格保持单位和复合。它保持伴随，也保持 $F$ 所保持的严格 $2$-乘积。若 $F$ 局部全忠实，则任意像间二阶态射有唯一原像，其三角等式由 $F$ 在 $\K(\one,Y)$ 上的忠实性反映，故诱导函子也局部全忠实。
+
+\key{高阶形式}在具有第 10 篇所用松余切片的 $(\infty,2)$-环境中，命题 1 改用 $\infty$-范畴的拉回。源投影 $\Gamma(Y)_{/y}\to\Gamma(Y)$ 是由 $\Map_{\Gamma(Y)}(-,y)$ 表示的右纤维化，拉回后在 $f$ 上的纤维为 $\Map_{\Gamma(Y)}(fx,y)$。三角等式因而带有指定同伦。若在固定纤维的 $\infty$-范畴中讨论子对象，需检查各测试映射空间的同伦纤维为空或可缩。仅在连通分支上检查单射不够，例如 $*\to BG$ 对非平凡离散群 $G$ 在分支上单射，但基点处同伦纤维为 $G$。
+\end{document}
