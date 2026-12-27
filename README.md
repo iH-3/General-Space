@@ -15,6 +15,7 @@
 | 04 | 广义 R-空间：定义与记号速查 | [PDF](raw/04-definitions/definitions.pdf) · [TeX](raw/04-definitions/definitions.tex) |
 | 05 | 域上的线性关联几何与高阶关联几何 | [PDF](raw/05-incidence-geometry/incidence.pdf) · [TeX](raw/05-incidence-geometry/incidence.tex) |
 | 06 | 一般取值的广义 R-空间及其态射 | [PDF](raw/06-value-systems/systems.pdf) · [TeX](raw/06-value-systems/systems.tex) |
+| 07 | 广义 B-空间的例子 | [PDF](raw/07-base-examples/examples.pdf) · [TeX](raw/07-base-examples/examples.tex) |
 
 第 01 篇第 1–3 节讨论广义点、仿射化与态射，第 4–5 节讨论零点闭包和理想系统，第 6–7 节讨论基变换与下降，第 8–11 节讨论朴素射影化、齐次理想与射影态射。
 
@@ -28,6 +29,8 @@
 
 第 06 篇用截面统一固定与可变取值，定义跨取值系统的态射及其复合，讨论伴随与二阶态射，并用齐次多项式律、相容理想系统和群胚值射影化说明结构变换的作用。第 9–10 节将空间与态射概括为切片 2-范畴中的带基点对象与松保点态射，并说明幂等分裂能恢复哪些数据。
 
+第 07 篇通过 29 个例子考察基范畴对截面的约束，涉及群扩张、层、微分模、射影化与零点构造。末节比较允许同构、单射或全部线性映射时自然子空间的分类。
+
 ## 编译
 
 各篇均使用 XeLaTeX，需安装 Noto Serif CJK SC 和 Noto Sans CJK SC 字体。在仓库根目录运行
@@ -39,4 +42,5 @@
 (cd raw/04-definitions && latexmk -xelatex definitions.tex)
 (cd raw/05-incidence-geometry && latexmk -xelatex incidence.tex)
 (cd raw/06-value-systems && latexmk -xelatex systems.tex)
+(cd raw/07-base-examples && latexmk -xelatex examples.tex)
 ```

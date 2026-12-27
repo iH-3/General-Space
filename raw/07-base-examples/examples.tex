@@ -1,0 +1,283 @@
+% !TeX program = xelatex
+% UTF-8. Compile twice with XeLaTeX. Fonts: Noto Serif CJK SC, Noto Sans CJK SC.
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec,amsmath,amssymb,xcolor,fancyhdr}
+\usepackage[left=24mm,right=24mm,top=25mm,bottom=24mm,headheight=16pt]{geometry}
+\usepackage[unicode,colorlinks,urlcolor=teal,linkcolor=teal,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={广义 B-空间的例子}}
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1.6pt
+\definecolor{ink}{HTML}{18384C}
+\definecolor{accent}{HTML}{006E70}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}广义 $\mathcal B$-空间}
+\fancyhead[R]{\small\sffamily\color{accent}原始笔记\quad 07}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\linespread{1.39}\raggedbottom\emergencystretch=5em
+\newcommand{\topic}[1]{\clearpage\section[#1]{\color{ink}\sffamily #1}}
+\newcommand{\key}[1]{\par\smallskip{\sffamily\bfseries\color{accent}#1}\quad}
+
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\F}{\mathcal F}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\V}{\mathbb V}
+\newcommand{\W}{\mathbb W}
+\newcommand{\X}{\mathbb X}
+\newcommand{\Set}{\mathbf{Set}}
+\newcommand{\Sp}{\mathbf{GSp}_R}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Nat}{Nat}
+\DeclareMathOperator{\Fun}{Fun}
+\DeclareMathOperator{\Sect}{Sect}
+\newcommand{\Vect}{\mathbf{Vect}_k}
+\newcommand{\Sub}{\operatorname{Sub}}
+\newcommand{\Mod}{\mathbf{Mod}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\A}{\mathcal A_R}
+\newcommand{\ex}[2]{\par\smallskip\hypertarget{ex#1}{}{\sffamily\bfseries\color{accent}例 #1\quad #2}\quad}
+\newcommand{\go}[2]{\hyperlink{ex#1}{#2}}
+\begin{document}
+{\sffamily\bfseries\color{ink}\LARGE 广义 $\B$-空间的例子\par}
+{\small\color{accent}广义空间原始笔记 07\quad 承接第 06 篇第 2、3、9、10 节}
+\medskip
+
+给每个向量空间选一个子空间很容易。若要求所有线性映射都保持这种选择，还剩多少可能？同样的问题换到群扩张上，甚至可能没有一种选择。下面用 29 个例子考察基范畴中的箭头怎样约束空间。
+
+\section{从截面到普通函子}
+固定基范畴 $\B$。一个广义 $\B$-空间是收缩图
+\[
+ \B\xrightarrow{\V}\E\xrightarrow{p}\B,\qquad p\V=\id_\B .
+\]
+固定取值系统 $p$ 时，$\Sect(p)$ 的箭头是满足 $p(F_b)=\id_b$ 的自然变换。跨系统的箭头为 $(H,F)$，其中 $qH=p$，$F:H\V\Rightarrow\W$ 垂直。下文的分类均在指定系统内进行。按需扩大集合宇宙。
+
+\ex{1}{平凡空间}取 $p=\V=\id_\B$。截面范畴为终范畴。这个空间也是总范畴的终对象，因为任一 $(p,\V)$ 到它的系统函子只能是 $p$，垂直比较只能取恒等。
+
+\ex{2}{任意函子}取 $p=\mathrm{pr}_1:\B\times\C\to\B$。截面的第一分量已固定，第二分量可以是任意函子 $D:\B\to\C$。同理，垂直自然变换只需给出第二分量，故
+\[
+ \Sect(\mathrm{pr}_1)\cong\Fun(\B,\C).
+\]
+以下称之为固定 $\C$ 取值，直接写第二分量。
+
+\ex{3}{常值空间}固定 $X\in\C$，取 $\Delta X(b)=X$，$\Delta X(f)=\id_X$。从 $\Delta X$ 到 $D$ 的态射就是以 $X$ 为顶点的锥。若极限存在，这些态射由 $X\to\lim D$ 表示。
+
+\key{选读}从 \go{4}{小范畴}、\go{8}{群作用}、\go{11}{局部几何}、\go{15}{代数}、\go{20}{关联几何}、\go{24}{典范构造} 或 \go{27}{广义空间上的函子} 进入。末节比较限制与延拓。
+
+\topic{基范畴中有多少箭头}
+\ex{4}{一个对象，只有恒等箭头}若 $\B=\one$，函子 $\E\to\one$ 唯一，截面选择一个 $X\in\E$，所以 $\Sect(p)\cong\E$。变动取值系统，就得到带指定对象的范畴。一个跨系统态射 $(\E,X)\to(\F,Y)$ 包含函子 $H:\E\to\F$ 和箭头 $HX\to Y$。若把这支箭头强制为恒等，便无法恢复一般的 $X\to Y$。
+
+\ex{5}{离散基}令 $\B=I_{\rm disc}$。每条总范畴的箭头都落在某个纤维内，于是
+\[
+ \E\cong\coprod_{i\in I}\E_i,\qquad
+ \Sect(p)\cong\prod_{i\in I}\E_i.
+\]
+截面可以逐纤维独立选取。以下只增加一条基箭头，独立性就会消失。
+
+\ex{6}{箭头范畴}取 $\B=[1]=(0\xrightarrow{u}1)$。截面要在 $X_i\in\E_i$ 之外再选取一条覆盖 $u$ 的箭头 $a:X_0\to X_1$。固定 $\C$ 取值时，$\Fun([1],\C)$ 就是箭头范畴。两条箭头之间的态射是交换方块
+\[
+ \begin{array}{ccc}
+ X_0&\xrightarrow{a}&X_1\\
+ \downarrow f_0&&\downarrow f_1\\
+ Y_0&\xrightarrow{b}&Y_1
+ \end{array}
+ \qquad f_1a=bf_0.
+\]
+若取 $\C=\Vect$，每个对象就是一个线性映射。对一般 $p$，两个纤维即使各有一个对象，也可能没有覆盖 $u$ 的箭头，因而没有截面。
+
+\ex{7}{偏序与过滤}把偏序集 $P$ 看成范畴，$i\le j$ 时有唯一的 $i\to j$。固定取值时，截面由 $X_i$ 和 $f_{ij}:X_i\to X_j$ 组成，满足
+\[
+ f_{ii}=\id,\qquad f_{jk}f_{ij}=f_{ik}\quad(i\le j\le k).
+\]
+在 $\mathbb N$ 上，一列子空间及包含构成递增过滤。允许一般线性映射便得到离散参数的持久模。例如 $k\to0\to0\to\cdots$ 中，首项的向量在下一步消失，不能把所有结构映射都理解成包含。换成反偏序即得到逆向系统。
+
+\topic{群作用、群表示与分裂}
+记 $BG$ 为只有一个对象的群胚，其自同构群为 $G$，约定先 $h$ 后 $g$ 的复合为 $gh$。基范畴虽只有一个对象，所有群关系都约束着截面。
+
+\ex{8}{群作用}函子 $BG\to\Set$ 给出集合 $X$ 和双射 $\rho(g)$，满足 $\rho(gh)=\rho(g)\rho(h)$。反之，左作用给出这样的函子。自然性恰为 $f(gx)=gf(x)$，故 $\Fun(BG,\Set)\cong G\text{-}\Set$。
+
+\ex{9}{群表示}把取值换成域 $k$ 上的向量空间，得到
+\[
+ \Fun(BG,\Vect)\cong\operatorname{Rep}_k(G).
+\]
+分量 $T:V\to W$ 必须满足 $T\rho_V(g)=\rho_W(g)T$。例如特征不为二时，从二阶循环群的平凡表示到一维符号表示的交织算子满足 $T=-T$，只能为零。
+
+\ex{10}{群扩张}设 $1\to N\to E\xrightarrow{\pi}G\to1$ 正合，取 $p=B\pi:BE\to BG$。截面就是群同态 $s:G\to E$ 满足 $\pi s=\id_G$。因此截面存在当且仅当扩张分裂。例如 $\mathbb Z/4\to\mathbb Z/2$ 不分裂，因为非零类的两个提升都有四阶。
+
+固定一个分裂并写 $E=N\rtimes G$，用 $g\cdot n$ 表示作用。任意截面写成 $s_c(g)=(c(g),g)$。由乘法与自然性分别得到
+\[
+ c(gh)=c(g)(g\cdot c(h)),\qquad
+ n\,c(g)=c'(g)(g\cdot n) .
+\]
+第二式中的 $n$ 属于 $N$，因为垂直箭头在 $G$ 中投影到单位元。反过来，每个满足第二式的 $n$ 都给出 $s_c\Rightarrow s_{c'}$，且可逆。故截面范畴是余循环在 $N$ 作用下的作用群胚，特别地
+\[
+ \pi_0\Sect(p)\cong H^1(G,N),\qquad
+ \operatorname{Aut}(s_c)=C_N(s_c(G)).
+\]
+这里的上同调一般只是带基点集合，右式表示 $N$ 中与 $s_c(G)$ 逐个交换的元素。若 $N$ 阿贝尔且作用平凡，余循环就是同态 $G\to N$，两个不同同态间没有箭头，而各自的自同构群仍为 $N$。
+
+
+\topic{开集、模层与平行移动}
+\ex{11}{预层与层}令 $\B=\operatorname{Open}(X)^{\op}$。取反范畴是为了让 $V\subseteq U$ 给出基箭头 $U\to V$。集合值函子就是预层。它成为层的额外条件是，对每个开覆盖 $U=\bigcup_i U_i$，下图为等化图：
+\[
+ \V(U)\longrightarrow\prod_i\V(U_i)
+ \rightrightarrows\prod_{i,j}\V(U_i\cap U_j).
+\]
+两支平行箭头分别限制第 $i$ 与第 $j$ 个分量。例 3 的常值预层若取值有两个元素，则在空集上也有两个截面，违反空覆盖的层条件。相应的局部常值函数层在空集上只有一个截面，在两个不交非空开集上则允许分别取不同常数。
+
+\ex{12}{模预层}在交换环空间 $(X,\mathcal O_X)$ 上，纤维取 $\mathcal O_X(U)\text{-}\Mod$，覆盖 $U\to V$ 的箭头取满足
+\[
+ f(am)=a|_V f(m)
+\]
+的加性映射。截面是模预层。要求底层集合预层满足例 11 的条件即得模层，因为加法、标量乘法可逐个开集检验。
+
+\ex{13}{向量丛}光滑向量丛 $E\to M$ 给出 $U\mapsto\Gamma(U,E)$，这是 $C^\infty_M$-模层。平凡化下截面由一组光滑函数给出，局部粘合保持光滑性。取 $TM$ 得向量场，取 $\bigwedge^r T^*M$ 得微分形式。外微分与限制相容，但 $d(af)=a\,df+f\,da$，故通常仅给出底层实向量空间预层的态射。
+
+\ex{14}{局部系统}将基换成基本群胚 $\Pi_1(X)$。函子向每个点赋予 $V_x$，向每条定端同伦类赋予 $T_\gamma:V_x\to V_y$。反向路径给出逆映射。若 $X$ 道路连通，选基点 $x_0$ 得
+\[
+ \Fun(\Pi_1(X),\Vect)\simeq\operatorname{Rep}_k(\pi_1(X,x_0)),
+\]
+因为单对象满子群胚的包含是等价。若再假设局部道路连通且半局部单连通，则这些函子对应向量空间局部系统。在小开集上两点间的路径在 $X$ 中给出相同移动，故可用平行截面构造局部常值层；反向沿路径接续局部常值截面即可。
+
+\topic{交换代数与仿射开集}
+环与代数均交换含幺，允许零环，同态保幺。$\A$ 表示 $R$-代数范畴。
+
+\ex{15}{集合值广义空间}取 $\B=\A$，例 2 给出 $\Sp=\Fun(\A,\Set)$。第 01 篇的模函子、朴素射影化、零点函子与第 03 篇的理想空间分别给出
+\[
+ A\otimes_R X,\quad (A\otimes_R X)/A^\times,\quad
+ \{x:\forall f\in I,\ f_A(x)=0\},\quad\operatorname{Id}(A).
+\]
+最后一项的换环是扩张理想 $J\mapsto B\varphi(J)$。
+
+\ex{16}{环模对}在全部交换环或 $\A$ 上取对象 $(A,M)$，跨纤维箭头为环同态 $\varphi:A\to B$ 及 $\varphi$-半线性映射。于是截面的结构映射可写成
+\[
+ B\otimes_A M_A\longrightarrow M_B.
+\]
+恒取 $M_A=A^n$ 时它是同构。在 $\A$ 上，若所有结构映射都是同构，则沿 $R\to A$ 得 $M_A\simeq A\otimes_R M_R$，即第 06 篇的余笛卡尔情形。
+
+\ex{17}{微分模}取 $M_A=\Omega_{A/R}$，换环由 $da\mapsto d\varphi(a)$ 给出。由微分的泛性质，把来自 $A$ 的微分全部置零恰好得到相对微分模，故有正合列
+\[
+ B\otimes_A\Omega_{A/R}\longrightarrow\Omega_{B/R}
+ \longrightarrow\Omega_{B/A}\longrightarrow0 .
+\]
+首箭头未必单。例如 $A=R[t]\to B=R$ 令 $t\mapsto0$，它成为 $R\,dt\to0$。反向取 $R\to R[t]$ 得 $0\to R[t]\,dt$。两例均设 $R\ne0$。
+
+\ex{18}{幂零根}把理想按包含排序。因幂零元换环后仍幂零，$J_A=\sqrt{(0)_A}$ 满足 $B\varphi(J_A)\subseteq J_B$，给出截面。域 $k$ 到 $k[\epsilon]/(\epsilon^2)$ 的扩张使左边为零，右边为 $(\epsilon)$。此截面一般不满足例 15 所要求的理想扩张等式。
+
+\ex{19}{拟凝聚层}取概形 $X$ 的仿射开集偏序的反范畴，沿用例 12 的模系统。余笛卡尔截面恰对应拟凝聚层。事实上，每个仿射 $U$ 上以 $M_U$ 构造 $\widetilde M_U$；换环同构使这些层在交集的仿射开覆盖上相容，复合律保证粘合。反向取仿射开集上的截面，仿射模层对应给出换环同构。态射也在这些开集上唯一粘合。
+
+\topic{线性映射决定哪些关联得以保持}
+\ex{20}{张量与线性相关}取 $\B=\Vect$。底层集合、张量幂、对称幂和外幂都随线性映射协变。遗忘到集合后，自然变换
+\[
+ (v_1,\ldots,v_d)\longmapsto v_1\wedge\cdots\wedge v_d
+\]
+的零点恰为线性相关组。相关时由交错性得零；独立时扩充到基，所得外积是外幂的一支基向量。映射对每个变量线性，但 $d>1$ 时一般不对整个直积线性。
+
+\ex{21}{朴素射影空间}令 $\mathbb P_0(V)=V/k^\times$。由 $f(av)=af(v)$ 有 $[v]\mapsto[f(v)]$，包括 $f(v)=0$ 的情形。删去零轨道后，这个公式要在每个点上有定义，就需 $\ker f=0$。故通常射影化可取单射线性映射为基箭头。
+
+\ex{22}{子空间、旗与关联}令 $\mathbb L(V)=\Sub(V)$，沿 $f$ 取直接像。包含关系 $U\subseteq W$ 送到 $f(U)\subseteq f(W)$，故嵌套对构成 $\mathbb L^2$ 的子函子。固定维数的 Grassmann 空间及固定维数列的旗空间在单射下封闭，一般映射下则可用 $\dim U\le r$ 等上界。还要留意
+\[
+ f(U\cap W)\subseteq f(U)\cap f(W).
+\]
+例如 $k^2\to k$ 取 $(x,y)\mapsto x+y$，两坐标轴交于零，像却都是 $k$。因此直接像保持包含，却未必保持交点的构造。
+
+\ex{23}{自然选取子空间}取总范畴对象 $(V,U\le V)$，箭头为满足 $f(U)\subseteq U'$ 的线性映射，投影到 $V$。例 22 记录所有候选子空间，本例要求为每个 $V$ 选定一个 $U_V$，且所有 $f:V\to W$ 均满足 $f(U_V)\subseteq U_W$。
+
+\key{刚性}这样的截面只有零截面和全空间截面。若 $0\ne v\in U_V$，任取 $W$ 和 $w\in W$，选线性泛函 $\ell$ 使 $\ell(v)=1$。则 $x\mapsto\ell(x)w$ 把 $v$ 送到 $w$，故 $w\in U_W$。这也解释了为什么一旦限制允许的箭头，结论就可能改变。末节给出单射情形的完整有限维分类。
+
+
+\topic{从基范畴自身出发}
+\ex{24}{可表空间}设 $\B$ 局部小，固定 $b\in\B$，令 $h_b(x)=\Hom_\B(b,x)$，换基取后复合。对集合值空间 $D$，
+\[
+ \Nat(h_b,D)\simeq D(b),\qquad \eta\longmapsto\eta_b(\id_b).
+\]
+逆映射将 $v\in D(b)$ 送到 $f\mapsto D(f)v$。令 $D=h_c$ 得 $\Nat(h_b,h_c)\simeq\Hom_\B(c,b)$，所以全忠实嵌入的源是 $\B^{\op}$。基箭头 $c\to b$ 通过预合成产生 $h_b\to h_c$。
+
+\ex{25}{定义域和余域投影}令 $\E=\Fun([1],\B)$。对余域投影，截面在 $b$ 处选取 $\eta_b:Fb\to b$，在 $f:b\to c$ 处选取方块
+\[
+ \begin{array}{ccc}
+ Fb&\xrightarrow{Ff}&Fc\\
+ \downarrow\eta_b&&\downarrow\eta_c\\
+ b&\xrightarrow{f}&c .
+ \end{array}
+\]
+上边的复合律给出自函子 $F$，方块的交换性给出自然变换 $\eta:F\to\id_\B$。垂直态射恰为满足 $\eta'\alpha=\eta$ 的 $\alpha:F\to F'$。对定义域投影交换上下两行，记 $\mathcal D=\Fun(\B,\B)$，则
+\[
+ \Sect(\operatorname{cod})\cong\mathcal D/\id_\B,\qquad
+ \Sect(\operatorname{dom})\cong\id_\B/\mathcal D .
+\]
+余单子的余单位、单子的单位分别提供这样的截面。只给截面还没有指定余乘法或乘法。
+
+\ex{26}{子对象的两个方向}若 $\B$ 良幂且有拉回，子对象的同构类构成偏序集。拉回给出 $\Sub:\B^{\op}\to\mathbf{Pos}$。若 $\B$ 为良幂正则范畴，沿 $f:a\to b$ 还可取复合 $U\hookrightarrow a\to b$ 的像 $\exists_fU$，得到协变函子。由像的最小性及拉回泛性质，
+\[
+ \exists_f U\le V\quad\Longleftrightarrow\quad
+ U\le f^*V .
+\]
+于是 $\exists_f\dashv f^*$。复合的左伴随由偏序中的唯一性确定。例 22 的直接像正是此处的协变方向。
+
+\topic{以广义空间为基的函子}
+以下令 $\B=\Sp^{\op}$，其中 $\Sp=\Fun(\A,\Set)$。为避免大小歧义，在更大的宇宙中形成函数环、子对象集及理想系统集。写 $F:\V\to\W$ 时使用原空间范畴中的方向。
+
+\ex{27}{函数环}把 $\mathbb A^1_R(A)=A$ 看成环对象。逐点运算使
+\[
+ \mathcal O(\V)=\Nat(\V,\mathbb A^1_R)
+\]
+成为交换 $R$-代数。预合成 $f\mapsto fF$ 保持运算，给出 $\mathcal O(\W)\to\mathcal O(\V)$。对可表空间 $h_A$，例 24 的双射与运算相容，故 $\mathcal O(h_A)\cong A$。
+
+\ex{28}{理想系统}令 $\mathbb J(\V)$ 为逐点包含排序的相容理想系统。即每个 $x\in\V(A)$ 有 $J_x\triangleleft A$，沿 $\varphi:A\to B$ 要求 $B\varphi(J_x)\subseteq J_{\V(\varphi)x}$。处处取等号给出严格系统子偏序。定义
+\[
+ (F^*J)_x=J_{F_A(x)}.
+\]
+自然性使两种相容条件都保留，且 $(GF)^*=F^*G^*$。这给出两个偏序集值广义 $\B$-空间。
+
+\ex{29}{零点与消失理想}令 $\mathbb S(\V)=\Sub(\V)$，沿 $F$ 取逆像。规定 $Z_\V(J)(A)=\{x:J_x=0\}$。对一般相容系统，仅由 $0\subseteq J_{\V(\varphi)x}$ 无法推出右端为零。例如例 18 在终空间上选出约化代数，不能沿 $k\to k[\epsilon]/(\epsilon^2)$ 保持成员关系。
+
+\key{修正}对严格系统，零点确为子函子，且由定义逐点有
+\[
+ F^{-1}Z_\W(J)=Z_\V(F^*J).
+\]
+对一般系统须取在所有后续换环下仍为零的点，即
+\[
+ Z^{\rm st}_\V(J)(A)=
+ \{x:\ \forall\,\varphi:A\to B,\ J_{\V(\varphi)x}=0\}.
+\]
+后复合保证它是逐点零集内最大的子函子。由 $F$ 的自然性，上述拉回等式对 $Z^{\rm st}$ 仍成立。两种构造均反转理想包含，故把相应的取值偏序逐一反转后才给出保序自然变换。
+
+\key{消失系统}对 $U\subseteq\V$，沿用第 04 篇的 $K_x(U)=\bigcap_{\V(\varphi)x\in U}\ker\varphi$，空交取全环。则
+\[
+ U\subseteq Z^{\rm st}_\V(J)\quad\Longleftrightarrow\quad J\le K(U).
+\]
+向右用 $\varphi(J_x)\subseteq J_{\V(\varphi)x}=0$；反向在 $U$ 中每个点取恒等箭头，再用 $U$ 对换环封闭。交核的指标还给出 $K(F^{-1}U)=F^*K(U)$，此式中 $U\subseteq\W$。
+
+\topic{截面的存在、分类、恢复、延拓与刚性}
+\key{存在与分类}例 6 的障碍是没有可选的提升。例 10 中每个群元素都有提升，但群关系可能阻止这些提升组成截面。即使可以分裂，也要区分截面集合、同构类集合和保留自同构的截面群胚。
+
+\key{恢复与延拓}对包含 $i:\B_0\hookrightarrow\B$，把 $p$ 拉回后得到限制函子
+\[
+ i^*:\Sect(p)\longrightarrow\Sect(i^*p).
+\]
+全忠实性检验态射能否唯一恢复，本质满性检验给定截面能否在同构意义下延拓。例 16 中只看 $R$ 即可恢复余笛卡尔截面，例 17 的微分模和零模截面却在 $R$ 上相同、在 $R[t]$ 上不同。
+
+\key{限制箭头后的分类}回到例 23，取有限维空间，先只允许同构。由于 $\operatorname{GL}(V)$ 在非零向量上传递，不变子空间只能是零或全空间。同维空间之间有同构，所以在每个正维数上可独立选择。截面由子集
+\[
+ S=\{n\ge1:U_{k^n}=k^n\}\subseteq\mathbb N_{>0}
+\]
+唯一确定。零维上两种选择重合。
+
+加入所有单射后，若 $n\in S$ 且 $m\ge n$，则单射 $k^n\to k^m$ 的像非零，迫使 $m\in S$。反之，上闭性足以保证每个单射保持所选子空间。于是所有截面都具有形式
+\[
+ U_V=\begin{cases}
+ 0,&\dim V<d,\\
+ V,&\dim V\ge d,
+ \end{cases}
+ \qquad d\in\mathbb N_{>0}\cup\{\infty\}.
+\]
+再加入所有线性映射，例 23 说明只剩 $d=1,\infty$。特别地，阈值 $d=2$ 的截面无法继续延拓，障碍已由任一满射 $k^2\to k$ 检出。
+
+\key{结论}同一组基对象、同一批纤维，只改变基箭头，分类便依次从任意子集缩小为上闭子集，再缩小为零与全空间两种选择。研究一个取值系统时，指定允许的箭头与指定纤维同样重要。
+\end{document}
