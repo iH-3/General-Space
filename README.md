@@ -17,6 +17,7 @@
 | 06 | 一般取值的广义 R-空间及其态射 | [PDF](raw/06-value-systems/systems.pdf) · [TeX](raw/06-value-systems/systems.tex) |
 | 07 | 广义 B-空间的例子 | [PDF](raw/07-base-examples/examples.pdf) · [TeX](raw/07-base-examples/examples.tex) |
 | 08 | 代数值广义 R-空间的基本性质 | [PDF](raw/08-algebra-valued/algebra.pdf) · [TeX](raw/08-algebra-valued/algebra.tex) |
+| 09 | 广义空间框架下的相交几何 | [PDF](raw/09-intersection-geometry/intersection.pdf) · [TeX](raw/09-intersection-geometry/intersection.tex) |
 
 第 01 篇第 1–3 节讨论广义点、仿射化与态射，第 4–5 节讨论零点闭包和理想系统，第 6–7 节讨论基变换与下降，第 8–11 节讨论朴素射影化、齐次理想与射影态射。
 
@@ -34,6 +35,8 @@
 
 第 08 篇研究从 R-代数范畴到自身的协变函子，区分自然标量与扩张标量相容性，分类恒等函子的自态射，并以一阶喷射和对角理想说明导子的两种构造。
 
+第 09 篇从纤维积出发，讨论交点的存在性、严格相容理想系统的恢复与闭包，借平面曲线比较横截性、喷射和重数，并考察参数退化、射影相交、自相交与取值变换。
+
 ## 编译
 
 各篇均使用 XeLaTeX，需安装 Noto Serif CJK SC 和 Noto Sans CJK SC 字体。在仓库根目录运行
@@ -47,4 +50,5 @@
 (cd raw/06-value-systems && latexmk -xelatex systems.tex)
 (cd raw/07-base-examples && latexmk -xelatex examples.tex)
 (cd raw/08-algebra-valued && latexmk -xelatex algebra.tex)
+(cd raw/09-intersection-geometry && latexmk -xelatex intersection.tex)
 ```

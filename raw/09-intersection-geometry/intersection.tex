@@ -1,0 +1,255 @@
+% !TeX program = xelatex
+% UTF-8. Compile twice with XeLaTeX. Fonts: Noto Serif CJK SC, Noto Sans CJK SC.
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec,amsmath,amssymb,xcolor,fancyhdr}
+\usepackage[left=24mm,right=24mm,top=25mm,bottom=24mm,headheight=16pt]{geometry}
+\usepackage[unicode,colorlinks,urlcolor=teal,linkcolor=teal,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={广义空间框架下的相交几何}}
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1.6pt
+\definecolor{ink}{HTML}{18384C}
+\definecolor{accent}{HTML}{006E70}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}广义空间与相交几何}
+\fancyhead[R]{\small\sffamily\color{accent}原始笔记\quad 09}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\linespread{1.30}\raggedbottom\emergencystretch=5em
+\newcommand{\topic}[1]{\clearpage\section[#1]{\color{ink}\sffamily #1}}
+\newcommand{\key}[1]{\par\smallskip{\sffamily\bfseries\color{accent}#1}\quad}
+
+
+\newcommand{\X}{\mathbb X}
+\newcommand{\Y}{\mathbb Y}
+\newcommand{\M}{\mathbb M}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathcal Z}
+\newcommand{\I}{\mathcal I}
+\newcommand{\J}{\mathcal J}
+\newcommand{\A}{\mathbb A}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\K}{K^{\rm str}}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Tor}{Tor}
+\begin{document}
+{\sffamily\bfseries\color{ink}\LARGE 广义空间框架下的相交几何\par}
+{\small\sffamily\color{accent}广义空间原始笔记 09\quad 从公共点到相交重数\par}
+
+在平面上让直线 $y=0$ 与曲线 $y=x^d$ 相交。对每个正整数 $d$，在任意扩域上都只看到原点。怎样从相交空间读出 $d$？若把直线移动到 $y=b$，原点的重数又去了哪里？这两个问题分别需要观察无穷小点和整族交点。
+
+\section{公共点的泛性质}
+沿用第 06 篇的记号。固定取值系统 $p:\mathcal E\to\mathcal B$，以截面为对象、垂直自然变换为态射，得范畴 $\mathcal G$。假定所用有限极限存在。给定 $f:\X\to\M$ 与 $g:\Y\to\M$，定义相交空间 $P=\X\times_{\M}\Y$。对每个测试空间 $\T$，自然地有
+\[
+ \Hom(\T,P)\simeq
+ \{(u,v)\in\Hom(\T,\X)\times\Hom(\T,\Y):fu=gv\}.
+\]
+若 $f,g$ 均为单态射，$P$ 是子对象偏序中的交。一般情形还记录公共像点的两个来源。例如两个二元集合都映向单点，纤维积有四个元素。多重相交同样取切片范畴 $\mathcal G/\M$ 中的积，无限族需另验极限存在。
+
+\key{把相交写成方程}令 $\Delta:\M\to\M\times\M$ 为对角线，则
+\[
+ P\simeq(f\times g)^{-1}(\Delta)
+ \simeq\operatorname{Eq}(f\operatorname{pr}_1,g\operatorname{pr}_2).
+\]
+若 $\M$ 为内部交换群，还可写成 $\Z(f\operatorname{pr}_1-g\operatorname{pr}_2)$。反过来，给定零截面 $0:1\to D$，方程 $F:\X\to D$ 的零点即 $\X\times_D1$。三种描述由同一泛性质给出。
+
+\key{阅读顺序}第 2 至 4 节讨论存在性、理想与闭包。第 5 至 8 节研究维数、无穷小结构、参数与射影化。第 9 至 10 节讨论自相交、计数与取值变换。
+
+\topic{在哪些测试对象上存在交点}
+以下取交换幺环 $R$，令 $\mathcal A_R$ 为交换含幺 $R$-代数范畴，允许零环，同态保幺。集合值广义空间为协变函子 $\mathcal A_R\to\mathbf{Set}$。记 $h_C(A)=\Hom_{R\text{-Alg}}(C,A)$。由逐点极限，
+\[
+ P(A)=\{(x,y)\in\X(A)\times\Y(A):f_A(x)=g_A(y)\}.
+\]
+特别地，对子函子有 $P(A)=\X(A)\cap\Y(A)$。一般截面范畴没有预设这样的逐点公式。
+
+\key{存在性判据}以下条件等价。
+\begin{enumerate}
+\item 某个非零 $R$-代数 $A$ 上有交点。
+\item 某个带 $R$-代数结构的域上有交点。
+\item 某个带 $R$-代数结构的代数闭域上有交点。
+\end{enumerate}
+从第一条出发，取极大理想 $\mathfrak m$，沿 $A\to A/\mathfrak m\to\overline{A/\mathfrak m}$ 传送交点即可。逆向显然。此处只判断是否有点，传送可能合并不同的点。若允许零环充当唯一见证，则每个 $h_C$ 在零环上都有一点，甚至 $h_0$ 也如此。$h_0$ 与空函子不同。
+
+\key{有理点与局部点}在 $\A_{\mathbb R}^2$ 中取 $y=0$ 与 $y=x^2+1$。其交由 $\mathbb R[x]/(x^2+1)\simeq\mathbb C$ 表示。没有实交点，却有两个复交点。对指定 $A$，还可以问是否存在覆盖 $\{A\to A_i\}$ 使每个 $P(A_i)$ 非空。即使 $P$ 是层，也要选择在重叠上相容的点才能粘合。上述复点在忠实平坦覆盖 $\mathbb R\to\mathbb C$ 上存在，复共轭交换两点，没有一个能下降到实点。
+
+\key{仿射计算}若 $B\leftarrow C\to D$ 是代数图，则
+\[
+ h_B\times_{h_C}h_D\simeq h_{B\otimes_C D}.
+\]
+因为给出从张量积到 $A$ 的同态，等于给出在 $C$ 上相同的两个同态。故相交有非零代数上的点当且仅当 $B\otimes_C D\ne0$。特别地，两闭子空间 $h_{C/I},h_{C/J}$ 相交的判据是 $I+J\ne C$。
+
+\topic{定义理想相加，消失理想如何恢复}
+记 $C=\mathcal O_R(\M)=\Hom(\M,\A_R^1)$，$e_x:C\to A$ 为在 $x\in\M(A)$ 处的赋值。对任意理想族有
+\[
+ \bigcap_\lambda\Z_\M(I_\lambda)
+ =\Z_\M\Bigl(\sum_\lambda I_\lambda\Bigr),
+\]
+因为 $\ker e_x$ 包含各项当且仅当包含它们的和。反取全局消失理想时，右侧给出的是 $\I_\M(\Z_\M(\sum I_\lambda))$。在 $\M=h_C$ 上，商映射 $C\to C/\sum I_\lambda$ 本身是测试点，故恰好恢复原和。
+
+\key{逐点商环判据}依第 04 篇，严格相容理想系统 $\J$ 给每个 $x$ 指定 $\J_x\triangleleft A$，且沿 $\varphi:A\to B$ 有 $\J_{\varphi_*x}=B\varphi(\J_x)$。令 $\Z(\J)(A)=\{x:\J_x=0\}$。逐点和仍严格相容。对商映射 $q_L:A\to A/L$，
+\[
+ q_{L*}x\in\Z(\I)\cap\Z(\J)
+ \iff (\I_x+L)/L=(\J_x+L)/L=0
+ \iff \I_x+\J_x\subseteq L .
+\]
+所以相交恰为 $\Z(\I+\J)$，且使 $x$ 落入相交的最小商核就是 $\I_x+\J_x$。这里使用了严格相容性，单向包含不足以推出逆向判别。
+
+\key{一般子空间的精确判据}记 $\K(U)$ 为在 $U$ 上消失的所有严格系统之和，$C_{\rm sys}U=\Z(\K(U))$。上式取 $\J=0$ 表明 $\K(\Z(\I))=\I$。对任意 $U,V\subseteq\M$ 有
+\[
+ \K(U)+\K(V)\subseteq\K(U\cap V).
+\]
+两侧相等当且仅当
+\[
+ C_{\rm sys}(U\cap V)=C_{\rm sys}U\cap C_{\rm sys}V .
+\]
+事实上，先取零点即得一个方向，再用严格系统可恢复性得到反向。特别地，当 $U,V$ 都是系统闭子空间时必有等号。全局理想 $I$ 诱导的系统是 $x\mapsto Ae_x(I)$，恢复这个系统与恢复 $I\subseteq C$ 是两个问题。
+
+\topic{相交与局部闭包}
+给定闭包算子 $C_*$，由单调性总有
+\[
+ C_*(U\cap V)\subseteq C_*U\cap C_*V .
+\]
+反向包含要求两边分别得到的见证能同时使用。以下比较第 02、04 篇中的三种闭包。
+
+\key{局部闭包保持有限交}在仿射测试范畴上选取 Grothendieck 拓扑 $J$。令 $S_U(x)$ 由所有使 $\varphi_*x\in U(B)$ 的 $\varphi:A\to B$ 组成。按定义，$x\in L_J U(A)$ 当且仅当此筛覆盖。由于
+\[
+ S_{U\cap V}(x)=S_U(x)\cap S_V(x),
+ \qquad L_J(U\cap V)=L_JU\cap L_JV ,
+\]
+第二个等式只需用到两个覆盖筛的交仍覆盖，以及包含覆盖筛的筛仍覆盖。相应地，集合值预层的层化左正合，故 $a_J P\simeq a_J\X\times_{a_J\M}a_J\Y$。
+
+\key{两种方程闭包的共同反例}在 $\M=\A_k^1$ 上取 $U(A)=A^\times$，$V(A)=\{0\}$。全局函数环是 $k[t]$，在通用单位 $t\in k[t,t^{-1}]$ 处赋值是单射。故 $C_{\rm glob}U=\M$。另一方面，任一严格系统由通用点 $t\in k[t]$ 处的理想决定，因为每个 $a\in A$ 都来自 $t\mapsto a$。所以在该仿射空间上 $C_{\rm sys}=C_{\rm glob}$。
+
+对这两种闭包中的任一种，均有
+\[
+ C_*(U\cap V)=h_0\subsetneq V=C_*U\cap C_*V .
+\]
+确实，$U\cap V$ 仅在零环上有一点，由方程 $1=0$ 切出，而 $V$ 由 $t=0$ 切出。理想侧对应 $0+(t)\subsetneq(1)$，也给出了上一节包含严格的例子。
+
+\key{局部方法的边界}独立地局部满足两个条件，可以通过共同加细同时满足。独立地取方程闭包却可能先加入新点，再产生原来没有的交点。比较参数像与其闭包时尤其要注意这一点。
+
+\topic{期望维数与横截性}
+\key{线性原型}设 $U,W$ 为域 $k$ 上 $n$ 维空间 $V$ 的子空间，维数分别为 $r,s$。差映射 $(u,w)\mapsto u-w$ 给出正合列
+\[
+ 0\to U\cap W\to U\oplus W\to V\to V/(U+W)\to0 .
+\]
+故 $\dim(U\cap W)=r+s-n+\dim V/(U+W)$。由于域上的张量积正合，这个交也表示相应向量点函子的交。一般环上须重新检查张量后单射是否保留。
+
+\key{几何维数}任意截面未必自带维数。以下取代数闭域上的光滑 $n$ 维环境簇 $M$ 与维数为 $r,s$ 的不可约闭子簇 $X,Y$。每个不可约交分支 $Z$ 的超额维数满足
+\[
+ e_Z=\dim Z-(r+s-n)\ge0 .
+\]
+这是因为 $X\cap Y$ 是 $X\times Y$ 上对角线的逆像，而光滑环境的对角线局部由 $n$ 个方程切出，故由高度定理得界。每个分支均取等称为恰当相交（proper intersection）。这个论证并不保证存在交点，例如仿射平面中的两条平行直线。
+
+\key{切空间计算}对 $x\in\X(k)$，令 $T_x\X$ 为 $\X(k[\varepsilon]/(\varepsilon^2))\to\X(k)$ 在 $x$ 上的纤维，基点来自常值提升。若 $f(x)=g(y)=m$，逐点计算得到
+\[
+ T_{(x,y)}P=T_x\X\times_{T_m\M}T_y\Y .
+\]
+对一般函子这是带基点集合的等式。若切空间和微分具有通常的线性结构，令 $\delta(u,v)=df_x(u)-dg_y(v)$，$E=\operatorname{coker}\delta$。于是 $T_{(x,y)}P=\ker\delta$。在有限维时，
+\[
+ \dim T_{(x,y)}P=\dim T_x\X+\dim T_y\Y-\dim T_m\M+\dim E .
+\]
+$E=0$ 称为横截。对子空间，这等价于两个切空间之和为整个环境切空间。当 $X,Y,M$ 都光滑时，横截保证交在该点光滑且具有期望维数。下一节中 $e_Z=0$ 却可以有 $\dim E=1$。
+
+\topic{高阶接触与相交重数}
+令 $X=V(y)$，$Y_d=V(y-x^d)$，其中 $d\ge1$。记 $P_d$ 为两者在 $\A_k^2$ 中的交。直接消去 $y$ 得
+\[
+ P_d\simeq h_{k[x]/(x^d)},\qquad
+ P_d(A)=\{(a,0):a^d=0\}.
+\]
+每个域上都只有原点。对偶数上，$a=c\varepsilon$ 满足 $a^d=0$ 的条件在 $d=1$ 时为 $c=0$，在 $d\ge2$ 时没有限制。于是所有 $d\ge2$ 的切空间都是同一条直线。
+
+\key{逐阶测试}令 $D_n=k[t]/(t^{n+1})$，$J_n(\X)_x$ 为 $\X(D_n)\to\X(k)$ 在 $x$ 上的纤维。同切空间一样，
+\[
+ J_n(P)_{(x,y)}\simeq J_n(\X)_x\times_{J_n(\M)_m}J_n(\Y)_y .
+\]
+若 $a\in(t)\subset D_n$ 的首个非零项为 $c_jt^j$，则 $a^d$ 的首项在 $dj\le n$ 时为 $c_j^dt^{dj}$，在 $dj>n$ 时整个幂为零。故
+\[
+ J_n(P_d)_0\simeq (t^{\lceil(n+1)/d\rceil})\subseteq D_n .
+\]
+特别地，在给定坐标下，$d$ 是 $(t,0)$ 首次不属于 $P_d(D_n)$ 的正整数 $n$。若只知道 $n\le N$ 的喷射，所有 $d>N$ 都给出相同的测试结果。
+
+\key{为什么长度等于重数}在原点的平面局部环中，先除去 $y$ 得 $k[x]_{(x)}$，第二个方程变为非零因子 $-x^d$。这是孤立完全相交。商环按 $(x)$ 的幂过滤，恰有 $d$ 个一维相继商，故
+\[
+ i_0(X,Y_d)=\ell_{k[x]_{(x)}}(k[x]_{(x)}/(x^d))=d .
+\]
+这里的坐标测试依赖于给定的嵌入，长度则由局部代数本身决定。一般相交不能仅凭一条指定的参数曲线恢复全部无穷小结构。
+
+\topic{参数族、判别轨迹与基变换}
+给定 $\X\subseteq\M\times S$、$\Y\subseteq\M\times T$，取关联空间
+\[
+ \pi:\X\times_\M\Y\longrightarrow S\times T .
+\]
+参数 $(s,t)\in(S\times T)(A)$ 给出 $h_A\to S\times T$。沿它拉回得到整个参数纤维，记录所有 $A$-代数上的交点。第 05 篇的实际像、局部像与方程闭包分别回答是否有见证、能否局部找到见证、哪些方程在全部见证上成立。
+
+\key{移动直线}把第 6 节的直线改为 $y=b$，交代数 $k[b,x]/(x^d-b)$ 以 $1,x,\ldots,x^{d-1}$ 为自由基。故每个域值纤维的代数维数为 $d$。在代数闭域上，若特征不整除 $d$，则 $b\ne0$ 时有 $d$ 个单点，$b=0$ 时合为一个长度 $d$ 的点。若特征 $p$ 整除 $d$，写 $d=p^am$ 且 $p\nmid m$，则非零纤维只有 $m$ 个不同几何点，每点长度 $p^a$。
+
+\key{相切轨迹}令直线 $y=ax+b$ 与 $y=x^2$ 相交。交代数由 $F=x^2-ax-b$ 给出，秩恒为二。联立 $F=0$ 与 $2x-a=0$，在特征异于二时消去 $x$ 得 $a^2+4b=0$。特征二时，几何重根条件为 $a=0$。此时判别式方程为 $a^2=0$，而联立方程投影的方程闭包由 $(a)$ 定义，因为 $k[b]\to k[x]$，$b\mapsto x^2$ 为单射。相同的几何点未必给出相同的参数子空间。
+
+\key{维数跳跃}沿 $R\to R'$ 限制测试代数保持逐点极限，故 $P_{R'}\simeq\X_{R'}\times_{\M_{R'}}\Y_{R'}$。但在 $\A^2_{\mathbb Z}$ 中，$y=0$ 与 $y=px$ 的交代数是 $\mathbb Z[x]/(px)$。素数 $p$ 在域中可逆时纤维是一个点，在特征 $p$ 时是整条直线。这里 $x$ 是非零的 $p$-挠元，不能沿用自由族中的计数论证。
+
+\key{进一步的问题}在哪些假设下，维数跳跃、重合、包含、奇异或高阶接触的参数构成闭子空间？应先说明条件能否沿测试代数同态保持。例如两点不同可能在取商时失效。
+
+\topic{射影相交与锥顶}
+设 $V$ 为 $R$-模，$\mathbb V_V(A)=A\otimes_R V$。给定两个在单位群作用下稳定的子函子 $C,D\subseteq\mathbb V_V$。依第 01 篇记 $\PP_0(C)(A)=C(A)/A^\times$。在 $\PP_0(\mathbb V_V)$ 中有
+\[
+ \PP_0(C\cap D)=\PP_0(C)\cap\PP_0(D).
+\]
+确实，若同一轨道有代表 $c\in C(A)$ 和 $d\in D(A)$，则 $d=uc$，由稳定性 $d$ 同时属于两者。此论证要求两者是同一环境中的稳定子集。
+
+\key{平凡公共点}若两个锥都含零截面，则 $[0]$ 总在交中。取 $k^2$ 的两条坐标轴，锥交为零空间，朴素射影交只有 $[0]$，通常射影直线上的两个坐标点却不相交。若在 $k^{n+1}$ 中取维数为 $r+1,s+1$ 的子空间，线性维数公式表明，$r+s\ge n$ 时存在非零公共向量，对应的通常射影交维数至少为 $r+s-n$。
+
+\key{非零条件的困难}在 $A=k[t]$ 中，向量 $(t,0)$ 非零，沿 $t\mapsto0$ 变为零。直接逐环删除零轨道无法定义协变子函子。对自由模可改取幺模向量，即坐标生成单位理想的向量。这个条件保持于任意换环。这样的向量生成一个自由秩一直属项，因为其坐标的某个线性组合为 $1$，给出了收缩映射。
+
+\key{从向量到直线}幺模向量模单位只描述有全局生成元的直线直属项。允许局部生成元按单位粘合，就能描述一般局部自由秩一直属项。若选取通常射影概形，还须比较齐次理想之和及其关于无关理想的饱和。例如 $k[X,Y]$ 中 $(X)+(Y)=(X,Y)$ 的饱和是单位理想，恰好反映两个坐标点在通常射影直线中没有交点。
+
+\key{需要固定的约定}做射影计数之前，要说明保留锥顶、取幺模轨道还是允许局部生成元。三种选择对应不同的交点问题。
+
+\topic{自相交与同调信息}
+对任意单态射 $i:\X\hookrightarrow\M$，对角映射 $\X\to\X\times_\M\X$ 是同构，因为 $iu=iv$ 蕴含 $u=v$。故只观察普通自交所得的空间，无法区分一条直线嵌入平面与嵌入三维空间时的法向方向。
+
+\key{第一阶同调}设 $B=C/I$。普通自交对应 $B\otimes_C B=B$。对短正合列 $0\to I\to C\to B\to0$ 施行 $-\otimes_C B$，由长正合列得到
+\[
+ 0\to\Tor_1^C(B,B)\to I\otimes_C B\to B\to B\to0.
+\]
+末端映射是同构，故 $\Tor_1^C(B,B)\simeq I/I^2$，即余法模。对平面直线 $(y)$ 和三维空间直线 $(y,z)$，所得模分别为 $k[x]$ 和 $k[x]^2$。取对角嵌入时，$I=\ker(C'\otimes_R C'\to C')$，余法模就是第 08 篇中的 $\Omega^1_{C'/R}$。
+
+\key{正则序列}若 $I$ 由长度 $c$ 的正则序列生成，则 Koszul 复形给出 $B$ 的自由分解。张量到 $B$ 后所有微分为零，故
+\[
+ \Tor_i^C(B,B)\simeq\bigwedge_B^i(I/I^2).
+\]
+一般仿射相交的导出张量积 $B\otimes_C^{\mathbf L}D$ 在同调分次下满足 $H_i=\Tor_i^C(B,D)$。第零项恢复普通交代数。要把这个构造几何化，需引入导出代数等额外结构。仅把普通代数上的集合换成离散群胚，仍看不到这些高阶项。
+
+\key{相切不必产生高阶同调}回到 $C=k[x,y]$，取 $B=C/(y)$ 与 $D=C/(y-x^d)$。用乘以 $y$ 的两项自由分解计算，张量后得到
+\[
+ k[x]\xrightarrow{\ \cdot x^d\ } k[x].
+\]
+它的核为零，余核为 $k[x]/(x^d)$。即使 $d>1$ 不横截，所有正次 $\Tor$ 仍然消失。接触重数已经保存在普通交代数中。
+
+\topic{计数与取值变换}
+\key{局部到整体}在代数闭域上的光滑环境簇中，设两个闭子簇恰当相交。对交分支 $Z$，在其泛点取环境局部环 $C$ 和两个子簇的局部商环 $B,D$。Serre 重数公式给出
+\[
+ i_Z(X,Y;M)=\sum_{j\ge0}(-1)^j\ell_C\Tor_j^C(B,D).
+\]
+此处 $C$ 正则局部，有限生成模有有限自由分解，各同调支集至多为闭点，故长度与求和均有限。交换两因子不改变结果。两光滑子簇的孤立横截交点贡献 $1$。第 9 节的两项计算说明第 6 节为何只需取第零项的长度。
+
+若交为有限个闭点，则在底域 $k$ 上取次数时，每个点还要乘 $[\kappa(z):k]$。例如第 2 节的实数域上的闭点剩余域为 $\mathbb C$，长度一而次数二。对代数闭域上没有公共分支的两条射影平面曲线，Bézout 定理给出
+\[
+ \sum_z i_z(X,Y;\PP^2)=\deg X\deg Y .
+\]
+第 7 节中总长度守恒直接来自有限自由性。一般形变要检验有限平坦性等假设，仿射计数还可能因交点移向无穷远而变化。
+
+\key{更换取值系统}依第 06 篇，基上的函子 $H$ 诱导截面变换 $H_*$。把拉回方块送到目标系统，得到自然比较态射
+\[
+ H_*(\X\times_\M\Y)\longrightarrow
+ H_*\X\times_{H_*\M}H_*\Y .
+\]
+它可逆恰表示保持这一次拉回。例如逐点遗忘代数结构保持拉回。反例取集合上的自由向量空间函子，令两个二元集合都映到单点。左侧维数为四，右侧是两个二维空间到一维空间的增广映射的纤维积，维数为三。核由 $e_{11}-e_{12}-e_{21}+e_{22}$ 张成。
+
+\key{后续问题}可分别研究哪些取值变换保持交、哪些参数轨迹可由严格系统切出，以及何种有限性保证有限阶喷射足以恢复重数。三者分别涉及极限、方程和局部代数。
+
+{\small\textsf{参阅}\quad 本仓库第 01、02、04 至 06、08 篇。经典相交理论见
+\href{https://stacks.math.columbia.edu/tag/0AZR}{The Stacks Project, Intersection multiplicities using Tor formula}
+及 Fulton, Intersection Theory, 2nd ed., Chapters 7--8.}
+\end{document}
