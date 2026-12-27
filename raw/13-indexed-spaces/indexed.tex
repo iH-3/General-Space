@@ -1,0 +1,225 @@
+% !TeX program = xelatex
+% UTF-8. Compile twice with XeLaTeX. Fonts: Noto Serif CJK SC, Noto Sans CJK SC.
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec,amsmath,amssymb,xcolor,fancyhdr}
+\usepackage[left=24mm,right=24mm,top=25mm,bottom=24mm,headheight=16pt]{geometry}
+\usepackage[unicode,colorlinks,urlcolor=teal,linkcolor=teal,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={一般索引范畴上的广义空间及其态射}}
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1.6pt
+\definecolor{ink}{HTML}{18384C}
+\definecolor{accent}{HTML}{006E70}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}一般索引范畴上的广义空间及其态射}
+\fancyhead[R]{\small\sffamily\color{accent}原始笔记\quad 13}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\linespread{1.30}\raggedbottom\emergencystretch=5em
+\newcommand{\topic}[1]{\clearpage\section[#1]{\color{ink}\sffamily #1}}
+\newcommand{\key}[1]{\par\smallskip{\sffamily\bfseries\color{accent}#1}\quad}
+
+
+
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\K}{\mathfrak K}
+\newcommand{\V}{\mathbb V}
+\newcommand{\W}{\mathbb W}
+\newcommand{\sS}{\mathcal S}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\id}{\mathrm{id}}
+\DeclareMathOperator{\Sect}{Sect}
+\DeclareMathOperator{\Fun}{Fun}
+\DeclareMathOperator{\Map}{Map}
+\DeclareMathOperator{\Tor}{Tor}
+\DeclareMathOperator{\GSp}{GSp}
+
+\newcommand{\G}{\mathcal G}
+\newcommand{\X}{\mathbb X}
+\newcommand{\Y}{\mathbb Y}
+\newcommand{\Z}{\mathbb Z}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Aut}{Aut}
+
+\DeclareMathOperator*{\colim}{colim}
+\DeclareMathOperator{\Eq}{Eq}
+\newcommand{\F}{\mathcal F}
+\newcommand{\C}{\mathcal C}
+\newcommand{\unit}{\mathbf{1}_{\G}}
+
+\DeclareMathOperator{\Sub}{Sub}
+\newcommand{\HH}{\mathcal H}
+\begin{document}
+{\sffamily\bfseries\color{ink}\LARGE 一般索引范畴上的广义空间及其态射\par}
+{\small\sffamily\color{accent}广义空间原始笔记 13\quad 基础定义与基本性质\quad 承接第 10 至 12 篇\par}
+
+环同态 $f:A\to B$ 给定后，怎样比较 $A$-模 $M$ 和 $B$-模 $N$？可以先把 $M$ 扩张到 $B$ 上，也可以把 $N$ 看成 $A$-模。这两种做法给出同一组态射，却分别适合检验满性和单性。下面从这个区别出发，研究取值随基对象变化的空间。
+\section[索引系统与总范畴]{\sffamily\color{ink}索引系统与总范畴}
+\key{定义}广义空间系统是一对 $(\B,\F)$，其中 $\B$ 为基范畴，$\F:\B\to\mathbf{Cat}$ 为协变索引函子。记 $f_!=\F(f)$，先约定 $(gf)_!=g_!f_!$、$(1_B)_!=1_{\F(B)}$，第 7 节放宽到伪函子。按需扩大宇宙。广义空间和态射为
+\[
+ \boxed{\X=(B,X),\quad X\in\F(B),\qquad
+ (f,\alpha):\X\to(C,Y),\quad f:B\to C,\quad\alpha:f_!X\to Y.}
+\]
+称 $f$ 为基态射，$\alpha$ 为比较态射。总范畴为协变 Grothendieck 构造
+$\G=\GSp(\B,\F)=\int_{\B}\F$。单位是 $(1_B,1_X)$，复合为
+\[
+ (g,\beta)(f,\alpha)=(gf,\beta\circ g_!\alpha).
+\]
+三重复合的比较均为 $\gamma\circ h_!\beta\circ h_!g_!\alpha$，单位律来自函子性。特别地，
+\[
+ \Hom_{\G}(\X,(C,Y))=
+ \coprod_{f:B\to C}\Hom_{\F(C)}(f_!X,Y).
+\]
+基和纤维局部小时，总范畴也局部小。投影 $\pi:\G\to\B$ 取出 $B$ 和 $f$。严格纤维 $\pi^{-1}(B)\cong\F(B)$ 只取垂直箭头 $(1_B,a)$。若基有非恒等自态射，纤维未必是满子范畴。
+
+\key{与旧定义的关系}取 $\B=\K_1$ 为严格 $2$-范畴的底层范畴，令 $\F(B)=\K(\one,B)$，即恢复第 11 篇的底层总范畴。一般 $\F$ 无须由终对象表示。若 $\F$ 恒取 $\mathcal D$，则 $\G=\B\times\mathcal D$；再取 $\B=\one$，便得到任意普通范畴 $\mathcal D$。
+
+\topic{沿基态射的两种分解}
+\key{命题 1}投影 $\pi$ 是分裂余纤维化。每个态射有标准分解
+\[
+ (B,X)\xrightarrow{(f,1)}(C,f_!X)\xrightarrow{(1_C,\alpha)}(C,Y).
+\]
+第一箭头余笛卡尔，即给定 $g:C\to D$，每个 $(gf,\gamma)$ 都唯一经它分解为 $(g,\gamma)(f,1)$。这些提升严格保持单位和复合。同源且覆盖同一基箭头的两个余笛卡尔提升由唯一的垂直同构联系，故
+\[
+ (f,\alpha)\text{ 余笛卡尔}\iff \alpha\text{ 可逆}.
+\]
+
+\key{命题 2}若 $f_!\dashv f^*$，记单位、余单位为 $\eta,\varepsilon$，则有第二种分解
+\[
+ (B,X)\xrightarrow{(1_B,\bar\alpha)}(B,f^*Y)
+ \xrightarrow{(f,\varepsilon_Y)}(C,Y),\quad
+ \bar\alpha=f^*\alpha\circ\eta_X,\quad
+ \alpha=\varepsilon_Y\circ f_!\bar\alpha .
+\]
+末箭头笛卡尔。对 $h:A\to B$，沿它后复合给出的双射正是
+$\Hom(h_!Z,f^*Y)\cong\Hom((fh)_!Z,Y)$。故 $(f,\alpha)$ 笛卡尔当且仅当 $\bar\alpha$ 可逆。反过来，若每个 $Y$ 有沿 $f$ 的笛卡尔提升，取其源为 $(B,f^*Y)$。令 $h=1_B$ 得表示双射，关于 $Y$ 的函子性由表示对象的唯一性给出。于是
+\[
+ \boxed{\pi\text{ 为双纤维化}\iff\text{每个 }f_!\text{ 都有右伴随}.}
+\]
+右伴随自然满足 $(gf)^*\cong f^*g^*$，并不要求严格相等。
+
+\key{同构与对称性}$(f,\alpha)$ 可逆当且仅当 $f,\alpha$ 都可逆。若逆为 $(g,\beta)$，则 $g=f^{-1}$ 且 $\alpha^{-1}=f_!\beta$；反向取 $(f^{-1},(f^{-1})_!\alpha^{-1})$ 即可。因此 $(B,X)\cong(C,Y)$ 等价于存在同构 $f:B\to C$ 使 $f_!X\cong Y$。记 $S_X=\{f\in\Aut_{\B}(B):f_!X\cong X\}$，投影给出短正合列
+\[
+ 1\to\Aut_{\F(B)}(X)\to\Aut_{\G}(B,X)\to S_X\to1 .
+\]
+核恰为垂直自同构。分裂要求同时选取同构 $\alpha_f:f_!X\to X$，使 $\alpha_{1_B}=1_X$ 且 $\alpha_{gf}=\alpha_g\circ g_!\alpha_f$。
+
+\topic{典范截面、始终对象与极限}
+若各纤维有始对象 $0_B$，且所有传递函子保持始对象，令 $s_0(B)=(B,0_B)$。每个 $f:B\to C$ 上方都有唯一从 $s_0(B)$ 到 $s_0(C)$ 的箭头，故 $s_0$ 是截面。若各纤维有终对象 $1_B$，同理得到 $s_1(B)=(B,1_B)$，此处不要求传递保持终对象。
+
+\key{定理 3}在各自的假设下分别有左、右伴随，两者同时成立时
+\[
+ \boxed{s_0\dashv\pi\dashv s_1,\qquad \pi s_0=\pi s_1=1_{\B}.}
+\]
+事实上，对每个 $f:B\to C$，从 $f_!0_B$ 到 $Y$ 及从 $f_!X$ 到 $1_C$ 的箭头各自唯一。按 $f$ 取不交并即得两组自然双射。故这两个截面都全忠实，$\pi$ 在两侧伴随均存在时保持所有已有的极限与余极限。
+
+若基有终对象 $1$，只需 $\F(1)$ 有终对象即可得总终对象 $(1,1_1)$。若基有始对象 $0$，只需 $\F(0)$ 有始对象且沿各 $0\to B$ 的传递保持它，即得总始对象 $(0,0_0)$。
+
+\key{计算法则}给小图表 $(B_i,X_i)$，写 $p_i:L\to B_i$ 和 $q_i:B_i\to Q$ 为底层极限与余极限的结构箭头。第 12 篇第 4、5 节给出
+\[
+ \lim_i(B_i,X_i)\cong(L,\lim_i p_i^*X_i),\qquad
+ \colim_i(B_i,X_i)\cong(Q,\colim_i(q_i)_!X_i).
+\]
+第一式需 $p_i^*$ 和所写极限存在。对图表箭头 $(f,\alpha):i\to j$，纤维箭头为 $(p_j)_!p_i^*X_i=f_!(p_i)_!p_i^*X_i\to f_!X_i\to X_j$ 的转置。第二式沿 $(q_j)_!\alpha$ 取余极限，要求之存在且被所有从 $Q$ 出发的传递函子保持。证明分别将锥和余锥的比较转到同一纤维，再用其泛性质。
+
+\key{推论}基和纤维都完备且余完备，且 $\pi$ 为双纤维化时，总范畴也完备且余完备，因为左伴随保持余极限。例如，若基上的纤维积为 $P=B\times_D C$，投影为 $p,q$，公共复合为 $r$，则总纤维积的截面为 $p^*X\times_{r^*Z}q^*Y$。对推出则相应取 $i_!X\amalg_{k_!Z}j_!Y$，其中 $i,j,k$ 为底层推出的结构箭头。
+
+\topic{单态射与满态射的判据}
+设 $m=(f,\alpha):(B,X)\to(C,Y)$。以下的单、满都指范畴中的左、右消去性。对 $Z\in\F(B)$ 定义
+\[
+ L_Z:\Hom(Z,X)\to\Hom(f_!Z,Y),\qquad a\mapsto\alpha\circ f_!a .
+\]
+用两条垂直箭头测试可知，$m$ 单必使每个 $L_Z$ 单射。反过来，若 $f$ 单且所有 $L_Z$ 单射，则从 $m(h,a)=m(k,b)$ 先得 $h=k$，再用 $L_{h_!T}$ 得 $a=b$，其中 $(A,T)$ 是两箭头的共同源。
+
+\key{定理 4}若各纤维有始对象且所有传递函子有右伴随，则
+\[
+ \boxed{m\text{ 单}\iff f\text{ 单且 }\bar\alpha:X\to f^*Y\text{ 单}.}
+\]
+\key{证明}伴随双射把 $L_Z$ 识别为后复合 $\bar\alpha$。只须证明 $m$ 单推出 $f$ 单。若 $fh=fk$，其中 $h,k:A\to B$，由 $s_0\dashv\pi$，它们对应从 $s_0(A)$ 到 $(B,X)$ 的两条箭头。后复合 $m$ 得到相同箭头，故 $h=k$。\hfill$\square$
+
+\key{定理 5}若各纤维有终对象，则 $m$ 满当且仅当 $f$ 满且每个 $g:C\to D$ 都使 $g_!\alpha$ 满。特别地，若传递保持满态射，则
+\[
+ \boxed{m\text{ 满}\iff f\text{ 满且 }\alpha:f_!X\to Y\text{ 满}.}
+\]
+\key{证明}若 $m$ 满，利用 $\pi\dashv s_1$，用目标 $s_1(D)$ 测试得 $f$ 满。再取任意 $b,c:g_!Y\to W$。若 $b\circ g_!\alpha=c\circ g_!\alpha$，则 $(g,b)m=(g,c)m$，故 $b=c$。反向若 $(g,b)m=(h,c)m$，先消去 $f$ 得 $g=h$，再消去 $g_!\alpha$ 即可。取 $g=1_C$ 给出简化判据中的必要性。\hfill$\square$
+
+每个左伴随都保持满态射，因伴随双射将右消去问题送回源范畴。因而当各纤维有始终对象且 $\pi$ 为双纤维化时，两条方框公式同时适用。单性在源纤维中检查转置，满性在目标纤维中检查原比较；两者一般不能交换。
+
+\topic{子空间的分类与包含关系}
+沿用定理 4 的假设。对子对象按源上的同构取类，在适当宇宙中为每个基子对象选取代表。一个指向 $(C,Y)$ 的单态射可以完全写成
+\[
+ f:B\hookrightarrow C,\qquad a:X\hookrightarrow f^*Y.
+\]
+\key{定理 6}有集合的双射
+\[
+ \boxed{\Sub_{\G}(C,Y)\ \cong\
+ \coprod_{[f:B\hookrightarrow C]\in\Sub_{\B}(C)}
+       \Sub_{\F(B)}(f^*Y).}
+\]
+右侧不同分量之间仍可能有包含关系。具体地，
+\[
+ (f,X)\le(g,Z)
+ \iff \exists h:B\to D,\quad gh=f,\quad X\le h^*Z
+       \text{ 于 }\Sub_{\F(B)}(f^*Y),
+\]
+其中 $g:D\hookrightarrow C$，使用 $h^*g^*Y\cong f^*Y$。
+
+\key{证明}设第二个子对象的纤维箭头为 $b:Z\hookrightarrow g^*Y$。分解箭头的基分量必满足 $gh=f$，若存在则由 $g$ 单知唯一。把该箭头转置为 $d:X\to h^*Z$ 后，复合条件正是 $a=(h^*b)d$，略去典范同构。右伴随保持单态射，因为对任意测试对象施加伴随双射后可以消去 $b$。故上述条件恰为所写的包含关系。
+
+若两个子对象相互包含，基子对象同类。换到同一代表后，分解的基分量只能是恒等，故纤维子对象也同类。反过来，每对数据由定理 4 给出单态射，换基代表仅沿同构传递，所得子对象不变。\hfill$\square$
+
+\key{两类基本子空间}取 $f=1_C$ 得垂直子对象偏序 $\Sub_{\F(C)}(Y)$。取 $a$ 为同构得笛卡尔子对象，对应 $\Sub_{\B}(C)$。一般单态射先作垂直包含，再作笛卡尔限制：
+\[
+ (B,X)\hookrightarrow(B,f^*Y)\hookrightarrow(C,Y).
+\]
+
+\key{集合与指定子集}取 $\F(B)=\Sub(B)$，传递为直接像，右伴随为逆像。$(C,Y)$ 的子空间可写成 $B\subseteq C$ 与 $X\subseteq B\cap Y$，按两个分量分别包含来排序。若 $C=Y=\{*\}$，恰有三个子对象，构成三元链。这个例子说明方框中的不交并只描述底层集合。
+
+\topic{不同索引系统之间的态射}
+取严格系统 $(\B,\F)$、$(\C,\HH)$，固定基函子 $H:\B\to\C$。以下用基箭头所在的范畴区分两套传递函子。
+
+\key{定义}一个松系统态射给出函子 $\eta_B:\F(B)\to\HH(HB)$ 和自然变换
+\[
+ \lambda_f:(Hf)_!\eta_B\Longrightarrow\eta_Cf_!
+ \qquad(f:B\to C).
+\]
+固定这一比较方向，要求 $\lambda_{1_B}=1$ 且
+\[
+ \lambda_{gf}=(\lambda_g f_!)\circ((Hg)_!\lambda_f).
+\]
+若取值函子严格交换且比较均为恒等，便得到严格系统态射，即自然变换 $\F\Rightarrow\HH H$。比较可逆时允许交换到指定同构。
+
+\key{定理 7}上述松系统态射与满足 $\pi_{\HH}K=H\pi_{\F}$ 的总范畴函子 $K:\int_{\B}\F\to\int_{\C}\HH$ 一一对应，公式为
+\[
+ \boxed{K(B,X)=(HB,\eta_BX),\qquad
+ K(f,\alpha)=(Hf,\eta_C\alpha\circ\lambda_{f,X}).}
+\]
+\key{证明}给定系统态射，单位条件保证 $K$ 保持恒等。对可复合的 $(f,\alpha),(g,\beta)$，$\lambda_g$ 关于 $\alpha$ 的自然性将复合比较化为
+\[
+ \eta_D(\beta\circ g_!\alpha)\circ
+ \lambda_{g,f_!X}\circ (Hg)_!\lambda_{f,X}
+ =\eta_D(\beta\circ g_!\alpha)\circ\lambda_{gf,X},
+\]
+其中 $g:C\to D$。这就是保持复合。
+
+反向限制 $K$ 到严格纤维得 $\eta_B$，取 $K(f,1_{f_!X})$ 的比较分量为 $\lambda_{f,X}$。将 $K$ 作用于 $(f,1)(1_B,a)=(1_C,f_!a)(f,1)$ 得自然性，其中两边的典范提升各取相应的源。典范提升的单位与复合给出两条相容律。第 2 节的标准分解迫使 $K$ 服从方框公式，故两构造互逆。\hfill$\square$
+
+\key{推论}由命题 1，$K$ 保持余笛卡尔态射当且仅当每个 $\lambda_f$ 可逆。严格保持指定提升则对应严格系统态射。因而从总范畴读出系统间的比较时，必须同时记录投影以及基函子 $H$。
+
+\topic{伪函子、代数例子与高阶形式}
+\key{伪函子}若给定满足五边形及单位相容律的自然同构
+$\mu_{g,f}:g_!f_!\xrightarrow{\sim}(gf)_!$、$\iota_B:1\xrightarrow{\sim}(1_B)_!$，则复合与单位写作
+\[
+ (g,\beta)(f,\alpha)=(gf,\beta\circ g_!\alpha\circ\mu_{g,f,X}^{-1}),
+ \qquad 1_{(B,X)}=(1_B,\iota_{B,X}^{-1}).
+\]
+结合律和单位律随之成立。反过来，在余纤维化中选取余笛卡尔提升，其目标给出传递对象，垂直箭头的传递由唯一分解给出。两次提升与直接提升之间的唯一垂直同构给出 $\mu$，唯一性也保证相容律。分裂选择对应严格函子。故可直接以余纤维化 $\pi:\E\to\B$ 为系统，以 $\E$ 中的对象和箭头为空间及态射。
+
+\key{随环变化的模}对交换幺环取 $\F(A)=\mathbf{Mod}_A$。沿 $f:A\to B$，扩张标量 $B\otimes_A-$ 左伴随于限制标量。比较 $\alpha:B\otimes_A M\to N$ 与满足 $\varphi(am)=f(a)\varphi(m)$ 的加性映射 $\varphi:M\to N$ 对应，$\alpha(b\otimes m)=b\varphi(m)$。由第 4 节，单性要求且只要求 $f,\varphi$ 均单射；满性要求且只要求 $f$ 为环范畴的满态射且 $\varphi(M)$ 生成 $B$-模 $N$。例如 $(\mathbb Z,\mathbb Z)\to(\mathbb Q,\mathbb Q)$ 两分量均为包含。两个从 $\mathbb Q$ 出发的环映射在整数上一致即相等，因为逆元的像被确定。又 $1$ 生成 $\mathbb Q$-模 $\mathbb Q$，故此箭头既单又满，却非同构。
+
+\key{箭头与子对象}若 $\C$ 有推出，令 $\F(B)=B\downarrow\C$，传递取推出。由推出泛性质，比较 $C\amalg_B X\to Y$ 在 $C$ 下恰给出以 $B\to C$ 为一边的交换方块，总范畴等价于 $\Fun([1],\C)$。若 $\C$ 正则，则可改取子对象偏序，直接像左伴随于拉回，因为像包含于目标子对象当且仅当原箭头经它分解。
+
+\key{高阶形式}对严格 $2$-函子 $\F:\B\to\mathbf{Cat}$，二阶态射为满足 $\beta\circ\F(\theta)_X=\alpha$ 的 $\theta:f\Rightarrow g$。对 $\infty$-范畴上的 $\F:\B\to\mathbf{Cat}_\infty$，反直化给出余笛卡尔纤维化。由提升的泛性质，总映射空间在 $f$ 上的同伦纤维等价于 $\Map_{\F(C)}(f_!X,Y)$。这取代了第 1 节按基箭头取不交并的集合公式。
+\end{document}
