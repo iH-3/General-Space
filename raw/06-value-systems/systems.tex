@@ -1,0 +1,253 @@
+% !TeX program = xelatex
+% UTF-8. Compile twice with XeLaTeX. Fonts: Noto Serif CJK SC, Noto Sans CJK SC.
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec,amsmath,amssymb,xcolor,fancyhdr}
+\usepackage[left=24mm,right=24mm,top=25mm,bottom=24mm,headheight=16pt]{geometry}
+\usepackage[unicode,colorlinks,urlcolor=teal,linkcolor=teal,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={一般取值的广义 R-空间及其态射}}
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1.6pt
+\definecolor{ink}{HTML}{18384C}
+\definecolor{accent}{HTML}{006E70}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}广义 $R$-空间}
+\fancyhead[R]{\small\sffamily\color{accent}原始笔记\quad 06}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\linespread{1.39}\raggedbottom\emergencystretch=5em
+\newcommand{\topic}[1]{\clearpage\section[#1]{\color{ink}\sffamily #1}}
+\newcommand{\key}[1]{\par\smallskip{\sffamily\bfseries\color{accent}#1}\quad}
+
+\newcommand{\B}{\mathcal A_R}
+\newcommand{\E}{\mathcal E}
+\newcommand{\F}{\mathcal F}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\V}{\mathbb V}
+\newcommand{\W}{\mathbb W}
+\newcommand{\X}{\mathbb X}
+\newcommand{\Set}{\mathbf{Set}}
+\newcommand{\Sys}{\mathbf{Sys}_R}
+\newcommand{\Tot}{\mathbf{GSp}^{\mathrm{tot}}_R}
+\newcommand{\Sp}{\mathbf{GSp}_R}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Nat}{Nat}
+\DeclareMathOperator{\Fun}{Fun}
+\DeclareMathOperator{\Sect}{Sect}
+\begin{document}
+{\sffamily\bfseries\color{ink}\LARGE 一般取值的广义 $R$-空间及其态射\par}
+{\small\color{accent}广义空间原始笔记 06\quad 承接第 01、03、04 篇}
+\medskip
+
+同一族映射 $x\mapsto x^2$，在集合中是自然的，在模中通常不线性，在射影化后还会改变标量的作用。要说明它是哪一种态射，先要说清楚源和目标各自保留什么结构，以及如何比较这两种结构。
+
+\section{固定取值与广义点}
+环与代数均交换含幺，允许零环，同态保幺。记 $\B$ 为 $R$-代数范畴。选定集合宇宙，形成函子范畴或总范畴时按需扩大。全文先在普通范畴中工作。
+
+\key{定义}固定范畴 $\C$，令 $\Sp(\C)=\Fun(\B,\C)$。对象为协变函子 $\V$，态射为自然变换。取 $\C=\Set$ 即得原来的 $\Sp$。若 $\C$ 局部小，定义
+\[
+ \V(A;T)=\Hom_\C(T,\V(A)),\qquad
+ (\varphi:A\to B,\ u:S\to T)_*x=\V(\varphi)xu .
+\]
+这给出 $\B\times\C^{\op}$ 上的集合值函子。对每个 $A$ 应用 Yoneda 引理，关于 $T$ 的自然映射唯一来自 $\V(A)\to\W(A)$，关于 $A$ 的自然性恰使这些分量组成空间态射。因此取全部广义点是全忠实的。只取终对象可能丢失信息，例如阿贝尔群的终对象只能探测零元。
+
+\key{表示广义点}若所需余积存在，令
+\[
+ h_{A,T}(B)=\coprod_{\varphi:A\to B}T,\qquad
+ \Nat(h_{A,T},\V)\simeq\V(A;T).
+\]
+换环按后复合重标分支。双射取恒等分支上的限制，逆映射在 $\varphi$ 分支取 $\V(\varphi)x$。取单点集作 $T$ 即得第 01 篇的仿射测试空间。
+
+\key{逐点构造}固定取值时，已有的极限与余极限逐对象计算，因为换环箭头由各点上的泛性质唯一给出。特别地，阿贝尔范畴值空间的核、余核与正合性均可逐点检验。
+
+\key{阅读路径}第 2 节将取值改为随代数变化的范畴。第 3--5 节建立跨系统的态射与复合。第 6--8 节分别用多项式律、理想系统、射影化检验这些定义。
+
+\topic{一般取值系统与截面}
+\key{定义}取值系统是函子 $p:\E\to\B$。纤维 $\E_A$ 的对象满足 $pX=A$，箭头满足 $p(f)=\id_A$，这样的箭头称为垂直箭头。规定
+\[
+ \Sp(p)=\Sect(p),\qquad
+ p\V=\id_{\B},\qquad p(F_A)=\id_A .
+\]
+即空间为截面 $\V:\B\to\E$，态射为垂直自然变换 $F:\V\Rightarrow\W$。此时 $\V(\varphi)$ 位于 $\varphi$ 之上。取 $p=\mathrm{pr}_1:\B\times\C\to\B$ 恢复第 1 节。一般 $p$ 未必提供任意对象的扩张标量函子。
+
+\key{余纤维化}若对每个 $\varphi:A\to B$ 和 $X\in\E_A$ 可选提升
+$i_{\varphi,X}:X\to\varphi_!X$，使位于 $\psi\varphi$ 上的每个 $X\to Z$ 唯一经它分解为其与位于 $\psi$ 上的箭头的复合，则称 $p$ 为余纤维化，所选提升称余笛卡尔箭头。唯一分解给出函子 $\varphi_!:\E_A\to\E_B$ 及相干同构
+\[
+ c_{\psi,\varphi}:\psi_!\varphi_!\simeq(\psi\varphi)_!,
+ \qquad e_A:(\id_A)_!\simeq\id_{\E_A}.
+\]
+反过来，给定这样的伪函子，取对象 $(A,X)$，箭头取 $(\varphi,f:\varphi_!X\to Y)$。复合的纤维分量为 $g\circ\psi_!f\circ c_{\psi,\varphi,X}^{-1}$。这就是 Grothendieck 构造。
+
+\key{截面的具体数据}写 $V_A=\V(A)$。唯一分解把 $\V(\varphi)$ 写成提升后接 $\theta_\varphi:\varphi_!V_A\to V_B$，且
+\[
+ \theta_{\id_A}=e_{A,V_A},\qquad
+ \theta_{\psi\varphi}c_{\psi,\varphi,V_A}=\theta_\psi\,\psi_!\theta_\varphi .
+\]
+态射满足 $F_B\theta^\V_\varphi=\theta^\W_\varphi\,\varphi_!F_A$。当所有 $\theta_\varphi$ 可逆时，称 $\V$ 为余笛卡尔截面。
+
+\key{始对象的作用}在余笛卡尔截面构成的满子范畴上，于 $R$ 取值给出到 $\E_R$ 的等价。事实上，写 $a_A:R\to A$，逆向把 $X$ 送到 $A\mapsto(a_A)_!X$，用 $c$ 给出结构同构。任一余笛卡尔截面的 $\theta_{a_A}$ 给出与此构造的自然同构，态射由其在 $R$ 处的分量唯一决定。
+
+\key{变取值的点}此时测试对象也要指明纤维。给定 $T\in\E_A$ 和 $x:T\to V_A$，沿 $\varphi$ 得到
+\[
+ \varphi_!T\xrightarrow{\varphi_!x}\varphi_!V_A
+ \xrightarrow{\theta_\varphi} V_B.
+\]
+相继换环时由 $c$ 比较两种测试对象。若没有余纤维化，仍可谈纤维内的点，但未必能这样输送它们。
+
+\topic{不同取值系统之间的态射}
+\key{取值系统态射}记 $\Sys=\mathbf{Cat}/\B$。从 $p:\E\to\B$ 到 $q:\F\to\B$ 的箭头是满足 $qH=p$ 的函子 $H:\E\to\F$。后复合给出
+\[
+ H_*:\Sp(p)\longrightarrow\Sp(q),\qquad
+ \V\longmapsto H\V,\qquad f\longmapsto Hf .
+\]
+有 $(KH)_*=K_*H_*$ 且 $(\id_p)_*=\id$。因此 $p\mapsto\Sect(p)$ 是 $\Sys$ 上的协变函子。
+
+\key{定义}从 $(p,\V)$ 到 $(q,\W)$ 的态射为一对 $(H,F)$，其中 $H:p\to q$，$F:H_*\V\Rightarrow\W$ 是垂直自然变换。记
+\[
+ \Hom_H(\V,\W)=\Hom_{\Sp(q)}(H_*\V,\W).
+\]
+总态射集是这些集合按 $H:p\to q$ 标记的不交并。具体地，$F_A:H_A V_A\to W_A$ 在 $\F_A$ 中，并满足
+\[
+ \W(\varphi)F_A=F_B H(\V(\varphi)).
+\]
+此处 $H_A$ 表示 $H$ 在纤维上的限制。即使两端取值系统相同，仍需指定是否只允许 $H=\id_p$。
+
+\key{换环公式}若两系统都是余纤维化，分别以 $p,q$ 标记提升。把 $H(i^p_{\varphi,X})$ 沿 $q$ 的提升唯一分解，得到比较态射
+\[
+ \lambda_{\varphi,X}:\varphi_!^q H_A X\longrightarrow H_B\varphi_!^p X .
+\]
+唯一性保证其自然性与复合相容性。反过来，给定纤维函子及满足单位、复合相容性的 $\lambda$，把 $(\varphi,f)$ 送到 $(\varphi,H_B(f)\lambda_{\varphi,X})$ 即恢复 $H$。截面态射的公式成为
+\[
+ F_B H_B(\theta^\V_\varphi)\lambda_{\varphi,V_A}
+ =\theta^\W_\varphi\,\varphi_!^q(F_A).
+\]
+$H$ 保持余笛卡尔箭头当且仅当所有 $\lambda$ 可逆，因为同源且覆盖同一基箭头的两个余笛卡尔提升间的比较必可逆。
+
+\key{例}从模到集合的遗忘函子有比较映射 $m\mapsto1\otimes m$。取域 $k$ 上的 $k\to k[t]$ 和 $M=k$，其像只有常数。这说明允许不可逆的比较映射才能容纳通常的遗忘操作。
+
+\key{点的像}给定 $x:T\to V_A$，$(H,F)$ 把它送至 $F_A H_A(x):H_A T\to W_A$。若先送点再换环，测试对象为 $\varphi_!^qH_AT$。若先换环再送点，则为 $H_B\varphi_!^pT$。后一条点映射预合成 $\lambda_{\varphi,T}$ 就等于前一条，这是上式与 $\lambda$ 自然性的直接推论。
+
+\topic{总范畴与态射分解}
+给定 $(p,\V)\xrightarrow{(H,F)}(q,\W)\xrightarrow{(K,G)}(r,\X)$，定义
+\[
+ (K,G)(H,F)=(KH,G\circ K_*F),\qquad
+ 1_{(p,\V)}=(\id_p,\id_\V).
+\]
+再复合 $(L,J)$，两种顺序均得空间分量 $J\circ L_*G\circ L_*K_*F$，单位律也直接成立。所得总范畴及投影为
+\[
+ \Tot=\int_{p\in\Sys}\Sect(p),\qquad
+ \Pi:\Tot\to\Sys,\quad (H,F)\mapsto H.
+\]
+
+\key{命题 1}投影 $\Pi$ 是分裂余纤维化，纤维为 $\Sp(p)$。任意态射有标准分解
+\[
+ (p,\V)\xrightarrow{(H,1)}(q,H_*\V)
+ \xrightarrow{(\id_q,F)}(q,\W).
+\]
+第一箭头是指定的余笛卡尔提升。一般地，$(H,F)$ 为 $\Pi$-余笛卡尔箭头当且仅当 $F$ 可逆。
+
+\key{证明}沿 $KH$ 的任一箭头 $(KH,G)$ 经第一箭头的分解只能取 $(K,G)$，且它确实给出分解。指定提升严格保持复合与单位。由提升的唯一比较同构，另一个提升的垂直分量必可逆，反向由泛性质即得。\hfill$\square$
+
+\key{两个层次}第 2 节的提升改变代数 $A$，本节的提升改变取值系统 $p$。后者的存在无需 $p$ 本身是余纤维化。固定 $p$ 后，纤维只取覆盖 $\id_p$ 的箭头，一般不是满子范畴。例如固定集合取值，恒等函子和常单点函子都给出终空间到自身的总态射，它们的系统分量不同。
+
+\key{命题 2}$(H,F)$ 是严格同构当且仅当 $H$ 是系统同构且所有 $F_A$ 可逆。事实上，投影保持同构，故必要时 $H$ 可逆。此时标准分解的第一箭头可逆，第二箭头的逆由逐点逆组成。总逆为
+\[
+ (H^{-1},(H^{-1})_*F^{-1}).
+\]
+若 $H$ 只给出范畴等价，不能直接将准逆代入严格逆的公式。第 6 节给出相应的二维表述。
+
+\topic{消去律、伴随与共同取值}
+\key{单性}若 $H$ 在 $\Sys$ 中为单态射，$F$ 在 $\Sp(q)$ 中为单态射，则 $(H,F)$ 在总范畴中为单态射。先说明 $H$ 忠实。若 $Hu=Hv$，则 $p(u)=p(v)$，故 $u,v$ 给出从同一基箭头上的行走箭头范畴 $[1]$ 到 $\E$ 的两个系统态射。由单性得 $u=v$。于是 $H_*$ 逐分量忠实。现由
+\[
+ HK_1=HK_2,\qquad F H_*G_1=F H_*G_2
+\]
+依次消去 $H,F,H_*$，得到两条被比较的箭头相同。
+
+\key{满性}若 $H$ 在 $\Sys$ 中为满态射，且对每个 $K:q\to r$，$K_*F$ 都在 $\Sp(r)$ 中为满态射，则 $(H,F)$ 为满态射。事实上，先由 $K_1H=K_2H$ 得 $K_1=K_2=K$，再从 $G_1K_*F=G_2K_*F$ 消去 $K_*F$。若 $F$ 有右逆，则任意 $K_*$ 保留该右逆。以上两条均为充分条件。
+
+\key{伴随}设 $H:p\to q$ 与 $U:q\to p$ 在基上伴随 $H\dashv U$，即单位 $\eta$、余单位 $\varepsilon$ 均垂直。则 $H_*\dashv U_*$，具体双射为
+\[
+ \Hom_{\Sp(q)}(H_*\V,\W)\simeq\Hom_{\Sp(p)}(\V,U_*\W),
+\]
+\[
+ F\mapsto U_*F\circ\eta_\V,\qquad
+ G\mapsto\varepsilon_\W\circ H_*G .
+\]
+垂直性使两式落在所需纤维中，三角恒等式保证互逆。例如把集合值空间逐点自由群化后映入群值空间，等价于映入后者的底层集合值空间。
+
+\key{共同取值}也可预先固定 $s$，并为每个系统指定 $U_p:p\to s$。令几何态射为 $\Sp(s)$ 中的 $U_{p*}\V\to U_{q*}\W$，直接在那里复合。若只对每一对空间临时挑选比较系统，中间对象的两个像可能不同，复合便无从定义。要将 $(H,F)$ 送到这种几何态射，可指定比较 $U_p\Rightarrow U_q H$ 后接 $U_qF$。若希望此操作保持复合，比较还须与单位和复合相容。
+
+\key{为什么须记录系统分量}设 $p$ 为固定集合系统，$H$ 为常单点函子，$\V=\W=1$。虽有 $H_*\V=\W$，箭头 $(H,1)$ 却不能左消去。覆盖恒等函子与覆盖 $H$ 的两个终空间自态射，经它后复合都变成 $(H,1)$。纤维分量为同构仍不足以保证总箭头为单态射。
+
+\topic{二阶态射与多项式律}
+\key{定义}给定同源同目标的 $(H,F),(K,G)$，二阶态射是垂直自然变换 $\alpha:H\Rightarrow K$ 满足
+\[
+ F=G\circ\alpha_\V.
+\]
+故固定 $\alpha$ 后，预复合给出 $\Hom_K(\V,\W)\to\Hom_H(\V,\W)$。纵向复合取通常复合。若下一对箭头之间有 $\beta:(L,J)\Rightarrow(M,N)$，横向复合取 $\beta_H\circ L\alpha$。确实，由 $\beta$ 对 $G$ 的自然性，
+\[
+ J\,L F=N\beta_\W\,L G\,L\alpha_\V
+ =N\,M G\,\beta_{K\V}\,L\alpha_\V .
+\]
+单位律、结合律和交换律均继承自函子与自然变换，故得到严格 $2$-范畴。若 $H$ 有基上的伴随等价准逆 $U$ 且 $F$ 可逆，则 $(U,\eta_\V^{-1}\circ U F^{-1})$ 给出准逆，两侧的比较由单位和余单位给出，所需等式即自然性与三角恒等式。
+
+\key{模与映射}取 $\E_A=A\text{-}\mathbf{Mod}$，$\varphi_!=B\otimes_A-$。第 2 节给出余笛卡尔截面范畴与 $R$-模范畴的等价，$X$ 对应 $\V_X(A)=A\otimes_R X$。垂直态射 $\V_X\to\V_Y$ 对应 $R$-线性映射。沿遗忘系统 $U$ 映到 $U_*\V_Y$ 则得到第 04 篇的多项式律，即在所有测试代数上自然的集合映射族。
+
+\key{齐次律}记 $\Gamma^d_A$ 为除幂模函子，$d\ge 0$。用其标准泛性质，$\gamma^d:X\to\Gamma_R^d X$ 是通用的 $d$ 次齐次多项式律。由除幂与扩张标量的典范同构，$\Gamma^d_*\V_X\simeq\V_{\Gamma_R^d X}$，所以
+\[
+ \Hom_{\Gamma^d}(\V_X,\V_Y)
+ \simeq\Hom_R(\Gamma_R^d X,Y)
+ \simeq\operatorname{Pol}^d_R(X,Y).
+\]
+此处齐次性对所有标量成立。两个次数为 $d,e$ 的态射复合，系统分量是 $\Gamma^e\Gamma^d$。通用律的复合 $x\mapsto\gamma^e(\gamma^d(x))$ 为 $de$ 次，诱导自然比较 $\Gamma^{de}\Rightarrow\Gamma^e\Gamma^d$。沿它预复合就得到通常的 $de$ 次复合律，未将两个函子等同。
+
+\key{检验}在秩一自由模上，平方律对应于把 $\gamma^2(1)$ 送到 $1$ 的线性映射。同样的律若要求系统分量为恒等，就必须满足 $P_A(t\cdot1)=tP_A(1)$。取 $A=R[t]$ 且 $R\ne0$ 得 $t^2\ne t$，即使在特征二也如此。
+
+\topic{理想、商代数与零点闭包}
+\key{从偏序到截面}把 $\mathbf{Idl}_R(A)$ 看作按包含排序的范畴，令 $\varphi_!I=B\varphi(I)$。给定集合值空间 $\X$，其元素范畴的对象是 $(A,x)$，箭头为 $\varphi:A\to B$ 使 $y=\X(\varphi)x$。把理想系统沿 $(A,x)\mapsto A$ 拉回。在这个基上，截面恰是一族理想满足
+\[
+ B\varphi(J_x)\subseteq J_y .
+\]
+偏序中平行箭头至多一个，故不必另验复合。余笛卡尔截面恰要求上式为等号，亦即第 04 篇的严格相容理想系统 $\X\to\mathbf{Idl}_R$。
+
+\key{不能省略的区别}取基域 $k$，$\X$ 为终空间，$J_A$ 为幂零根。幂零元换环后仍幂零，故给出截面。但 $k\to k[\epsilon]/(\epsilon^2)$ 把零理想扩张为零，目标的幂零根为 $(\epsilon)$。因而这是一般截面而非余笛卡尔截面。
+
+\key{商代数}由 $I\subseteq J$ 得 $A/I\to A/J$。对应的系统态射 $Q_A(I)=A/I$ 保持余笛卡尔提升，因为
+\[
+ B\otimes_A(A/I)\simeq B/B\varphi(I).
+\]
+在一般截面上，结构箭头是 $B/B\varphi(J_x)\twoheadrightarrow B/J_y$。它是否可逆恰好检验了该箭头上的严格相容性。
+
+\key{一般方程}在有有限极限的截面范畴内，取带零截面 $0:1\to D$ 的对象。方程 $f=g$ 用等化子，$Z(f)$ 用沿 $0$ 的拉回。若所需子对象交存在，对 $S\subseteq\Hom(\V,D)$ 与 $i:X\hookrightarrow\V$ 令
+\[
+ Z(S)=\bigcap_{f\in S}Z(f),\qquad I(X)=\{f:fi=0\}.
+\]
+由拉回的泛性质，$X\le Z(S)\iff S\subseteq I(X)$，故 $ZI,IZ$ 是闭包算子。若 $D$ 是内部交换环，所取零截面为其加法零元，则 $I(X)$ 是限制同态的核理想。一般截面范畴须另验极限存在；若取值系统变换保持所用极限和零截面，它也保持这些零点构造。
+
+\key{与原零点定理的关系}以上反序对应只给出闭包。要由方程的零点恢复给定理想，还须证明该理想已闭。第 04 篇的全局消失理想、逐点消失系统和最大严格相容消失系统仍需分别处理。
+
+\topic{射影化保留了哪些信息}
+令 $X_A=A\otimes_R X$。对单位群在 $X_A$ 上的作用取作用群胚
+\[
+ \mathfrak P_{0,X}(A)=[X_A/\!/A^\times],\qquad
+ \Hom(x,y)=\{u\in A^\times:ux=y\}.
+\]
+换环把 $x$ 送至其像，把 $u$ 送至 $\varphi(u)$。于是得到群胚值空间。沿取连通分支的函子 $\pi_0$，有总态射
+\[
+ (\pi_0,1):\mathfrak P_{0,X}\longrightarrow\mathbb P_{0,X},
+ \qquad \pi_0\mathfrak P_{0,X}(A)=X_A/A^\times .
+\]
+省略了固定取值系统的标记。这是第 4 节的余笛卡尔箭头，通常不是同构。
+
+\key{稳定子}自同构群为 $A^\times\cap(1+\operatorname{Ann}_A x)$。在域 $k$ 上非零向量的稳定子平凡，零向量的稳定子是 $k^\times$。若 $X=R$，$A=k[\epsilon]/(\epsilon^2)$，则 $\epsilon$ 的稳定子是 $1+k\epsilon$，乘法对应 $k$ 的加法。只取轨道后，三种情形中的自同构均被遗忘。
+
+\key{次数的检验}正次数齐次律 $P$ 诱导群胚函子 $x\mapsto P_A(x)$、$u\mapsto u^d$，因为 $P_A(ux)=u^dP_A(x)$。在零向量处得到单位群上的幂映射。当 $R\ne0$ 时取 $A=R[t,t^{-1}]$ 和 $u=t$ 即可区分所有次数，甚至当对象映射恒为零时也如此。相比之下，单看一个域上的一维轨道集，所有正次幂都固定零轨道和唯一的非零轨道。但在 $A=k[t]$ 上考察 $[t]$，幂映射给出 $[t^d]$。由于 $k[t]^\times=k^\times$，不同次数的幂不可能相差单位。因此一维幂映射在全体代数上的轨道函子中已经可区分。群胚额外给出的是每一点上稳定子之间的同态。
+
+\key{局部化的范围}对固定取值的普通范畴，给定覆盖 $A\to A_i$，层条件要求 $\V(A)$ 是 $\prod_i\V(A_i)\rightrightarrows\prod_{i,j}\V(A_i\otimes_A A_j)$ 的等化子。群胚下降则用交叠上的同构及三重交叠上的余循环条件。以 $X=R^{n+1}$ 为例，Zariski 叠化后，局部向量由单位过渡函数粘成可逆模的 $n+1$ 个截面。反向局部平凡化可逆模即得下降数据。要求这些截面生成可逆模，便得到通常的射影空间。在叠化以前，作用群胚只直接描述可平凡化的情形。
+
+\key{推广的边界}若进一步取值于同伦类型，方程的纤维应使用同伦拉回，一个零点还包括从函数值到零的路径。仅改变取值并未引入导出测试代数。这里的普通截面与严格 $2$-范畴论证没有预设高阶下降。
+\end{document}

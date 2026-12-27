@@ -14,6 +14,7 @@
 | 03 | 广义 R-空间：理想空间的几何 | [PDF](raw/03-ideal-space/ideal-space.pdf) · [TeX](raw/03-ideal-space/ideal-space.tex) |
 | 04 | 广义 R-空间：定义与记号速查 | [PDF](raw/04-definitions/definitions.pdf) · [TeX](raw/04-definitions/definitions.tex) |
 | 05 | 域上的线性关联几何与高阶关联几何 | [PDF](raw/05-incidence-geometry/incidence.pdf) · [TeX](raw/05-incidence-geometry/incidence.tex) |
+| 06 | 一般取值的广义 R-空间及其态射 | [PDF](raw/06-value-systems/systems.pdf) · [TeX](raw/06-value-systems/systems.tex) |
 
 第 01 篇第 1–3 节讨论广义点、仿射化与态射，第 4–5 节讨论零点闭包和理想系统，第 6–7 节讨论基变换与下降，第 8–11 节讨论朴素射影化、齐次理想与射影态射。
 
@@ -25,6 +26,8 @@
 
 第 05 篇以域为基环，比较固定子空间和变动子空间，从直线束、公共截线与行列式构造高次几何对象，区分实际关联像、局部像与方程闭包，并按底域、维数和次数整理问题。
 
+第 06 篇用截面统一固定与可变取值，定义跨取值系统的态射及其复合，讨论伴随与二阶态射，并用齐次多项式律、相容理想系统和群胚值射影化说明结构变换的作用。
+
 ## 编译
 
 各篇均使用 XeLaTeX，需安装 Noto Serif CJK SC 和 Noto Sans CJK SC 字体。在仓库根目录运行
@@ -35,4 +38,5 @@
 (cd raw/03-ideal-space && latexmk -xelatex ideal-space.tex)
 (cd raw/04-definitions && latexmk -xelatex definitions.tex)
 (cd raw/05-incidence-geometry && latexmk -xelatex incidence.tex)
+(cd raw/06-value-systems && latexmk -xelatex systems.tex)
 ```
