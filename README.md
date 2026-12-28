@@ -32,6 +32,7 @@
 | 13 | 一般索引范畴上的广义空间及其态射 | [PDF](raw/13-indexed-spaces/indexed.pdf) · [TeX](raw/13-indexed-spaces/indexed.tex) |
 | 14 | 广义空间的子空间、商空间与像分解 | [PDF](raw/14-regularity/regularity.pdf) · [TeX](raw/14-regularity/regularity.tex) |
 | 15 | 广义空间中的纯净映射与可表闭浸入 | [PDF](raw/15-purity/purity.pdf) · [TeX](raw/15-purity/purity.tex) |
+| 16 | 广义空间的纯净生成性 | [PDF](raw/16-pure-generation/generation.pdf) · [TeX](raw/16-pure-generation/generation.tex) |
 
 第 01 篇第 1–3 节讨论广义点、仿射化与态射，第 4–5 节讨论零点闭包和理想系统，第 6–7 节讨论基变换与下降，第 8–11 节讨论朴素射影化、齐次理想与射影态射。
 
@@ -63,6 +64,8 @@
 
 第 15 篇从格值空间的纯净映射出发，证明第一条纯净恒等式在所有仿射测试上成立等价于交核严格相容。通过两个反例区分理想检测、理想下降与闭性，给出普遍纯净单态射的分解和可表闭浸入判据，并用局部主理想系统与幂等全局函数分类两类相对纯净算子。
 
+第 16 篇研究问题 B，以局部主闭子空间的分离性刻画纯净生成性。对拟紧概形给出有限仿射开覆盖判据，并在整概形情形联系丰沛线丛族。对任意非零基环，证明主理想空间和有限生成局部主理想空间具有纯净生成性，而允许两个生成元时泛理想的纯净生成部分已为零。
+
 ## 编译
 
 各篇均使用 XeLaTeX，需安装 Noto Serif CJK SC 和 Noto Sans CJK SC 字体。在仓库根目录运行
@@ -87,4 +90,5 @@
 (cd raw/13-indexed-spaces && latexmk -xelatex indexed.tex)
 (cd raw/14-regularity && latexmk -xelatex regularity.tex)
 (cd raw/15-purity && latexmk -xelatex purity.tex)
+(cd raw/16-pure-generation && latexmk -xelatex generation.tex)
 ```

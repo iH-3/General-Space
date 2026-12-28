@@ -1,0 +1,266 @@
+% !TeX program = xelatex
+% UTF-8. Compile twice with XeLaTeX. Fonts: Noto Serif CJK SC, Noto Sans CJK SC.
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec,amsmath,amssymb,xcolor,fancyhdr}
+\usepackage[left=24mm,right=24mm,top=25mm,bottom=24mm,headheight=16pt]{geometry}
+\usepackage[unicode,colorlinks,urlcolor=teal,linkcolor=teal,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={广义空间的纯净生成性}}
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1.6pt
+\definecolor{ink}{HTML}{18384C}
+\definecolor{accent}{HTML}{006E70}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}广义空间的纯净生成性}
+\fancyhead[R]{\small\sffamily\color{accent}原始笔记\quad 16}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\linespread{1.30}\raggedbottom\emergencystretch=5em
+\newcommand{\topic}[1]{\clearpage\section[#1]{\color{ink}\sffamily #1}}
+\newcommand{\key}[1]{\par\smallskip{\sffamily\bfseries\color{accent}#1}\quad}
+
+
+
+
+\newcommand{\X}{\mathbb X}
+\newcommand{\Y}{\mathbb Y}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\LL}{\mathbb L}
+\newcommand{\M}{\mathbb M}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\J}{\mathcal J}
+\newcommand{\I}{\mathcal I}
+\newcommand{\D}{\mathbf{Idl}_R}
+\newcommand{\jd}{J_{\mathrm{det}}}
+\newcommand{\ji}{J_{\mathrm{Id}}}
+\newcommand{\ld}{L_{\mathrm{det}}}
+\newcommand{\lii}{L_{\mathrm{Id}}}
+\newcommand{\lp}{\mathbf{LP}_R}
+\DeclareMathOperator{\Id}{Id}
+\DeclareMathOperator{\Ann}{Ann}
+\DeclareMathOperator{\Nat}{Nat}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Sub}{Sub}
+
+\newcommand{\C}{\mathcal C}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\pg}{\mathrm{PG}}
+\newcommand{\pur}{\mathrm{pur}}
+\newcommand{\rep}{\mathrm{rep}}
+\newcommand{\fun}{\mathrm{fun}}
+\newcommand{\U}{\mathcal U}
+\newcommand{\fr}{\mathfrak m}
+\DeclareMathOperator{\Spec}{Spec}
+\begin{document}
+{\sffamily\color{accent}广义空间\quad / \quad 原始笔记 16}\par
+{\LARGE\sffamily\bfseries\color{ink}广义空间的纯净生成性}\par
+{\large\sffamily 问题 B \quad 从理想的自然生成到仿射开覆盖}\par
+\medskip
+
+环中的每个理想都是主理想之和。若理想随广义点变化，能否选取一族与所有换环相容的局部主子理想，使它们在每一点都生成给定理想？第 15 篇末尾提出的问题 B 正是这一要求。
+
+\key{概形上的答案}拟紧概形 $X$ 具有纯净生成性，当且仅当存在有限个局部主拟凝聚理想层 $\C_i$，使
+\[
+ X=\bigcup_i D(\C_i),\qquad
+ D(\C_i)=\{x:(\C_i)_x=\OO_{X,x}\}\ \text{仿射}.
+\]
+关键在于把开集上的一个方程延拓为全局局部主理想层，同时保持它包含在指定的理想层中。第~\ref{extension} 节的证明允许零因子。对拟紧整概形，上述条件等价于存在丰沛线丛族。
+
+\key{理想空间上的答案}设 $R\ne0$。以至多 $n$ 个生成元的理想为点的函子，在 $n=1$ 时具有纯净生成性。在 $n\ge2$ 时，泛理想中甚至没有非零的严格相容局部主子系统。证明只需两个变量，且适用于有幂零元的基环。有限生成局部主理想空间本身则具有纯净生成性。
+
+\key{阅读路线}第~\ref{basic}--\ref{closure} 节处理一般广义空间与闭包，第~\ref{scheme}--\ref{ample} 节证明概形判据并给出例子，第~\ref{one}--\ref{obstruct} 节比较一元和二元的自然理想运算。最后回到泛理想的零点子空间。
+
+\key{约定}沿用第 02、03、15 篇的记号。$R$ 为交换幺环，允许零环。测试对象是交换幺 $R$-代数，空间是取值于集合的协变函子，$h_A(B)=\Hom_{R\text{-alg}}(A,B)$。在固定宇宙中取测试代数，必要时到更大的宇宙中取函子集。
+
+\topic{纯净生成与乘法}\label{basic}
+令 $\D(A)=\Id(A)$，令 $\lp(A)$ 由有限生成且在每个素点处局部主的理想组成。换环取理想扩张。写
+\[
+ \Q(\X)=\Nat(\X,\D),\qquad
+ \PP(\X)=\Nat(\X,\lp).
+\]
+$\I\in\Q(\X)$ 称为严格相容理想系统，即对 $x\in\X(A)$ 和 $\varphi:A\to B$ 有 $\I_{\varphi_*x}=\I_xB$。逐点和与乘积使 $\Q(\X)$ 成为交换含幺 Quantale，乘法对任意和分配。下确界一般不能用逐点交计算。
+
+\key{纯净的来源}保任意并的格映射 $F$ 纯净，指其右伴随满足
+\[
+ F^\sharp F(I)=I\vee F^\sharp(0),\qquad
+ FF^\sharp(J)=J\wedge F(1).
+\]
+第 15 篇定理 7 表明，在 $\X\times\D\to\X$ 上逐点纯净的自然自映射恰为 $(x,I)\mapsto(x,\C_xI)$，其中 $\C\in\PP(\X)$。这里不要求右伴随也自然。以下研究这些系数系统生成的理想。
+
+\key{定义}令 $\Q_{\pur}(\X)$ 为 $\PP(\X)$ 中元素的所有任意和，包括空和。由于局部主理想的乘积仍局部主，它是含幺子 Quantale。称 $\X$ 具有纯净生成性，记作 $(\pg)$，若 $\Q_{\pur}(\X)=\Q(\X)$。定义
+\[
+ \pi_{\X}(\I)=\sum_{\C\in\PP(\X),\ \C\le\I}\C .
+\]
+这是包含映射 $\Q_{\pur}(\X)\hookrightarrow\Q(\X)$ 的右伴随，因为它给出 $\I$ 内最大的纯净生成系统。因而 $\pi$ 保序、幂等，$\pi(\I)\le\I$，且 $\pi(1)=1$。展开乘积得
+\[
+ \pi(\I)\pi(\J)\le\pi(\I\J),\qquad
+ (\pg)\iff\pi_{\X}=\mathrm{id}.
+\]
+若只取全局函数 $f:\X\to\mathbb A_R^1$ 所生成的系统 $(f)_x=Af(x)$ 的任意和，所得 $\Q_{\fun}\subseteq\Q_{\pur}$。在 $h_A$ 上三者都等于 $\Id(A)$。
+
+\topic{子空间、分离与纯净闭包}\label{closure}
+\key{命题 1（遗传性）}若 $f:\X\to\Y$ 诱导的 $f^*:\Q(\Y)\to\Q(\X)$ 满射，且 $\Y$ 具有 $(\pg)$，则 $\X$ 具有 $(\pg)$。特别地，$(\pg)$ 传给可表闭子空间。
+
+\key{证明}拉回保和且把 $\PP(\Y)$ 送入 $\PP(\X)$，故
+\[
+ f^*\pi_{\Y}(\I)\le\pi_{\X}(f^*\I).
+\]
+若左端等于 $f^*\I$ 且 $f^*$ 满射，则 $\pi_{\X}$ 为恒等。可表闭浸入的拉回满射由第 15 篇定理 3 的第二条纯净恒等式得到。\hfill$\square$
+
+\key{闭子空间}写 $Z(\I)(A)=\{x:\I_x=0\}$。在 $x:h_A\to\X$ 上，拉回是 $h_{A/\I_x}$。反过来，若子空间的每个拉回都由商环表示，商映射的核由成员筛的共同核唯一恢复，且与换环严格相容。故 $Z$ 给出严格系统与可表闭子空间的反序双射，且 $Z(\sum\I_\lambda)=\bigcap Z(\I_\lambda)$。
+
+称 $Z(\C)$ 为局部主闭子空间，若 $\C\in\PP(\X)$。对任意 $\mathbb V\subseteq\X$，取所有包含它的局部主闭子空间的交，记为 $\overline{\mathbb V}^{\,\pur}$。若 $K^{\rm str}$ 是在 $\mathbb V$ 上消失的所有严格系统之和，则
+\[
+ \overline{\mathbb V}^{\,\pur}=Z(\pi_{\X}(K^{\rm str})),\qquad
+ \mathbb V\subseteq\ld\mathbb V\subseteq\overline{\mathbb V}^{\,\rep}
+ \subseteq\overline{\mathbb V}^{\,\pur}\subseteq\overline{\mathbb V}^{\,\fun}.
+\]
+这里依次取零元检测局部闭包、可表闭包、纯净闭包和全局方程闭包。第二个包含用到可表闭子空间对 $\jd$ 饱和。
+
+\key{命题 2}条件 $(\pg)$ 等价于所有子空间的可表闭包与纯净闭包相等，也等价于下述分离性：对可表闭子空间 $\Z$ 和 $x\in\X(A)\setminus\Z(A)$，存在局部主闭子空间包含 $\Z$ 却不含 $x$。
+
+\key{证明}由反序双射，$\pi(\I)=\I$ 等价于 $Z(\I)$ 等于所有包含它的局部主闭子空间之交。逐点读出交的含义即得分离性。反向只需在可表闭子空间上检验闭包相等。测试环必须允许非既约环。\hfill$\square$
+
+\topic{概形上的仿射开覆盖判据}\label{scheme}
+设 $X$ 为 $R$-概形，$\X(A)=\Hom_R(\Spec A,X)$。以同一符号表示相应的理想系统和理想层。对广义点取理想层在源结构层中的扩张像；对概形点 $x$ 则以 $\I_x$ 表示茎。
+
+\key{从系统到层}在每个仿射开集 $\Spec A\subseteq X$ 的包含点上取系统的值，得到理想 $I\subseteq A$。严格相容性给出主开集上的局部化公式。在交叠的仿射开细分上，两边的理想都是同一广义点上的值，故粘合为拟凝聚理想层。反过来，拉回拟凝聚理想层并取像得到严格系统；将任意测试仿射按目标仿射开集的逆像作仿射细分，即知两种构造互逆。它们保持和与乘积。
+
+$\PP(\X)$ 对应局部主拟凝聚理想层。具体地，有限生成理想在某一茎由一个元素生成，选取一个代表并为有限多个生成元清除分母，即在该点的某个邻域主化。反之，局部主理想层拉到仿射测试上仍局部主，仿射的拟紧性保证相应理想有限生成。允许零理想和零因子。
+
+\key{定理 3}对拟紧概形 $X$，以下条件等价。
+\begin{enumerate}
+\item 每个拟凝聚理想层都是局部主拟凝聚理想层之和，即 $(\pg)$。
+\item 开集 $D(\C)=\{x:\C_x=\OO_{X,x}\}$ 构成拓扑基，其中 $\C$ 遍历局部主拟凝聚理想层。
+\item 每个点都有形如 $D(\C)$ 的仿射开邻域。
+\item 有有限个这样的仿射开集覆盖 $X$。
+\end{enumerate}
+
+\key{证明前三个推论}给定 $x\in U$ 开，取补集的约化闭子概形的理想层 $\I$。若 $\I=\sum_\lambda\C_\lambda$，因 $\I_x=\OO_{X,x}$ 是局部环中的单位理想，必有某个 $(\C_\lambda)_x$ 为单位理想。故 $x\in D(\C_\lambda)\subseteq U$。若 $U$ 仿射，则这个 $D(\C_\lambda)$ 也仿射：开浸入 $D(\C_\lambda)\to X$ 在主化 $\C_\lambda$ 的仿射开覆盖上是主开浸入，故为仿射态射。最后由拟紧性选取有限子覆盖。逆向证明见下一节。
+
+\topic{把局部方程延拓成局部主理想层}\label{extension}
+\key{引理 4}设 $X$ 拟紧拟分离，$\C$ 为局部主拟凝聚理想层，$U=D(\C)$。给定拟凝聚理想层 $\I$ 及 $f\in\Gamma(U,\I)$，存在局部主拟凝聚理想层 $\J\subseteq\I$ 使 $\J|_U=(f)$。
+
+\key{证明}取有限仿射开覆盖 $V_i=\Spec A_i$，使 $\C|_{V_i}=(c_i)$。令 $I_i=\Gamma(V_i,\I)$。在 $U\cap V_i=D(c_i)$ 上，截面 $f$ 属于 $(I_i)_{c_i}$。统一分母次数，取 $n\ge0$ 和 $a_i\in I_i$，使
+\[
+                       a_i|_{D(c_i)}=c_i^n f .
+\]
+因 $X$ 拟分离，每个 $V_i\cap V_j$ 有有限仿射开覆盖。在其中一片 $W$ 上，两个主理想相同，故有 $u,v\in\Gamma(W,\OO_X)$ 使
+\[
+                 c_i=u c_j,\qquad c_j=v c_i .
+\]
+在 $W\cap U=D_W(c_i)$ 上有 $a_i=u^n a_j$。局部化的零元判据说明，存在某次幂 $c_i^N$ 杀掉 $a_i-u^n a_j$。对所有有序指标对和所有细分片取共同的 $N$。置 $b_i=c_i^Na_i$，则在 $W$ 上
+\[
+ b_i=c_i^Nu^na_j=u^{n+N}b_j,\qquad b_j=v^{n+N}b_i .
+\]
+于是 $(b_i)=(b_j)$，各片的理想粘合为 $\J\subseteq\I$。在 $D(c_i)$ 上 $b_i=c_i^{n+N}f$，故 $\J|_U=(f)$。全程只比较生成的理想，无需将 $u,v$ 选成单位，也没有约去可能是零因子的 $c_i$。\hfill$\square$
+
+\key{完成定理 3}设 $U_i=D(\C_i)$ 为所给有限仿射开覆盖。因 $U_i\to X$ 仿射，$U_i\cap U_j$ 仿射，故 $X$ 拟分离。对每个 $f\in\Gamma(U_i,\I)$ 应用引理，取 $\J_{i,f}$。则
+\[
+                  \I=\sum_i\ \sum_{f\in\Gamma(U_i,\I)}\J_{i,f}.
+\]
+右端包含于左端，在每个 $U_i$ 上又包含所有截面生成的主理想，故由仿射性得到等号。\hfill$\square$
+
+
+\topic{丰沛线丛族与半分离性}\label{ample}
+\key{丰沛族判据}在拟紧拟分离概形上，给定有限个线丛 $\mathcal L_1,\ldots,\mathcal L_r$。对非负整数向量 $d$，记
+\[
+ \mathcal L^d=\bigotimes_i\mathcal L_i^{\otimes d_i},\qquad
+ X_s=\{x:s(x)\ne0\},\qquad s\in\Gamma(X,\mathcal L^d).
+\]
+若这些截面在纤维中非零的开集 $X_s$ 构成拓扑基，就称该族丰沛。等价地，每个点有这种形式的仿射开邻域，见文献 [1] 命题 1.1。具有丰沛线丛族的概形称为除子型概形。
+
+\key{推论 5}除子型概形具有 $(\pg)$。对拟紧整概形，反向也成立。
+
+\key{证明}截面 $s\in\Gamma(X,\mathcal L)$ 给出局部主理想层
+\[
+ \C_s=\operatorname{im}(\mathcal L^\vee\xrightarrow{s^\vee}\OO_X),
+ \qquad D(\C_s)=X_s .
+\]
+由定理 3 即得正向。反之，设 $X$ 拟紧且整，取定理 3 中有限仿射开覆盖，去掉空集。每个 $D(\C_i)$ 含泛点，所以 $\C_i$ 在泛点非零。在每个非空的主化仿射开片上，生成元都是整环的非零元，故 $\C_i$ 可逆。包含 $\C_i\hookrightarrow\OO_X$ 给出 $\C_i^\vee$ 的截面，其非零开集正是 $D(\C_i)$。这些对偶线丛构成丰沛族。\hfill$\square$
+
+\key{例}仿射概形、拟紧拟仿射概形以及仿射基底上的拟紧拟射影概形都有 $(\pg)$。例如对射影空间，坐标截面给出标准仿射开覆盖；对其中的局部闭子概形，可在标准仿射片内再取主开集，并将方程齐次化、再乘该片的坐标，使非零开集留在此片内。对域 $k$ 上的 $\mathbb P^n_k$，$n\ge1$，全局函数只有常数，超平面理想层却非零且非单位，故 $\Q_{\fun}\subsetneq\Q_{\pur}=\Q$。
+
+\key{半分离性}定理 3 中从第一项到第三项不需要拟紧性。所得覆盖中任意两片的交仿射，故对角态射仿射。将两张 $\mathbb A_k^2$ 沿去原点平面粘合，交集不仿射：其全局函数环为 $k[x,y]_x\cap k[x,y]_y=k[x,y]$，到该环谱的典范映射遗漏原点。因此整体不具有 $(\pg)$，尽管两片都有。纯净生成性并非 Zariski 局部性质。
+
+\topic{一个生成元与局部主理想空间}\label{one}
+记 $\D^{(\le n)}(A)$ 为至多由 $n$ 个元素生成的理想集，换环仍取扩张。主理想函子 $\D^{(\le1)}$ 的点只记录理想，不指定一个生成元。对 $\lp$，甚至未必能在整个环上选到一个生成元。
+
+\key{定理 6}对 $\mathbb V=\D^{(\le1)}$ 或 $\lp$，每个严格相容系统 $F:\mathbb V\to\D$ 都有唯一的表示
+\[
+ F_A(I)=\sum_{d\ge0} C_d A\,I^d,\qquad
+ C_0\subseteq C_1\subseteq\cdots\quad(C_d\triangleleft R).
+\]
+约定 $I^0=A$。两个空间都具有 $(\pg)$。
+
+\key{证明}在 $R[t]$ 上取 $H=F_{R[t]}((t))$。引入可逆变量 $u$，分别沿 $t\mapsto t$ 和 $t\mapsto ut$ 扩张到 $R[t,u,u^{-1}]$。因 $(t)=(ut)$，两次扩张的理想相等。若 $p(t)=\sum_d a_dt^d\in H$，则
+\[
+ p(ut)=\sum_d (a_dt^d)u^d\in H R[t,u,u^{-1}].
+\]
+模掉 $H$ 后逐项比较 Laurent 系数，知 $a_dt^d\in H$。于是 $H$ 是齐次理想，令 $C_d=\{a\in R:at^d\in H\}$，得到递增理想列。沿 $t\mapsto b$ 特化即得 $F_A((b))$ 的公式。若 $I$ 仅局部主，对每个素点局部化，等式在各处成立，故在 $A$ 中成立。
+
+反过来公式显然与扩张相容，代入 $(t)$ 后次数 $d$ 的系数理想为 $\sum_{j\le d}C_j=C_d$，故表示唯一。最后展开
+\[
+                       F_A(I)=\sum_{d\ge0}\ \sum_{a\in C_d}aI^d .
+\]
+每一项 $I\mapsto aI^d$ 都严格相容且取有限生成局部主理想值。这证明了全部系统的纯净生成性。\hfill$\square$
+
+\key{与第 03 篇的区别}这里只在主理想或局部主理想上取值。可逆变量使系数比较对任意基环成立，无须从有限域上的标量取值反推多项式恒等式。
+
+\topic{两个生成元给出的障碍}\label{obstruct}
+取 $\mathbb V=\D^{(\le n)}$（$n\ge2$）或 $\D$，记泛理想系统为 $\U_A(I)=I$。
+
+\key{定理 7}任意基环上都有 $\pi_{\mathbb V}(\U)=0$。因此 $R\ne0$ 时这些空间都不满足 $(\pg)$。
+
+\key{证明}设 $\C\in\PP(\mathbb V)$ 且 $\C\le\U$，写 $L=\C_R(R)$。由自然性，$\C_A(A)=LA$。在 $P=R[x,y]$ 中取 $J=\C_P((x,y))$。沿 $x,y$ 分别局部化得到
+\[
+ J\subseteq(x,y),\qquad J_x=LP_x,\qquad J_y=LP_y .
+\]
+又 $J\subseteq LP$，因为 $P/LP=(R/L)[x,y]$ 到其 $x$-局部化的映射单射。
+
+若 $L\ne0$，选极大理想 $\fr$ 使 $L_\fr\ne0$。在 $S=R_\fr$ 上写 $L_\fr=cS$。令
+\[
+ T=S[x,y]_{(\fr S,x,y)},\qquad k=S/\fr S,\qquad
+ T/\fr T=k[x,y]_{(x,y)} .
+\]
+由于 $T$ 是局部环且 $JT$ 是局部主理想，$JT$ 可由一个元素生成。又 $JT\subseteq cT$，故可写 $JT=(cg)$。在代入 $x=y=0$ 的映射 $T\to S$ 下，$cg$ 变成零，故 $g(0,0)\in\Ann_S(c)\subseteq\fr S$。于是 $g$ 在 $k[x,y]_{(x,y)}$ 中的像 $\bar g$ 属于极大理想。
+
+由局部化等式，存在 $r,s\ge1$ 使 $cx^r,cy^s\in(cg)T$。因此
+\[
+ x^r,\ y^s\in(g)+\Ann_T(c)=(g)+\Ann_S(c)T .
+\]
+末式由多项式逐项比较再局部化得到。模掉 $\fr S$ 后，$\bar g$ 同时整除 $x^r,y^s$，在唯一分解整环 $k[x,y]_{(x,y)}$ 中只能是单位，矛盾。故 $L=0$。
+
+最后对任一非零理想，选取符合生成元数限制的生成族，用变量 $t_\lambda$ 代替各生成元。在 $R[t_\lambda]$ 上，变量理想局部化于其中一个变量后成为单位理想，故 $\C$ 的值局部化后为零。该变量是非零因子，所以原值为零。特化到任意理想得 $\C=0$；零理想由 $\C\le\U$ 直接处理。\hfill$\square$
+
+\topic{泛零点与判据的边界}\label{end}
+\key{泛零点}仍取第~\ref{obstruct} 节的 $\mathbb V$，并设 $R\ne0$。令 $\Z=Z(\U)$，即每个测试环中由零理想给出的单点子空间。沿 $I\in\mathbb V(A)$ 拉回，$\Z$ 由 $A/I$ 表示。它是可表闭子空间，且最大严格相容消失系统恰为 $\U$。因此
+\[
+ \overline{\Z}^{\,\rep}=\Z,\qquad
+ \overline{\Z}^{\,\pur}=Z(\pi_{\mathbb V}(\U))=Z(0)=\mathbb V .
+\]
+特别地，没有真局部主闭子空间包含这个零截面。与之相对，在 $\lp$ 中，零截面自身就由一个局部主系统切出。
+
+\key{比较}下表除特别注明外假定 $R\ne0$。概形一律通过取点函子理解。
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{p{.42\linewidth}p{.48\linewidth}}
+\hline
+对象 & 纯净生成性\\ \hline
+任意广义空间 & 等价于命题 2 的广义点分离性\\
+拟紧概形 & 等价于定理 3 的有限仿射开覆盖条件\\
+拟紧整概形 & 等价于具有丰沛线丛族\\
+非半分离概形 & 不成立\\
+$\D^{(\le1)}$ 与 $\lp$ & 成立，所有系统均有定理 6 的展开\\
+$\D^{(\le n)}$（$n\ge2$）与 $\D$ & 不成立，泛理想的纯净生成部分为零\\ \hline
+\end{tabular}
+\end{center}
+\key{范围}一般概形上，局部主理想层可能有非零零化子，不能直接将其对偶当作线丛。本文没有把整概形上的除子型等价推广到非整情形。对一般函子，如何用局部覆盖条件替代命题 2 中对全部可表闭子空间的检验，也仍待研究。
+
+\key{参考}本仓库原始笔记 02、03、15 分别提供交核与闭包、理想空间、相对纯净算子的背景。丰沛族判据采用下列文献的命题 1.1。
+
+{\small [1] H. Brenner and S. Schröer, \href{https://msp.org/pjm/2003/208-2/pjm-v208-n2-p02-p.pdf}{Ample families, multihomogeneous spectra, and algebraization of formal schemes}, Pacific Journal of Mathematics 208 (2003), no. 2.}
+\end{document}
