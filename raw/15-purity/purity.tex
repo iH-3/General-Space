@@ -1,0 +1,314 @@
+% !TeX program = xelatex
+% UTF-8. Compile twice with XeLaTeX. Fonts: Noto Serif CJK SC, Noto Sans CJK SC.
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec,amsmath,amssymb,xcolor,fancyhdr}
+\usepackage[left=24mm,right=24mm,top=25mm,bottom=24mm,headheight=16pt]{geometry}
+\usepackage[unicode,colorlinks,urlcolor=teal,linkcolor=teal,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={广义空间中的纯净映射与可表闭浸入}}
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1.6pt
+\definecolor{ink}{HTML}{18384C}
+\definecolor{accent}{HTML}{006E70}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}广义空间中的纯净映射与可表闭浸入}
+\fancyhead[R]{\small\sffamily\color{accent}原始笔记\quad 15}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\linespread{1.30}\raggedbottom\emergencystretch=5em
+\newcommand{\topic}[1]{\clearpage\section[#1]{\color{ink}\sffamily #1}}
+\newcommand{\key}[1]{\par\smallskip{\sffamily\bfseries\color{accent}#1}\quad}
+
+
+
+
+\newcommand{\X}{\mathbb X}
+\newcommand{\Y}{\mathbb Y}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\LL}{\mathbb L}
+\newcommand{\M}{\mathbb M}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\J}{\mathcal J}
+\newcommand{\I}{\mathcal I}
+\newcommand{\D}{\mathbf{Idl}_R}
+\newcommand{\jd}{J_{\mathrm{det}}}
+\newcommand{\ji}{J_{\mathrm{Id}}}
+\newcommand{\ld}{L_{\mathrm{det}}}
+\newcommand{\lii}{L_{\mathrm{Id}}}
+\newcommand{\lp}{\mathbf{LP}_R}
+\DeclareMathOperator{\Id}{Id}
+\DeclareMathOperator{\Ann}{Ann}
+\DeclareMathOperator{\Nat}{Nat}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Sub}{Sub}
+\begin{document}
+
+{\sffamily\color{accent}广义空间\quad / \quad 原始笔记 15}\par
+{\LARGE\sffamily\bfseries\color{ink}广义空间中的纯净映射与可表闭浸入}\par
+\medskip
+给定子空间 $i:\X\hookrightarrow\Y$，如果在每个仿射测试上，$\X$ 的理想都恰好像商环的理想一样运作，能否由此断定 $\X$ 是可表闭子空间？这是本文的\textbf{问题 A}。
+
+\key{结论}一般不能。即使任意基变换后理想拉回都是同构，子空间也可能缺少某些广义点。若要求子空间对零元检测拓扑饱和，那么只用两条纯净恒等式中的第一条，就能刻画可表闭浸入。对仿射可表单态射，饱和性假设也可去掉。
+
+\key{两条恒等式的分工}记 $S_y$ 为 $y:h_A\to\Y$ 的成员筛，$\rho_y$ 为从 $A$ 的理想到 $S_y$ 上严格相容理想系统的限制。令 $K_y$ 为筛中所有同态的共同核。本文证明
+\[
+ \forall y,I,\quad \rho_y^\sharp\rho_y(I)=I+K_y
+ \quad\Longleftrightarrow\quad
+ \forall y,\varphi:A\to B,\quad K_{\varphi_*y}=K_yB .
+\]
+加上 $\rho_y\rho_y^\sharp=1$，则筛上的理想系统都能唯一下降到 $A/K_y$。第~\ref{factor} 节据此给出普遍纯净单态射的分解。
+
+\key{阅读次序}第~\ref{lat}--\ref{exact} 节从格值函子引入纯净性。第~\ref{sieve}--\ref{aff} 节独立解决问题 A。第~\ref{module}--\ref{natural} 节把同一公理用于相对理想空间，分类与任意换环相容的逐点纯净算子及其自然右伴随。
+
+\key{约定与前文}固定交换幺环 $R$，允许零环。广义空间是协变函子 $\mathcal A_R\to\mathbf{Set}$，$h_A(B)=\Hom_{R\text{-alg}}(A,B)$。在固定宇宙中取测试代数，必要时在更大的宇宙中取函子集。沿用第 02 篇《局部几何与消失理想》的成员筛、交核与局部闭包，第 03 篇的理想空间及第 04 篇的闭浸入约定。第 02 篇已给出严格交核与闭包的关系；这里从纯净恒等式推导交核判据，并单独证明所需的下降结论。
+
+\topic{完备格上的纯净性与逐点分解}\label{lat}
+令 $f:L\to M$ 保任意并（包括空并），其右伴随为
+\[
+ f^\sharp(v)=\bigvee_{f(u)\le v}u,\qquad
+ f(u)\le v\iff u\le f^\sharp(v).
+\]
+写 $a=f^\sharp(0),\ b=f(1)$。称 $f$ 为\textbf{纯净映射}，若
+\[
+ f^\sharp f(u)=u\vee a\quad\mathrm{(P1)},\qquad
+ ff^\sharp(v)=v\wedge b\quad\mathrm{(P2)}.
+\]
+例如模同态 $T$ 的子模直接像与逆像满足这两式，因 $T^{-1}T(U)=U+\ker T$ 且 $TT^{-1}(V)=V\cap T(M_0)$，其中 $M_0$ 是定义域。
+
+\key{区间分解}两式恰使 $f,f^\sharp$ 限制为 $[a,1]\simeq[0,b]$ 的一对互逆同构。反之，给定此同构 $\theta$，令 $f(u)=\theta(u\vee a)$，则 $f^\sharp(v)=\theta^{-1}(v\wedge b)$，直接得到两式。
+
+\key{格值空间}令 $\LL,\M:\mathcal A_R\to\mathbf{Sup}$，其中态射保任意并。称自然变换 $F:\LL\to\M$ 逐点纯净，若每个 $F_A$ 纯净。记核元 $a_A=F_A^\sharp(0)$、像元 $b_A=F_A(1)$。换环映射统记为 $\varphi_*$。自然性与伴随给出
+\[
+ \varphi_*F_A^\sharp(v)\le F_B^\sharp(\varphi_*v),\qquad
+ \varphi_*a_A\le a_B,\quad\varphi_*b_A\le b_B .
+\]
+第一式取等即右伴随作为集合映射族自然，称此时 $F$ 自然纯净。保并映射未必保顶元，故末式也只写不等号。
+
+\key{命题 1（广义第一同构定理）}有自然同构
+\[
+ (\LL/a)(A)=[a_A,1]\ \xrightarrow[\ \sim\ ]{F_A}\
+ [0,b_A]=(\operatorname{Im}F)(A).
+\]
+左边换环为 $u\mapsto\varphi_*u\vee a_B$，右边直接限制换环。弱相容性保证复合律，自然性来自 $F_B(\varphi_*u\vee a_B)=\varphi_*F_A(u)$。因此即使核不严格相容，商仍是格值空间。\hfill$\square$
+
+\topic{复合、正合列与延拓}\label{exact}
+\key{复合}设 $L\xrightarrow f M\xrightarrow g N$ 纯净，且 $M$ 是模格。写 $b=f(1),c=g^\sharp(0)$。利用模律与上一节的区间同构，有
+\[
+\begin{aligned}
+ (gf)^\sharp gf(u)
+ &=f^\sharp\big((f(u)\vee c)\wedge b\big)\\
+ &=f^\sharp\big(f(u)\vee(c\wedge b)\big)
+ =u\vee f^\sharp(c).
+\end{aligned}
+\]
+在对偶格上对 $g^\sharp,f^\sharp$ 重复论证即得 (P2)。于是完备模格值空间的逐点纯净态射对复合封闭。
+
+\key{短正合列}相邻两箭头 $F,G$ 在中项正合，指 $F_A(1)=G_A^\sharp(0)$ 对每个 $A$ 成立。用单元格作零对象，命题 1 表明每个逐点纯净短正合列都同构于
+\[
+ 0\longrightarrow [0,a]\hookrightarrow\LL
+ \xrightarrow{u\mapsto u\vee a}\LL/a\longrightarrow0 .
+\]
+反过来，任意弱相容元族 $a$ 都给出这样的列。
+
+\key{延拓的相容性}沿用原初映射的提问方式，给定纯净嵌入 $\rho_j:\LL_j\to\M_j$，要求延拓 $F:\LL_1\to\LL_2$ 为满足 $\Psi\rho_1=\rho_2 F$ 的纯净自然变换。若对所有这类嵌入均可延拓，称 $F$ 原初。若对每个短正合列 $0\to\LL_1\xrightarrow u\LL\xrightarrow v\LL_2\to0$ 均有纯净自态射 $\Psi$ 使 $F=v\Psi u$，称 $F$ 完全纯净。这里固定在完备模格值空间中讨论。
+
+在可补模格纤维中，$a_A$ 的补元 $d_A$ 给出纯净收缩
+\[
+ p_A(w)=(w\vee d_A)\wedge a_A .
+\]
+这是因为 $[d_A,1]\simeq[0,a_A]$。若 $p_A$ 自然，便可先收缩到嵌入的像，再经逆同构、$F$ 和目标嵌入得到延拓。若短正合列有自然纯净收缩 $r$ 和截面 $s$，可取 $\Psi=sFr$。逐点选补并不自动保证这些公式与换环交换。
+
+\topic{问题 A 的仿射测试}\label{sieve}
+给定单态射 $i:\X\hookrightarrow\Y$，先区分两种格。子函子格上的直接像 $i_!$ 总纯净，因为逆像满足 $i^{-1}i_!=1$ 且 $i_!i^{-1}V=V\cap\X$。反过来，若一般态射 $f$ 在任意基变换后直接像都纯净，沿自身拉回，第一投影的对角子空间已映满目标。由 (P1) 和空核，对角就是整个纤维积，故 $f$ 为单态射。要进一步识别闭性，改用理想。
+
+\key{严格相容系统}令 $\D(A)=\Id(A)$ 为理想格，换环取扩张。写
+\[
+ \Q(\Y)=\Nat(\Y,\D),\qquad
+ \I_{\varphi_*y}=\I_yB\quad(\varphi:A\to B).
+\]
+逐点和与乘积使它成为交换含幺 Quantale，即乘法对任意并分配的完备格，单位为顶元。任意下确界取所有共同下界的并；逐点交通常不与换环交换。拉回 $i^*$ 保任意并与顶元，故有右伴随 $i_*$，且 (P2) 等价于 $i^*$ 满射。
+
+\key{成员筛}设 $y\in\Y(A)$。拉回 $S_y=h_A\times_\Y\X$ 由所有使 $\varphi_*y\in\X(B)$ 的同态 $\varphi:A\to B$ 构成，对后复合封闭。记
+\[
+ K_y=\bigcap_{\varphi\in S_y}\ker\varphi,\qquad
+ \rho_y:\Id(A)\to\Q(S_y),\qquad
+ \rho_y(I)_\varphi=IB .
+\]
+空交取 $A$。由 Yoneda 引理，$\Q(h_A)=\Id(A)$。由扩张与收缩的伴随，
+\[
+ \rho_y^\sharp(\J)=\bigcap_{\varphi:A\to B\ \in S_y}
+             \varphi^{-1}(\J_\varphi),\qquad \rho_y^\sharp(0)=K_y .
+\]
+问题 A 问，若任意基变换后理想拉回纯净，是否每个 $S_y$ 都是某一商环所表示的筛？这样的商环只能是 $A/K_y$。下文称对所有 $y$ 成立的 (P1) 为仿射测试条件。
+
+\topic{从纯净恒等式到交核的严格相容性}\label{kernel}
+\key{定理 2}对任意单态射 $i$，下列条件等价。
+\begin{enumerate}
+\item 对所有 $y\in\Y(A),I\triangleleft A$，有 $\rho_y^\sharp\rho_y(I)=I+K_y$。
+\item 对所有商映射 $q:A\to A/I$，有 $K_{q_*y}=(I+K_y)/I$。
+\item 对所有 $\varphi:A\to B$，有 $K_{\varphi_*y}=K_yB$。
+\end{enumerate}
+
+\key{证明}对商映射有一个无条件成立的公式
+\begin{equation}\label{quotient}
+ q^{-1}(K_{q_*y})=
+ \bigcap_{\varphi:A\to B\ \in S_y}\varphi^{-1}(IB)
+ =\rho_y^\sharp\rho_y(I).
+\end{equation}
+左端是筛中所有杀掉 $I$ 的同态的核之交。对任意 $\varphi\in S_y$，复合 $A\to B\to B/IB$ 仍在筛中，且杀掉 $I$，所以左端包含于中项。反过来，只看满足 $IB=0$ 的同态便得到另一方向。这证明了前两项等价。
+
+对任意多项式扩张 $P=A[t_\lambda\mid\lambda\in\Lambda]$，即使没有仿射测试条件，也有
+\[
+                         K_{y_P}=K_yP .
+\]
+由后复合封闭性总有 $K_yP\subseteq K_{y_P}$。若 $f=\sum_\alpha a_\alpha t^\alpha$ 属于左端，对每个 $\psi:A\to C$ 属于 $S_y$，保持变量的 $P\to C[t_\lambda]$ 属于 $S_{y_P}$。因此 $\psi(a_\alpha)=0$ 对每个系数成立，故 $f\in K_yP$。此处允许任意多个变量，每个多项式只涉及有限多个。
+
+将 $\varphi$ 分解为 $A\to P\twoheadrightarrow B$，再用第二项即得第三项。第三项显然蕴含第二项。\hfill$\square$
+
+\key{含义}商环测试把理想检测化为零元检测，多项式扩张则把结论传到全部换环。两步均未用 (P2)，也没有有限表示或平坦性假设。
+
+\topic{饱和性与可表闭浸入}\label{closed}
+回忆第 02 篇的 $\jd$。筛 $S\subseteq h_A$ 是覆盖筛，若对每个 $A\to B$，拉回筛 $S_B$ 共同核为零。记 $\ld\X$ 为在 $\Y$ 内的局部闭包，即收录成员筛为覆盖筛的点。若 $\X=\ld\X$，称 $\X$ 饱和。
+
+\key{定理 3}单态射 $i$ 是可表闭浸入，当且仅当 $\X$ 对 $\jd$ 饱和且满足仿射测试条件。其中 (P1) 也可换成任意仿射基变换或任意广义空间基变换后的完整纯净性。
+
+\key{证明}若满足仿射测试条件，定理 2 给出严格系统 $K$。于是
+\[
+ y\in(\ld\X)(A)
+ \iff \forall\varphi:A\to B,\ K_{\varphi_*y}=0
+ \iff K_y=0 .
+\]
+因此 $\ld\X=Z(K)$，其在 $y$ 上的拉回恰为 $h_{A/K_y}$。若 $\X$ 饱和即得闭浸入。即使不饱和，$K$ 也是最大严格相容消失系统，因为每个在 $\X$ 上消失的严格系统在 $y$ 处都包含于 $K_y$。故 $Z(K)$ 正是最小可表闭包。
+
+反之，若 $i$ 可表闭，则 $S_y=h_{A/K_y}$，换环后仍由扩张理想给出，故 $K$ 严格相容且 $\X=Z(K)=\ld\X$。直接验证完整纯净性。设 $q_y:A\to A/K_y$，$\bar y=(q_y)_*y\in\X(A/K_y)$，定义
+\[
+ (E\J)_y=q_y^{-1}(\J_{\bar y}),\qquad \J\in\Q(\X).
+\]
+若 $H=(E\J)_y$，则换环后商环中的理想为 $HB/K_yB$，其原像为 $HB$，故 $E\J$ 严格相容。由 $i^*\I\le\J$ 在 $\bar y$ 处的值可得 $\I\le E\J$；反向由 $i^*E\J=\J$ 得到。所以 $E=i_*$，且
+\[
+ i^*E\J=\J,\qquad Ei^*\I=\I+K.
+\]
+可表闭浸入在任意基变换后仍可表闭，故结论成立。\hfill$\square$
+
+\topic{反例与两条恒等式的区别}\label{examples}
+\key{反例 1（完整纯净性不足以识别闭性）}取 $R=\mathbb R$，令 $\X\subset h_{\mathbb R}$ 表示“环中存在 $-1$ 的平方根”这一条件。它在 $\mathbb R$ 上无点，在 $\mathbb C$ 上有点，交核为零。若可表闭，就只能是整个 $h_{\mathbb R}$，矛盾。
+
+事实上对任意 $\mathbb R$-空间 $\T$，$\Q(\T)\to\Q(\T\times\X)$ 都是同构。给定右边的系统，对 $t\in\T(A)$ 令 $A'=A[u]/(u^2+1)$，取 $t_{A'}$ 处的理想 $H$。由 $u\mapsto-u$ 得 $H$ 对共轭稳定。若 $a+bu\in H$，取共轭后相加、相减，因 $2,u$ 可逆而得 $a,b\in H$。故
+\[
+ H=(H\cap A)A',\qquad H\cap A=\{a\in A:a+0u\in H\}.
+\]
+自由基 $1,u$ 保证扩张后收缩恢复原理想。沿 $A\to B$ 使用 $B'=B\otimes_A A'$，得 $H_{B'}\cap B=(H\cap A)B$。这就给出了唯一的严格延拓；若 $A$ 已有平方根，收缩恢复给定系统。理想可以唯一下降，平方根的存在性却没有下降到 $\mathbb R$。
+
+\key{反例 2（第一式不推出第二式）}取 $R=\mathbb Z$，以全体 $\mathbb Z\to\mathbb Z_{(p)}$（$p$ 为素数）生成筛 $S$。对任意环 $B$，映射族 $B\to B\otimes\mathbb Z_{(p)}$ 共同核为零，因为给定非零元素，可取包含其 $\mathbb Z$-零化理想的极大理想，在该处局部化后此元素仍非零。故换环后交核恒为零，由定理 2 得 (P1)。
+
+在经 $\mathbb Z_{(p)}$ 分解的环 $B$ 上指定理想 $pB$。若又经 $\mathbb Z_{(q)}$ 分解且 $q\ne p$，则两理想都是 $B$，故定义严格相容。若它由 $(n)\subseteq\mathbb Z$ 诱导，则 $n$ 必须被每个素数整除，只能为零，但 $p\mathbb Z_{(p)}\ne0$。所以 (P2) 失败。
+
+
+\topic{理想下降拓扑与普遍纯净分解}\label{factor}
+定义 $\ji$ 的覆盖筛为满足下列条件的 $S\subseteq h_A$：
+\[
+ \text{对每个 }A\to B,\qquad
+ \Id(B)\longrightarrow\Q(S_B)\quad\text{为同构}.
+\]
+这是使 $\D$ 成为层的最细 Grothendieck 拓扑。极大筛与拉回公理直接成立。为证传递性，设 $S$ 覆盖，筛 $T$ 沿 $S$ 中每支拉回都覆盖。对 $T$ 上的系统，先沿每个 $u:A\to B$ 属于 $S$，在 $T_B$ 上唯一拼成 $B$ 的理想。唯一性使这些理想在 $S$ 上相容，故拼成 $A$ 的理想。沿任意 $v:A\to C$ 属于 $T$，所得理想与原系统在 $S_C$ 上相等，由分离性在 $C$ 上相等。唯一性同理，且论证可在任意换环后进行。最细性来自层条件和覆盖的拉回稳定性。由限制的单射性知 $\ji\subseteq\jd$，反例 2 说明在 $\mathbb Z$ 上包含严格。
+
+\key{定理 4}下列条件等价：理想拉回在任意基变换后纯净；在任意仿射测试后纯净；存在分解
+\[
+ \X\ \lhook\joinrel\longrightarrow\ \Z\
+ \lhook\joinrel\longrightarrow\ \Y
+\]
+使前者 $\ji$-稠密（每个成员筛均覆盖），后者可表闭。此时
+\[
+ \Z=\lii\X=\ld\X=Z(K)
+\]
+为唯一的中间子空间，$\lii$ 表示 $\ji$ 局部闭包。
+
+\key{证明}任意基变换包含仿射测试。若仿射测试后纯净，取 $\Z=Z(K)$。每个 $\Z$ 中的点换环后交核仍为零，故两条恒等式表明限制与右伴随互逆。于是 $\X$ 在 $\Z$ 中 $\ji$-稠密。
+
+反之，稠密性在拉回下保持。对稠密部分上任意系统，在中间空间每个点的成员筛上唯一拼成理想；由唯一性，这些理想与换环相容。故前一箭头诱导同构，后一箭头由定理 3 诱导纯净映射。复合仍纯净。最后 $\Z\subseteq\lii\X\subseteq\ld\X\subseteq\Z$，末步用闭子空间的饱和性。\hfill$\square$
+
+\key{与平坦下降的关系}由忠实平坦的子模下降，$J_{\rm fpqc}\subseteq\ji$。具体说，在忠实平坦扩张 $A\to B$ 上，筛中给出的理想 $H\subseteq B$ 在 $B\otimes_A B$ 上的两个扩张相同，故由收缩理想唯一诱导。在筛中任一 $A\to C$ 上，可再沿忠实平坦扩张 $C\to C\otimes_A B$ 核对。有限个联合忠实平坦的平坦态射可用有限直积处理。反例 1 直接验证了其中一个二次自由扩张的情形。
+
+\topic{仿射可表情形与判据的使用}\label{aff}
+\key{定理 5}若单态射 $i$ 的每个仿射拉回都由仿射空间表示，则仅凭仿射测试条件 (P1) 即可推出 $i$ 为可表闭浸入。
+
+\key{证明}固定一个拉回 $h_B\hookrightarrow h_A$，对应 $u:A\to B$。令 $C=A/\ker u$。原筛包含 $u$ 且由 $u$ 生成，交核为 $\ker u$。单态射的对角为同构，故乘法
+\[
+                  B\otimes_C B=B\otimes_A B\longrightarrow B
+\]
+是同构。对任意 $C$-代数 $D$，拉回筛由 $D\to D\otimes_C B$ 生成。定理 2 表明其交核为 $(\ker u)D=0$，故该映射单射。
+
+取任意 $C$-模 $M$ 的平方零扩张 $D=C\oplus M$，乘法为
+\[
+ (c,m)(c',m')=(cc',cm'+c'm).
+\]
+比较直和的第二分量，得到 $M\to M\otimes_C B$ 单射。特别取 $M=B/C$。对 $C\to B\to B/C\to0$ 张量 $B$，得
+\[
+ B\longrightarrow B\otimes_C B\longrightarrow(B/C)\otimes_C B\longrightarrow0 .
+\]
+首箭头是乘法同构的逆，故末项为零。单射性迫使 $B/C=0$，即 $A\to B$ 满射。因此每个仿射拉回都由商环表示。\hfill$\square$
+
+\key{判据的范围}给定一般单态射，先算 $K_y$，再按式 \eqref{quotient} 验证商环换环。若成立，就已恢复最小可表闭包；此时检验 $K_y=0$ 的点是否全在原子空间内，便可判断闭性。若只关心理想能否从成员筛下降，则在 $A/K_y$ 上检验 (P2)。若已知仿射可表，以上平方零扩张论证直接完成最后一步。
+
+\key{饱和性的选取}定理 4 也给出另一判据：完整普遍纯净性加 $\ji$-饱和性等价于可表闭浸入。只用 (P1) 时应配合 $\jd$-饱和性。反例 2 的 $\ji$ 局部闭包仍为 $\jd$-稠密的真子空间，说明不能随意交换这两组条件。
+
+\topic{理想作用与有限生成局部循环模}\label{module}
+设 $U$ 为交换环 $A$ 上的模。作用映射 $\Phi_U:\Id(A)\to\Sub_A(U)$ 把 $I$ 送到 $IU$，右伴随为 $(N:U)=\{a:aU\subseteq N\}$。记 $K=\Ann_A(U)$。
+
+\key{引理 6}映射 $\Phi_U$ 纯净当且仅当 $U$ 有限生成且在每个极大理想处局部化为循环模（允许零模）。
+
+\key{证明}两条公理写成
+\[
+                  (IU:U)=I+K,\qquad (N:U)U=N .
+\]
+令 $H=\sum_F(F:U)$，其中 $F$ 遍历有限生成子模。第二式给出 $HU=U$，第一式给出 $H+K=A$。写 $1=k+\sum_{j=1}^n a_j$，其中 $k\in K$ 且 $a_jU\subseteq F_j$。于是 $U=\sum_j F_j$ 有限生成。
+
+因 $U$ 有限生成，冒号理想 $(N:U)$ 可由有限个生成元同时检验，故与局部化交换。局部化后的子模均为收缩的扩张，第二式仍成立。写 $W=U_{\mathfrak m}$，则 $W/\mathfrak m W$ 的任一子空间提升为 $IW$ 型子模，故只能为零或全空间：若 $I$ 在极大理想内则像为零，否则 $I$ 为单位理想。因此剩余维数至多一，由 Nakayama 引理得 $W$ 循环。
+
+反向，循环模 $A/H$ 上两式即为商环理想对应。对每个极大理想局部化后应用此结论，再由有限生成性使冒号理想与局部化交换，逐处相等即得全局相等。\hfill$\square$
+
+\key{推论}对理想 $C\triangleleft A$，自映射 $I\mapsto CI$ 纯净当且仅当 $C$ 有限生成且局部主。事实上 $\Sub_A(C)=[0,C]$，把值域从此区间扩大到 $\Id(A)$ 时，右伴随先取 $J\cap C$，故第二式变为 $(J:C)C=J\cap C$。这里局部主不要求生成元为非零因子。
+
+\topic{相对纯净算子的分类}\label{relative}
+在 $\X\times\D\to\X$ 上考虑保持底空间的自然变换 $(x,I)\mapsto(x,F_x(I))$。若对所有 $x\in\X(A)$，$F_x$ 都是理想格的纯净自映射，称它为相对逐点纯净算子。换环相容性为 $F_{\varphi_*x}(IB)=F_x(I)B$。
+
+\key{定理 7}上述算子与逐点有限生成且局部主的严格相容理想系统一一对应，公式为
+\[
+             F_x(I)=C_xI,\qquad C_x=F_x(A).
+\]
+\key{证明}固定 $x$，记 $C=C_x$。沿 $A\to A/I$ 换环，由 $F_{x_{A/I}}(0)=0$ 得 $F_x(I)\subseteq I$。在 $P=A[t]$ 上记 $H=F_{x_P}$，于是
+\[
+ H((t))\subseteq(t)\cap CP=tCP .
+\]
+为得反向包含，令 $D=H^\sharp(tCP)$。由 $H(P)=CP$ 和 (P2)，有 $H(D)=tCP$。沿 $t\mapsto0$ 特化，得 $F_x(D(0))=0$，故 $D(0)\subseteq K=F_x^\sharp(0)$。所以
+\[
+ D\subseteq(t)+KP,\qquad H(KP)=F_x(K)P=0.
+\]
+由保并性，$tCP=H(D)\subseteq H((t))$。沿 $t\mapsto a$ 特化得 $F_x((a))=aC$，再对 $I$ 的所有主子理想求和即得公式。引理 6 的推论给出所需的局部主性与有限生成性。严格相容性由对顶元换环得到。反向由同一推论和理想乘法与扩张相容得到。\hfill$\square$
+
+\key{参数空间}令 $\lp(A)$ 为有限生成局部主理想集。此性质在任意扩张下保持：在目标素点处，先在其收缩处局部化，再扩张一个生成元即可。乘积仍满足此性质。于是有关于 $\X$ 自然的幺半群同构
+\[
+  \operatorname{Pur}(\X)\simeq\Hom(\X,\lp).
+\]
+左边为相对逐点纯净算子的复合，右边为逐点乘法。这里的参数空间是函子，未声称它由某个概形表示。
+
+\topic{自然右伴随、幂等元与理想乘法}\label{natural}
+\key{定理 8}设相对逐点纯净算子由 $C_x$ 给出。下列条件等价：
+\begin{enumerate}
+\item 右伴随 $J\mapsto(J:C_x)$ 与所有换环相容；
+\item 核 $\Ann_A(C_x)$ 构成严格相容系统；
+\item 存在唯一幂等全局函数 $e:\X\to\mathbb A_R^1$ 使 $F_x(I)=e(x)I$。
+\end{enumerate}
+
+\key{证明}第一项在 $J=0$ 处给出第二项。设第二项成立，取 $C=C_x$ 并沿 $A\to A/C$ 换环，得到 $C+\Ann_A(C)=A$。写 $1=e+d$，其中 $e\in C$ 且 $dC=0$，则 $e^2=e$ 且 $C=eA$。若 $eA=e'A$ 且二者幂等，则 $e=ee'=e'$，故这些生成元与换环相容。反向由
+\[
+                        (J:eA)=J+(1-e)A
+\]
+立即得到。\hfill$\square$
+
+\key{例}在 $h_{\mathbb Z}$ 上取 $F_A(I)=2I$。它逐点纯净，但由 $\mathbb Z\to\mathbb F_2$ 可见，换环前核为零，换环后核为全环。定理 7 的自然性约束原算子，定理 8 还要求右伴随自然，两者给出的参数不同。
+
+\key{与 Quantale 的关系}在 $\Q(\X)$ 中取所有定理 7 的系数系统的任意和，记为 $\Q_{\rm pur}(\X)$。理想乘法对和分配，因而得到含幺子 Quantale。若 $\X=h_A$，每个理想都是主理想之和，故 $\Q_{\rm pur}(h_A)=\Id(A)$。对一般 $\X$，逐点选取生成元未必能组成严格相容系统。哪些空间满足 $\Q_{\rm pur}(\X)=\Q(\X)$，以及怎样推广到两个子模空间之间的纯净态射，留待进一步研究。
+\end{document}

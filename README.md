@@ -31,6 +31,7 @@
 | 12 | 抽象广义空间的极限与余极限 | [PDF](raw/12-limits-colimits/limits.pdf) · [TeX](raw/12-limits-colimits/limits.tex) |
 | 13 | 一般索引范畴上的广义空间及其态射 | [PDF](raw/13-indexed-spaces/indexed.pdf) · [TeX](raw/13-indexed-spaces/indexed.tex) |
 | 14 | 广义空间的子空间、商空间与像分解 | [PDF](raw/14-regularity/regularity.pdf) · [TeX](raw/14-regularity/regularity.tex) |
+| 15 | 广义空间中的纯净映射与可表闭浸入 | [PDF](raw/15-purity/purity.pdf) · [TeX](raw/15-purity/purity.tex) |
 
 第 01 篇第 1–3 节讨论广义点、仿射化与态射，第 4–5 节讨论零点闭包和理想系统，第 6–7 节讨论基变换与下降，第 8–11 节讨论朴素射影化、齐次理想与射影态射。
 
@@ -60,6 +61,8 @@
 
 第 14 篇研究一般索引系统中的子对象格、强商和像分解，用纤维中的比较箭头刻画总范畴的正则性，讨论内部等价关系的有效性及偏序基上的 Barr 正合性。以平面中三条直线说明强满态射未必正则满。
 
+第 15 篇从格值空间的纯净映射出发，证明第一条纯净恒等式在所有仿射测试上成立等价于交核严格相容。通过两个反例区分理想检测、理想下降与闭性，给出普遍纯净单态射的分解和可表闭浸入判据，并用局部主理想系统与幂等全局函数分类两类相对纯净算子。
+
 ## 编译
 
 各篇均使用 XeLaTeX，需安装 Noto Serif CJK SC 和 Noto Sans CJK SC 字体。在仓库根目录运行
@@ -83,4 +86,5 @@
 (cd raw/12-limits-colimits && latexmk -xelatex limits.tex)
 (cd raw/13-indexed-spaces && latexmk -xelatex indexed.tex)
 (cd raw/14-regularity && latexmk -xelatex regularity.tex)
+(cd raw/15-purity && latexmk -xelatex purity.tex)
 ```
