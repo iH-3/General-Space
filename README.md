@@ -1,5 +1,9 @@
 # General Space · 广义空间
 
+[研究问题总表](QUESTIONS.md) · [逐题记录](research/records.md) · [修订与维护](research/README.md)
+
+新增或修订研究笔记时，同步更新问题状态、依据和关联，并按维护说明刷新总表。
+
 ## 笔记分区
 
 - [原始笔记](raw/) 按讨论主题保存定义、推导、反例与待核问题，便于追加和修订。每篇保留同名 TeX 源文件与 PDF。
@@ -7,7 +11,7 @@
 
 ## 综合阅读稿
 
-**《广义空间：从索引系统到射影与相交几何》v4 · 精修阅读稿**　[PDF](reading/v4/general-space.pdf) · [TeX](reading/v4/general-space.tex) · [章节对照](reading/v4/) · [逐节审校](reading/v4/AUDIT.md) · [研究纲领与问题清单](reading/v4/RESEARCH.md)
+**《广义空间：从索引系统到射影与相交几何》v4 · 精修阅读稿**　[PDF](reading/v4/general-space.pdf) · [TeX](reading/v4/general-space.tex) · [章节对照](reading/v4/) · [逐节审校](reading/v4/AUDIT.md) · [v4 问题快照](reading/v4/RESEARCH.md)
 
 全书 140 页。第 5 页按问题查找，第 84–88 页给出正特征自然理想运算的分类、包含判据和规范形唯一性证明。第 89–90 页讨论有限生成元测试与恢复。
 

@@ -1,0 +1,171 @@
+# 广义空间研究问题总表
+
+[逐题记录](research/records.md) · [修订记录与维护方法](research/README.md) · [v4 历史纲领](reading/v4/RESEARCH.md) · [v4 逐节审校](reading/v4/AUDIT.md)
+
+这里跟踪项目内的研究结论与尚未完成的任务。点击题号可查看问题范围、证明或反例出处、剩余工作与相关题。旧版 A01–F07 保留原编号。纯净映射讨论中的 **A、B、C、D** 分别对应 [G04](research/records.md#g04)、[H01](research/records.md#h01)、[I01](research/records.md#i01)、[I05](research/records.md#i05)。
+
+**已证** 表示题述范围内有证明。**反例** 表示原命题已被否定，修正命题另列。**部分** 表示原目标尚有明确缺口。**待研究** 表示尚未记录足以回答题述目标的结果。这些状态只描述仓库进度，不判断文献优先权。分支与总题分别跟踪，不把条目数换算为理论完成率。
+
+## 问题之间的关系
+
+下图只画出主要推导和应用。虚线表示启发或继续追问，不表示已推出结论。
+
+```mermaid
+flowchart TD
+  A09["A09 商环恢复与闭子空间"] --> G05["G05 交核严格相容判据"]
+  A12["A12 零元检测拓扑"] --> G06["G06 饱和条件下的闭浸入"]
+  G05 --> G06
+  G06 --> G07["G07 普遍纯净分解"]
+  A06["A06 检测不足以下降"] -.-> G07
+  G06 --> H02["H02 闭子空间上的遗传性"]
+  G09["G09 局部循环模"] --> G10["G10 相对纯净算子"]
+  G10 --> G11["G11 自然右伴随"]
+  G10 --> H01["H01 纯净生成与分离"]
+  H01 --> H02
+  H01 --> H03["H03 拟紧概形覆盖判据"]
+  H04["H04 局部主理想延拓"] --> H03
+  H03 --> H05["H05 整概形与丰沛族"]
+  H03 -.-> H09["H09 非概形的覆盖检验"]
+```
+
+| 研究线索 | 已有依据 | 接下来要区分的情形 |
+| --- | --- | --- |
+| 理想运算与有限测试 | [B09](research/records.md#b09) 与 [B01](research/records.md#b01) 处理域，[H07](research/records.md#h07) 处理一般底环上的受限输入 | [B02](research/records.md#b02) 的运算分类与 [B03](research/records.md#b03) 的可恢复性是两问。[H08](research/records.md#h08) 排除的是泛理想的纯净生成。 |
+| 轨道、关联与交点 | [C10](research/records.md#c10) 给出域上提升，[C11](research/records.md#c11) 保留辅助对象 | [C05](research/records.md#c05) 研究遗忘后能否恢复见证，[D03](research/records.md#d03) 区分指定交点与存在交点，[D04](research/records.md#d04) 追问有限阶信息。 |
+| 从普通相交到同伦信息 | [D10](research/records.md#d10) 否定相切必有正次 Tor，[E11](research/records.md#e11) 保留零同伦 | [D06](research/records.md#d06) 研究过剩相交的同调，[E02](research/records.md#e02) 研究方程表示的恢复。 |
+| 截面与高阶提升 | [B13](research/records.md#b13) 建立截面语言，[E08](research/records.md#e08) 给出截断反例 | [B07](research/records.md#b07) 改变基箭头，[E03](research/records.md#e03) 固定零阶数据作提升，[E05](research/records.md#e05) 检验下降与收敛。 |
+| 商与正合性 | [F09](research/records.md#f09) 区分强商与正则商，[F10](research/records.md#f10) 给出纤维判据 | [F01](research/records.md#f01) 研究正则满比较，[F02](research/records.md#f02) 研究关系恢复，[F03](research/records.md#f03) 另问余等化子是否存在。 |
+| 纯净性的两个推广 | [G10](research/records.md#g10) 的秩一分类 | [I01](research/records.md#i01) 研究参数空间，[I05](research/records.md#i05) 改变输入与输出的模，分别涉及 [I04](research/records.md#i04) 的线丛数据与 [I06](research/records.md#i06) 的实现问题。 |
+
+<!-- index -->
+
+## 按状态查找
+
+共 **102** 项，其中 **49** 项仍有待完成的工作。
+
+| 主题 | 部分 | 待研究 | 已证 | 反例 | 合计 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [A　测试代数、消失理想与局部化](research/records.md#a01) | 1 | 5 | 6 | 2 | 14 |
+| [B　理想运算、代数值与截面](research/records.md#b01) | 3 | 3 | 8 | 0 | 14 |
+| [C　朴素射影化与关联几何](research/records.md#c01) | 1 | 6 | 4 | 1 | 12 |
+| [D　相交、退化与取值变化](research/records.md#d01) | 0 | 7 | 3 | 1 | 11 |
+| [E　高阶截面与导出零点](research/records.md#e01) | 0 | 7 | 3 | 1 | 11 |
+| [F　索引系统、正则性与正合性](research/records.md#f01) | 0 | 7 | 4 | 2 | 13 |
+| [G　纯净映射与闭浸入](research/records.md#g01) | 1 | 0 | 9 | 1 | 11 |
+| [H　纯净生成性与闭包](research/records.md#h01) | 0 | 2 | 6 | 2 | 10 |
+| [I　纯净参数空间与子模空间](research/records.md#i01) | 3 | 3 | 0 | 0 | 6 |
+| **合计** | 9 | 40 | 43 | 10 | 102 |
+
+### 部分（9）
+
+- [A07](research/records.md#a07)　统一的闭包比较
+- [B02](research/records.md#b02)　一般底环的系数理想
+- [B03](research/records.md#b03)　小测试与全部生成族
+- [B07](research/records.md#b07)　从少量基箭头恢复截面
+- [C03](research/records.md#c03)　局部生成元与层化
+- [G02](research/records.md#g02)　原初性与完全纯净性何时能从纤维提升到自然态射？
+- [I01](research/records.md#i01)　纯净映射问题 C · 局部主理想参数空间的几何是什么？
+- [I02](research/records.md#i02)　如何描述幂等子空间与乘法纤维？
+- [I05](research/records.md#i05)　纯净映射问题 D · 如何分类两个子模空间间的逐点纯净自然变换？
+
+### 待研究（40）
+
+- [A01](research/records.md#a01)　足够的测试族
+- [A02](research/records.md#a02)　全局理想恢复
+- [A03](research/records.md#a03)　换环与仿射化
+- [A04](research/records.md#a04)　严格相容的有限检验
+- [A05](research/records.md#a05)　局部闭包的有效计算
+- [B04](research/records.md#b04)　理想空间的高阶邻域
+- [B05](research/records.md#b05)　自然标量的分类
+- [B06](research/records.md#b06)　代数值函子的迭代
+- [C01](research/records.md#c01)　有幂零元的射影态射
+- [C02](research/records.md#c02)　由轨道恢复模
+- [C04](research/records.md#c04)　极值构型的轨道
+- [C05](research/records.md#c05)　从关联像恢复见证
+- [C06](research/records.md#c06)　线性作图的最少辅助对象
+- [C07](research/records.md#c07)　有限域上的检测层次
+- [D01](research/records.md#d01)　维数跳跃轨迹
+- [D02](research/records.md#d02)　重合与包含的参数
+- [D03](research/records.md#d03)　奇异与高阶接触
+- [D04](research/records.md#d04)　有限阶喷射恢复重数
+- [D05](research/records.md#d05)　保持相交的取值变换
+- [D06](research/records.md#d06)　非横截与高阶同调
+- [D07](research/records.md#d07)　从局部重数到交数
+- [E01](research/records.md#e01)　导出射影化的重构
+- [E02](research/records.md#e02)　高阶零点恢复关系
+- [E03](research/records.md#e03)　固定零阶空间的提升
+- [E04](research/records.md#e04)　截断与截面交换
+- [E05](research/records.md#e05)　高阶下降与收敛
+- [E06](research/records.md#e06)　高阶松比较的选择
+- [E07](research/records.md#e07)　截面上同调与局部系数
+- [F01](research/records.md#f01)　使 C 成立的基变换条件
+- [F02](research/records.md#f02)　有效商与下降
+- [F03](research/records.md#f03)　余等化子的存在
+- [F04](research/records.md#f04)　正合完备化
+- [F05](research/records.md#f05)　子对象格的逻辑结构
+- [F06](research/records.md#f06)　总范畴的拓扑斯条件
+- [F07](research/records.md#f07)　系统改变与像分解
+- [H09](research/records.md#h09)　非概形函子能否用局部覆盖有效检验纯净生成性？
+- [H10](research/records.md#h10)　可约或非既约拟紧概形上的逆命题是否成立？
+- [I03](research/records.md#i03)　如何判断局部主理想空间的可表性与覆盖结构？
+- [I04](research/records.md#i04)　局部主理想何时来自带截面的线丛或有效 Cartier 除子？
+- [I06](research/records.md#i06)　何时可由一个模同态或线丛扭转诱导这些变换？
+
+### 已证（43）
+
+- [A08](research/records.md#a08)　广义点如何恢复空间与态射？
+- [A09](research/records.md#a09)　在全部仿射测试上能恢复定义理想吗？
+- [A11](research/records.md#a11)　局部成员关系何时给出可表闭包？
+- [A12](research/records.md#a12)　怎样构造能检测零元的最细拓扑？
+- [A13](research/records.md#a13)　基变换有哪些伴随与保持性？
+- [A14](research/records.md#a14)　如何描述点附近的芽与无穷小邻域？
+- [B01](research/records.md#b01)　正特征自然理想运算
+- [B08](research/records.md#b08)　理想空间的开子空间和概形值态射由什么决定？
+- [B09](research/records.md#b09)　特征零域上的有限元自然理想运算如何分类？
+- [B10](research/records.md#b10)　平方零扩张中的理想提升保留哪些数据？
+- [B11](research/records.md#b11)　代数值恒等函子的自然自态射有哪些？
+- [B12](research/records.md#b12)　改变允许的基箭头会怎样改变自然子空间？
+- [B13](research/records.md#b13)　如何统一固定取值与可变取值、描述截面间态射？
+- [B14](research/records.md#b14)　收缩图能否从幂等算子恢复？
+- [C08](research/records.md#c08)　轨道商如何处理函数与闭子空间？
+- [C10](research/records.md#c10)　域上有限维朴素射影空间的态射如何提升？
+- [C11](research/records.md#c11)　从直线束、公共截线如何得到高阶关联方程？
+- [C12](research/records.md#c12)　有限域中单个齐次方程的检测与平面弧极值怎样计算？
+- [D08](research/records.md#d08)　相交如何改变定义理想与局部闭包？
+- [D09](research/records.md#d09)　移动直线与幂曲线如何显示重数和退化？
+- [D11](research/records.md#d11)　射影相交如何处理公共锥顶？
+- [E09](research/records.md#e09)　高阶射影商在零轨道上能读出什么？
+- [E10](research/records.md#e10)　怎样从基对象与映射空间描述高阶截面？
+- [E11](research/records.md#e11)　高阶零点中的零同伦有何作用？
+- [F08](research/records.md#f08)　一般索引系统的单满态射和子对象偏序如何计算？
+- [F10](research/records.md#f10)　总范畴正则性与正合性有哪些纤维判据？
+- [F11](research/records.md#f11)　抽象广义空间的伴随、等价与单态射如何检验？
+- [F12](research/records.md#f12)　抽象广义空间何时完备或余完备？
+- [G01](research/records.md#g01)　格值空间如何分解纯净态射、描述正合列？
+- [G03](research/records.md#g03)　子函子直接像的普遍纯净性识别什么？
+- [G05](research/records.md#g05)　所有仿射测试上的第一条恒等式等价于什么？
+- [G06](research/records.md#g06)　饱和单态射怎样用纯净性刻画闭性？
+- [G07](research/records.md#g07)　完整普遍纯净性是否有唯一的几何分解？
+- [G08](research/records.md#g08)　仿射可表单态射可以去掉饱和性吗？
+- [G09](research/records.md#g09)　何时理想作用到子模格的映射纯净？
+- [G10](research/records.md#g10)　如何分类任意底空间上的相对逐点纯净算子？
+- [G11](research/records.md#g11)　何时纯净算子的右伴随也自然？
+- [H01](research/records.md#h01)　纯净映射问题 B · 哪些广义空间具有纯净生成性？
+- [H02](research/records.md#h02)　纯净生成性如何遗传，又对应哪种闭包相等？
+- [H03](research/records.md#h03)　拟紧概形的纯净生成性如何检验？
+- [H04](research/records.md#h04)　如何在理想层内延拓局部方程？
+- [H05](research/records.md#h05)　纯净生成性与丰沛线丛族有何关系？
+- [H07](research/records.md#h07)　主理想与有限生成局部主理想空间是否纯净生成？
+
+### 反例（10）
+
+- [A06](research/records.md#a06)　零元检测与理想下降
+- [A10](research/records.md#a10)　忠实平坦换环总与取全局函数交换吗？
+- [C09](research/records.md#c09)　逐点单位轨道总构成 Zariski 层吗？
+- [D10](research/records.md#d10)　相切是否迫使正次 Tor 非零？
+- [E08](research/records.md#e08)　截断是否总与取截面交换？
+- [F09](research/records.md#f09)　强商必为正则商吗？
+- [F13](research/records.md#f13)　底层有余积就能在带点模型取二元余积吗？
+- [G04](research/records.md#g04)　纯净映射问题 A · 理想拉回普遍纯净是否推出可表闭浸入？
+- [H06](research/records.md#h06)　纯净生成性是 Zariski 局部性质吗？
+- [H08](research/records.md#h08)　允许两个生成元后还能自然生成泛理想吗？
