@@ -29,12 +29,17 @@ flowchart TD
   J02 --> D02["D02 包含与重合子函子"]
   J02 --> J10["J10 成员交比下降"]
   J10 -.-> J08["J08 内蕴交比"]
+  C14["C14 一阶测试"] --> C02["C02 轨道同构的线性提升"]
+  C14 --> C15["C15 作用群胚恢复"]
+  C02 -.-> C16["C16 同一轨道函子的所有实现"]
+  C13["C13 不可数生成反例"] -.-> C16
   H03 -.-> H09["H09 非概形的覆盖检验"]
 ```
 
 | 研究线索 | 已有依据 | 接下来要区分的情形 |
 | --- | --- | --- |
 | 理想运算与有限测试 | [B09](research/records.md#b09) 与 [B01](research/records.md#b01) 处理域，[H07](research/records.md#h07) 处理一般底环上的受限输入 | [B02](research/records.md#b02) 的运算分类与 [B03](research/records.md#b03) 的可恢复性是两问。[H08](research/records.md#h08) 排除的是泛理想的纯净生成。 |
+| 由轨道恢复模 | [C14](research/records.md#c14) 将同构化为矩阵相容的一阶数据，[C02](research/records.md#c02) 给出提升判据，[C15](research/records.md#c15) 处理作用群胚 | [C13](research/records.md#c13) 给出一般有挠模反例。[C16](research/records.md#c16) 比较指定轨道同构与只保留模同构类的分类。 |
 | 轨道、关联与交点 | [C10](research/records.md#c10) 给出域上提升，[C11](research/records.md#c11) 保留辅助对象 | [C05](research/records.md#c05) 研究遗忘后能否恢复见证，[D03](research/records.md#d03) 区分指定交点与存在交点，[D04](research/records.md#d04) 追问有限阶信息。 |
 | 从普通相交到同伦信息 | [D10](research/records.md#d10) 否定相切必有正次 Tor，[E11](research/records.md#e11) 保留零同伦 | [D06](research/records.md#d06) 研究过剩相交的同调，[E02](research/records.md#e02) 研究方程表示的恢复。 |
 | 截面与高阶提升 | [B13](research/records.md#b13) 建立截面语言，[E08](research/records.md#e08) 给出截断反例 | [B07](research/records.md#b07) 改变基箭头，[E03](research/records.md#e03) 固定零阶数据作提升，[E05](research/records.md#e05) 检验下降与收敛。 |
@@ -46,13 +51,13 @@ flowchart TD
 
 ## 按状态查找
 
-共 **112** 项，其中 **53** 项仍有待完成的工作。
+共 **116** 项，其中 **53** 项仍有待完成的工作。
 
 | 主题 | 部分 | 待研究 | 已证 | 反例 | 合计 |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | [A　测试代数、消失理想与局部化](research/records.md#a01) | 1 | 5 | 6 | 2 | 14 |
 | [B　理想运算、代数值与截面](research/records.md#b01) | 3 | 3 | 8 | 0 | 14 |
-| [C　朴素射影化与关联几何](research/records.md#c01) | 1 | 6 | 4 | 1 | 12 |
+| [C　朴素射影化与关联几何](research/records.md#c01) | 1 | 6 | 7 | 2 | 16 |
 | [D　相交、退化与取值变化](research/records.md#d01) | 0 | 6 | 4 | 1 | 11 |
 | [E　高阶截面与导出零点](research/records.md#e01) | 0 | 7 | 3 | 1 | 11 |
 | [F　索引系统、正则性与正合性](research/records.md#f01) | 0 | 7 | 4 | 2 | 13 |
@@ -60,7 +65,7 @@ flowchart TD
 | [H　纯净生成性与闭包](research/records.md#h01) | 0 | 2 | 6 | 2 | 10 |
 | [I　纯净参数空间与子模空间](research/records.md#i01) | 3 | 3 | 0 | 0 | 6 |
 | [J　参数化广义空间族](research/records.md#j01) | 2 | 3 | 4 | 1 | 10 |
-| **合计** | 11 | 42 | 48 | 11 | 112 |
+| **合计** | 11 | 42 | 51 | 12 | 116 |
 
 ### 部分（11）
 
@@ -87,11 +92,11 @@ flowchart TD
 - [B05](research/records.md#b05)　自然标量的分类
 - [B06](research/records.md#b06)　代数值函子的迭代
 - [C01](research/records.md#c01)　有幂零元的射影态射
-- [C02](research/records.md#c02)　由轨道恢复模
 - [C04](research/records.md#c04)　极值构型的轨道
 - [C05](research/records.md#c05)　从关联像恢复见证
 - [C06](research/records.md#c06)　线性作图的最少辅助对象
 - [C07](research/records.md#c07)　有限域上的检测层次
+- [C16](research/records.md#c16)　怎样分类具有同一轨道函子的所有模？
 - [D01](research/records.md#d01)　维数跳跃轨迹
 - [D03](research/records.md#d03)　奇异与高阶接触
 - [D04](research/records.md#d04)　有限阶喷射恢复重数
@@ -121,7 +126,7 @@ flowchart TD
 - [J07](research/records.md#j07)　参数族问题 C · 哪些分类空间的保关联自同构由环境诱导？
 - [J08](research/records.md#j08)　参数族问题 D · 能否由万有族的关联恢复内蕴交比？
 
-### 已证（48）
+### 已证（51）
 
 - [A08](research/records.md#a08)　广义点如何恢复空间与态射？
 - [A09](research/records.md#a09)　在全部仿射测试上能恢复定义理想吗？
@@ -137,10 +142,13 @@ flowchart TD
 - [B12](research/records.md#b12)　改变允许的基箭头会怎样改变自然子空间？
 - [B13](research/records.md#b13)　如何统一固定取值与可变取值、描述截面间态射？
 - [B14](research/records.md#b14)　收缩图能否从幂等算子恢复？
+- [C02](research/records.md#c02)　由轨道恢复模
 - [C08](research/records.md#c08)　轨道商如何处理函数与闭子空间？
 - [C10](research/records.md#c10)　域上有限维朴素射影空间的态射如何提升？
 - [C11](research/records.md#c11)　从直线束、公共截线如何得到高阶关联方程？
 - [C12](research/records.md#c12)　有限域中单个齐次方程的检测与平面弧极值怎样计算？
+- [C14](research/records.md#c14)　平方零测试能决定全部轨道同构吗？
+- [C15](research/records.md#c15)　单位作用群胚能否恢复任意模？
 - [D02](research/records.md#d02)　重合与包含的参数
 - [D08](research/records.md#d08)　相交如何改变定义理想与局部闭包？
 - [D09](research/records.md#d09)　移动直线与幂曲线如何显示重数和退化？
@@ -172,11 +180,12 @@ flowchart TD
 - [J03](research/records.md#j03)　有限局部自由源族的包含轨迹是否闭？
 - [J10](research/records.md#j10)　射影参数交比何时下降为嵌入成员交比？
 
-### 反例（11）
+### 反例（12）
 
 - [A06](research/records.md#a06)　零元检测与理想下降
 - [A10](research/records.md#a10)　忠实平坦换环总与取全局函数交换吗？
 - [C09](research/records.md#c09)　逐点单位轨道总构成 Zariski 层吗？
+- [C13](research/records.md#c13)　任意有挠模都能从轨道、坐标理想和稳定子恢复吗？
 - [D10](research/records.md#d10)　相切是否迫使正次 Tor 非零？
 - [E08](research/records.md#e08)　截断是否总与取截面交换？
 - [F09](research/records.md#f09)　强商必为正则商吗？

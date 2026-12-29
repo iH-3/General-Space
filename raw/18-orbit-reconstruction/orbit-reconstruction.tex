@@ -1,0 +1,279 @@
+% !TeX program = xelatex
+% UTF-8. Run XeLaTeX twice. Fonts: Noto Serif CJK SC and Noto Sans CJK SC.
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec,amsmath,amssymb,xcolor,fancyhdr,lastpage}
+\usepackage[left=25mm,right=25mm,top=25.5mm,bottom=24mm,headheight=26pt,headsep=8mm,footskip=12mm]{geometry}
+\definecolor{ink}{HTML}{193749}
+\definecolor{accent}{HTML}{006966}
+\definecolor{muted}{HTML}{506477}
+\definecolor{wash}{HTML}{EEF6F5}
+\usepackage[unicode,colorlinks,urlcolor=accent,linkcolor=accent,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={由朴素射影轨道恢复模},pdfsubject={广义空间研究问题 C02}}
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1.4pt
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}广义空间\quad{\color{accent} / }\quad 朴素射影化}
+\fancyhead[R]{\small\sffamily\color{accent}原始笔记\quad 18\enspace / \enspace C02}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}由朴素射影轨道恢复模}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage\enspace{\color{muted}/\enspace\pageref*{LastPage}}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\linespread{1.29}\raggedbottom\emergencystretch=3em
+\newcommand{\topic}[1]{\clearpage\section[#1]{\color{ink}\sffamily #1}}
+\newcommand{\key}[1]{\par\smallskip{\sffamily\bfseries\color{accent}#1}\quad}
+\newcommand{\focus}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}%
+\noindent\colorbox{wash}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\PX}{\mathbb P_{0,X}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\QQ}{\mathbb Q}\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\T}{\mathcal T}\newcommand{\calG}{\mathcal G}
+\newcommand{\fg}{\mathrm{fg}}
+\DeclareMathOperator{\Stab}{Stab}
+\DeclareMathOperator{\Ann}{Ann}
+\DeclareMathOperator{\Isom}{Isom}
+\DeclareMathOperator{\Hom}{Hom}
+\newcommand{\src}[2]{\href{https://github.com/iH-3/General-Space/blob/a3b450fed90285361209d3b2340f92fe4cd3dcf6/#1}{#2}}
+\begin{document}
+{\sffamily\bfseries\color{ink}\fontsize{23}{31}\selectfont 由朴素射影轨道恢复模}\par
+{\sffamily\large\color{accent}一阶测试、线性提升与不可数生成的反例}\par
+\medskip
+固定交换幺环 $R$。对 $R$-模 $X$，在所有交换幺 $R$-代数上取协变函子
+\[
+ X_A=A\otimes_R X,\qquad Q_X(A)=\PX(A)=X_A/A^\times .
+\]
+保留零轨道，直接逐点取商。问题是给定自然同构 $Q_X\simeq Q_Y$，能否断定 $X\simeq Y$，以及该自然同构本身能否由一个线性同构诱导。全文不作层化。
+
+\focus{\textbf{\sffamily 主要结论}\quad 若 $X$ 可数生成，每个 $Q_X\simeq Q_Y$ 均能线性提升。若 $X$ 有限生成，任意两个提升相差一个整体单位。对任意模，一阶测试仍能完全决定轨道函子的同构，但线性提升可能不存在。第 5–6 节构造同一整环上的两个有挠模，它们有相同的轨道数据，彼此却不同构。}
+
+\section[有限生成模的直接证明]{\sffamily\color{ink}有限生成模的直接证明}
+\key{零轨道可识别}
+设 $F:Q_X\xrightarrow{\sim}Q_Y$。取 $x\in X$ 使 $F_R([x])=[0]$。点 $F_{R[t]}([tx])$ 在反演 $t$ 后等于 $[0]$，因为 $[tx]=[x]$ 在那里成立。映射 $Y[t]\to Y[t,t^{-1}]$ 是单射，故该点族已恒为零。令 $t=0$，再沿 $R\to A$ 换环，得 $F_A([0])=[0]$。
+
+\key{一组元素只允许同时缩放}
+取 $D_n=R\oplus R^n$，第二项的乘积全为零，标准基记为 $\epsilon_i$。在投影 $D_n\to R$ 的零轨道上，单位 $u+\sum a_i\epsilon_i$ 只通过 $u\in R^\times$ 作用，故
+\[
+ \T_X(n):=\{q\in Q_X(D_n):q|_R=[0]\}
+       =X^n/R^\times,\qquad
+ [\textstyle\sum_i\epsilon_i x_i]\longleftrightarrow [x_1,\ldots,x_n].
+\]
+每个矩阵 $R^n\to R^m$ 都诱导代数同态 $D_n\to D_m$。于是 $F$ 给出的双射 $\theta_n:\T_X(n)\to\T_Y(n)$ 与任意线性组合相容。
+
+\key{读出全部关系}
+若 $x_1,\ldots,x_n$ 生成 $X$，取 $\theta_n([x_1,\ldots,x_n])=[y_1,\ldots,y_n]$。对每个行向量 $a$ 都有 $\sum a_i x_i=0\iff\sum a_i y_i=0$。因此 $x_i\mapsto y_i$ 给出单射 $X\to Y$。由 $\theta_1$ 满射，每个 $y$ 都是某个 $\sum a_i y_i$ 的单位倍，故该单射为同构。第 2–3 节证明它诱导的恰是 $F$。
+
+\key{反映同构的两种问法}
+若给定线性映射 $f:X\to Y$，只问 $Q(f)$ 可逆能否推出 $f$ 可逆，则对任意模都成立。看 $R$ 点，零轨道的原像说明 $\ker f=0$。每条轨道都与 $f(X)$ 相交，而 $f(X)$ 对单位乘法封闭，故 $f$ 满射。下文讨论未预先给出 $f$ 时的恢复问题。
+\par\medskip
+{\footnotesize\sffamily\color{muted}问题与约定见 \src{research/records.md\#c02}{逐题记录 C02}、\src{raw/01-foundations/general-spaces.tex}{原稿 01 第 8–11 节}、\src{raw/03-ideal-space/ideal-space.tex}{原稿 03 第 9 节}。所据版本为 a3b450f。}
+
+\topic{把一阶数据组装成轨道同构}
+把 $\T_X$ 看成以非负整数为对象、以 $R$ 上矩阵为箭头的范畴上的集合值函子。记 $U\leq_{\fg}X$ 表示 $U$ 是 $X$ 的有限生成子模。
+
+\key{定理 1}
+对任意 $X,Y$，限制到平方零测试的零纤维给出双射
+\begin{equation}
+ \Isom(Q_X,Q_Y)\ \xrightarrow{\ \sim\ }\ \Isom(\T_X,\T_Y). \tag{1}
+\end{equation}
+右边还可以用以下线性数据描述。对每个 $U\leq_{\fg}X$，给定一个线性单射 $f_U:U\hookrightarrow Y$ 的整体单位倍类 $[f_U]$，满足
+\begin{equation}
+ [f_V|_U]=[f_U]\quad(U\subseteq V),\qquad
+ \bigcup_{U\leq_{\fg}X} f_U(U)=Y. \tag{2}
+\end{equation}
+此处单位取自 $R^\times$。限制相容只要求两个映射在整个 $U$ 上相差同一个单位，暂不要求为每对包含选定单位。
+
+\key{从矩阵到子模}
+给定 $\theta:\T_X\simeq\T_Y$，对 $U$ 的一组生成元应用第 1 节的关系检验，得到单射 $f_U$。零矩阵保证 $\theta$ 保零。若换用另一组生成元，把它写成原生成元的矩阵组合，自然性说明新代表只差一个整体单位。用同样方法把 $U$ 的生成元写成 $V$ 的生成元的组合，得到限制相容。由 $\theta_1$ 满射得覆盖性。
+
+反过来，每个有限元组都落在一个这样的 $U$ 中。对全部分量同时应用 $f_U$ 再取轨道，便得到 $\theta$。在两个选择的和子模中比较即可验证无关性。各 $f_U(U)$ 随 $U$ 增大而增大，逆映射也相容到单位倍，故得到的 $\theta$ 可逆。
+
+\key{从子模到所有代数}
+令 $V_U=f_U(U)$。限制相容使 $Q_U\to Q_{V_U}$ 成为两个有向系统之间的同构。对任意 $A$，有
+\[
+ \varinjlim_U Q_U(A)
+ \ \simeq\ \Bigl(\varinjlim_U A\otimes_R U\Bigr)/A^\times
+ \ \simeq\ Q_X(A).
+\]
+第一步用固定群 $A^\times$ 的轨道商保持余极限，第二步用张量积保持余极限。具体说，张量由有限项给出，两个代表相差某个单位这一等式若在余极限中成立，就在某个共同后继项成立。因此即使 $A$ 不平坦，也无须假定 $A\otimes_R U\to X_A$ 是单射。
+
+对 $Y=\bigcup_U V_U$ 同理。取余极限便得到自然同构 $F:Q_X\simeq Q_Y$，它在 $\T_X$ 上恰给出原来的 $\theta$。这证明了式 (1) 的满射性。
+
+\focus{\textbf{\sffamily 还需证明的关键点}\quad 若两个轨道同构在一阶测试上相同，要证明它们在所有代数上相同，必须排除高阶项带来的歧义。下一节直接在任意测试环上处理这个问题。}
+
+\topic{为什么一阶数据能决定整个同构}
+对任意代数 $A$，记 $A_\epsilon=A[\epsilon]/(\epsilon^2)$。通过 $\epsilon z\leftrightarrow z$，$Q_X(A_\epsilon)\to Q_X(A)$ 的零纤维与 $Q_X(A)$ 自然等同。记 $F$ 在这些零纤维上诱导的同构为 $DF$，即
+\[
+ F_{A_\epsilon}([\epsilon z])=[\epsilon w]
+ \quad\Longleftrightarrow\quad
+ (DF)_A([z])=[w].
+\]
+代入 $\epsilon\mapsto a\epsilon$ 知 $DF$ 与任意 $a\in A$ 的标量乘法交换，且 $D(F^{-1})=(DF)^{-1}$。若 $z=\sum a_i\otimes x_i$，沿 $D_n\to A_\epsilon$，$\epsilon_i\mapsto a_i\epsilon$，立刻得到
+\begin{equation}
+ (DF)_A([z])=[\textstyle\sum a_i\otimes y_i],
+ \qquad [y_1,\ldots,y_n]=\theta_n([x_1,\ldots,x_n]). \tag{3}
+\end{equation}
+
+\key{引理 2}
+每个自然同构 $F:Q_X\to Q_Y$ 都满足 $F=DF$。
+
+\key{证明}
+固定 $F_A([z])=[w]$。用 $Y_A[t]=\bigoplus_{j\ge0}Y_A t^j$ 表示模值多项式，在其中选取 $F_{A[t]}([tz])$ 的代表 $p(t)$。由保零性 $p(0)=0$。反演 $t$ 后，$[tz]=[z]$，故存在
+\[
+ p(t)=u(t)w,\qquad u(t)\in A[t,t^{-1}]^\times .
+\]
+令 $c=[t^1]u(t)$。先在 Laurent 多项式模中比较系数，知 $[t^1]p(t)=cw$。再对多项式 $p(t)$ 代入 $t=\epsilon$，得 $p(\epsilon)=\epsilon c w$，于是 $(DF)_A([z])=[cw]$。对 $F^{-1}$ 同理，得 $D(F^{-1})_A([w])=[dz]$，其中 $d\in A$。对后一式作用 $DF$ 得 $[w]=[dcw]$。把一个单位吸收到 $d$ 后可令
+\[
+ (1-dc)w=0.
+\]
+
+\key{把系数改成真正的单位}
+令 $b=[t^{-1}]u(t)^{-1}$，置
+\begin{equation}
+ c'=c+(1-bc)(1-dc). \tag{4}
+\end{equation}
+于是 $c'w=cw$。模任一极大理想，Laurent 多项式单位是单项式，这由乘积的最高次和最低次相加可见。若 $\bar c\ne0$，该单项式必为 $\bar c t$，故 $\bar b\bar c=1$，此时 $\bar c'=\bar c$。若 $\bar c=0$，则 $\bar c'=1$。所以 $c'\in A^\times$，从而 $[cw]=[w]$。引理得证，结合式 (3) 也证明了定理 1 的单射性。
+
+\key{适用范围}
+式 (4) 避开了两个风险。含幂零元的环上 Laurent 单位可有多项，而一般模中生成同一循环子模的元素也未必相差单位。例如 $2,4$ 在 $\ZZ/5\ZZ$ 中生成同一 $\ZZ$-子模，却不相差 $\ZZ$ 的单位。引理还用到了可逆性。例如 $Q_R$ 上的平方态射 $[z]\mapsto[z^2]$ 具有零微分，在非零底环上却非常值。
+
+\topic{什么时候能选出一个线性同构}
+固定 $F:Q_X\simeq Q_Y$，对式 (2) 的每个 $U$ 定义
+\[
+ L_U=\{u f_U:u\in R^\times\},\qquad
+ K_U=\{u\in R^\times:(u-1)U=0\}.
+\]
+这里 $L_U$ 的元素是实际映射。$R^\times/K_U$ 在 $L_U$ 上自由且传递地作用。若 $U\subseteq V$，限制 $L_V\to L_U$ 满射，因为可用同一单位调整整个 $V$ 上的代表。
+
+\key{定理 3（提升判据）}
+诱导 $F$ 的线性同构集合与 $\varprojlim_U L_U$ 典范双射。事实上，严格相容的代表可逐元素粘合为线性映射，每个有限生成子模上的单射性和式 (2) 的覆盖性使之成为同构。反向取限制，再用定理 1 即得。特别地，两个线性同构 $f,g$ 诱导相同的轨道同构，当且仅当对每个 $U$ 都有 $g|_U=u_U f|_U$，其中 $u_U\in R^\times$。
+
+\key{可数生成}
+若 $X=\bigcup_{n\ge1}U_n$，其中 $U_n$ 有限生成且递增，从 $L_{U_1}$ 任选代表，利用限制满射逐次延拓。任一有限生成子模包含于某个 $U_n$，故得全局提升。若 $X$ 本身有限生成，直接取 $U=X$，得到
+\begin{equation}
+ \Isom(Q_X,Q_Y)\ \simeq\ \Isom_R(X,Y)/R^\times .
+ \tag{5}
+\end{equation}
+这包括有限生成投射模及有限生成有挠模。单位作用的核可能非平凡。
+
+\key{只需控制稳定子}
+更一般地，若有递增的有限生成子模列 $U_n$，使每个 $U\leq_{\fg}X$ 都有某个 $n$ 满足 $K_{U_n}\subseteq K_U$，则仍能提升。先在列上选相容代表。把第 $n$ 个代表延拓到 $U_n+U$ 再限制到 $U$，结果唯一，因为两次选择相差的单位属于 $K_{U_n}$，从而固定 $U$。取更大的 $n$ 不改变结果。对包含 $U\subseteq V$ 取同一个足够大的 $n$，在 $U_n+V$ 上比较就得到严格相容。
+
+若 $X$ 的元素只有可数多种零化理想，则上述条件成立。对每种理想选一个元素，用前 $n$ 个元素生成 $U_n$。任意 $U$ 的有限组生成元涉及的零化理想都在某个阶段出现，因为 $K_U=R^\times\cap(1+\Ann_R U)$，所需包含随即成立。
+
+若 $R^\times$ 有限，可选取 $|K_{U_1}|$ 最小的子模并令此列恒定，因为 $K_{U_1+U}=K_{U_1}\cap K_U$。若 $X$ 含有零化理想为零的元素，也可取其生成的恒定列。两种情形下，固定 $U_1$ 上的代表后延拓唯一，式 (5) 仍成立。特别地，任意阿贝尔群都可在 $R=\ZZ$ 时恢复。
+
+\key{可数生成时的非唯一性}
+取 $R=\ZZ_{(2)}$，$X=\QQ/R$。在 $U_n=2^{-n}R/R$ 上乘以 $c_n=1+\sum_{1\le i<n} b_i2^i$，其中 $b_i\in\{0,1\}$。因 $c_{n+1}\equiv c_n\bmod 2^n$，它们粘成 $X$ 的自同构，在轨道上均诱导恒等。首次不同的数字在下一层就能区分这两个自同构，故共有不可数多个，而整体单位只有可数多个。
+
+\topic{为反例构造可数初段上的单位}
+本节和下节证明如下结论。存在整环 $R$ 和两个被同一非零元消去的 $R$-模 $X,Y$，满足
+\[
+ \boxed{\ Q_X\simeq Q_Y,\qquad X\text{ 不能线性嵌入 }Y.\ }
+\]
+思路是用可数初段上的循环模覆盖两个模。在较小初段上，两种识别只相差一个单位。若要在整个模上给出单射，就必须同时满足不可数多个初段的限制。
+
+\key{引理 4（相容到有限差异的函数）}
+记 $\Omega=\omega_1$ 为第一不可数序数，它由所有可数序数组成，$\N=\{0,1,\ldots\}$。存在函数 $h_\alpha:\alpha\to\N$，$\alpha<\Omega$，满足
+\begin{equation}
+ \begin{aligned}
+ &h_\alpha^{-1}(m)\text{ 对每个 }m\in\N\text{ 都是有限集},\\
+ &\{i<\alpha:h_\beta(i)\ne h_\alpha(i)\}\text{ 有限}\quad(\alpha<\beta<\Omega).
+ \end{aligned}\tag{6}
+\end{equation}
+\key{证明}
+作超限递归。从空函数开始，后继步保留旧值并在新点取 $0$。若 $\lambda$ 为非零可数极限序数，取 $0=\alpha_0<\alpha_1<\cdots$ 上确界为 $\lambda$。在第 $n$ 段定义
+\[
+ h_\lambda(i)=\max\{n,h_{\alpha_{n+1}}(i)\},
+ \qquad \alpha_n\le i<\alpha_{n+1}.
+\]
+取值 $m$ 只可能出现在 $n\le m$ 的有限多段中，每段中它的原像都有限。每段内取最大值只改动有限多个位置，因为原函数在该段内取值小于 $n$ 的原像有限。任一 $\beta<\lambda$ 只涉及有限多段。在每段上把 $h_\beta$ 与 $h_{\alpha_{n+1}}$ 限制到共同定义域，递归假设保证只有有限处差异，故得式 (6)。
+
+\key{底环与单位}
+令 $R=\QQ[T_\alpha^{\pm1}:\alpha<\Omega]$。在逐点乘法环 $\QQ^\Omega$ 中记 $e_\alpha=\mathbf 1_{[0,\alpha)}$，并令
+\[
+ \rho:R\longrightarrow\QQ^\Omega,\quad T_\alpha\longmapsto 1+e_\alpha,
+ \qquad S=\rho(R).
+\]
+因 $1+e_\alpha$ 只取 $1,2$ 两值，$\rho$ 有定义。每个 $s\in S$ 仅取有限多个值，因为一个 Laurent 多项式只用有限多个变量。对每个 $i<\Omega$，$\rho(T_{i+1}/T_i)$ 仅在 $i$ 处取 $2$，其余处取 $1$。这样，任意有限多个位置上的 $2$ 的整数幂修正都可由 $R^\times$ 实现。
+
+\key{两条性质的分工}
+初段间只有有限处差异，所以上述单位足以调整两段之间的识别。另一方面，若把各个 $2^{h_\alpha(i)}$ 分别乘以取值来自同一个有限集的非零因子，那么每个乘积值依旧只能出现有限次。这个限制会阻止全局单射。
+
+\par\smallskip
+{\footnotesize\color{muted}式 (6) 的组合背景可参阅 J. T. Moore，
+\href{https://pi.math.cornell.edu/~justin/Ftp/Lspace.pdf\#page=5}{A solution to the L space problem and related ZFC constructions}，第 2 节 Definition 2.5 与 Fact 3。这里已给出所需存在性的直接证明。}
+
+\topic{同构的轨道函子与不同构的有挠模}
+对 $\alpha<\Omega$，令 $g_\alpha\in\QQ^\Omega$ 在 $i<\alpha$ 处取 $2^{h_\alpha(i)}$，其余处取零。用 $\rho$ 给 $\QQ^\Omega$ 赋予 $R$-模结构。定义
+\[
+ X_\alpha=Se_\alpha,\quad Y_\alpha=Sg_\alpha,\qquad
+ X=\bigcup_{\alpha<\Omega}X_\alpha,\quad
+ Y=\bigcup_{\alpha<\Omega}Y_\alpha.
+\]
+任意两个非零元都落在同一个有限变量的 Laurent 多项式环内，故 $R$ 是整环。非零元 $T_0-1$ 消去两个模，因为 $e_0=0$。
+
+\key{各层的同构}
+由于 $g_\alpha$ 在 $[0,\alpha)$ 上处处非零，$f_\alpha:se_\alpha\mapsto sg_\alpha$ 是良定义的线性同构。对 $\alpha<\beta$，设
+\[
+ r_{\alpha\beta}=
+ \prod_{\substack{i<\alpha\\h_\alpha(i)\ne h_\beta(i)}}
+ (T_{i+1}/T_i)^{h_\alpha(i)-h_\beta(i)}\in R^\times .
+\]
+式 (6) 保证只有有限个因子。逐点计算得
+\begin{equation}
+ g_\alpha=\rho(r_{\alpha\beta})e_\alpha g_\beta,\qquad
+ f_\alpha=r_{\alpha\beta}\,f_\beta|_{X_\alpha}. \tag{7}
+\end{equation}
+特别地，两族子模确实递增。对每个 $R$-代数 $A$，式 (7) 的单位在 $A$ 中仍是单位，故各层的轨道同构严格相容。由第 2 节的余极限计算得 $Q_X\simeq Q_Y$。这一步允许任意换环。
+
+\key{全局单射不存在}
+假设 $f:X\hookrightarrow Y$ 为 $R$-线性单射。它也 $S$-线性。对 $\beta\ge\alpha$，式 (7) 给出 $e_\alpha Y_\beta=Y_\alpha$，故 $e_\alpha Y=Y_\alpha$。这说明
+\[
+ f(e_\alpha)=s_\alpha g_\alpha,\quad s_\alpha\in S,\qquad
+ f(e_\alpha)=e_\alpha f(e_\beta)\quad(\alpha<\beta).
+\]
+令 $\delta_i=e_{i+1}-e_i$。对 $i<\alpha$，有 $\delta_i f(e_\alpha)=f(\delta_i)\ne0$，从而 $s_\alpha(i)\ne0$。这些 $f(e_\alpha)$ 在各自初段上拼成函数 $q:\Omega\to\QQ^\times$。固定 $\alpha$ 和 $a\in\QQ^\times$，则
+\[
+ \{i<\alpha:q(i)=a\}
+ \ \subseteq\
+ \bigcup_{b\in s_\alpha([0,\alpha))}
+ \{i<\alpha:2^{h_\alpha(i)}=a/b\}.
+\]
+右边只有有限多个 $b$ 且 $b\ne0$，每个集合由式 (6) 可知是有限集。因此 $q$ 在每个可数初段上都有有限纤维。
+
+若某个纤维无限，从中取可数无穷多个序数。它们的上确界仍可数，故都落在某一个可数初段中，矛盾。于是 $q$ 的每个纤维有限，但 $\QQ^\times$ 可数而 $\Omega$ 不可数，矛盾。
+
+\key{生成元数的边界}
+两个模各由 $\aleph_1$ 个元素生成。任意可数多个元素的支撑都包含于某个可数初段，不能生成整个模。因此第 4 节的可数界恰在下一个基数失效。
+
+\topic{坐标理想、稳定子与作用群胚}
+\key{稳定子}
+由引理 2，若 $F_A([z])=[w]$，则 $F_A([az])=[aw]$ 对一切 $a\in A$ 成立。于是 $\Ann_A(z)=\Ann_A(w)$，特别地
+\[
+ \Stab_A(z)=A^\times\cap(1+\Ann_A(z))=\Stab_A(w).
+\]
+这些等式在每个测试代数上成立，稳定子之间的映射由换环时的单位群同态限制得到。因此即使把稳定子作为 $A^\times$ 的具体子群连同换环映射全部标出，第 6 节的反例依然成立。
+
+\key{坐标理想}
+对一般模须说明采用的定义。对 $z\in X_A$ 考虑
+\[
+ C_X(z)=\bigcap_{\substack{I\triangleleft A\\z\bmod I=0}} I,
+ \qquad
+ O_X(z)=\{\lambda(z):\lambda\in\Hom_A(X_A,A)\}.
+\]
+前者由所有商环上的零轨道检测，必被任何 $F$ 保持。后者为对偶求值得到的理想，满足 $O_X(z)\subseteq C_X(z)$。若 $X$ 有限生成投射，取有限对偶基 $v_j,\lambda_j$，则 $z=\sum_j\lambda_j(z)v_j$，故二者相等。在有限自由情形，它们就是各坐标生成的理想。
+
+在反例中，$e_\alpha$ 给出投影 $X\to X_\alpha$ 及 $Y\to Y_\alpha$。它们在任意换环后仍为分裂投影。每个 $z$ 来自某层，该层的每个线性泛函都可沿投影延拓，故 $O_X(z)$ 能在该层计算。层上的线性同构保持此理想，所以反例同时保留两种理想。若只用 $X\to R$ 的泛函换环求值，结论也成立，因为这两个有挠模的 $R$-对偶均为零。
+
+\key{定理 5（保留单位箭头）}
+令 $\calG_X(A)$ 的对象为 $z\in X_A$，从 $z$ 到 $z'$ 的箭头为满足 $uz=z'$ 的单位 $u$。给定 $F:Q_X\simeq Q_Y$，它能提升为这些作用群胚间的伪自然等价，当且仅当它能提升为线性同构。特别地，作用群胚函子可恢复任意 $R$-模的同构类。
+
+\key{证明}
+线性同构保留每个单位箭头。反向，给定伪自然等价，选定其在 $R$ 上把零向量的像识别到零向量的一个箭头，这由第 1 节保零性保证。取 $\calG_X(D_n)\to\calG_X(R)$ 在零向量上的同伦纤维。对象是 $(\sum\epsilon_i x_i,v)$，其中 $v\in R^\times$ 指定约化到零向量的识别。记 $\bar u$ 为 $u$ 在 $R$ 中的像。箭头 $u$ 还须满足 $v'\bar u=v$。故同构类与 $X^n$ 双射，公式为
+\[
+ [(\textstyle\sum\epsilon_i x_i,v)]\longmapsto (v x_1,\ldots,v x_n).
+\]
+事实上，单位 $v$ 把该对象送到识别为 $1$ 的代表，而两个这样的代表同构当且仅当它们相等。对所有 $n$ 用同一个零向量识别，则伪自然性的比较同构给出同伦纤维的等价。矩阵诱导的方块在取同构类后严格交换。因此得到 $X^n\simeq Y^n$，各坐标投影迫使其逐分量由 $n=1$ 的双射给出。行矩阵 $(1,1)$ 与 $(a)$ 又分别保证该双射保持加法与数乘。忘掉识别就得到 $\theta_n$，再由定理 1 得原同构 $F$。
+
+\end{document}
