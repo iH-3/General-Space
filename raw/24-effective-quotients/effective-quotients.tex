@@ -1,0 +1,454 @@
+% !TeX program = xelatex
+% UTF-8. Run XeLaTeX twice. Fonts: Noto Serif CJK SC and Noto Sans CJK SC.
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec,amsmath,amssymb,booktabs,xcolor,fancyhdr,lastpage}
+\usepackage[left=25mm,right=25mm,top=25.5mm,bottom=24mm,headheight=26pt,headsep=8mm,footskip=12mm]{geometry}
+\definecolor{ink}{HTML}{193749}
+\definecolor{accent}{HTML}{006966}
+\definecolor{muted}{HTML}{506477}
+\definecolor{wash}{HTML}{EEF6F5}
+\usepackage[unicode,colorlinks,urlcolor=accent,linkcolor=accent,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={固定基上的有效商与正合完备化},pdfsubject={广义空间研究问题 F06、F19–F24}}
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1.4pt
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}广义空间\quad{\color{accent} / }\quad 商与正合性}
+\fancyhead[R]{\small\sffamily\color{accent}原始笔记\quad 24\enspace / \enspace F06、F19–F24}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}固定基上的有效商与正合完备化}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage\enspace{\color{muted}/\enspace\pageref*{LastPage}}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\linespread{1.23}\raggedbottom\emergencystretch=3em
+\newcommand{\topic}[1]{\clearpage\section[#1]{\color{ink}\sffamily #1}}
+\newcommand{\key}[1]{\par\smallskip{\sffamily\bfseries\color{accent}#1}\quad}
+\newcommand{\focus}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}%
+\noindent\colorbox{wash}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+
+\newcommand{\N}{\mathbb N}
+\newcommand{\ZZ}{\mathbb Z}\newcommand{\QQ}{\mathbb Q}
+\newcommand{\id}{\mathrm{id}}\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Aut}{\operatorname{Aut}}\newcommand{\im}{\operatorname{Im}}
+\newcommand{\into}{\hookrightarrow}\newcommand{\onto}{\twoheadrightarrow}
+\newcommand{\src}[2]{\href{https://github.com/iH-3/General-Space/blob/61f3d7fedd4af2dc2b61f31e6a968aca0fcbdcd5/#1}{#2}}
+\newcommand{\vfour}[2]{\src{reading/v4/general-space.tex\#L#1}{#2}}
+\newcommand{\finish}{\hfill$\square$}
+\newcommand{\heading}[1]{{\sffamily\bfseries\color{ink}\fontsize{22}{31}\selectfont 固定基上的有效商与正合完备化}\par
+{\sffamily\large\color{accent}#1}\par\medskip}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\F}{\mathcal F}
+\newcommand{\G}{\mathcal G}
+\newcommand{\M}{\mathcal M}
+\newcommand{\A}{\mathcal A}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Set}{\mathbf{Set}}
+\newcommand{\Fin}{\mathbf{FinSet}}
+\newcommand{\Eq}{\operatorname{Eq}}
+\newcommand{\Reg}{\operatorname{Reg}}
+\newcommand{\Arr}{\operatorname{Arr}}
+\newcommand{\Mono}{\operatorname{Mono}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\kerp}{\operatorname{KerPair}}
+\newcommand{\bc}{\operatorname{BC}}
+\newcommand{\sfq}{\operatorname{Fr}}
+\newcommand{\nref}[3]{\src{raw/#1.tex\#L#2}{#3}}
+\newcommand{\twenty}[2]{\nref{20-ideal-operations/ideal-operations}{#1}{#2}}
+\newcommand{\twone}[2]{\nref{21-projective-morphisms/projective-morphisms}{#1}{#2}}
+\newcommand{\twtwo}[2]{\nref{22-regular-quotients/regular-quotients}{#1}{#2}}
+\newcommand{\twthree}[2]{\nref{23-marked-families/marked-families}{#1}{#2}}
+\newcommand{\C}{\mathcal C}\newcommand{\HH}{\mathcal H}
+\newcommand{\Iso}{\operatorname{Iso}}
+\newcommand{\stacks}[1]{\href{https://stacks.math.columbia.edu/tag/#1}{#1}}
+\newcommand{\ph}{\widehat p}
+\newcommand{\GG}{\widehat{\G}}
+\newcommand{\bT}{\mathsf t}
+\newcommand{\bO}{\mathsf o}
+\newcommand{\kp}{\operatorname{KerPair}}
+\newcommand{\Sub}{\operatorname{Sub}}
+\newcommand{\Sh}{\operatorname{Sh}}
+\newcommand{\modu}[1]{\langle #1\rangle}
+\begin{document}
+\heading{保留旧空间之间的映射，重新确定正向传递}
+\section[商应当记住什么]{\color{ink}\sffamily 商应当记住什么}
+设两个不同的指定点在基上合并。若两点之间没有被指定的关系，商对象应在同一基点上保留两个不同的见证。把指定部分仍然限制为一个子集，就只能留下一个见证。这是\twtwo{180}{原稿 22 第 5 节}的两点例。
+
+\key{三项期望}
+本文只改造涉及商的那部分结构。保留原来按函子和自然变换定义的广义空间。对索引系统，希望同时做到以下三件事。
+\begin{enumerate}
+\item 保持基范畴、旧对象之间的全部箭头、有限极限与逆像。
+\item 每个内部等价关系 $D\into A\times A$ 有余等化子 $q$，且
+\[
+                        A\times_{\operatorname{cod}q} A \simeq D
+\]
+作为 $A\times A$ 的子对象相等。称这样的商为有效商。
+\item 仍能沿基箭头作正向传递，尽量保持旧的传递结果。
+\end{enumerate}
+
+\focus{若基、纤维正合，总范畴正则但不正合，第 3 项中的“尽量”不可删去。保留前两项迫使某个基正则满态射上的正向传递发生变化。第 5–6 节给出证明和精确的替换公式。}
+
+\key{两种构造}
+第 3–9 节在正则总范畴中只补有效商。旧对象不会多出子对象。第 10–11 节允许更多对象，用切片范畴保证全部正向传递存在，也适用于原总范畴不正则的情形。第 12–15 节另行判定修复后是否得到 Grothendieck 拓扑斯。
+
+\key{与理想和射影化的联系}
+\twenty{104}{原稿 20}用系数理想记录幂展开中被普通幂略去的系数，\twone{226}{原稿 21}用单位余循环记录局部代表的差。共同的问题是忘掉哪些数据之后，原来的构造还可否恢复。配套的原稿 25 具体处理这两类数据。本篇的正合完备化只针对普通范畴的内部等价关系。
+
+\topic{检验旧结论的适用范围}
+沿用\vfour{427}{整合稿第 2 章}。记 $p:\G=\int_{\B}\F\to\B$，$f_!\dashv f^*$。基与各纤维 Barr 正合，纤维有始对象。正合指正则且所有内部等价关系有效。记纤维始、终对象截面为 $\bO,\bT$，则
+\[
+                            \bO\dashv p\dashv\bT .
+\]
+取局部小的范畴。使用层范畴和完备化时必要可扩大宇宙。第 12–15 节固定同一宇宙讨论小生成族。
+
+\key{正则性}
+由\vfour{525}{整合稿定理 6}及\twtwo{99}{原稿 22 定理 1}，总范畴正则等价于以下三类检验同时通过。
+\begin{itemize}
+\item 每个 $g^*$ 保持正则满态射。
+\item 沿基正则满态射 $e$ 作任意基变换，Beck--Chevalley 比较 $r_!s^*X\to g^*e_!X$ 正则满。这里 $s,r$ 为拉回方块中使 $es=gr$ 的投影。
+\item 对基正则满态射 $r$ 和 $r_!U\to W\leftarrow Z$，切片中的比较 $r_!(U\times_{r^*W}r^*Z)\to r_!U\times_W Z$ 正则满。
+\end{itemize}
+
+\key{有效性}
+设 $\G$ 正则。给定 $A$ 上的等价关系 $D$，基商为 $e:pA\onto C$。记 $a:A\to e_!A$ 为覆盖 $e$ 的余笛卡尔箭头，省去对象的基分量。则
+\begin{equation}
+               D\text{ 有效}\quad\Longleftrightarrow\quad
+                         \kp(a)\subseteq D . \tag{1}
+\end{equation}
+这是\twtwo{153}{原稿 22 定理 2}。通过时，沿 $a\times a$ 取 $D$ 的正则像，在靶纤维内作有效商即可。失败时须再问有没有核对更大的商。
+
+\key{存在性}
+\twthree{68}{原稿 23 定理 1}给出正则系统中连余等化子都没有的例子。其第 11 节给出的分裂满态射核对比较是实用的充分条件，但不是必要条件。若要对全部关系取有效商，仍需处理式 (1) 的障碍。
+
+\topic{给等价关系增加有效商对象}
+以下至第 9 节假设 $\G$ 正则。取正则范畴的正合完备化
+\[
+              J:\G\longrightarrow \GG=\G_{\mathrm{ex/reg}} .
+\]
+正则函子指保持有限极限与正则满态射的函子。本节明确所用的标准定理，以便区分已有的完备化理论与下文关于固定基的结论。
+
+\key{标准定理}
+据 \href{https://tac.mta.ca/tac/volumes/1999/n3/n3.pdf}{S. Lack，TAC 5 (1999), 70–80，§§2–3、5}，$\GG$ Barr 正合，$J$ 全忠实且正则。其像对子对象封闭，每个 $Q\in\GG$ 有如下表示
+\begin{equation}
+                u:JA\onto Q=JA/JD,\qquad \kp(u)=JD ,
+                \quad D\into A\times A\text{ 为等价关系}.     \tag{2}
+\end{equation}
+具体可在 $\G$ 的正则拓扑层范畴中取所有这样的商。覆盖由正则满态射生成。商之间的箭头也可由函数关系描述。对任意正合范畴 $\D$，限制给出范畴等价
+\[
+                 \Reg(\GG,\D)\ \simeq\ \Reg(\G,\D).
+\]
+这里包括自然变换。下文只在正则函子意义下使用此普遍性质。
+
+\key{为何旧子对象不变}
+若 $V\into JA$ 是新子对象，取覆盖 $JB\onto V$。由全忠实性，复合形如 $Jb$。对 $b$ 作正则像分解，$J$ 保持分解，故 $V$ 同构于 $J(\im b)$。再用全忠实性即得
+\begin{equation}
+               \Sub_{\G}(A)\ \simeq\ \Sub_{\GG}(JA). \tag{3}
+\end{equation}
+因 $J$ 保持有限极限且全忠实，关系的自反、对称、传递也可由此来回检验。特别地，$JA$ 上任何新箭头的核对仍由旧关系给出。
+
+\key{已经正合时}
+若 $\G$ 已正合，式 (2) 中的关系可在 $\G$ 中取商，$J$ 保持它，因为有效商是核对的正则商。于是 $J$ 为等价。例如\vfour{586}{随环变化的模}不因这项改造增加同构类。对所有集合值点函子组成的预层范畴，商本来就逐点有效，结论相同。
+
+\topic{固定基与全部逆像}
+\key{定理 1（F19）}
+存在正则投影 $\ph:\GG\to\B$ 延拓 $p$，在给定延拓识别后唯一到唯一同构。它有右伴随 $J\bT$。各纤维正合，逆像总存在，且 $J$ 保持原系统的逆像。
+
+\key{证明}
+$p$ 保持有限极限和已有余等化子，故为正则函子。因 $\B$ 正合，上一节的普遍性质给出延拓及其唯一性。对式 (2)，有
+\[
+                  \ph Q=(pA)/(pD),\qquad \ph u:pA\onto\ph Q .
+\]
+若在不同范畴中选取的商只典范同构，将对象写为 $(Q,B,\ph Q\simeq B)$，箭头带上由此确定的基箭头。这样即可严格指定基对象。
+
+一支 $JA\to J\bT B$ 等化 $JD$，恰好对应一支 $pA\to B$ 等化 $pD$。两边分别经 $u,\ph u$ 唯一下降。这给出自然双射
+\[
+            \Hom_{\GG}(Q,J\bT B)\ \simeq\ \Hom_\B(\ph Q,B).
+\]
+对 $f:B\to C$ 与 $\ph Q=C$，取
+\begin{equation}
+                 f^\star Q=Q\times_{J\bT C}J\bT B .          \tag{4}
+\end{equation}
+投影保持拉回，且 $\ph J\bT\simeq\id$。由伴随双射，式 (4) 的第一投影就是笛卡尔提升。旧逆像在 $\G$ 内也由同一拉回公式给出，故 $J(f^*X)\simeq f^\star JX$。
+
+固定基 $B$，纤维终对象是 $J\bT B$，垂直箭头的拉回在总范畴中计算。对垂直箭头作正则像分解，两段基箭头分解恒等映射为正则满后接单，故都可识别为恒等。前段在纤维中仍是核对的余等化子，反向由分解的单态后段可逆得到相同判据。
+
+纤维等价关系是到 $Q\times_{J\bT B}Q$ 的垂直单态射。单性由自身拉回判定，且这个相对积到 $Q\times Q$ 为单，故它给出总等价关系，基为对角。总商在基上的像是对角关系的有效商，故可取为垂直箭头，其核对在纤维内不变。\finish
+
+\key{显式逆像}
+记 $d:pA\onto C$ 为式 (2) 中的基商，$D_0$ 为 $D$ 的关系对象。取
+\[
+ A'=A\times_{\bT C}\bT B,\qquad D'_0=D_0\times_{\bT C}\bT B .
+\]
+$D_0\to\bT C$ 用两腿中的任一条再接 $A\to\bT C$。两腿诱导 $A'$ 上的关系 $D'$。由正则满的拉回稳定性，$JA'\to f^\star Q$ 是覆盖，核对恰为 $JD'$。故 $f^\star Q=JA'/JD'$，基上的覆盖为 $pA\times_C B\onto B$。
+
+\topic{哪些旧的正向传递必须改变}
+覆盖 $e:B\to C$ 的箭头 $a:A\to L$ 称为余笛卡尔，若每个覆盖 $ge$ 的 $h:A\to W$ 唯一写成 $h=ta$，其中 $t$ 覆盖 $g$。旧系统中 $L=e_!A$。写 $K_e(A)=\kp(a)$。
+
+\key{定理 2（不可同时保留的结构）}
+设 $I:\G\to\D$ 是全忠实、保持有限极限的函子，$\D$ 正合，且有任意投影 $p':\D\to\B$ 满足 $p'I\simeq p$。若 $I$ 保持每个基正则满态射上的余笛卡尔箭头，则 $\G$ 已经正合。这里对 $p'$ 甚至不要求正则性。
+
+\key{证明}
+给定 $A$ 上任意等价关系 $D$，取 $pD$ 的有效商 $e$。$ID$ 在 $\D$ 中有有效商 $q:IA\onto W$。$p'q$ 等化 $pD$，故经 $e$ 分解。若 $Ia$ 仍余笛卡尔，$q$ 就经 $Ia$ 分解。于是
+\[
+             I K_e(A)=\kp(Ia)\ \subseteq\ \kp(q)=ID .
+\]
+全忠实性反映包含，故 $K_e(A)\subseteq D$。由式 (1)，$D$ 有效。\finish
+
+\key{另一个限制}
+任意全忠实、保持有限极限的函子都反映正则满态射。若 $Ib$ 正则满，则它是自身核对的余等化子。用 $I$ 保持核对并只对旧靶对象检验普遍性质，由全忠实性知 $b$ 也是其核对的余等化子。因此原来仅强满的三直线映射，在这种扩充中不可能直接变成正则满。第 11 节计算它真正的商。
+
+\focus{前一个结论解释了为何要改正向传递，后一个结论解释了为何有时还要改像。旧箭头和旧有限极限仍可完整地保留。}
+
+\key{两个模型}
+在指定子集例，基上的合并会在旧的直接像中遗失见证。在带标记有限族例，同一指标只准有一个标记会强迫额外等式。两者都可由下节的一个最小关系公式同时处理。
+
+\key{逐个箭头检验}
+上述证明对每一支 $a$ 单独适用。只要存在一个 $D$ 使 $pD=\kp(e)$ 而 $K_e(A)\not\subseteq D$，在任何满足假设的正合扩充中，$Ia$ 都不再余笛卡尔。反过来，若没有这样的 $D$，在第 3 节的完备化中 $Ja$ 确实保留这一性质，见下节。
+
+\topic{正则满态射上的最小关系公式}
+取式 (2) 的表示，记 $d=\ph u:pA\onto B$，任取基正则满态射 $e:B\onto C$。在旧范畴中按包含排列
+\begin{equation}
+ \mathcal L(u,e)=
+ \{E\text{ 为 }A\text{ 上等价关系}:\ D\subseteq E,\quad
+                                  pE=\kp(ed)\}.                  \tag{5}
+\end{equation}
+子对象等式均按典范同构识别。
+
+\key{定理 3（F20）}
+$Q$ 沿 $e$ 的余笛卡尔提升在 $\GG$ 中存在，当且仅当式 (5) 有最小元 $M$。此时新正向传递和提升为
+\begin{equation}
+        \boxed{\ e_\sharp Q=JA/JM,\qquad
+                JA/JD\ \longrightarrow\ JA/JM.\ }             \tag{6}
+\end{equation}
+因此答案与表示无关。若 $Q=JA$ 且 $u=1$，旧的提升在完备化中仍余笛卡尔，当且仅当 $K_e(A)$ 已是最小元。
+
+\key{必要性}
+若 $b:Q\to W$ 是所求提升，$\kp(bu)$ 由式 (3) 写为 $JM$。因 $\ph$ 保持拉回且 $bu$ 覆盖 $ed$，$M$ 属于式 (5)。对任意 $E$ 在该集合中，$JA\to JA/JE$ 的基商可取为 $ed$，它经 $Q$ 分解，所得箭头覆盖 $e$。故它还经 $b$ 分解，得 $M\subseteq E$。
+
+\key{充分性}
+令 $b$ 为式 (6) 的箭头。$bu$ 正则满，故 $b$ 正则满。给定 $h:Q\to W$ 覆盖 $ge$，写 $\kp(hu)=JN$。$pN=\kp(ged)$ 可能大于所需的基关系。用
+\[
+       E=N\cap \kp\big(A\longrightarrow\bT(pA)
+                             \xrightarrow{\bT(ed)}\bT C\big)
+\]
+将基限制到 $\kp(ed)$。因 $p$ 保持有限极限，$E$ 属于式 (5)。所以上述最小元满足 $M\subseteq E\subseteq N$。$hu$ 唯一经 $bu$ 下降，消去 $u$ 就得到 $h$ 经 $b$ 的分解。分解的基箭头是 $g$，因为 $ed$ 满。唯一性由 $b$ 满得到。最后旧 $a$ 本身正则满，故 $Ja$ 是 $JK_e(A)$ 的有效商，得到末句。\finish
+
+\key{迭代}
+当 $B\xrightarrow e C\xrightarrow g D'$ 都正则满且两步的最小元存在时，第二步是在 $A$ 上求包含第一步最小元的关系。任何覆盖 $\kp(ged)$ 且包含 $D$ 的候选关系，限制到 $\kp(ed)$ 后必包含第一步的最小元。故两步最小化正好等于合成后的一次最小化。这也从关系层面验证了复合律。
+
+\topic{何时可以返回原范畴}
+\key{定理 4（F21）}
+给定 $Q=JA/JD$。下列三件事等价。
+\begin{enumerate}
+\item $D$ 在 $\G$ 中有商，只要求余等化子存在。
+\item 存在 $Q\to JLQ$，使每支 $Q\to JY$ 唯一经它分解。
+\item 在包含 $D$ 的旧有效等价关系中存在最小元 $D^{\rm eff}$。
+\end{enumerate}
+成立时，$LQ=A/D^{\rm eff}$ 可取在 $\ph Q$ 的纤维上。因此 $J$ 有左伴随，当且仅当旧范畴中每个内部等价关系都有商。
+
+\key{证明}
+对旧靶 $Y$，从 $Q$ 到 $JY$ 的箭头与从 $A$ 到 $Y$ 的等化箭头一一对应。这给出前两项的等价。若旧商 $q$ 存在，$\kp(q)$ 包含 $D$，且任一核对包含 $D$ 的箭头都经 $q$ 分解，故它是最小元。反向直接取该最小元的正则商。$p$ 保持已有余等化子，所以此商在基上就是 $pD$ 的商。各对象上的普遍箭头由唯一分解组成左伴随。\finish
+
+\key{新旧传递的比较}
+设 $Q=JA$，沿 $e$ 的新提升存在。定理 3 给出最小元 $M$ 与比较
+\begin{equation}
+  JA \xrightarrow{b} e_\sharp JA
+       \xrightarrow{\gamma} J(e_!A),\qquad
+  \gamma b=Ja,\qquad \kp(\gamma)=(b\times b)_!(JK_e(A)).       \tag{7}
+\end{equation}
+最后的下标指正则像。因为 $b$ 正则满，沿 $b\times b$ 拉回右边所要计算的核对再取像就回到该核对。$\gamma$ 正则满，因为 $\gamma b$ 正则满。
+
+对任意旧靶 $Y$，$e_\sharp JA\to JY$ 与 $J(e_!A)\to JY$ 都按基箭头 $g:C\to pY$ 分组。在每一组中，两者均与覆盖 $ge$ 的 $A\to Y$ 对应。故式 (7) 的 $\gamma$ 就是第二项的普遍箭头。这说明即使全局 $L$ 不存在，仍有
+\[
+                         M^{\rm eff}=K_e(A).
+\]
+旧正向传递恰好忘掉了最小关系与最小有效关系之间的差。
+
+\topic{从基正则满态射推广到全部基箭头}
+\key{定理 5（F22）}
+以下三条足以使 $\ph$ 同时具有全部正向传递与逆像。
+\begin{enumerate}
+\item 各纤维的子对象为集合并有任意小交。
+\item $\bO$ 把基正则满态射的核对送到核对。
+\item $\G$ 有不交且拉回稳定的有限余积，包括空余积。
+\end{enumerate}
+此时 $J\bO\dashv\ph\dashv J\bT$。第一项也可直接换为式 (5) 总有最小元。
+
+\key{求交}
+式 (5) 非空，第 6 节限制基关系所用的第二个核对本身就属于其中。固定基关系 $R=\kp(ed)$，候选对象是 $\F(R)$ 内同一对象的子对象。对它们取交仍是总交，因为跨纤维逆像在子对象上有直接像作左伴随，见\vfour{450}{整合稿第 2 章}。自反、对称与合成分别经每一个候选对象分解，故也经交分解。于是有最小元。
+
+\key{始对象截面}
+设 $Q=JA/JD$，给定 $g:B\to\ph Q$。沿 $d:pA\onto\ph Q$ 拉回得 $h:P\onto B$ 和 $l:P\to pA$。由始对象截面得到覆盖 $l$ 的 $\bO P\to A$。其与 $u$ 的复合在 $J\bO P$ 上等化 $J\bO h$ 的核对。事实上，第二项使核对来自 $\bO(P\times_B P)$，两支到 $A$ 的箭头经 $D$ 配对，因为基上经 $pD$ 配对且源在纤维中为始对象。$J\bO h$ 正则满，故得到 $J\bO B\to Q$。若有两个提升，等化子是 $J\bO B$ 上基为恒等的子对象，由式 (3) 来自纤维始对象的子对象，只能是整个对象。
+
+\key{补上任意箭头}
+$J$ 保持有限余积。对两支 $JA_i\to Q$，沿 $u$ 拉回。拉回对象是 $JA_i\times JA$ 的子对象，由式 (3) 得到旧对象之间的正则满覆盖 $JW_i\to JA_i$ 和到 $JA$ 的提升。对两个覆盖在旧范畴取余积，仍正则满。其核对由不交性和稳定性等于两核对的余积，故两支提升合并后模 $JD$ 下降，唯一性由覆盖的满性得到。空余积用 $J\bO$。对一般两个商，把表示取余积，再商去两关系的余积。不交性和稳定性逐块保证这仍是等价关系，余等化的泛性质给出所需余积。因 $p$ 保持余积，$\ph$ 对两个商也保持余积。
+
+写 $f:B\to C$ 为 $B\to B\amalg C\xrightarrow{[f,1]}C$。第一步将 $Q$ 送到 $Q\amalg J\bO C$，由始对象截面的伴随性立即验证余笛卡尔性。第二步是分裂满态射，用式 (6)。两步复合即得提升，按泛性质有 $f_\sharp\dashv f^\star$。\finish
+
+\topic{把两组旧反例代回公式}
+\key{指定子集}
+由\twtwo{335}{原稿 22 定理 7}，指定子集 $(B,X)$ 的完备化是集合箭头范畴，投影取箭头的靶。若基关系为 $R$，指定部分的关系为 $S\subseteq R|_X$，新商和回到旧范畴的映射分别为
+\[
+      (X\into B)\longrightarrow (X/S\to B/R)
+                  \longrightarrow (e(X)\into B/R).
+\]
+第一支方块的两端核对是 $S,R$，复合后变成 $R|_X,R$。沿基满射 $e$ 作正向传递时，最小元的指定部分为 $\Delta_X$，而旧核对的指定部分是 $R|_X$。所以式 (7) 把 $X\to C$ 压到它的像上。取 $X=B=\{0,1\}$、$C=*$，新商仍有两个见证。
+
+\key{带标记的有限族}
+用\twthree{271}{原稿 23 定理 11}的模型。一个对象由 $\pi:L\to B$、各 $X_i$ 和标记 $a_l:U\to X_{\pi(l)}$ 给出。旧对象要求 $\pi$ 单射。对任意基映射 $f:B\to C$，新正向传递为
+\begin{equation}
+   L\xrightarrow{f\pi} C,\quad
+   Y_c=\coprod_{f(i)=c}X_i,\quad
+   U\xrightarrow{a_l}X_{\pi(l)}\longrightarrow Y_{f\pi(l)}. \tag{8}
+\end{equation}
+余积在无标记的底层范畴取。给定后续基箭头，各分量映射由余积唯一延拓，标记函数不变，故式 (8) 有所需泛性质。
+
+在\twthree{215}{平移反例}中，对两份 $U$ 分别给出标记 $\id,s$，跨指标关系为无标记恒等图。式 (8) 先给出 $U\amalg U$ 和两个编号。再对跨指标恒等图取商，得到一个指标、值 $U$ 和两个分别为 $\id,s$ 的标记。核对在两个指标间只匹配相同编号，所以上述跨指标图仍无标记，恰好恢复原关系。
+
+\key{代价}
+若强求回到原系统，同一指标上的两个标记就必须合并。这要求 $\id,s$ 有余等化子，已被原稿 23 命题 9 排除。因此该商在新系统中存在，但定理 4 的普遍箭头不存在。这里式 (8) 对所有基映射成立，不需要预先假设不可定义的无限交存在。
+
+\topic{固定基上的另一种正合扩充}
+现在只要求 $\B$ 正合，$\G$ 有有限极限，$p$ 保持有限极限且 $p\dashv\bT$、$p\bT\simeq\id$，其中余单位为同构。取全忠实、保持有限极限的 $y:\G\to\HH$，$\HH$ 正合且有始对象。令 $T=y\bT$。定义
+\[
+ \E_T=(\HH\downarrow T),\qquad
+ \text{对象 }(B,W,w:W\to T B).
+\]
+箭头为 $f:B\to C$ 与 $v:W\to Z$，满足 $zv=T(f)w$。纤维是 $\HH/TB$。从 $\G$ 到 $\E_T$ 的函子取为
+\begin{equation}
+ I(A)=(pA,yA,y\eta_A:yA\to y\bT pA),                   \tag{9}
+\end{equation}
+其中 $\eta$ 是伴随单位。
+
+\key{定理 6（F23）}
+$\E_T$ 正合，具有所有正向传递和逆像，分别为沿 $T(f)$ 后复合与拉回。$I$ 全忠实，保持有限极限和逆像。若 $\G$ 正则且 $y$ 正则，则 $I$ 还保持正则像与正则满态射。
+
+\key{证明}
+$T$ 保持有限极限，故有限极限逐分量计算。式 (9) 中的交换条件由伴随性恰好表明 $v=yb$ 所对应的 $b$ 满足 $pb=f$。这证明全忠实性。有限极限与式 (4) 型的逆像都被保持。两个传递及其伴随来自切片的泛性质。
+
+对方块的两个分量取正则像。中间对象的结构箭头由 $\HH$ 中正则满对单态射的正交性给出，其中右侧单态射来自 $T$ 作用于基像的包含。两分量均正则满的箭头是自身核对的余等化子，因为两项分别下降后，交换条件可通过预合成源值的正则满态射来检验。像分解的后段两项均单，故反向也成立。拉回稳定性随之逐项得到。
+
+对内部等价关系，分别取两分量的有效商 $q:B\onto C$、$h:W\onto Z$。$T(q)w$ 等化值分量的关系，故诱导 $Z\to TC$。所得商方块两项正则满，核对逐项恢复原关系。若 $y$ 正则，用 $p$ 与 $y$ 均保持正则像即可得到末句。\finish
+
+\topic{选择扩充与三条直线的商}
+\key{如何选择 $y$}
+一般情况下，取 $\HH=[\G^{\op},\Set]$ 和 Yoneda 嵌入即可。若 $\G$ 正则，可改取正则拓扑层范畴，表示层嵌入是正则函子，见第 3 节所引 Lack 的构造。这样新纤维全都是拓扑斯。使用这一选择时，旧范畴若大，取容纳它的更大宇宙构造预层或层。此处未断言总范畴在原宇宙中具有小生成族。
+
+\key{为何不一律采用式 (9)}
+它一般会为旧对象增加子对象，也不保证保留纤维始对象。新正向传递只改变 $W$ 的结构映射，因而旧余笛卡尔箭头 $a$ 的比较在值分量上为 $ya$。只有 $a$ 本身可逆时它才可逆。若只须补商且重视旧子空间格，应优先检验第 3–8 节的构造。
+
+\key{两种扩充如何比较}
+取正则拓扑层模型，记 $\widehat y:\GG\into\HH$ 为第 3 节的全忠实嵌入。式 (9) 通过
+\[
+ Q\longmapsto(\ph Q,\widehat y Q,\widehat y(Q\to J\bT\ph Q))
+\]
+分解。这一步仍全忠实且正则，由定理 1、6 及层模型按有效商和有限极限封闭得到。故只补有效商所得的对象在较大的扩充中也能直接识别。
+
+\key{三直线例}
+对\vfour{514}{整合稿的三直线}可用更小的模型。在足够大的宇宙中取 $\HH=[\mathbf{Vect}_K^{\op},\Set]$，$T(B)=\coprod_{i\in B}1$ 为常值预层。用 $(B,(V_i))\mapsto (B,\coprod_i yV_i\to TB)$。这里各原指标集取自原宇宙，基仍是这些集合的范畴。因单个表示预层到余积的箭头恰选择一个指标及一支线性映射，此嵌入全忠实。拉回按匹配的指标对作向量空间拉回，终对象、逆像也都保持。
+
+三条参数线 $\ell_1(x)=(x,0),\ell_2(x)=(0,x),\ell_3(x)=(x,x)$ 在新系统给出
+\[
+       \coprod_{i=1}^3 yK\ \onto\ P\ \into\ y(K^2),\qquad
+       P(V)=\bigcup_i\{\ell_i u:u:V\to K\}.
+\]
+取 $V=K^2$，恒等映射不属于 $P(V)$，对二元域也成立。商的基映射是三指标到单点，值映射是上式的第一支。核对的同指标块是对角，不同指标块是 $y0$，因为不同的参数线只交于零。故新商逐块恢复原核对。旧强满箭头在新系统中有真像 $P$。
+
+\focus{这里保留了“来自某一条线”的条件。若把三条线先取线性张成，它们已经给出整个平面，因而失去原核对所能识别的范围。}
+
+\topic{什么时候总范畴是拓扑斯}
+回到 $p:\G\to\B$、$f_!\dashv f^*$。本节起假设基与各纤维均为同一宇宙中的 Grothendieck 拓扑斯。总范畴局部小。它有小余积。若 $B=\coprod_i B_i$，入射为 $j_i$，则
+\[
+        \coprod_i(B_i,X_i)=(B,W),\qquad W=\coprod_i(j_i)_!X_i .
+\]
+这是因为后续传递为左伴随，保持该余积。记入射的转置为 $x_i:X_i\to j_i^*W$。
+
+\key{定理 7（F06）}
+总范畴为 Grothendieck 拓扑斯，当且仅当以下四项同时成立。
+\begin{enumerate}
+\item 第 2 节的正则性检验通过，对每个等价关系成立式 (1) 右端的包含。
+\item 对每族输入，所有 $x_i$ 为单。若 $i\ne j$，将 $X_i,X_j$ 沿 $B_i\times_B B_j$ 的投影拉回，再在 $W$ 的逆像上作纤维积，结果为相应纤维的始对象。
+\item 对任意 $g:D\to B$ 与 $z:Z\to g^*W$，置 $D_i=D\times_B B_i$，投影为 $h_i:D_i\to D$、$k_i:D_i\to B_i$。下列箭头可逆，包括空族的情形
+\begin{equation}
+        \coprod_i(h_i)_!
+        (h_i^*Z\times_{h_i^*g^*W} k_i^*X_i)
+                        \longrightarrow Z .                  \tag{10}
+\end{equation}
+\item 存在基对象的小集 $\mathcal S$，对任意 $B$ 和纤维单态射 $m$，若每个 $b:D\to B$、$D\in\mathcal S$ 都使 $b^*m$ 为同构，则 $m$ 是同构。
+\end{enumerate}
+
+\key{条件的作用}
+第一项恰好是 Barr 正合性。第二项将余积入射的单性及不同入射的不交性写回纤维。这里基拉回为始对象，总始对象就是它上方的纤维始对象。第三项正是余积沿任意箭头稳定，因为 $\coprod_iD_i\to D$ 在基中可逆。第四项解决小生成族问题，不能预先认定某组基生成元就足够。
+
+\topic{生成族的证明与切片系统}
+\key{定理 7 的证明续}
+取基的一组小生成元，在这些对象上放置纤维始对象。再对 $D\in\mathcal S$ 取 $\F(D)$ 的一组小生成元，全部视为总对象。得到的小族强生成 $\G$。确实，若到某对象的所有此类测试箭头都经一个单态射分解，第一组测试先迫使基单态射可逆。将原单态射识别为垂直单态射 $m$ 后，第二组测试通过转置迫使所有 $b^*m$ 可逆。第四项即给出结论。用这些测试箭头的余积取像，就得到每个对象的正则满覆盖。
+
+反向若总范畴为拓扑斯，从一组总生成元取基对象作 $\mathcal S$。若第四项中的逆像均可逆，到 $m$ 靶对象的所有总生成元箭头均经 $m$ 分解，故 $m$ 可逆。其余必要性由上一节的逐项翻译得到。充分性用 Giraud 定理。这里有效满态射的拉回稳定性来自正则性，生成族用刚才得到的正则满覆盖。参见 \href{https://people.math.harvard.edu/~lurie/278xnotes/Lecture10-Giraud.pdf}{J. Lurie，Giraud's Theorem，定理 3}。\finish
+
+\key{推论 8}
+对第 10 节的切片系统 $\F(B)=\HH/TB$，若 $\HH,\B$ 是 Grothendieck 拓扑斯且 $T$ 保持有限极限，则总范畴为 Grothendieck 拓扑斯，当且仅当存在小集 $\mathcal S$ 使所有
+\begin{equation}
+               T(b):TD\longrightarrow TB,\qquad
+                   D\in\mathcal S,\quad b:D\to B             \tag{11}
+\end{equation}
+对每个 $B$ 联合满。
+
+\key{证明}
+此时有限极限、余积均对基与值逐项计算，前者用 $T$ 左正合，后者只用余积泛性质。由定理 6，前三项自动成立。若式 (11) 联合满，其沿切片任一对象的拉回仍联合满，故能检测子对象相等。反向取式 (11) 所有像的并作为 $TB$ 的子对象，在切片中应用第四项即可。\finish
+
+\key{为什么要选对测试指标}
+取 $\B=\HH=\Set$，$T(B)=B^2$。两元素集足以使式 (11) 成立。若只用集合范畴的生成元 $1$，所有像都落在对角上，二元素集上已经不能检测对角子对象是否为全体。
+
+\key{等价的大小条件}
+在推论 8 中，式 (11) 等价于 $T$ 可达，即存在无限正则基数 $\kappa$ 使 $T$ 保持 $\kappa$-滤过余极限。若 $T$ 可达，固定基的一组小生成元。每个 $B$ 是由少于 $\kappa$ 支生成元箭头的像之并组成的 $\kappa$-滤过并。这些并是少于 $\kappa$ 个生成元余积的商，故仅有小集多个同构类，取它们作测试即可。
+
+反向，将基写成小站点上的层。取正则 $\kappa$ 大于站点的箭头数和每个 $D\in\mathcal S$ 的全部截面数。$\kappa$-滤过余极限逐值计算，因为层条件的相容等式少于 $\kappa$ 条。故从 $D$ 出发的箭头及其相等都在某一级实现。给定 $B=\varinjlim B_i$，式 (11) 使 $\varinjlim TB_i\to TB$ 满。再对 $B_i\times_B B_j$ 用式 (11)。每个测试箭头的两投影在某个共同后继相等，故 $TB_i\times_{TB}TB_j$ 的两腿到余极限的复合相等，这里用了 $T$ 左正合。各 $TB_i$ 联合满且在拉回下稳定，故比较的核对为对角，比较可逆。\finish
+
+\topic{由终指标的纤维重建系统}
+再假设对每个 $!_B:B\to1$ 有 $!_B^*0_1\simeq0_B$。记 $\HH=\F(1)$，$\Sigma_B=(!_B)_!$。定义
+\[
+  TB=\Sigma_B 1_B,\qquad
+  K_B:\F(B)\longrightarrow\HH/TB,\quad
+          X\longmapsto(\Sigma_B X\to\Sigma_B1_B).
+\]
+对 $f:B\to C$，$Tf$ 由 $f_!1_B\to1_C$ 正向传递得到。它们组成函子，$T1=1$。各 $K_B$ 组成覆盖基恒等的函子 $K:\G\to(\HH\downarrow T)$，并保持余笛卡尔箭头。
+
+\key{定理 9（F24）}
+在以上附加假设下，总范畴为 Grothendieck 拓扑斯，当且仅当 $T$ 保持有限极限，各 $K_B$ 为等价，且式 (11) 对某个小集成立。
+
+\key{充分性}
+每支箭头分解为余笛卡尔箭头及垂直箭头。于是逐纤维等价和保持余笛卡尔箭头给出总等价。用推论 8 即可。
+
+\key{必要性}
+设 $\G$ 是拓扑斯。取次终对象 $U=\bO 1$。对 $A=(B,X)$，由假设及拓扑斯中始对象严格，$A\times U\simeq\bO B$。于是
+\[
+      A^U\simeq\bT B,\qquad
+      C(A)=A\amalg_{A\times U}U\simeq (1,\Sigma_B X).
+\]
+第一式对任意测试对象应用指数伴随。第二式因为这个推出把基 $B$ 送到 $1$，在基箭头固定后恰给出沿 $!_B$ 的传递。$C$ 保持有限极限，且
+\begin{equation}
+                  A\simeq A^U\times_{C(A^U)} C(A).        \tag{12}
+\end{equation}
+可在任一层表示中先逐对象作预层推出。$U$ 在一处取空时推出保留原值，取单点时推出给单点，故该操作保持有限极限。前种情形式 (12) 直接成立，后种情形由 $A^U$ 在该处取值等于 $A$ 的取值得到。这里指数对象 $A^U$ 在测试对象 $V$ 上取值为从 $V$ 的表示预层与 $U$ 的积到 $A$ 的映射集，故 $U(V)$ 为单点时确实给出 $A(V)$。最后用层化保持有限极限。
+
+因此 $T=C\bT$（识别终指标纤维）左正合。对 $W\to TB$，反向取 $\bT B\times_{C(\bT B)}(1,W)$。因 $C$ 在终指标纤维上同构于恒等，作用 $C$ 后恢复 $W\to TB$。式 (12) 给出另一复合。故 $K_B$ 为等价。式 (11) 由推论 8 得到。\finish
+
+\topic{三个彼此不同的检验}
+定理 9 是开闭粘合在此类系统中的具体形式，经典背景见 \href{https://jcreinhold.github.io/sga/iv/04-expose-iv-topos.html}{SGA 4，IV，§9.5，定理 9.5.4}。式 (12) 的证明也说明了对始对象逆像的假设用在哪里。以下在集合基上取 $\F(B)=\Set/TB$，$T1=1$，于是 $K_B$ 均为等价。用小指标就能区分三个失败位置。
+
+\key{正则性失败}
+取\twtwo{132}{原稿 22 的带色三元组}，同一规则可用于所有集合。三项互异时标记颜色，重复时忘掉颜色。取两个三元素集映到单点，在两端选颜色不同的互异三元组，无法共同提升到积中的带色三元组。因此 Beck--Chevalley 比较在某个分量为 $\varnothing\to1$，第一项中的正则性失败。三个元素的指标已经能检测全部值。
+
+\key{关系有效性失败}
+取 $TB$ 为 $B$ 的无序二元组，允许重复。映到同一无序二元组的两对元素可调整顺序逐位配对，所以每个基拉回比较满，得到正则性。取 $B=\{0,1\}$，$R=B^2$，所有值分量取单点。只在 $T(R)$ 中由对角点组成的无序对上给出单点关系，其余为空。这是等价关系，因为两条边都在对角上时合成仍在对角上。但 $\{(0,1),(1,0)\}$ 的两个投影相同，故它在旧正向传递的核对上有单点，违反式 (1)。此例的余积不交且稳定。事实上 $T$ 保持沿单射的拉回，每个落在某一余积分量里的无序对只能由该分量中的点组成。具体地，值集合到余积的箭头将每个元素送进唯一分量，其无序对随之唯一提升到这个分量的基拉回。故式 (10) 是双射。指标 $2$ 足以检测全部值。
+
+\key{余积稳定性失败}
+取 $T\varnothing=\varnothing$，非空集映到单点。总对象是两集合 $(B,X)$，其中 $B$ 为空时 $X$ 也为空。基非空时，等价关系及其商逐项计算，因自反性使基关系非空。正则像也逐项计算，正则满态射恰为两分量均满，拉回时若基变空则值也变空，稳定性仍成立。故总范畴正合。但向
+\[
+                 (1,\varnothing)\amalg(1,1)=(2,1)
+\]
+映入 $(1,1)$，令基落在第一项。与两入射分别拉回只得 $(1,\varnothing)$ 和 $(\varnothing,\varnothing)$，其和不能恢复 $(1,1)$。故拓扑斯条件仍失败。
+
+\focus{选择修复时先判定所需结论。若总范畴正则而只缺有效商，可用正合完备化。还要任意基上的双向传递，就检验第 8 节或采用第 10 节。若还要求拓扑斯的全部结构，须另行检查余积和生成族。}
+\end{document}

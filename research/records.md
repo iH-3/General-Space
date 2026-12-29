@@ -870,11 +870,13 @@
 
 ### F06　总范畴的拓扑斯条件
 
-**待研究** · 延伸 · [12](../raw/12-limits-colimits/limits.tex) §5、[13](../raw/13-indexed-spaces/indexed.tex) §3、[14](../raw/14-regularity/regularity.tex) §5–8
+**已证** · 延伸 · [12](../raw/12-limits-colimits/limits.tex) §5、[13](../raw/13-indexed-spaces/indexed.tex) §3、[14](../raw/14-regularity/regularity.tex) §5–8 · [原稿 24 定理 7](../raw/24-effective-quotients/effective-quotients.tex#L366) · [证明续](../raw/24-effective-quotients/effective-quotients.tex#L383) · [§15](../raw/24-effective-quotients/effective-quotients.tex#L437)
 
 以基和纤维均为 Grothendieck 拓扑斯为起点，逐项检验小生成族、余积不交与稳定性及等价关系有效性。给出可验证的充分条件和必要性反例。
 
-关联　[F05](#f05) · [F02](#f02)
+**结论**　设基和各纤维为同一宇宙中的 Grothendieck 拓扑斯，有 $f_!\dashv f^*$ 且总范畴局部小。总范畴为 Grothendieck 拓扑斯，当且仅当 F01、F02 的全部检验通过，总余积入射单且两两不交，余积拉回比较式 (10) 可逆，并有一小集基对象，从这些对象出发的全部箭头的逆像联合检测纤维单态射是否可逆。原稿 24 用带色三元组、无序二元组与非空性分别检验正则性、关系有效性和余积稳定性。
+
+关联　[F01](#f01) · [F02](#f02) · [F05](#f05) · [F14](#f14) · [F23](#f23) · [F24](#f24)
 
 <a id="f07"></a>
 
@@ -997,6 +999,66 @@
 在 F15 的假设下，取基商 $e$，将关系第二腿沿基关系第二投影转置成分裂满态射 $v:Y\to X$。若 $e_!(Y\times_XY)\to e_!Y\times_{e_!X}e_!Y$ 正则满，则 F03 中的 $H$ 已经传递，可直接在纤维内取有效商。对所有分裂满态射作此要求足以保证全部总商存在。将 F15 的底层范畴换成集合，所有商都存在，比较仍可失败。
 
 关联　[F01](#f01) · [F02](#f02) · [F03](#f03) · [F14](#f14) · [F15](#f15)
+
+<a id="f19"></a>
+
+### F19　补入有效商后能保留基与逆像吗？
+
+**已证** · 专题 · [原稿 24 定理 1](../raw/24-effective-quotients/effective-quotients.tex#L153) · [定理 2](../raw/24-effective-quotients/effective-quotients.tex#L187)
+
+沿用原稿 22 的假设，基和纤维正合，总范畴正则。正合完备化（ex/reg）有唯一到相容同构的正则投影延拓。各纤维正合，嵌入保持逆像，旧对象的子对象格不变。若还要求保留全部基正则满态射上的旧余笛卡尔箭头，则任何固定基、全忠实且保持有限极限的正合扩充都迫使旧总范畴已经正合。
+
+关联　[F01](#f01) · [F02](#f02) · [F04](#f04) · [F17](#f17) · [F20](#f20) · [F23](#f23)
+
+<a id="f20"></a>
+
+### F20　如何计算补商后的正向传递？
+
+**已证** · 专题 · [原稿 24 定理 3](../raw/24-effective-quotients/effective-quotients.tex#L217) · [两组实例](../raw/24-effective-quotients/effective-quotients.tex#L288)
+
+在 F19 的完备化中，取 $Q=JA/JD$，表示的基商为 $d:pA\to B$。沿基正则满态射 $e:B\to C$ 的余笛卡尔提升存在，当且仅当包含 $D$ 且基为 $ed$ 的核对的旧等价关系有最小元 $M$。新值为 $JA/JM$。指定子集例保留两个见证，带标记族例保留两个不同的标记编号。
+
+关联　[F02](#f02) · [F04](#f04) · [F15](#f15) · [F17](#f17) · [F19](#f19) · [F21](#f21) · [F22](#f22)
+
+<a id="f21"></a>
+
+### F21　哪些新商可以普遍地映回旧对象？
+
+**已证** · 专题 · [原稿 24 定理 4](../raw/24-effective-quotients/effective-quotients.tex#L240) · [比较公式](../raw/24-effective-quotients/effective-quotients.tex#L252) · [反例](../raw/24-effective-quotients/effective-quotients.tex#L308)
+
+$JA/JD$ 到旧对象有普遍箭头，等价于 $D$ 在旧范畴有余等化子，也等价于包含 $D$ 的旧有效等价关系有最小元。对旧对象沿基正则满态射的新传递，若存在，它到旧传递的比较就是这种普遍箭头，比较的核对由式 (7) 给出。原稿 23 的平移例没有普遍箭头。
+
+关联　[F03](#f03) · [F15](#f15) · [F16](#f16) · [F19](#f19) · [F20](#f20)
+
+<a id="f22"></a>
+
+### F22　正合完备化何时仍有全部基箭头上的正向传递？
+
+**已证** · 专题 · [原稿 24 定理 5](../raw/24-effective-quotients/effective-quotients.tex#L268)
+
+在 F19 的假设下，若各纤维子对象成集且有任意小交，始对象截面保持基正则满态射的核对，总范畴有不交且拉回稳定的有限余积，则全部提升均存在。第一项也可换为 F20 中所需的最小元总存在。证明先添加目标指标的始对象，再沿分裂满态射传递。这组条件只断言充分性。
+
+关联　[F14](#f14) · [F18](#f18) · [F19](#f19) · [F20](#f20) · [F23](#f23)
+
+<a id="f23"></a>
+
+### F23　总范畴尚不正则时怎样在固定基上补商？
+
+**已证** · 专题 · [原稿 24 定理 6](../raw/24-effective-quotients/effective-quotients.tex#L323) · [代价与比较](../raw/24-effective-quotients/effective-quotients.tex#L337) · [三直线](../raw/24-effective-quotients/effective-quotients.tex#L347)
+
+基正合，投影 $p$ 左正合且有全忠实右伴随 $t$。设总范畴有有限极限，取它到正合范畴 $\mathcal H$ 的全忠实左正合嵌入 $y$，可用预层。以 $\mathcal H/y(tB)$ 为新纤维，正向用后复合，逆向用拉回，所得总范畴正合。保留旧箭头、有限极限与逆像，可能增加子对象。三直线例的新像只收录经某一条线分解的映射。
+
+关联　[F06](#f06) · [F09](#f09) · [F19](#f19) · [F22](#f22) · [F24](#f24)
+
+<a id="f24"></a>
+
+### F24　什么时候可由终指标的纤维重建整个拓扑斯？
+
+**已证** · 专题 · [原稿 24 推论 8](../raw/24-effective-quotients/effective-quotients.tex#L389) · [可达性](../raw/24-effective-quotients/effective-quotients.tex#L403) · [定理 9](../raw/24-effective-quotients/effective-quotients.tex#L417)
+
+在 F06 的假设下，另设到终指标的逆像保持始对象。令 $\mathcal H=\mathcal F(1)$，$\Sigma_B$ 为沿 $B\to1$ 的正向传递，$TB=\Sigma_B1_B$。总范畴是 Grothendieck 拓扑斯，当且仅当 $T$ 左正合且可达，所有 $X\mapsto(\Sigma_BX\to TB)$ 给出到 $\mathcal H/TB$ 的等价。可达性又等价于式 (11) 的小集联合满检验。
+
+关联　[F05](#f05) · [F06](#f06) · [F19](#f19) · [F23](#f23)
 
 ## G　纯净映射与闭浸入
 

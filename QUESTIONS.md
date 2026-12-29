@@ -88,6 +88,19 @@ flowchart TD
   F15 -.-> F18
 ```
 
+**在固定基上补入有效商**
+
+```mermaid
+flowchart TD
+  F02["F02 检验旧关系"] --> F19["F19 保留基与逆像"]
+  F19 --> F20["F20 最小关系与正向传递"]
+  F20 --> F21["F21 与旧商比较"]
+  F20 --> F22["F22 全部基箭头上的传递"]
+  F09["F09 三直线"] -.-> F23["F23 切片扩充"]
+  F06["F06 拓扑斯判据"] --> F24["F24 终指标纤维重建"]
+  F23 --> F24
+```
+
 | 研究线索 | 已有依据 | 接下来要区分的情形 |
 | --- | --- | --- |
 | 理想运算与有限测试 | [B02](research/records.md#b02) 给出分拆系数表，[B15](research/records.md#b15) 确定必要的素数幂，[B16](research/records.md#b16) 刻画有限性 | [B03](research/records.md#b03) 判定唯一恢复，[B17](research/records.md#b17) 保证受限运算能延拓。[H07](research/records.md#h07) 与 [H08](research/records.md#h08) 另行判定纯净生成性。 |
@@ -99,6 +112,7 @@ flowchart TD
 | 截面与高阶提升 | [B13](research/records.md#b13) 建立截面语言，[E08](research/records.md#e08) 给出截断反例 | [B07](research/records.md#b07) 改变基箭头，[E03](research/records.md#e03) 固定零阶数据作提升，[E05](research/records.md#e05) 检验下降与收敛。 |
 | 商能否恢复原关系 | [F01](research/records.md#f01) 分解正则性条件，[F02](research/records.md#f02) 判定关系有效性 | [F04](research/records.md#f04) 在完备化中保留指定子集商的两端。[F17](research/records.md#f17) 进一步保留同一指标上不同标记的身份。 |
 | 商是否存在 | [F03](research/records.md#f03) 构造商并给出失败例。[F15](research/records.md#f15) 证明即使总范畴正则，基与纤维都正合，商仍可能不存在 | [F14](research/records.md#f14) 用不交且稳定的余积保证路径合成。[F16](research/records.md#f16) 对带标记的有限族给出充要条件。[F18](research/records.md#f18) 给出适用于一般索引系统的充分条件。 |
+| 补商的代价 | [F19](research/records.md#f19) 保持逆像与旧子对象，[F20](research/records.md#f20) 计算新正向传递，[F21](research/records.md#f21) 刻画能否回到旧对象 | [F22](research/records.md#f22) 给出全部正向传递的充分条件。[F23](research/records.md#f23) 允许增加子对象。[F06](research/records.md#f06) 和 [F24](research/records.md#f24) 再检验拓扑斯与重建条件。 |
 | 纯净性的两个推广 | [G10](research/records.md#g10) 的秩一分类 | [I01](research/records.md#i01) 研究参数空间，[I05](research/records.md#i05) 改变输入与输出的模，分别涉及 [I04](research/records.md#i04) 的线丛数据与 [I06](research/records.md#i06) 的实现问题。 |
 | 参数化广义空间族 | [D02](research/records.md#d02) 构造重合轨迹，[J03](research/records.md#j03) 与 [J04](research/records.md#j04) 区分闭性条件 | 问题 A–E 依次为 [可表性](research/records.md#j05)、[纤维恢复](research/records.md#j06)、[关联自同构](research/records.md#j07)、[内蕴交比](research/records.md#j08)、[高阶刚性](research/records.md#j09)。 |
 
@@ -106,7 +120,7 @@ flowchart TD
 
 ## 按状态查找
 
-共 **132** 项，其中 **46** 项仍有待完成的工作。
+共 **138** 项，其中 **45** 项仍有待完成的工作。
 
 | 主题 | 部分 | 待研究 | 已证 | 反例 | 合计 |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -115,12 +129,12 @@ flowchart TD
 | [C　朴素射影化与关联几何](research/records.md#c01) | 1 | 5 | 16 | 2 | 24 |
 | [D　相交、退化与取值变化](research/records.md#d01) | 0 | 6 | 4 | 1 | 11 |
 | [E　高阶截面与导出零点](research/records.md#e01) | 0 | 7 | 3 | 1 | 11 |
-| [F　索引系统、正则性与正合性](research/records.md#f01) | 0 | 3 | 12 | 3 | 18 |
+| [F　索引系统、正则性与正合性](research/records.md#f01) | 0 | 2 | 19 | 3 | 24 |
 | [G　纯净映射与闭浸入](research/records.md#g01) | 1 | 0 | 9 | 1 | 11 |
 | [H　纯净生成性与闭包](research/records.md#h01) | 0 | 2 | 6 | 2 | 10 |
 | [I　纯净参数空间与子模空间](research/records.md#i01) | 3 | 3 | 0 | 0 | 6 |
 | [J　参数化广义空间族](research/records.md#j01) | 2 | 3 | 4 | 1 | 10 |
-| **合计** | 9 | 37 | 73 | 13 | 132 |
+| **合计** | 9 | 36 | 80 | 13 | 138 |
 
 ### 部分（9）
 
@@ -134,7 +148,7 @@ flowchart TD
 - [J05](research/records.md#j05)　参数族问题 A · 有效参数何时可表？
 - [J09](research/records.md#j09)　参数族问题 E · 多少阶无穷小测试足以判定常值？
 
-### 待研究（37）
+### 待研究（36）
 
 - [A01](research/records.md#a01)　足够的测试族
 - [A02](research/records.md#a02)　全局理想恢复
@@ -163,7 +177,6 @@ flowchart TD
 - [E06](research/records.md#e06)　高阶松比较的选择
 - [E07](research/records.md#e07)　截面上同调与局部系数
 - [F05](research/records.md#f05)　子对象格的逻辑结构
-- [F06](research/records.md#f06)　总范畴的拓扑斯条件
 - [F07](research/records.md#f07)　系统改变与像分解
 - [H09](research/records.md#h09)　非概形函子能否用局部覆盖有效检验纯净生成性？
 - [H10](research/records.md#h10)　可约或非既约拟紧概形上的逆命题是否成立？
@@ -174,7 +187,7 @@ flowchart TD
 - [J07](research/records.md#j07)　参数族问题 C · 哪些分类空间的保关联自同构由环境诱导？
 - [J08](research/records.md#j08)　参数族问题 D · 能否由万有族的关联恢复内蕴交比？
 
-### 已证（73）
+### 已证（80）
 
 - [A08](research/records.md#a08)　广义点如何恢复空间与态射？
 - [A09](research/records.md#a09)　在全部仿射测试上能恢复定义理想吗？
@@ -222,6 +235,7 @@ flowchart TD
 - [F02](research/records.md#f02)　有效商与下降
 - [F03](research/records.md#f03)　余等化子的存在
 - [F04](research/records.md#f04)　正合完备化
+- [F06](research/records.md#f06)　总范畴的拓扑斯条件
 - [F08](research/records.md#f08)　一般索引系统的单满态射和子对象偏序如何计算？
 - [F10](research/records.md#f10)　总范畴正则性与正合性有哪些纤维判据？
 - [F11](research/records.md#f11)　抽象广义空间的伴随、等价与单态射如何检验？
@@ -230,6 +244,12 @@ flowchart TD
 - [F16](research/records.md#f16)　在每个指标上至多有一个标记的有限族中，何时所有内部等价关系都有商？
 - [F17](research/records.md#f17)　带标记有限族的正合完备化保留哪些数据？
 - [F18](research/records.md#f18)　总范畴正则时，怎样用一次核对比较保证关系有商？
+- [F19](research/records.md#f19)　补入有效商后能保留基与逆像吗？
+- [F20](research/records.md#f20)　如何计算补商后的正向传递？
+- [F21](research/records.md#f21)　哪些新商可以普遍地映回旧对象？
+- [F22](research/records.md#f22)　正合完备化何时仍有全部基箭头上的正向传递？
+- [F23](research/records.md#f23)　总范畴尚不正则时怎样在固定基上补商？
+- [F24](research/records.md#f24)　什么时候可由终指标的纤维重建整个拓扑斯？
 - [G01](research/records.md#g01)　格值空间如何分解纯净态射、描述正合列？
 - [G03](research/records.md#g03)　子函子直接像的普遍纯净性识别什么？
 - [G05](research/records.md#g05)　所有仿射测试上的第一条恒等式等价于什么？

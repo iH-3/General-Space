@@ -4,7 +4,7 @@
 
 ## 收录范围
 
-以可单独回答的问题为单位。沿用 [v4 纲领](../reading/v4/RESEARCH.md) 的 42 项和题号，按篇补入已解决的核心问题、反例、后续讨论与原稿 15–23。旧版纲领作为历史记录保留。定义、例题中的引导问句和重复表述归到相应题目，逐节证明细节仍查 [审校记录](../reading/v4/AUDIT.md)。讨论中的建议用“讨论”标注，须与正文已经证明的结论区分。
+以可单独回答的问题为单位。沿用 [v4 纲领](../reading/v4/RESEARCH.md) 的 42 项和题号，按篇补入已解决的核心问题、反例、后续讨论与原稿 15–24。旧版纲领作为历史记录保留。定义、例题中的引导问句和重复表述归到相应题目，逐节证明细节仍查 [审校记录](../reading/v4/AUDIT.md)。讨论中的建议用“讨论”标注，须与正文已经证明的结论区分。
 
 | 原稿 | 主题与入口 |
 | --- | --- |
@@ -31,6 +31,7 @@
 | 21 | [齐次代表](records.md#c01)、[非自由源模](records.md#c22)、[提升障碍](records.md#c23)、[截断检测](records.md#c24) |
 | 22 | [正则性](records.md#f01)、[关系有效性](records.md#f02)、[余等化子](records.md#f03)、[正合完备化](records.md#f04)、[有限指标族](records.md#f14)、[正则总范畴中的商](records.md#f15) |
 | 23 | [正则总范畴反例](records.md#f15)、[标记的合并](records.md#f16)、[正合完备化](records.md#f17)、[核对比较](records.md#f18) |
+| 24 | [固定基上的完备化](records.md#f19)、[正向传递](records.md#f20)、[与旧商比较](records.md#f21)、[充分条件](records.md#f22)、[切片扩充](records.md#f23)、[拓扑斯判据](records.md#f06)、[重建](records.md#f24) |
 
 ## 随研究更新
 
@@ -47,6 +48,10 @@ python3 research/index.py --check
 校验覆盖 v4 题号保留、锚点、状态、关联目标、本地文件、源码行号范围和汇总一致性。移动源码段落后仍须人工复核链接指向的命题。
 
 ## 修订记录
+
+### 2026-12-29　原稿 24 与固定基上的有效商
+
+[F06](records.md#f06) 从待研究改为已证。依据为[原稿 24 定理 7](../raw/24-effective-quotients/effective-quotients.tex#L366) · [证明续](../raw/24-effective-quotients/effective-quotients.tex#L383) · [§15](../raw/24-effective-quotients/effective-quotients.tex#L437)。新增 [F19–F24](records.md#f19)，总计 138 项。保留 [F15](records.md#f15) 的反例。新系统允许标记在基点合并后仍有不同编号。
 
 ### 2026-12-29　原稿 23 与带标记的有限族
 
