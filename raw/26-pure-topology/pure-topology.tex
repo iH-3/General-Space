@@ -1,0 +1,242 @@
+% !TeX program = xelatex
+% UTF-8. Run XeLaTeX twice. Fonts: Noto Serif CJK SC and Noto Sans CJK SC.
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec,amsmath,amssymb,booktabs,xcolor,fancyhdr,lastpage}
+\usepackage[left=25mm,right=25mm,top=25.5mm,bottom=24mm,headheight=26pt,headsep=8mm,footskip=12mm]{geometry}
+\definecolor{ink}{HTML}{193749}
+\definecolor{accent}{HTML}{006966}
+\definecolor{muted}{HTML}{506477}
+\definecolor{wash}{HTML}{EEF6F5}
+\usepackage[unicode,colorlinks,urlcolor=accent,linkcolor=accent,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={纯净拓扑、局部几何与下降理论},pdfsubject={广义空间研究问题 A 组}}
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1.4pt
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}广义空间\quad{\color{accent} / }\quad 局部几何与下降}
+\fancyhead[R]{\small\sffamily\color{accent}原始笔记\quad 26\enspace / \enspace A 组}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}纯净拓扑、局部几何与下降理论}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage\enspace{\color{muted}/\enspace\pageref*{LastPage}}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\linespread{1.23}\raggedbottom\emergencystretch=3em
+\newcommand{\topic}[1]{\clearpage\section[#1]{\color{ink}\sffamily #1}}
+\newcommand{\key}[1]{\par\smallskip{\sffamily\bfseries\color{accent}#1}\quad}
+\newcommand{\focus}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}%
+\noindent\colorbox{wash}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+
+\newcommand{\A}{\mathcal A}
+\newcommand{\Jp}{J_{\mathrm{pur}}}
+\newcommand{\Jf}{J_{\mathrm{fpqc}}}
+\newcommand{\Ji}{J_{\mathrm{Id}}}
+\newcommand{\Jd}{J_{\mathrm{det}}}
+\newcommand{\Id}{\mathbb I\mathrm d_R}
+\newcommand{\Mod}{\operatorname{Mod}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Eq}{\operatorname{Eq}}
+\newcommand{\Nat}{\operatorname{Nat}}
+\newcommand{\U}{\mathbb U}
+\newcommand{\V}{\mathbb V}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\src}[2]{\href{https://github.com/iH-3/General-Space/blob/0f92008843584c5ee5363c788ce6ae2268b2de8f/raw/#1}{#2}}
+\begin{document}
+{\sffamily\bfseries\color{ink}\fontsize{22}{31}\selectfont 纯净拓扑、局部几何与下降理论}\par
+{\sffamily\color{accent}广义空间原始笔记 26\quad 2026 年 12 月 30 日\quad A06、A12 续}
+\section{从普遍检测零元出发}
+固定交换幺环 $R$，允许零代数。取定宇宙，在交换含幺 $R$-代数范畴 $\A_R$ 的对偶上讨论筛。广义空间是函子 $\V:\A_R\to\mathbf{Set}$，记 $h_A(C)=\operatorname{Hom}_{R\text{-Alg}}(A,C)$。写覆盖时列出环箭头。本文的“纯净”默认指模纯净性，理想格上的纯净性另见第 5 节。
+\focus{有限覆盖下，普遍检测零元、理想粘合和模有效下降选出同一类覆盖。允许无限覆盖时，前两者分离。对 $R\ne0$，第 6--8 节分别证明
+\[
+ \Jf\subsetneq\Jp\subsetneq\Ji\subsetneq\Jd .
+\]
+这里的有限性约束覆盖的支数，不要求扩张代数有限生成。}
+\key{命题 1}对 $A\to B$，下列条件等价。\\
+(i) 每个 $A$-模 $M$ 的映射 $M\to M_B=M\otimes_A B$ 单射（定义）。\\
+(ii) 每个 $A$-代数 $C$ 的映射 $C\to C\otimes_A B$ 单射。\\
+(iii) 只对有限表示模要求 (i)。\\
+(iv) 系数及常数在 $A$ 中的有限线性方程组若在 $B$ 中有解，在 $A$ 中也有解。
+\key{证明}(i) 蕴含 (ii)、(iii)。将 (ii) 用于平方零扩张 $C=A\ltimes M$，换环后为 $B\ltimes M_B$，限制到平方零直和项得到 (i)。将 $TX=b$ 的可解性写成 $b$ 在矩阵 $T$ 的余核中为零，由张量右正合性得到 (iii) 与 (iv) 等价。任意模是有限表示模的滤过余极限（取表示中的有限批生成元及有限批关系，包含涉及的所有生成元），滤过余极限保持单射，故 (iii) 推出 (i)。\done
+
+由 (i) 得复合稳定性，且复合纯净推出首箭头纯净。对 $C$-模 $N$ 用 $N\otimes_C(C\otimes_A B)=N\otimes_A B$ 得换环稳定性。对 $M=A/I$ 得 $IB\cap A=I$。有 $A$-模左逆即纯净。平坦时张量保持像，故忠实平坦等价于平坦且纯净（忠实平坦使 $M\to M_B$ 在换环后分裂单射，并反映单射）。
+
+\topic{有限覆盖与最细检测拓扑}
+\key{定义}有限族 $u_i:A\to B_i$ 称为纯净覆盖，若 $A\to B=\prod_iB_i$ 纯净。空族仅覆盖零环。单支情形是纯净环同态。各支不必分别纯净。写 $\Jp$ 为这些覆盖生成的拓扑。
+
+同构满足定义。换环与有限直积交换。给定各支上的覆盖 $B_i\to C_{ij}$，对任意模都有单射
+\[
+ M\longrightarrow\prod_i M_{B_i}\longrightarrow\prod_{i,j} M_{C_{ij}} .
+\]
+这验证了预拓扑公理。仿射测试上的 fpqc 覆盖可细化为有限平坦联合满射族，乘积环忠实平坦，故 $\Jf\subseteq\Jp$。这里用到的是覆盖的有限仿射细化，见 \href{https://stacks.math.columbia.edu/tag/022A}{Stacks Project, Tag 022A}。
+
+\key{筛的判据}筛 $S\subseteq h_A$ 沿 $A\to C$ 的拉回记为 $S_C$。由\src{02-local-geometry/local-geometry.tex}{原稿 02 第 8 节}，$\Jd$ 要求任意 $C$ 上 $\bigcap_{v\in S_C}\ker v=0$。这一规则满足传递性，因为可先在每支上检测，再在原覆盖上检测。它是使 $\mathbb A^1_R$ 分离的最细拓扑。
+
+\key{定理 2}若 $S$ 由有限族 $u_i$ 生成，则
+\[
+ S\in\Jd(A)\iff A\to\prod_iB_i\text{ 纯净}\iff S\in\Jp(A).
+\]
+事实上，$S_C$ 由 $C\to C\otimes_A B_i$ 生成，因而
+\[
+ \bigcap_{v\in S_C}\ker v
+ =\ker\left(C\longrightarrow C\otimes_A\prod_i B_i\right).
+\]
+命题 1 给出首个等价，且所有纯净覆盖都属于 $\Jd$，于是 $\Jp\subseteq\Jd$，得到另一方向。\done
+
+\focus{记 $J_{\rm fin}$ 为由 $J$ 的有限生成覆盖筛生成的拓扑。则 $\Jp=(\Jd)_{\rm fin}$。若每个覆盖筛都包含有限生成的覆盖筛，就称该拓扑有有限覆盖基。因此 $\Jp$ 是有有限覆盖基且能检测零元的最细拓扑。}
+
+\key{两个筛的区别}族与单支 $A\to\prod B_i$ 一般生成不同的筛。可以合并各支验证模下降，因为乘积环上的模按幂等元分解。对一般预层则须另验有限直积条件。例如两个非零环的乘积由两个分量覆盖，两个分量的谱像都是真子集。
+
+\topic{广义点、元素与模的有效下降}
+\key{层判据}预层 $\V$ 是纯净层，当且仅当它保持有限直积（包括空积），且对每个纯净 $A\to B$ 有
+\[
+ \V(A)\simeq\Eq\bigl(\V(B)\rightrightarrows\V(B\otimes_A B)\bigr).
+\]
+必要性用乘积环的分量覆盖，异支交为零环。充分性把 $B=\prod_i B_i$ 代入，用 $B\otimes_A B=\prod_{i,j}(B_i\otimes_A B_j)$ 展开。
+
+\key{命题 3}对任意 $A$-模 $M$ 和纯净 $A\to B$，有正合列
+\[
+ 0\longrightarrow M\longrightarrow M_B
+ \xrightarrow{\delta} M\otimes_A B\otimes_A B,\qquad
+ \delta(m\otimes b)=m\otimes b\otimes1-m\otimes1\otimes b .
+\]
+取 $Q=M_B/M$。若 $\delta x=0$，将前两因子投到 $Q$，得 $\bar x\otimes1=0$。纯净性给出 $\bar x=0$，反向包含显然。\done
+
+于是 $C\mapsto M\otimes_R C$ 对任意 $R$-模 $M$ 是纯净层。取底环自身得到环等化子，再用 $\operatorname{Hom}_{R\text{-Alg}}(D,-)$ 保极限，知所有 $h_D$ 都是层，即 $\Jp$ 次典范。
+
+\key{引用定理（Joyal--Tierney）}对交换环同态 $A\to B$，纯净性等价于
+\[
+ \Mod_A\xrightarrow{\ \sim\ }\operatorname{Desc}(B/A).
+\]
+右边的对象为 $B$-模 $N$ 及二重张量积上两个拉回间的同构 $\theta:p_1^*N\to p_2^*N$，在三重张量积上满足 $\theta_{23}\theta_{12}=\theta_{13}$。态射是与这些同构相容的线性映射。参见 B. Mesablishvili，\href{https://arxiv.org/abs/1206.3439}{Pure morphisms are effective for modules}。命题 3 只处理元素，不能单独证明对象的有效性。
+
+\key{推论 4}有限族的模下降范畴等于乘积环的下降范畴，因为一、二、三重积上的模和同构都逐分量分解。因此 $\Jp$ 是有有限覆盖基且模满足有效下降的最细拓扑。这里由覆盖基通过筛检验下降：先将筛上数据限制到基覆盖并下降，再在筛中每一支拉回该覆盖，由态射的唯一粘合把比较同构延拓到全筛。反向从覆盖族到生成筛，按每个分解拉回，两个分解用二重交比较，独立性来自余循环条件。
+
+
+\key{有限生成投射模}在模范畴中，可对偶等价于有限生成投射：余评价在 $1$ 上给出有限和 $\sum_i m_i\otimes f_i$，三角恒等式给出 $m=\sum_i f_i(m)m_i$，即自由模的直和因子判据；反过来用这样的对偶基构造余评价。有限生成投射模的局部对偶沿交上的同构取逆对偶，评价及余评价相容。模下降保张量积，故这些数据一起下降，三角恒等式由忠实性反映。于是有限生成投射模也满足有效下降。
+
+\topic{用商映射下降子模与理想}
+\key{定理 5}设 $S$ 是 $h_A$ 上的筛，模在 $S$ 上满足有效下降（比较函子为范畴等价）。对任意 $A$-模 $M$，若每支 $u:A\to C$ 给定 $N_u\subseteq M_C$，对 $C\to D$ 满足
+\[
+ N_{A\to C\to D}=\im(N_u\otimes_C D\to M_D),
+\]
+则存在唯一 $N\subseteq M$ 诱导该族。此处没有有限性或平坦性假设。
+
+\key{证明}考虑带商映射的模 $q_u:M_C\to Q_u=M_C/N_u$。张量右正合给出 $Q_u\otimes_C D\simeq Q_{A\to C\to D}$。这些同构与商映射相容，复合相容性由商映射满射保证。由对象的有效性和态射的全忠实性，得到 $q:M\to Q$。其余核在每支为零，故由比较函子反映零对象知 $q$ 满射。取 $N=\ker q$，再用右正合性得到
+\[
+ N_u=\ker(q\otimes_A C)=\im(N\otimes_A C\to M_C).
+\]
+若另有 $N'$，两个商模在每支都有与商映射相容的典范同构。这些同构由全忠实性下降并与商映射相容，故核相等。\done
+
+\key{理想空间}置 $\Id(C)=\{H:H\triangleleft C\}$，换环取扩张。令 $M=A$ 即得理想粘合。特别地，对纯净 $A\to B$，有
+\[
+ p_1(H)(B\otimes_A B)=p_2(H)(B\otimes_A B)
+ \quad\Longrightarrow\quad H=(H\cap A)B .
+\]
+确实，相等的两个扩张让商模在交上典范相同；下降理想 $I$ 满足 $IB\cap A=I$。一般子模的收缩公式同理由 $M/N\to (M/N)_B$ 单射得到。
+
+\focus{令 $\Ji$ 为使 $\Id$ 成为层的最细拓扑，即在每次拉回后均可唯一粘合理想的筛所成的拓扑（\src{15-purity/purity.tex}{原稿 15 第 7 节}）。任何使模满足有效下降的拓扑都包含于 $\Ji$。特别地
+\[
+ \Jp\subseteq\Ji\subseteq\Jd,\qquad (\Ji)_{\rm fin}=\Jp .
+\]
+第二个包含用理想的分离性比较 $(c)$ 与零理想，再用定理 2 得有限部分。}
+
+\key{进一步推论}即使只知 $S\in\Ji$，也能粘合上述子模。沿 $A\to A\ltimes M$ 拉回 $S$，在各支 $C\ltimes M_C$ 上取平方零理想 $0\ltimes N_u$；在交上相容，故下降为理想。它包含于 $0\ltimes M$，因为投到 $A$ 后在各支为零。唯一性由理想的唯一性给出。
+
+\topic{局部闭包、理想系统与格纯净性}
+对 $\U\subseteq\V$，点 $x\in\V(A)$ 的成员筛由满足 $x_C\in\U(C)$ 的 $A\to C$ 组成。记 $L_J\U$ 为成员筛是 $J$-覆盖的点所成子空间。对 $\Jp$，这等价于存在有限纯净覆盖使每支属于 $\U$。若两函子保有限直积，可合并为一次纯净扩张。
+
+恒等覆盖给出扩张性，筛包含给出单调性，复合覆盖给出幂等性。两个覆盖有共同拉回细化，故保持有限交。沿广义空间态射取逆像不改变对应点的成员筛，故与闭包交换。
+\[
+ \U\subseteq L_{\Jf}\U\subseteq L_{\Jp}\U\subseteq L_{\Ji}\U
+ \subseteq L_{\Jd}\U\subseteq C_{\rm sys}\U\subseteq C_{\rm glob}\U .
+\]
+这里 $C_{\rm sys}$ 由所有在 $\U$ 上取零理想的严格相容系统 $\V\to\Id$ 的共同零点定义，$C_{\rm glob}$ 只用全局函数。系统在覆盖后为零即在原处为零；函数生成主理想系统。这证明末两步。可表闭子空间由每点拉回的定义理想给出，故纯净局部闭。反向一般不成立：单位性由 $(a)B\cap A=(a)$ 检测，而 $\mathbb G_m\subset\mathbb A^1_R$ 的系统闭包是全空间，因为 $R[t]\to R[t,t^{-1}]$ 单射，通用点上的定义理想只能为零（$R\ne0$）。
+
+\key{命题 6}写 $a$ 为纯净层化。由第 3、4 节和层化伴随，
+\[
+ \mathcal O(a\V)\simeq\mathcal O(\V),\qquad
+ \Nat(a\V,\Id)\simeq\Nat(\V,\Id).
+\]
+后一限制保逐点和与乘积，且由 $I+H=H$ 检测次序，故为序同构。最大消失系统对应，取其零截面的拉回，用层化左正合性得
+\[
+ a(C_{\rm sys}^{\V}\U)\simeq C_{\rm sys}^{a\V}(a\U),\qquad
+ a(C_{\rm glob}^{\V}\U)\simeq C_{\rm glob}^{a\V}(a\U).
+\]
+第二式把所有消失函数合成到仿射直线层的乘积的一张箭头，再取零纤维，无须层化保持无限积。由此也得到两侧可表闭子空间的对应（原稿 02 第 4、7 节）。
+
+\key{与原稿 15 的接口}若 $S$ 为纯净覆盖筛，则 $\Id(A)\to\Nat(S,\Id)$ 及每次仿射换环后的限制都是序同构。一般空间拉回后逐点在拉回筛上延拓，唯一性保证与换环相容。因而对筛包含的理想拉回 $f$ 与右伴随 $g$ 有 $gf=1,\ fg=1$，从而满足 $gf(u)=u\vee g(0)$ 与 $fg(v)=v\wedge f(1)$。这里取的是筛包含；原箭头 $h_B\to h_A$ 的理想拉回通常并不满。
+
+\topic{二次锥面的纯净覆盖没有 fpqc 细化}
+\key{定理 7}给定域 $k$，取
+\[
+ A=k[x^2,xy,y^2]\subset B=k[x,y],\qquad
+ u=x^2,\quad v=xy,\quad w=y^2 .
+\]
+则 $A\to B$ 有限且纯净。它生成的筛不属于 $\Jf$。
+
+\key{证明}按总次数奇偶分解，偶次部分恰为 $A$，投影为 $A$-模左逆。又 $B=A+Ax+Ay$。有
+\[
+ A\simeq k[u,v,w]/(uw-v^2),
+\]
+因为可约化为 $u^iw^j$ 与 $vu^iw^j$，它们的像是互异单项式。这个论证也适用于特征二。
+
+若有 fpqc 细化，取有限平坦联合满射的仿射细化，合并得忠实平坦 $A$-代数 $C$ 及 $A$-同态 $B\to C$。令 $X,Y$ 是 $x,y$ 的像。由 $vX=uY$ 得
+\[
+ X\in(uC:v)=(u:v)C=(u,v)C.
+\]
+中间第一步等号来自平坦换环保持 $A\to A/(u)$、$a\mapsto va$ 的核；第二步在 $A/(u)=k[v,w]/(v^2)$ 中计算 $v$ 的零化理想。于是
+\[
+ u=X^2\in (u,v)^2C\cap A=(u,v)^2 .
+\]
+但赋予 $u,v,w$ 次数一，右边没有非零一次项。矛盾。\done
+
+\focus{设 $S\subset h_A$ 为上述生成筛。通用点 $\mathrm{id}_A$ 属于 $(L_{\Jp}S)(A)$，却不属于 $(L_{\Jf}S)(A)$。因此连同一子空间的两种局部闭包也能直接区分。}
+
+\key{为什么要排除细化}有环左逆的非平坦扩张生成极大筛。例如 $\mathbb Z\to\mathbb Z\times\mathbb F_2$ 虽非平坦，但首投影给出环左逆。它只能说明张量可能破坏正合性：乘二从单射变成有核 $0\times\mathbb F_2$ 的映射，零化理想因而不与换环交换。此时仍能下降商映射，见定理 5。
+
+\key{基环}任意非零 $R$ 可映至其一个剩余域，再扩到需要的域。上述例子因此适用于任意非零基环。这里无需 $R$ 嵌入域。
+
+
+\topic{可数点集组成的族能粘合理想}
+\key{定理 8}取不可数代数闭域 $k$，$A=k[t]$。对每个至多可数的 $E\subseteq k$，令
+\[
+ S_E=\{s\in A:\forall b\in E,\ s(b)\ne0\}\setminus\{0\},\quad
+ A_E=S_E^{-1}A,\quad C_E=S_E^{-1}C .
+\]
+其中 $C$ 为任意 $A$-代数，$C_b$ 表示 $C_{\{b\}}$。由全体 $A\to A_E$ 生成的筛属于 $\Ji$，但不属于 $\Jp$。
+
+\key{有限细化不可能}每支谱像为泛点与 $E$ 中闭点。有限多支连同其细化都漏掉某个闭点，在该剩余域上这些支全部变成零环，违背命题 1。归属 $\Jp$ 因此被排除。
+
+\key{换环后检测}有 $C_E\otimes_C C_F\simeq C_{E\cap F}$，因为 $k[t]$ 中每个非零多项式都分解为一次因子与单位。非空 $E$ 上，各 $C_E\to C_b$（$b\in E$）联合检测任意模的零元。事实上非零元素在 $A_E$ 中的零化理想包含于某个极大理想 $(t-b)$，在该处仍非零。同理全体 $C_b$ 联合检测 $C$-模的零元。空集给出 $C_\varnothing=C\otimes_A k(t)$。
+
+\key{粘合}给定交上相容的 $H_E\triangleleft C_E$，令
+\[
+ I=\{c\in C:\forall b\in k,\ c/1\in H_b\}.
+\]
+先证明 $IC_a=H_a$。清分母后，只须对 $c/1\in H_a$ 寻找 $s(a)\ne0$ 使 $sc\in I$。令 $D=\{b:c/1\notin H_b\}$。若 $D$ 无限，选互异 $b_1,b_2,\ldots\in D$，置 $E=\{a,b_1,b_2,\ldots\}$。由 $H_E C_a=H_a$，有 $s(a)\ne0$ 使 $sc/1\in H_E$。于是每个 $s(b_i)$ 都为零，矛盾。
+
+现在 $D$ 有限。对每个 $b\in D$ 在 $\{a,b\}$ 上同样清分母，取 $s_b(a)\ne0$ 使 $s_bc/1\in H_b$。其乘积 $s$ 满足 $sc\in I$，故单点等式成立。再由联合检测（对两个理想分别取商）得 $IC_E=H_E$，空集由任一单点进一步局部化得到。唯一性由全体单点联合检测给出。\done
+
+\focus{关键是同一个分母必须处理任意选出的可数多个坏点。只给每个点单独的局部数据就失去这一约束。证明从任意 $C$ 开始，故验证了筛的所有拉回。}
+
+\topic{单点覆盖的障碍与后续问题}
+\key{定理 9}沿用第 7 节的 $k[t]$，只保留全体单点 $A\to A_b$。生成筛属于 $\Jd$，却不属于 $\Ji$。
+
+\key{证明}第 7 节的联合检测适用于每个 $C$，给出第一断言。在每支取 $H_b=(t-b)A_b$。不同点的交为 $k(t)$，局部理想均扩为单位理想；同支交上相容显然。若来自 $I\subseteq A$，则
+\[
+ I\subseteq\bigcap_{b\in k}((t-b)A_b\cap A)
+ =\bigcap_{b\in k}(t-b)A=0,
+\]
+与 $H_b\ne0$ 矛盾。\done
+
+取 $R$ 的一个剩余域，添加不可数多个独立变量后取分式域的代数闭包，可同时满足第 7、8 节对 $k$ 的要求。结合定理 7、8、9 得首页的严格链。若 $R=0$，仅有零代数，四个拓扑一致。
+
+\key{仿射对象的下降}模下降等价与张量积及单位相容，因为标量扩张强对称幺半且下降数据逐支张量。故可下降交换代数的乘法与单位，代数恒等式由忠实性反映。取对偶即得仿射概形的有效下降。若纯净层在覆盖后由相对仿射对象表示，则交上同构由 Yoneda 引理给出代数下降数据，下降所得仿射对象在覆盖上的比较同构由层条件粘合。因此仿射可表性是纯净局部的。这个论证没有处理一般概形的有效下降。
+
+\key{待研究的边界}
+\begin{enumerate}
+\item 对无限筛，定理 5 给出模有效下降必然蕴含子模及理想粘合。反向是否成立？特别地，第 7 节的覆盖能否有效下降任意模，而不仅是给定模的子模？
+\item 对 $Q_M(C)=(M\otimes_R C)/C^\times$，比较 fpqc 与纯净集合层化。线模可用张量可逆性下降，截面可用态射下降，故线模与截面组成的群胚满足纯净下降。取同构类会丢失余循环信息，尚须另判集合层化，参照\src{25-projective-descent/projective-descent.tex}{原稿 25}。
+\item 比较一般概形的有效下降与仿射情形。另问哪些纯净扩张使导出模范畴到导出 切赫 图全极限的比较成为等价。普通模的比较定理没有直接给出这一结论。
+\end{enumerate}
+\end{document}

@@ -4,7 +4,7 @@
 
 ## 收录范围
 
-以可单独回答的问题为单位。沿用 [v4 纲领](../reading/v4/RESEARCH.md) 的 42 项和题号，按篇补入已解决的核心问题、反例、后续讨论与原稿 15–25。旧版纲领作为历史记录保留。定义、例题中的引导问句和重复表述归到相应题目，逐节证明细节仍查 [审校记录](../reading/v4/AUDIT.md)。讨论中的建议用“讨论”标注，须与正文已经证明的结论区分。
+以可单独回答的问题为单位。沿用 [v4 纲领](../reading/v4/RESEARCH.md) 的 42 项和题号，按篇补入已解决的核心问题、反例、后续讨论与原稿 15–26。旧版纲领作为历史记录保留。定义、例题中的引导问句和重复表述归到相应题目，逐节证明细节仍查 [审校记录](../reading/v4/AUDIT.md)。讨论中的建议用“讨论”标注，须与正文已经证明的结论区分。
 
 | 原稿 | 主题与入口 |
 | --- | --- |
@@ -33,6 +33,7 @@
 | 23 | [正则总范畴反例](records.md#f15)、[标记的合并](records.md#f16)、[正合完备化](records.md#f17)、[核对比较](records.md#f18) |
 | 24 | [固定基上的完备化](records.md#f19)、[正向传递](records.md#f20)、[与旧商比较](records.md#f21)、[充分条件](records.md#f22)、[切片扩充](records.md#f23)、[拓扑斯判据](records.md#f06)、[重建](records.md#f24) |
 | 25 | [轨道层](records.md#c03)、[提升](records.md#c25)、[商栈态射](records.md#c26)、[模恢复](records.md#c27)、[实现](records.md#c28)、[相交](records.md#d05)、[理想运算](records.md#b18)、[次数界](records.md#b19)、[可数泛测试](records.md#b20)、[局部主理想](records.md#i01) |
+| 26 | [纯净拓扑](records.md#a15)、[子模下降](records.md#a16)、[覆盖比较](records.md#a17)、[无限下降](records.md#a19)、[仿射可表性](records.md#a20)、[轨道层](records.md#c29)、[导出模](records.md#e12) |
 
 ## 随研究更新
 
@@ -49,6 +50,10 @@ python3 research/index.py --check
 校验覆盖 v4 题号保留、锚点、状态、关联目标、本地文件、源码行号范围和汇总一致性。移动源码段落后仍须人工复核链接指向的命题。
 
 ## 修订记录
+
+### 2026-12-30　原稿 26 与纯净拓扑
+
+补充 [A06](records.md#a06) 的严格包含依据，保留反例状态。新增 [A15–A21](records.md#a15)、[C29](records.md#c29)、[E12](records.md#e12)，总计 154 项。[定理 5](../raw/26-pure-topology/pure-topology.tex#L118) 证明模有效下降推出子模粘合，[第 6–8 节](../raw/26-pure-topology/pure-topology.tex#L170) 区分四种拓扑。无限覆盖上的逆向问题与一般概形、集合层化及导出模的下降另列。
 
 ### 2026-12-29　原稿 25 与射影化的下降、模恢复及理想测试
 
