@@ -1,0 +1,216 @@
+% !TeX program = xelatex
+% UTF-8. Compile twice with XeLaTeX. Fonts: Noto Serif CJK SC, Noto Sans CJK SC.
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec,amsmath,amssymb,xcolor,fancyhdr}
+\usepackage[left=24mm,right=24mm,top=25mm,bottom=24mm,headheight=16pt]{geometry}
+\usepackage[unicode,colorlinks,urlcolor=teal,linkcolor=teal,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={参数化广义空间族及其性质}}
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1.6pt
+\definecolor{ink}{HTML}{18384C}
+\definecolor{accent}{HTML}{006E70}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}参数化广义空间族及其性质}
+\fancyhead[R]{\small\sffamily\color{accent}原始笔记\quad 17}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\linespread{1.30}\raggedbottom\emergencystretch=5em
+\newcommand{\topic}[1]{\clearpage\section[#1]{\color{ink}\sffamily #1}}
+\newcommand{\key}[1]{\par\smallskip{\sffamily\bfseries\color{accent}#1}\quad}
+
+
+
+
+\newcommand{\X}{\mathbb X}
+\newcommand{\Y}{\mathbb Y}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\M}{\mathbb M}
+\newcommand{\Sg}{\mathbb S}
+\newcommand{\G}{\mathbf{GSp}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\Pow}{\mathcal P}
+\newcommand{\Set}{\mathbf{Set}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\crr}{\operatorname{cr}}
+\begin{document}
+{\Large\sffamily\bfseries\color{ink}参数化广义空间族及其性质}\par
+{\small\sffamily\color{accent}原稿 17\quad 从广义纤维到成员交比}
+\section{\texorpdfstring{一个参数给出多少数据？}{一个参数给出多少数据？}}
+考虑仿射直线中的点族 $x=t^2$。固定 $t$ 可以问这个点在哪里，改变 $t$ 可以问何时回到同一点。若只记每个成员的抽象同构类，所有成员都是单点，第二个问题便失去了原意。下文始终区分抽象族与固定环境中的嵌入族。
+
+固定交换幺环 $R$，以 $\A_R$ 表示含幺交换 $R$-代数范畴，取协变函子
+$\G_R=\operatorname{Fun}(\A_R,\Set)$。固定小宇宙内的测试代数，在较大宇宙中取集合与函子范畴。记 $h_A(B)=\Hom_{R\text{-Alg}}(A,B)$。
+\key{外参数与内参数}
+外参数范畴 $I$ 给出双函子 $I\times\A_R\to\Set$，适于记录滤过等指定的成员间映射。内参数空间 $\T\in\G_R$ 则给出一个族
+\[
+ \pi:\X\longrightarrow\T,\qquad \operatorname{Fam}_R(\T)=\G_R/\T .
+\]
+这里不预设平坦性。离散集合 $I$ 对应常值参数函子，此时每个测试代数上的点按 $i\in I$ 分组，得到通常的集合索引族。若 $\T=\mathbb A^1_R$，参数则可取遍 $A$ 的元素。
+\key{定义 1（纤维）}
+对 $t\in\T(A)$，记集合纤维为 $\X(A)_t=\pi_A^{-1}(t)$。由 Yoneda 引理，$t$ 给出 $h_A\to\T$。广义纤维是 $h_A\times_{\T}\X$，视为广义 $A$-空间时满足
+\[
+ \X_t(B,\varphi)=\X(B)_{\varphi_*t},\qquad \varphi:A\to B .
+\]
+确实，$h_A$ 上的空间按结构映射 $\varphi$ 取集合纤维便得到 $A$-空间，反向对所有 $\varphi$ 取不交并即恢复原空间。故 $\G_R/h_A\simeq\G_A$。对 $f:A\to B$，纤维积结合律给出 $(\X_t)_B\simeq\X_{f_*t}$，这些同构对复合相容。
+
+\topic{重构、态射与一般取值}
+元素范畴 $\int\T$ 的对象为 $(A,t)$，箭头 $(A,t)\to(B,u)$ 是满足 $f_*t=u$ 的代数同态 $f:A\to B$。它同时记录参数和允许的测试变化。
+\key{定理 2（重构）}
+有自然等价
+\[
+ \G_R/\T\simeq\operatorname{Fun}(\textstyle\int\T,\Set).
+\]
+从左到右取 $(A,t)\mapsto\X(A)_t$，自然性给出箭头作用。反向对函子 $F$ 取
+\[
+ \X_F(A)=\coprod_{t\in\T(A)} F(A,t),\qquad
+ (t,x)\longmapsto(f_*t,F(f)x).
+\]
+第一投影是结构态射。取纤维和带标签的不交并互逆，保持参数的态射也恰好逐分量对应，故得等价。
+\key{只给出纤维时}
+若给出各 $\X_t\in\G_A$ 和同构 $\theta_f:(\X_t)_B\to\X_{f_*t}$，要求恒等箭头给恒等且 $\theta_{gf}=\theta_g\circ(\theta_f)_C$（$g:B\to C$）。令 $F(A,t)=\X_t(A)$，先沿 $f$ 送点再用 $\theta_f$，即得到上式中的函子。其重构族在 $(B,\varphi)$ 上由 $\theta_\varphi^{-1}$ 识别回 $\X_t(B,\varphi)$。只列同构类并未提供这些箭头。
+\key{推论}
+固定参数的族态射是同构、单态射或满态射，当且仅当每个 $(A,t)$ 上的集合映射分别为双射、单射或满射。这来自集合值函子范畴的逐点判据。小极限与小余极限均逐 $(A,t)$ 计算，例如相对乘积是 $\X\times_\T\Y$，终对象是 $\id_\T$。
+\key{一般取值}
+沿用原稿 06、13 的取值系统 $p:\mathcal E\to\mathcal B$。对 $\T:\mathcal B\to\Set$ 和投影 $q:\int\T\to\mathcal B$，定义族范畴为
+\[
+ \operatorname{Sect}_{\int\T}(q^*\mathcal E),\qquad
+ q^*\mathcal E=(\textstyle\int\T)\times_{\mathcal B}\mathcal E .
+\]
+即在每个 $(B,t)$ 上选 $\mathcal E_B$ 的对象，沿每个基箭头选覆盖它的态射并满足函子律。常值集合系统恢复定理 2。一般系统的极限与伴随另需存在性条件。
+
+\topic{重新参数化与相对映射空间}
+设 $g:\Sg\to\T$。允许改变参数的态射 $F:\Y\to\X$ 满足 $\pi F=g\rho$，其中 $\rho:\Y\to\Sg$。这等价于给出 $\Sg$ 上的态射 $\Y\to g^*\X$，其中
+\[
+ g^*\X=\Sg\times_\T\X,\qquad (g^*\X)_s\simeq\X_{g(s)} .
+\]
+在定理 2 下，$g^*$ 是沿 $(A,s)\mapsto(A,g(s))$ 的预合成，故保持所有小极限和小余极限。连续两次换基自然同构于沿复合换基。允许第二个参数依赖第一个参数时，直接用 $\Y\to\Sg\to\T$，因为 $(\G_R/\T)/(\Sg\to\T)\simeq\G_R/\Sg$，两边的交换三角形相同。
+\key{命题 3（两个伴随）}
+有 $\Sigma_g\dashv g^*\dashv\Pi_g$。左伴随为复合 $\rho\mapsto g\rho$，由上段的纤维积泛性质即得。右伴随可由下式构造：
+\[
+ (\Pi_g\Y)(A)_t=\Hom_{/\Sg}(h_A\times_\T\Sg,\Y).
+\]
+沿 $A\to B$ 用 $h_B\to h_A$ 预合成。给定 $g^*\X\to\Y$，对每个 $x:h_A\to\X$ 拉回输入，便得到右式中的截面。反向，给定 $\X\to\Pi_g\Y$，将 $(x,s)\in(g^*\X)(A)$ 送到 $x$ 所定截面在 $(\id_A,s)$ 处的值。自然性保证两次操作互逆。
+\key{相对映射空间}
+令 $g=\pi:\X\to\T$，对另一个 $\T$ 上的族 $\Z$ 取
+\[
+ [\X,\Z]_\T=\Pi_\pi(\pi^*\Z),\qquad
+ [\X,\Z]_\T(A)_t\simeq\Hom_{\G_A}(\X_t,\Z_t).
+\]
+由伴随和拉回泛性质，$\T$ 上的 $\mathbb W\to[\X,\Z]_\T$ 等价于 $\mathbb W\times_\T\X\to\Z$。式中映射须在所有 $A$-代数上自然，仅给出集合纤维间的函数通常不够。
+\key{例}
+把 $y^2=x^3+t$ 沿 $t=s^2$ 拉回得到 $y^2=x^3+s^2$。在 $s=0$ 处，一阶参数 $s=\varepsilon$ 与 $s=0$ 给出相同的方程，但二阶测试能区分它们，见第 7 节。
+
+\topic{嵌入族与万有参数空间}
+固定环境 $\M\in\G_R$。嵌入族是子函子 $\Z\hookrightarrow\T\times\M$，投影到第一因子。于是 $\Z_t\subseteq\M_A$，其中 $\M_A$ 表示把 $\M$ 限制到 $A$-代数。以下子对象均用实际子函子表示。
+\key{从方程到族}
+若 $F:\T\times\M\to\mathbb W$ 且 $\mathbb W$ 有零截面，沿零截面拉回得到零点族。由拉回结合律，取参数纤维给出 $Z(F)_t=Z(F_t)$。也可令 $\mathbb W(A)$ 为 $A$ 的理想集，沿同态作理想扩张。例如 $(t,x,y)\mapsto(x^2+y^2-t)A$ 严格相容，其零点就是圆锥曲线族。
+\key{定理 4（嵌入族分类）}
+令 $\Pow(\M)(A)=\operatorname{Sub}_{\G_A}(\M_A)$，箭头取限制。则
+\[
+ \operatorname{Sub}(\T\times\M)
+ \simeq \Hom_{\G_R}(\T,\Pow(\M)).
+\]
+把族送到 $\mu_A(t)=\Z_t$。反向，给定 $\mu$，规定 $(t,x)\in\Z(A)$ 当且仅当 $x\in\mu_A(t)(A)$。这一条件沿同态保持。对任意 $A\to B$，重构的纤维在 $B$ 上恰由 $\mu_B(t_B)(B)=\mu_A(t)(B)$ 给出，故恢复了整个子函子。反向复合显然也为恒等。
+\key{万有族}
+恒等态射对应 $\mathcal U_\M=\{(Z,x):x\in Z(A)\}$，每个族唯一地按分类态射从它拉回。要求成员满足任意换基稳定的性质，就得到幂对象的子函子。例如在有限自由模中取固定秩局部直和因子，得到 Grassmann 函子。对射影环境取平坦、有限表示、固定 Hilbert 多项式的闭子概形，则得到相应的 Hilbert 函子。分类双射本身不保证概形可表性。
+\key{有效参数}
+逐点取像 $C=\im(\mu)\subseteq\Pow(\M)$。令 $E=\T\times_{\Pow(\M)}\T$，则 $\T/E\simeq C$，因为每个集合上的核对商就是像。把万有族限制到 $C$ 再沿 $\T\to C$ 拉回恢复 $\Z$。任意在等价参数上取相同值的自然变换都唯一经过 $C$ 分解，逐点选代表的结果与选择无关且自然。这里比较的是嵌入子空间的相等。
+
+\topic{包含与重合的参数轨迹}
+设 $\X,\Y\subseteq\T\times\M$。若原来有两个独立参数空间，先沿两个投影拉到它们的乘积。讨论原稿 09 的问题 D02。
+\key{命题 5（任意换基）}
+定义 $L(A)=\{t\in\T(A):\X_t\subseteq\Y_t\}$。它是子函子，且对任意 $g:\Sg\to\T$ 有
+\[
+ L(g^*\X,g^*\Y)=g^{-1}L(\X,\Y).
+\]
+因为包含是对所有 $A\to B$ 的集合包含，进一步限制到任意 $A$-代数仍成立。换基公式由第 3 节的纤维公式得到。重合轨迹是双向包含的交，也就是两个分类态射的等化子。特别地，逆像公式也适用于更换底环。全过程不要求平坦。
+\key{有限局部自由时的闭性}
+在概形情形，设 $\Y$ 为环境中的闭子概形，$p:\X\to\T$ 有限局部自由。限制 $\Y$ 的理想到 $\X$ 取像得理想 $J$。仿射局部写 $\T=\Spec B$，$\X=\Spec D$，取 $D$ 的 $B$-基 $e_1,\ldots,e_r$。令
+\[
+ K=(a_i:\ \textstyle\sum_i a_i e_i\in J,\ 1\le i\le r)\subseteq B .
+\]
+对 $B\to A$，包含等价于 $J$ 的像在 $D\otimes_B A$ 中生成零理想，亦即 $K A=0$。换基矩阵可逆，故 $K$ 与基无关，局部理想粘合。换环后原生成元的坐标仍生成新坐标理想，故所得闭子概形与任意换基相容。两族均有限局部自由时，重合由两个坐标理想之和切出。
+\key{平坦不足以推出闭性}
+在域 $k$ 上以 $t$ 为参数，在仿射直线中取 $\X=V(tx-1)$ 与 $\Y=\varnothing$。前者是开集 $D(t)$，两者都平坦且有限表示。包含与重合均等价于 $A[1/t]=0$，即 $t$ 幂零。若此函子由 $k[t]$ 的理想切出，该理想须包含于每个 $(t^n)$，故为零，却不能排除 $t=1$。所以它不是闭子概形。
+\key{域点的遗漏}
+在同一参数线上改取 $x=0$ 和 $x=t^2$，重合轨迹是 $V(t^2)$。它和 $V(t)$ 在所有域上相同，在对偶数上由 $t=\varepsilon$ 区分。
+
+\topic{相交、扫出与公共部分}
+给定 $\X\subseteq\T\times\M$ 与 $\Y\subseteq\Sg\times\M$，关联族 $\X\times_\M\Y\to\T\times\Sg$ 在 $(t,s)$ 上的纤维是 $\X_t\times_{\M_A}\Y_s$。两边在 $A\to B$ 上都选出同时属于两个成员的点。这也说明为何交点必须在同一个扩张环中比较。
+\key{两个相反的量词}
+记 $p:\T\times\M\to\M$。扫出空间是投影的实际像，公共部分是所有成员共同包含的最大恒定子族的环境部分：
+\[
+\begin{aligned}
+ U(A)&=\{x\in\M(A):\exists t\in\T(A),\ (t,x)\in\X(A)\},\\
+ K(A)&=\{x\in\M(A):\forall f:A\to B,\ \forall u\in\T(B),\
+ (u,f_*x)\in\X(B)\}.
+\end{aligned}
+\]
+对任意 $N\subseteq\M$，直接代入可得
+\[
+ U\subseteq N\iff\X\subseteq p^{-1}N,\qquad
+ N\subseteq K\iff p^{-1}N\subseteq\X.
+\]
+第二式从右向左需用 $f_*x\in N(B)$。若只检查原环，取 $\T=h_{\mathbb C}$、底环为 $\mathbb R$、$\M$ 为终空间且 $\X$ 为空族，在实数上全称条件空真，到复数上却失败。
+\key{超曲面束}
+在射影空间上取同次齐次形式 $F,G$，以 $[s:t]\in\mathbb P^1$ 参数化 $sF+tG=0$。公共部分恰为 $V(F,G)$。必要性取两个坐标参数，充分性在任意换基后局部平凡化线丛即可验证。
+\key{平方族的三种像}
+对 $x=t^2$，点的图像由其坐标唯一确定，故有效参数和扫出空间同构，均为 $A\mapsto\{a^2:a\in A\}$。一般环上相等的平方不只来自正负号，例如 $\varepsilon^2=0^2$。在 $k[u]$ 上 $u$ 没有平方根，故实际像不满。对任意 $a\in A$，扩张 $A[z]/(z^2-a)$ 自由秩二且忠实平坦，故 fpqc 局部像为全直线。又 $k[x]\to k[t]$，$x\mapsto t^2$ 单射，故全局多项式方程闭包也是全直线。实际像甚至不是 fpqc 层，因局部存在的成员作为坐标自动相容，却不必全局存在。
+
+\topic{无穷小变化与刚性}
+设 $k$ 为域，$D=k[\varepsilon]/(\varepsilon^2)$。定义 $T_t\T$ 为 $\T(D)\to\T(k)$ 在 $t$ 上的纤维，以常值提升为基点。一般仅得到带基点集合。分类态射诱导 $T_t\T\to T_{\mu(t)}\Pow(\M)$，记录嵌入成员的一阶变动。
+\key{方程族}
+对仿射空间中的多项式方程组 $F(t,x)=0$，代入 $(t+\varepsilon v,x+\varepsilon w)$ 并比较一次项，得到
+\[
+ D_xF(w)+D_tF(v)=0,\qquad
+ 0\longrightarrow T_x\X_t\longrightarrow T_{(t,x)}\X
+ \xrightarrow{d\pi} T_t\T .
+\]
+此处参数空间为仿射空间。核对应 $v=0$，最后一个箭头的像由 $D_tF(v)\in\im D_xF$ 决定。例如 $x^2=t$ 在原点要求 $v=0$，而 $w$ 任意。
+\key{抽象同构不能识别嵌入}
+在 $\T=h_D$ 上比较 $x=0$ 与 $x=t$。对每个域值参数都有 $t=0$，但在 $D$ 上取 $t=\varepsilon$，两个图像不同。两族投影均为同构，故即使抽象族同构也不能恢复它们在直线中的位置。
+\key{命题 6（多项式图像族）}
+对 $x=P(t)$，$P\in k[t]$，若在所有扩域的所有点一阶变化为零，则特征零时 $P$ 为常数，特征 $p>0$ 时恰有 $P\in k[t^p]$。事实上在 $k(u)$ 的参数 $u$ 处测试给出 $P'(u)=0$，逐项比较系数即得。正特征下不要求系数有 $p$ 次根。
+\key{最早的非零阶}
+若 $P$ 非常数，正特征下取最大 $e$ 使 $P(t)=Q(t^{p^e})$，则 $Q'\ne0$。在 $k(u)[z]$ 中
+\[
+ P(u+z)-P(u)\equiv Q'(u^{p^e})z^{p^e}\pmod{z^{p^e+1}} .
+\]
+故泛点处首次可见的阶恰为 $p^e$。特殊点可更晚，例如特征零的 $t^2$ 在原点要测试到 $z^3=0$。第 3 节的曲线族此时多出常数项 $z^2$，代入原曲线上的原点即可区分。
+
+\topic{射影参数与成员交比}
+设参数为通常射影直线 $\mathbb P^1_R$。四个有序截面在局部取齐次代表 $v_i=(a_i,b_i)^{\mathsf t}$，置 $\Delta_{ij}=\det(v_i,v_j)$。要求两两横截，即每个 $\Delta_{ij}$ 局部为单位，等价于每对截面在所有剩余域上不同。记此构型函子为 $U$。
+\key{命题 7（环上的交比）}
+有自然态射 $U\to\Spec R[z,1/(z(1-z))]$，给定为
+\[
+ \lambda=\frac{\Delta_{13}\Delta_{24}}{\Delta_{14}\Delta_{23}},
+ \qquad 1-\lambda=-\frac{\Delta_{12}\Delta_{34}}{\Delta_{14}\Delta_{23}} .
+\]
+第二式由展开行列式得到。每个代表的单位因子在分子分母各出现一次，故局部值粘合。共同施加可逆矩阵使各行列式同乘其行列式，交比不变。公式与任意换环相容。在朴素轨道 $A^2/A^\times$ 上同样可用，单位行列式已使向量成为基的一部分。一般环上仅要求轨道互异不够。
+\key{定理 8（成员交比的下降）}
+更一般地，设 $\mu:\T\to\Pow(\M)$ 分类一个嵌入族，$U\subseteq\T^4$ 为允许的构型，$c:U\to\mathbb V$ 为拟下降的量。令 $q:U\twoheadrightarrow C_4=\im(\mu^4|_U)$。存在唯一 $\bar c:C_4\to\mathbb V$ 满足 $c=\bar c q$，当且仅当在每个测试环上，逐项给出相同嵌入成员的两组允许参数具有相同的 $c$ 值。
+\par 证明：必要性由复合得出。充分性对 $C_4(A)$ 中每个四元组选一个提升计算，条件保证无关选择。提升沿换环仍为提升，故结果自然。逐点满射给出唯一性。这里的定义域是允许构型的实际像，不自动扩大到有效参数空间的全部四元组。
+\key{计算}
+在有理数域上用 $x=t^2$，参数 $(1,2,3,4)$ 与 $(-1,2,3,4)$ 给出相同成员，交比分别为 $4/3$ 与 $8/5$，故原参数交比不下降。改在成员坐标上算得 $[1,4;9,16]=32/25$。反之，若分类映射单，则任何参数交比都可下降。由成员自身恢复射影结构尚需额外论证。
+
+\topic{研究问题与适用边界}
+前八节给出集合值广义空间中的一般构造。下列问题按原讨论的字母排列，题号对应仓库逐题记录。原稿 15 的同名字母涉及纯净映射，另按其原编号追踪。
+\key{A（J05）有效参数的可表性}
+第 6 节给出实际像不满足忠实平坦下降的例子。对平坦射影嵌入族，何种条件使实际像本身可表？何时局部像与概形意义的像一致？即使万有环境可表，仍需检验取像这一步。
+\key{B（J06）由纤维恢复族}
+第 2 节证明相容换基同构足以重构。若只给出各广义纤维的抽象同构类，如何分类所有相容选择？先固定一组识别，考察改变识别对复合相容条件的作用。第 7 节的图像例子只说明忘记嵌入会损失信息。
+\key{C（J07）分类空间的几何}
+对 $\M$ 中的子空间构型，哪些环境自同构诱导分类空间的全部保关联自同构？可先限制到有限维射影空间的点、直线与超平面，区分域值关联与所有测试环上的关联。
+\key{D（J08）内蕴交比}
+给定 $C\subseteq\Pow(\M)$ 及其万有族，不预设 $C$ 的射影坐标。何种相交或截线条件可以恢复射影直线结构？若两种恢复仅差射影变换，第 8 节保证交比相同。下降定理本身只处理已有参数量。
+\key{E（J09）高阶刚性}
+第 7 节处理单变量多项式图像。对更一般的分类映射，哪些有限阶测试足以判定常值？应分别说明定义方程次数、底域特征和参数空间非既约结构的作用。
+\key{文内依赖}
+第 2 节与原稿 06、13 的截面约定相接，第 4 节用原稿 14 的逐点像，第 5、6 节承接原稿 09 的参数相交，第 8 节沿用原稿 01、05 的轨道与行列式。完整证明所需的构造均在本文给出。
+\end{document}

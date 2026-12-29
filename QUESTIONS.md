@@ -25,6 +25,10 @@ flowchart TD
   H01 --> H03["H03 拟紧概形覆盖判据"]
   H04["H04 局部主理想延拓"] --> H03
   H03 --> H05["H05 整概形与丰沛族"]
+  J01["J01 广义纤维重构"] --> J02["J02 嵌入族分类"]
+  J02 --> D02["D02 包含与重合子函子"]
+  J02 --> J10["J10 成员交比下降"]
+  J10 -.-> J08["J08 内蕴交比"]
   H03 -.-> H09["H09 非概形的覆盖检验"]
 ```
 
@@ -36,27 +40,29 @@ flowchart TD
 | 截面与高阶提升 | [B13](research/records.md#b13) 建立截面语言，[E08](research/records.md#e08) 给出截断反例 | [B07](research/records.md#b07) 改变基箭头，[E03](research/records.md#e03) 固定零阶数据作提升，[E05](research/records.md#e05) 检验下降与收敛。 |
 | 商与正合性 | [F09](research/records.md#f09) 区分强商与正则商，[F10](research/records.md#f10) 给出纤维判据 | [F01](research/records.md#f01) 研究正则满比较，[F02](research/records.md#f02) 研究关系恢复，[F03](research/records.md#f03) 另问余等化子是否存在。 |
 | 纯净性的两个推广 | [G10](research/records.md#g10) 的秩一分类 | [I01](research/records.md#i01) 研究参数空间，[I05](research/records.md#i05) 改变输入与输出的模，分别涉及 [I04](research/records.md#i04) 的线丛数据与 [I06](research/records.md#i06) 的实现问题。 |
+| 参数化广义空间族 | [D02](research/records.md#d02) 构造重合轨迹，[J03](research/records.md#j03) 与 [J04](research/records.md#j04) 区分闭性条件 | 问题 A–E 依次为 [可表性](research/records.md#j05)、[纤维恢复](research/records.md#j06)、[关联自同构](research/records.md#j07)、[内蕴交比](research/records.md#j08)、[高阶刚性](research/records.md#j09)。 |
 
 <!-- index -->
 
 ## 按状态查找
 
-共 **102** 项，其中 **49** 项仍有待完成的工作。
+共 **112** 项，其中 **53** 项仍有待完成的工作。
 
 | 主题 | 部分 | 待研究 | 已证 | 反例 | 合计 |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | [A　测试代数、消失理想与局部化](research/records.md#a01) | 1 | 5 | 6 | 2 | 14 |
 | [B　理想运算、代数值与截面](research/records.md#b01) | 3 | 3 | 8 | 0 | 14 |
 | [C　朴素射影化与关联几何](research/records.md#c01) | 1 | 6 | 4 | 1 | 12 |
-| [D　相交、退化与取值变化](research/records.md#d01) | 0 | 7 | 3 | 1 | 11 |
+| [D　相交、退化与取值变化](research/records.md#d01) | 0 | 6 | 4 | 1 | 11 |
 | [E　高阶截面与导出零点](research/records.md#e01) | 0 | 7 | 3 | 1 | 11 |
 | [F　索引系统、正则性与正合性](research/records.md#f01) | 0 | 7 | 4 | 2 | 13 |
 | [G　纯净映射与闭浸入](research/records.md#g01) | 1 | 0 | 9 | 1 | 11 |
 | [H　纯净生成性与闭包](research/records.md#h01) | 0 | 2 | 6 | 2 | 10 |
 | [I　纯净参数空间与子模空间](research/records.md#i01) | 3 | 3 | 0 | 0 | 6 |
-| **合计** | 9 | 40 | 43 | 10 | 102 |
+| [J　参数化广义空间族](research/records.md#j01) | 2 | 3 | 4 | 1 | 10 |
+| **合计** | 11 | 42 | 48 | 11 | 112 |
 
-### 部分（9）
+### 部分（11）
 
 - [A07](research/records.md#a07)　统一的闭包比较
 - [B02](research/records.md#b02)　一般底环的系数理想
@@ -67,8 +73,10 @@ flowchart TD
 - [I01](research/records.md#i01)　纯净映射问题 C · 局部主理想参数空间的几何是什么？
 - [I02](research/records.md#i02)　如何描述幂等子空间与乘法纤维？
 - [I05](research/records.md#i05)　纯净映射问题 D · 如何分类两个子模空间间的逐点纯净自然变换？
+- [J05](research/records.md#j05)　参数族问题 A · 有效参数何时可表？
+- [J09](research/records.md#j09)　参数族问题 E · 多少阶无穷小测试足以判定常值？
 
-### 待研究（40）
+### 待研究（42）
 
 - [A01](research/records.md#a01)　足够的测试族
 - [A02](research/records.md#a02)　全局理想恢复
@@ -85,7 +93,6 @@ flowchart TD
 - [C06](research/records.md#c06)　线性作图的最少辅助对象
 - [C07](research/records.md#c07)　有限域上的检测层次
 - [D01](research/records.md#d01)　维数跳跃轨迹
-- [D02](research/records.md#d02)　重合与包含的参数
 - [D03](research/records.md#d03)　奇异与高阶接触
 - [D04](research/records.md#d04)　有限阶喷射恢复重数
 - [D05](research/records.md#d05)　保持相交的取值变换
@@ -110,8 +117,11 @@ flowchart TD
 - [I03](research/records.md#i03)　如何判断局部主理想空间的可表性与覆盖结构？
 - [I04](research/records.md#i04)　局部主理想何时来自带截面的线丛或有效 Cartier 除子？
 - [I06](research/records.md#i06)　何时可由一个模同态或线丛扭转诱导这些变换？
+- [J06](research/records.md#j06)　参数族问题 B · 仅给定抽象纤维同构类时如何分类相容选择？
+- [J07](research/records.md#j07)　参数族问题 C · 哪些分类空间的保关联自同构由环境诱导？
+- [J08](research/records.md#j08)　参数族问题 D · 能否由万有族的关联恢复内蕴交比？
 
-### 已证（43）
+### 已证（48）
 
 - [A08](research/records.md#a08)　广义点如何恢复空间与态射？
 - [A09](research/records.md#a09)　在全部仿射测试上能恢复定义理想吗？
@@ -131,6 +141,7 @@ flowchart TD
 - [C10](research/records.md#c10)　域上有限维朴素射影空间的态射如何提升？
 - [C11](research/records.md#c11)　从直线束、公共截线如何得到高阶关联方程？
 - [C12](research/records.md#c12)　有限域中单个齐次方程的检测与平面弧极值怎样计算？
+- [D02](research/records.md#d02)　重合与包含的参数
 - [D08](research/records.md#d08)　相交如何改变定义理想与局部闭包？
 - [D09](research/records.md#d09)　移动直线与幂曲线如何显示重数和退化？
 - [D11](research/records.md#d11)　射影相交如何处理公共锥顶？
@@ -156,8 +167,12 @@ flowchart TD
 - [H04](research/records.md#h04)　如何在理想层内延拓局部方程？
 - [H05](research/records.md#h05)　纯净生成性与丰沛线丛族有何关系？
 - [H07](research/records.md#h07)　主理想与有限生成局部主理想空间是否纯净生成？
+- [J01](research/records.md#j01)　怎样由广义纤维与相容换基同构重构族？
+- [J02](research/records.md#j02)　如何分类嵌入族并消去重复参数？
+- [J03](research/records.md#j03)　有限局部自由源族的包含轨迹是否闭？
+- [J10](research/records.md#j10)　射影参数交比何时下降为嵌入成员交比？
 
-### 反例（10）
+### 反例（11）
 
 - [A06](research/records.md#a06)　零元检测与理想下降
 - [A10](research/records.md#a10)　忠实平坦换环总与取全局函数交换吗？
@@ -169,3 +184,4 @@ flowchart TD
 - [G04](research/records.md#g04)　纯净映射问题 A · 理想拉回普遍纯净是否推出可表闭浸入？
 - [H06](research/records.md#h06)　纯净生成性是 Zariski 局部性质吗？
 - [H08](research/records.md#h08)　允许两个生成元后还能自然生成泛理想吗？
+- [J04](research/records.md#j04)　两个平坦有限表示闭子族的重合轨迹总是闭子概形吗？
