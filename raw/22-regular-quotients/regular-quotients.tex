@@ -1,0 +1,403 @@
+% !TeX program = xelatex
+% UTF-8. Run XeLaTeX twice. Fonts: Noto Serif CJK SC and Noto Sans CJK SC.
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec,amsmath,amssymb,booktabs,xcolor,fancyhdr,lastpage}
+\usepackage[left=25mm,right=25mm,top=25.5mm,bottom=24mm,headheight=26pt,headsep=8mm,footskip=12mm]{geometry}
+\definecolor{ink}{HTML}{193749}
+\definecolor{accent}{HTML}{006966}
+\definecolor{muted}{HTML}{506477}
+\definecolor{wash}{HTML}{EEF6F5}
+\usepackage[unicode,colorlinks,urlcolor=accent,linkcolor=accent,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={索引系统的正则商与关系下降},pdfsubject={广义空间研究问题 F01–F04}}
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1.4pt
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}广义空间\quad{\color{accent} / }\quad 索引系统}
+\fancyhead[R]{\small\sffamily\color{accent}原始笔记\quad 22\enspace / \enspace F01–F04}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}索引系统的正则商与关系下降}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage\enspace{\color{muted}/\enspace\pageref*{LastPage}}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\linespread{1.23}\raggedbottom\emergencystretch=3em
+\newcommand{\topic}[1]{\clearpage\section[#1]{\color{ink}\sffamily #1}}
+\newcommand{\key}[1]{\par\smallskip{\sffamily\bfseries\color{accent}#1}\quad}
+\newcommand{\focus}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}%
+\noindent\colorbox{wash}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+
+\newcommand{\N}{\mathbb N}
+\newcommand{\ZZ}{\mathbb Z}\newcommand{\QQ}{\mathbb Q}
+\newcommand{\id}{\mathrm{id}}\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Aut}{\operatorname{Aut}}\newcommand{\im}{\operatorname{Im}}
+\newcommand{\into}{\hookrightarrow}\newcommand{\onto}{\twoheadrightarrow}
+\newcommand{\src}[2]{\href{https://github.com/iH-3/General-Space/blob/79f467823dab72994b210cc7322e9dcc6cb5ccf4/#1}{#2}}
+\newcommand{\vfour}[2]{\src{reading/v4/general-space.tex\#L#1}{#2}}
+\newcommand{\finish}{\hfill$\square$}
+\newcommand{\heading}[1]{{\sffamily\bfseries\color{ink}\fontsize{22}{31}\selectfont 索引系统的正则商与关系下降}\par
+{\sffamily\large\color{accent}#1}\par\medskip}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\F}{\mathcal F}
+\newcommand{\G}{\mathcal G}
+\newcommand{\M}{\mathcal M}
+\newcommand{\A}{\mathcal A}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Set}{\mathbf{Set}}
+\newcommand{\Fin}{\mathbf{FinSet}}
+\newcommand{\Eq}{\operatorname{Eq}}
+\newcommand{\Reg}{\operatorname{Reg}}
+\newcommand{\Arr}{\operatorname{Arr}}
+\newcommand{\Mono}{\operatorname{Mono}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\kerp}{\operatorname{KerPair}}
+\newcommand{\bc}{\operatorname{BC}}
+\newcommand{\sfq}{\operatorname{Fr}}
+\begin{document}
+\heading{基变换、核对、余等化子与正合完备化}
+研究\vfour{427}{整合稿第 2 章}的总范畴 $\G=\int_{\B}\F$。其中 $\F:\B\to\mathbf{Cat}$ 为协变伪函子，$f_!\dashv f^*$，省略典范相容同构。基和各纤维正则，各纤维有始对象。所有完备化均取正则范畴的 Barr 正合完备化，必要时扩大宇宙。
+
+\section[三个需要分开的条件]{\sffamily\color{ink}三个需要分开的条件}
+总箭头 $(e,q):(B,X)\to(C,Y)$ 由基箭头 $e$ 和比较 $q:e_!X\to Y$ 组成。记 $e$ 的伴随单位为 $\eta^e$。特别地，覆盖基正则满态射 $e:B\onto C$ 的余笛卡尔箭头为
+\[
+ a=(e,1):(B,X)\longrightarrow(C,e_!X).
+\]
+它在总范畴中正则满，见\vfour{523}{整合稿引理 5}。取 $g:D\to C$，令 $P=B\times_C D$，投影 $p:P\to B$、$r:P\to D$，$k=ep=gr$。沿转置为 $z:Z\to g^*e_!X$ 的总箭头拉回 $a$，纤维比较为
+\begin{equation}
+ \chi:r_!\big(p^*X\times_{k^*e_!X} r^*Z\big)\longrightarrow Z . \tag{1}
+\end{equation}
+左腿为 $p^*\eta^e_X$，右腿为 $r^*z$，$\chi$ 为第二投影的转置。
+
+\key{术语}
+核对指 $U\times_V U\rightrightarrows U$ 及其两条投影。正则满态射是某对箭头的余等化子。在正则范畴中，每支箭头有正则满与单的像分解，正则满沿拉回稳定。内部等价关系称为有效，若它是某支箭头的核对。Barr 正合要求正则且全部内部等价关系有效。
+
+\key{正则性}
+整合稿定理 6 表明，$\G$ 正则当且仅当每个 $g^*$ 保持正则满态射（条件 V），且式 (1) 对一切上述输入正则满（条件 C）。第 2–3 节将 C 分成两类可分别检验的比较。
+
+\key{商的存在}
+给定一个内部等价关系，若它有余等化子，就可以取商。纤维正合只保证纤维中的等价关系可取商。第 6–10 节检验总关系诱导的箭头对是否也能取商。
+
+\key{商的有效性}
+即使商存在，它的核对也可能严格大于原关系。第 4–5 节在总范畴正则且基与纤维正合时，给出只涉及余笛卡尔箭头的包含判据。第 11–13 节构造指定子集系统的正合完备化，并证明其普遍性质。
+
+\topic{条件 C 的两项充要检验}
+\key{第一项}
+对第 1 节的基拉回方块，令
+\[
+ \beta=\bc_{e,g,X}:r_!p^*X\longrightarrow g^*e_!X
+\]
+为 $p^*\eta^e_X$ 的转置。要求每个这样的 Beck–Chevalley 比较正则满。只需对 $e$ 正则满、$g$ 任意的方块检验。
+
+\key{第二项}
+对任一基正则满态射 $r:P\onto D$，任取纤维中的两支箭头 $y:r_!U\to W$ 和 $z:Z\to W$。以 $\bar y$ 表示转置。要求切片中的 Frobenius 比较
+\begin{equation}
+ \sfq_{r,y,z}:r_!(U\times_{r^*W}r^*Z)
+ \longrightarrow r_!U\times_W Z \tag{2}
+\end{equation}
+正则满。源中使用 $\bar y,r^*z$，映射的两腿由第一投影施加 $r_!$ 和第二投影转置给出。这里允许任意 $W$。
+
+\key{定理 1（F01）}
+条件 C 当且仅当以上两项都成立。结合 V 就给出总范畴正则的充要条件。两项都只要求正则满。
+
+\key{充分性}
+基正则保证 $r$ 正则满。取 $U=p^*X$、$W=g^*e_!X$、$y=\beta$。按转置的定义有分解
+\begin{equation}
+ r_!(p^*X\times_{r^*W}r^*Z)
+ \xrightarrow{\ \sfq_{r,\beta,z}\ } r_!p^*X\times_W Z
+ \xrightarrow{\ \mathrm{pr}_2\ } Z . \tag{3}
+\end{equation}
+第二步为 $\beta$ 的拉回，两步都正则满。复合是式 (1)。
+
+\key{必要性}
+取 $Z=g^*e_!X$、$z=1$，式 (1) 就是 $\beta$。再在式 (1) 取基正则满态射为 $r$，基变换为 $\id_D$，输入为 $U$，使用
+\[
+ Z'=r_!U\times_W Z,\qquad z'=\mathrm{pr}_1:Z'\to r_!U .
+\]
+因右伴随 $r^*$ 保持拉回，得到
+\[
+ U\times_{r^*r_!U}r^*Z'\simeq U\times_{r^*W}r^*Z.
+\]
+这里用到 $\bar y=r^*y\circ\eta^r_U$。在此同构下，到 $Z'$ 的比较正是式 (2)，故第二项也必要。\finish
+
+\topic{删去检验时的三个反例}
+\key{第一项不能代替第二项}
+基取集合，$\F(B)=\mathbf{Vect}_K^B$，正向沿原像取直和。V 成立，$\beta$ 为同构。若式 (2) 只取 $W=0$，则在每个非空原像上比较为
+\[
+ \bigoplus_i(U_i\oplus Z)\longrightarrow(\bigoplus_i U_i)\oplus Z .
+\]
+把 $Z$ 放入任一分量可知它满射。但对 $r:\{1,2\}\to *$，取 $U_1=U_2=K$、$W=K^2$、$y=\id$，$z:K\to K^2$ 为对角。两条坐标轴与对角线只交于零，故式 (2) 变成 $0\to K$。
+
+这也解释了\vfour{518}{三直线例}。三条直线的商比较 $q:K^3\to K^2$ 将 $(x,y,z)$ 送到 $(x+z,y+z)$。核对在异指标处为零，在同指标处两腿相同，推到靶纤维得到相同的两支箭头。但 $q$ 消去 $(-1,-1,1)$，不是这对相同箭头的余等化子。
+
+\key{第二项不能代替第一项}
+在有限集合上定义函子 $T$。$T(B)$ 的元素是 $B$ 的有序三元组。三项互异时额外带一个颜色 $0$ 或 $1$，有重复时没有颜色。映射逐坐标作用，三项变得不再互异时忘掉颜色。重复在复合后仍重复，故此规则为函子。
+
+取 $\F(B)=\Set^{T(B)}$，逆像沿 $T(f)$ 重编号，正向逐原像取不交并。V 成立，式 (2) 为同构，因为不交并与集合上的拉回相容。取 $B=D=\{0,1,2\}$，$C=*$。在 $T(B)$ 与 $T(D)$ 中分别取三元组 $(0,1,2)$，赋以不同颜色。它们在 $T(C)$ 中相同，却没有 $T(B\times D)$ 中的共同原像。令 $X$ 只在第一组三元组处为单点，其余为空，则 $\beta$ 在第二组三元组处为 $\varnothing\to *$。
+
+\key{V 也独立}
+基取偏序 $0<1$，两纤维均为阿贝尔群。非恒等箭头上取 $f_!=(-)\otimes\ZZ/2$。其右伴随把 $\ZZ\onto\ZZ/2$ 送到 $0\to\ZZ/2$。基正则满态射只有恒等，前两项自动成立。此例沿用\src{raw/14-regularity/regularity.tex\#L209}{原稿 14 第 7 节}。
+
+\key{正则满可以严格弱于同构}
+以有限集合为基，纤维取带基点集合的族，正向取楔和。V 和基变换同构成立。对满射的每个原像，楔和中的元素均来自某一分量，故式 (2) 满射，因而正则满。若有两个指标，各 $U_i$ 和 $W$ 都是单点，而 $Z$ 有两个点，则比较 $Z\vee Z\to Z$ 不单射。
+
+\focus{第二个例子在第 9 节还会用到。两种颜色在基商后消失，导致两条分别相容的关系会在同一纤维上要求额外的等同。}
+
+\topic{有效性等价于包含一个已知的核对}
+本节与下一节假设 $\G$ 正则、基及各纤维 Barr 正合。给定 $(B,X)$ 上的内部等价关系 $\mathcal R=(R,S)$，取基有效商 $e:B\onto C$，识别 $R=B\times_C B$。记投影为 $r_1,r_2$，$k=er_i$。有
+\[
+ S\into r_1^*X\times r_2^*X,\qquad
+ S_0=r_1^*X\times_{k^*e_!X}r_2^*X .
+\]
+后者两腿来自单位。置 $A=(B,X)$、$L=(C,e_!X)$，则 $a:A\onto L$ 的核对是 $\mathcal K=(R,S_0)$。
+
+\key{定理 2（F02）}
+$\mathcal R$ 有效当且仅当 $S_0\subseteq S$。通过这个检验时，纤维余等化子自动存在，无须纤维余完备。
+
+\key{必要性}
+若关系有效，取其总正则商。由投影保持核对与余等化子，商的基分量可识别为 $e$。商经 $a$ 分解，故 $\mathcal K\subseteq\mathcal R$。
+
+\key{充分性}
+关系从右往左复合，箭头视为图，上标 $\circ$ 表示关系反向。取
+\begin{equation}
+ \mathcal D=a\mathcal R a^\circ\ \subseteq L\times L . \tag{4}
+\end{equation}
+即沿 $a\times a$ 取正则像。因 $a$ 正则满，有 $aa^\circ=1_L$、$a^\circ a=\mathcal K$。前者是 $a$ 的像上的对角，后者直接由核对计算。关系复合按拉回后取像定义，结合律来自正则像沿拉回稳定。于是 $\mathcal D$ 自反、对称，且
+\[
+ \mathcal D^2=a\mathcal R\mathcal K\mathcal R a^\circ=\mathcal D,\qquad
+ a^\circ\mathcal D a=\mathcal K\mathcal R\mathcal K=\mathcal R .
+\]
+两个等式都用了 $\mathcal K\subseteq\mathcal R$。
+
+投影保持有限极限、正则满态射和单态射，故保持正则像。$\mathcal D$ 的基是 $eR e^\circ=\Delta_C$。基为对角的关系正好对应 $\F(C)$ 中 $e_!X$ 上的关系，三条等价关系公理此时也逐纤维计算。令该关系为 $D$，在正合纤维中取商 $q:e_!X\onto Y$。于是 $(1_C,q)$ 的核对就是 $\mathcal D$，而复合 $(e,q)=(1_C,q)a$ 的核对为 $a^\circ\mathcal D a=\mathcal R$。这同时构造了商和所需核对。\finish
+
+\key{纤维内如何计算像}
+第 6 节定义的关系 $H$ 正是式 (4) 在对角上的纤维部分。事实上，关系对象到 $L\times L$ 的基箭头是 $\Delta_C k$。先沿正则满态射 $k$ 取余笛卡尔箭头，再在 $\F(C)$ 内取两腿的共同像，最后沿 $\Delta_C$ 作笛卡尔包含。这正是\vfour{490}{整合稿第 2 章的像分解}。因此一旦 $S_0\subseteq S$，便可直接商去 $H$。
+
+\topic{对象能下降时关系仍可能丢失}
+\key{与通常下降的区别}
+沿 $e:B\onto C$ 的对象下降数据是 $U\in\F(B)$ 与同构 $\theta:r_1^*U\simeq r_2^*U$，在三重拉回上满足 $\theta_{23}\theta_{12}=\theta_{13}$，对角上为恒等。逆像 $e^*$ 连同典范同构给出从 $\F(C)$ 到下降数据范畴的比较。第 4 节的 $S$ 一般并非同构的图，其有效性要求它包含所有在 $a$ 下已经相等的点对。
+
+\key{指定子集}
+取 $\F(B)=\mathcal P(B)$ 为子集偏序，$f_!$ 为直接像，$f^*$ 为逆像。两项比较都是同构，分别为集合直接像的基变换公式和
+\[
+ r(U\cap r^{-1}Z)=r(U)\cap Z.
+\]
+V 自动成立，故总范畴正则。沿满射的对象下降也有效，因为 $r_1^{-1}U=r_2^{-1}U$ 恰表示 $U$ 是饱和子集。这些子集唯一写为 $e^{-1}V$，并且满射的逆像反映包含。
+
+对 $(B,X)$，内部等价关系由 $B$ 上的等价关系 $R$ 与 $X$ 上的等价关系 $S\subseteq R|_X$ 组成。商箭头与核对分别为
+\begin{equation}
+ (B,X)\longrightarrow(B/R,e(X)),\qquad
+ (R,R|_X),\quad R|_X=R\cap(X\times X). \tag{5}
+\end{equation}
+商的泛性质来自任何等化箭头在 $R$ 的类上常值，且下降后把 $e(X)$ 送进目标的指定子集。这里 $S_0=R|_X$，故有效性恰为 $S=R|_X$。
+
+取 $X=B=\{0,1\}$，$R=B^2$，$S=\Delta_B$。商为 $(B,B)\to(*,*)$，核对的指定部分为整个 $B^2$。因此即使对象下降给出范畴等价，也不足以反映这个内部关系。
+
+\key{可在系统上先检验的充分条件}
+令 $d:B\to R$ 为对角。自反性迫使 $S$ 包含 $d_!X\to r_1^*X\times r_2^*X$ 的像，此映射为拉回后对角的转置。它也经 $S_0$ 分解。若每个 $e,X$ 的比较 $d_!X\to S_0$ 都正则满，则由定理 2，所有关系都有效。这个条件不涉及待求的商对象。
+
+\key{一个满足条件的系统}
+对 $\Set^B$ 的族沿函数取不交并，$S_0$ 在 $(b,b')$ 上由两项到同一不交并的拉回给出。若 $b\ne b'$，拉回为空。若 $b=b'$，拉回是对角。故 $d_!X\to S_0$ 可逆。在指定子集系统中，两个不同的指定元素可以同时投到同一指定点，正是此处的差别。
+
+\topic{只问商是否存在}
+本节起除另有说明外不要求总范畴正则。设基和纤维 Barr 正合，沿用第 4 节的基商与关系记号。将 $S$ 的两条腿分别沿 $r_i$ 转置再施加 $e_!$，得
+\[
+ b_1,b_2:k_!S\rightrightarrows e_!X,\qquad
+ H=\im\big((b_1,b_2):k_!S\to e_!X\times e_!X\big).
+\]
+像在 $\F(C)$ 中取。$H$ 自反，因为自反性给出的 $d_!X\to S$ 沿 $k$ 传递后是 $b_1,b_2$ 的公共截面。交换两个指标得到对称性。传递性则须另证。
+
+\key{命题 3（F03）}
+下列条件等价。
+\begin{enumerate}
+\item $\mathcal R$ 的两条投影在总范畴有余等化子。
+\item $b_1,b_2$ 在 $\F(C)$ 中有余等化子。
+\item $\F(C)$ 中存在包含 $H$ 的最小内部等价关系 $D$。
+\end{enumerate}
+此时取 $D$ 的有效商 $q:e_!X\onto Y$，则总商为 $(e,q)$，核对的纤维部分是 $r_1^*X\times_{k^*Y}r_2^*X$，未必等于 $S$。
+
+\key{证明}
+投影保持已有余等化子，故总商的基分量可取为 $e$。只考察诱导基箭头为 $\id_C$ 的分解，即得纤维余等化性质。反向，任何等化箭头的基分量唯一写成 $ge$，它的比较等化 $g_!b_1,g_!b_2$。左伴随 $g_!$ 保持余等化子，所以比较唯一经 $g_!q$ 分解。
+
+纤维内的等化箭头恰是核对包含 $H$ 的箭头。若余等化子存在，它的核对就是最小的此类等价关系，因为正合性使每个等价关系都能写成核对。反向取最小关系的有效商，所有等化箭头都唯一经它分解。\finish
+
+\key{两个可以直接使用的构造}
+若 $H\subseteq H^2\subseteq\cdots$ 在某个 $n$ 稳定，则 $H^n$ 即为 $D$，因为 $H$ 自反、对称且 $H^{2n}=H^n$。这包括对应子对象偏序满足升链条件的情形。若递增可数并存在且关系复合在两侧保持这种并，则 $D=\bigvee_{n\ge1}H^n$。这两种构造都无需所有余等化子存在。
+
+\key{总范畴正则时的另一个检验}
+此时 $H$ 的传递性等价于
+\[
+ \mathcal R\mathcal K\mathcal R\ \subseteq\ \mathcal K\mathcal R\mathcal K .
+\]
+确实，把式 (4) 的 $\mathcal D^2\subseteq\mathcal D$ 左右复合 $a^\circ,a$，再用 $1_A\subseteq\mathcal K$，得到所示包含。反向复合 $a,a^\circ$ 即可。特别地，若 $\mathcal R,\mathcal K$ 可交换，取商存在，核对为 $\mathcal K\mathcal R\mathcal K$。要让核对恰等于 $\mathcal R$，仍须第 4 节的包含。
+
+\topic{有限指标族中的路径合成}
+\key{定理 4}
+设 $\E$ Barr 正合，有限余积不交且沿任意拉回稳定，包括空余积。取 $T:\Fin\to\Fin$，$\F(B)=\E^{T(B)}$。正向传递沿 $T(f)$ 的原像取余积，逆像为重编号。假设当 $e$ 为满射时
+\begin{equation}
+ T(B\times_C D)\longrightarrow T(B)\times_{T(C)} T(D)
+ \quad\text{为满射}. \tag{6}
+\end{equation}
+则总范畴正则，每个总等价关系都能取商。具体地，第 6 节的 $H$ 已经传递，可直接在纤维中取其有效商。
+
+\key{正则性}
+V 显然。由式 (6)，$\beta$ 靶端的每个余积指标在源端都有原像，且对应的分量映射为恒等。逐个指标选取原像即可得到截面。式 (2) 由余积沿拉回稳定而可逆。用定理 1 得总范畴正则。
+
+\key{传递性}
+固定 $t\in T(C)$。写 $L_t=\coprod_{T(e)u=t}X_u$。关系 $H_t$ 是
+\[
+ \coprod_{\substack{\rho\in T(R)\\T(k)\rho=t}} S_\rho
+ \longrightarrow L_t\times L_t
+\]
+的正则像。其中 $S_\rho$ 的两腿落在 $T(r_1)\rho$、$T(r_2)\rho$ 指定的分量。因正则满态射沿拉回稳定，可用左边两份的可复合对正则满覆盖 $H_t\times_{L_t}H_t$。
+
+按余积的不交性和拉回稳定性，这些可复合对分解成
+\[
+ S_\rho\times_{X_u}S_\sigma,\qquad
+ T(r_2)\rho=u=T(r_1)\sigma .
+\]
+投影 $r_2:R\to B$ 有对角截面，故式 (6) 保证 $\rho,\sigma$ 可共同提升到 $T(R\times_{r_2,B,r_1}R)$ 的某个指标。原关系的传递性在该指标上给出到合成边的 $S$ 分量的映射。故所有端点对都经 $H_t$ 分解。正则满覆盖不改变像，遂有 $H_t^2\subseteq H_t$。\finish
+
+\key{例}
+取 $T$ 为有限集合的幂集函子，沿映射取直接像。两个像相同的子集可用它们的纤维积共同提升，故式 (6) 成立。两个二元集映至单点时，对角配对与全配对投影相同，故式 (6) 不必单射。取 $\E=\Set$ 与各分量为单点的 $X$，相应 $\beta$ 也不必单射。
+
+\topic{有限指标族的正合性判据}
+延续第 7 节，假设 $\E$ 非平凡，故始对象与终对象不同构。对于每个满射 $e:B\onto C$，令 $R=B\times_C B$，对角为 $d$，交换为 $\sigma$。令 $P=R\times_{r_2,B,r_1}R$，用 $\pi_{12},\pi_{23},\pi_{13}:P\to R$ 记两条边与合成边。置
+\[
+ N_e=\{\rho\in T(R):T(r_1)\rho=T(r_2)\rho\}.
+\]
+在 $T(R)$ 中从 $J=\im T(d)$ 开始，反复进行两步。先加入 $T(\sigma)(J)$，再对所有 $w\in T(P)$，若 $T(\pi_{12})w,T(\pi_{23})w$ 已在 $J$ 中，就加入 $T(\pi_{13})w$。记稳定结果为 $J_e$。两步均保持 $J\subseteq N_e$。严格增加的轮数至多为 $|T(R)|$。
+
+\key{定理 5}
+在第 7 节的有限族系统中，正则性等价于式 (6) 对全部指定方块成立。在此条件下，总范畴 Barr 正合当且仅当对每个满射 $e$ 有 $J_e=N_e$。
+
+\key{证明}
+正则性的充分性见定理 4。若式 (6) 漏掉一对指标，把 $X$ 只在这对中的第一指标取为终对象，其余取始对象。此时 $\beta$ 在第二指标处为 $0\to1$，由始对象严格且 $0\not\simeq1$，此单态射不可能正则满。
+
+对给定 $X$，第 4 节的 $S_0$ 在 $\rho$ 处是余积中两分量的拉回。因此它在 $N_e$ 外为空，在 $N_e$ 内是相应 $X_u$ 的对角。自反性迫使 $S$ 在 $\im T(d)$ 上包含这个对角。对称性与传递性把包含逐步推到全部 $J_e$。若 $J_e=N_e$，由定理 2 得有效性。
+
+反向取全部 $X_u=1$，只在 $J_e$ 内取整个 $1\times 1$，其余取空关系。这是内部等价关系。两步闭合分别验证对称性和传递性，其中有一条腿为空时，可复合对也为空。若 $J_e\ne N_e$，此关系不含 $S_0$，与正合性矛盾。\finish
+
+\key{幂集函子}
+此时 $J_e$ 恰好由对角的所有子集组成。它们已在起始步出现，且两条边都落在对角时合成也落在对角。取 $e:\{0,1\}\to *$，交叉配对 $\{(0,1),(1,0)\}$ 的两投影相同，故属于 $N_e$，却不属于 $J_e$。由此得到总范畴正则、所有等价关系都能取商、仍有关系无效的例子。
+
+\topic{在基商后合并两种颜色}
+采用第 3 节的带色三元组函子 $T$。仍用有限集合为基，纤维取 $\E^{T(B)}$。设 $\E$ 是有不交且拉回稳定的有限余积的 Barr 正合范畴，存在自同构 $f:U\to U$ 使 $\id_U,f$ 没有余等化子。下一节显式构造这样的 $\E$。
+
+\key{命题 6}
+这时存在总内部等价关系，使第 6 节的纤维余等化子不存在。基与所有纤维都正合，V 和式 (2) 成立。该例没有假设总范畴正则，式 (6) 在第 3 节的方块上失败。
+
+\key{对象与关系}
+取 $B=\{0,1\}$、$e:B\to *$、$R=B^2$。$T(B)$ 中没有颜色。只在
+\[
+ u=(0,0,1),\qquad v=(0,1,1)
+\]
+两处放 $X_u=X_v=U$，其他位置放始对象。$T(R)$ 中的指标可看作两行三列的阵列，三列互异时附一个颜色。其两行分别决定两端指标。规定 $S$ 如下。
+\begin{itemize}
+\item 两行同为 $u$ 或同为 $v$ 时，列有重复。取相等关系。
+\item 两行为 $u,v$ 时，三列 $(0,0),(0,1),(1,1)$ 互异。颜色 $0$ 取恒等的图，颜色 $1$ 取 $f$ 的图。反向取各图的逆。
+\item 其余取空子对象。
+\end{itemize}
+
+\key{检验传递性}
+自反、对称由构造成立。三行阵列中，若有一行不在 $\{u,v\}$，相应的可复合对为空。若三行相同则只需复合恒等。其余情形三列互异，任意不同行组成的两行投影都保留同一个颜色 $i$。给 $u$ 赋值 $0$，给 $v$ 赋值 $1$，记为 $l$。从 $a$ 到 $b$ 的腿是 $f^{i(l(b)-l(a))}$ 的图，指数相加即给传递性。不同颜色的两腿在这一步不会被要求复合。
+
+\key{商不存在}
+$T(*)$ 只有一个元素，$e_!X=U\amalg U$。到任意 $Z$ 的箭头由 $h_u,h_v:U\to Z$ 给出。等化条件恰为 $h_u=h_v$ 且 $h_u=h_v f$。若纤维余等化子存在，它限制到第一个分量就给出 $\id_U,f$ 的余等化子，矛盾。\finish
+
+\key{传递性在哪一步消失}
+第 6 节的 $H$ 在 $U\amalg U$ 的每个分量内部只有相等关系。从第一分量沿颜色 $1$ 走到第二分量，再沿颜色 $0$ 返回，复合却给出 $f$ 的图。原来的三行阵列不能同时保留这两种颜色，所以这条复合只在取像后出现。
+
+\topic{一个缺少所需余等化子的正合范畴}
+\key{结构与对象}
+在整数集上只给出后继、前驱及全部谓词 $x\equiv a\pmod m$（每个 $m>0$、每个固定余数 $a$）。允许有限多个整数参数，不允许把两个变量相加。称一阶公式定义的集合为可定义集。取 $\E$ 的对象为 $A/E$，$A$ 是有限维整数笛卡尔幂中的可定义集，$E$ 是可定义等价关系。箭头是商集之间的函数，要求其图在代表元上的原像可定义。
+
+\key{正合性}
+图的合成用存在量词。有限积用代表元的积，等化子取两像等价的可定义子集。像由存在量词给出，满射沿拉回稳定且是核对的余等化子，因为下降函数的图可用原图和满射的图作一次存在量化。单射恰为单态射，任意两个不同元素可用带参数的点区别。单射的逆在其像上仍有可定义图，故子对象就是代表元上的饱和可定义子集。
+
+于是 $A/E$ 上的内部等价关系由包含 $E$ 的可定义等价关系 $E'$ 表示，其有效商为 $A/E\to A/E'$。有限余积用不同整数标签作不交并，维数不足的坐标补零。标签在拉回后仍给出各自的分量，空集也稳定。以上验证了上一节的全部纤维假设。
+
+\key{没有余等化子的两条箭头}
+取 $U=\ZZ^2$，$f(x,y)=(x+1,y+1)$。若 $\id,f$ 有余等化子，其核对必包含沿整个整数轨道的等同。另一方面，对每个 $m>0$，把 $(x,y)$ 送到 $x-y$ 的模 $m$ 余数是可定义函数，因为可枚举两坐标的有限种余数组合。该函数等化 $\id,f$。故核对必须恰为
+\begin{equation}
+                 x-y=x'-y'. \tag{7}
+\end{equation}
+确实，所有模数都相等就给出整数相等，而式 (7) 的两点相差同时平移。
+
+\key{不可定义性}
+每个公式都等价于有限个单变量同余条件、常数条件和 $x_i=x_j+c$ 的布尔组合。为消去一个存在量词，写成析取范式。若某个合取支中有等式指定所消变量，代入即可。否则仅有单变量余数条件和有限多个禁值。余数条件无解或有无穷多解，后者总能避开这些禁值。自相等的平移条件可先化成真或假。由否定也能处理全称量词。
+
+取公式中模数的正公倍数 $M$。令 $N$ 大到使 $N,2N,4N,5N$ 远离所有常数，且两两距离大于所有平移量的绝对值。四元组满足式 (7)。把 $5N$ 换成 $5N+M$ 后，上述有限多个条件的真值均不变，式 (7) 却不再成立。这就证明所需核对不可定义。
+
+\topic{指定子集系统的正合完备化}
+令 $\E$ 为 Barr 正合范畴，具备二元余积且第一余积入射为单态射。记 $\A=\Arr(\E)$ 为箭头范畴，$\M=\Mono(\E)$ 为其中由单态射组成的满子范畴。箭头都是交换方块。$\E=\Set$ 时 $\M$ 等价于第 5 节的指定子集范畴。
+
+\key{定理 7（F04）}
+包含 $J:\M\into\A$ 给出正合完备化 $\M_{\mathrm{ex/reg}}\simeq\A$。具体地，对每个 Barr 正合范畴 $\D$，预合成给出范畴等价
+\begin{equation}
+ \boxed{\quad J^*:\Reg(\A,\D)\xrightarrow{\sim}\Reg(\M,\D).\quad} \tag{8}
+\end{equation}
+这里正则函子保持有限极限和正则满态射，箭头为全部自然变换。正合范畴之间的正则函子也保持有效商。
+
+\key{正则嵌入}
+$\A$ 的有限极限、正则像和内部等价关系的商逐端点计算。像之间的箭头由正则满与单的正交性给出，商之间的箭头由余等化泛性质给出。两端点的核对又逐点恢复原关系，故 $\A$ 正合。
+
+$\M$ 对有限极限和 $\A$ 中的子对象封闭。后者因为单态方块的两个分量都单，若靶箭头单，则源箭头与其终点分量的复合单，故源箭头单。于是 $\A$ 中的像分解留在 $\M$ 内。分解的前段在 $\M$ 中仍是核对的余等化子，拉回也在 $\M$ 中计算。反之，若原箭头在 $\M$ 中正则满，则其分解的单态后段必为同构。故 $\M$ 正则，$J$ 保持并反映正则满态射。
+
+\key{每支箭头的具体表示}
+给定 $h:U\to V$，令 $P_h=(U\into U\amalg V)$。有逐点正则满的方块
+\begin{equation}
+ p_h=(\id_U,[h,\id_V]):J P_h\onto h,\qquad
+ K_h=JP_h\times_h JP_h . \tag{9}
+\end{equation}
+第二分量有截面。$K_h$ 的两端为 $U$ 与 $(U\amalg V)\times_V(U\amalg V)$，箭头把 $U$ 沿第一入射送入对角。因子对象封闭，$K_h$ 属于 $\M$。对方块 $(a,b):h\to h'$ 取 $P(a,b)=(a,a\amalg b)$，式 (9) 遂为函子性的表示。下两节直接证明式 (8)。
+
+\key{完备化增加的对象}
+当 $U\to V$ 有两个不同的元素落在同一点上时，集合箭头 $h$ 不能同构于任何单射。式 (9) 将它表示成一个指定子集对象上内部等价关系的商。这个表示保留了同一点上不同元素的身份，而在指定子集范畴内只取像就会把它们合并。
+
+\topic{把正则函子延拓到所有箭头}
+省略包含 $J$。给定正则函子 $F:\M\to\D$。对每个 $h$ 定义
+\[
+ q_h:F(P_h)\onto\widehat F(h)=F(P_h)/F(K_h).
+\]
+因 $F$ 保持有限极限，$F(K_h)$ 是等价关系，其有效商存在。由式 (9) 的函子性，每个箭头诱导唯一的商间箭头。由满性得到复合律和恒等律。若 $h$ 已在 $\M$ 内，则 $F(p_h)$ 是同一关系的有效商，故 $\widehat F|_\M\simeq F$。
+
+\key{换用任意覆盖表示}
+若 $p:P\onto h$ 正则满，$P\in\M$，则 $K_p=P\times_h P$ 属于 $\M$。以下映射为正则满且核对为 $F(K_p)$
+\begin{equation}
+ F(P)\simeq\widehat F(P)\xrightarrow{\widehat F(p)}\widehat F(h).
+ \tag{10}
+\end{equation}
+为证此式，取 $W=P\times_h P_h$。它是 $P\times P_h$ 的子对象，属于 $\M$，两投影 $s,t$ 正则满。由定义和自然性，有
+\[
+ \widehat F(p)F(s)=q_h F(t)
+\]
+其中已识别限制同构。具体地，对典范覆盖 $p_h$，$p_{P_h},P(p_h):P_{P_h}\to P_h$ 在 $p_h$ 后相等，故经 $K_h$ 配对。施加 $F$ 并消去满射 $F(p_{P_h})$，即得 $\widehat F(p_h)=q_h$。
+
+因此式 (10) 由复合正则满得正则满。再沿 $F(s)\times F(s)$ 拉回其核对，得到 $(F(t)\times F(t))^*F(K_h)$。这正是 $F(W\times_h W)$，也是沿同一映射拉回 $F(K_p)$ 的结果。两种拉回都可在 $\M$ 内用 $K_h$ 或 $K_p$ 计算。正则满的逆像反映子对象相等，因为拉回后再取直接像就得到原子对象。式 (10) 得证。
+
+\key{保持正则满}
+给定 $b:h\onto h'$，将式 (10) 用于 $bp_h$，即知 $\widehat F(b)q_h$ 正则满，故 $\widehat F(b)$ 正则满。此处所用消去律来自像分解，若复合正则满，后一个箭头的像就只能是整个靶对象。
+
+\topic{有限极限、自然变换与逐纤维比较}
+\key{保持拉回}
+终对象已属于 $\M$。给定 $h\to l\leftarrow h'$，令 $A=h\times_l h'$，取
+\[
+ T=P_h\times_l P_{h'}=(P_h\times P_{h'})\times_{P_l\times P_l}K_l .
+\]
+右端沿式 (9) 给出的两支提升取拉回，故 $T\in\M$。映射 $T\onto A$ 为 $p_h\times p_{h'}$ 沿 $A\to h\times h'$ 的拉回，其核对等于将 $K_h\times K_{h'}$ 限制到 $T\times T$，这里按两端重排因子。
+
+施加 $F$，右端说明 $F(T)$ 正是 $F(P_h)$ 与 $F(P_{h'})$ 在 $\widehat F(l)$ 上的拉回。到 $\widehat F(h)\times_{\widehat F(l)}\widehat F(h')$ 的比较是 $q_h\times q_{h'}$ 的拉回，因而正则满。它的核对仍由上述限制公式计算。根据式 (10)，这与 $F(T)\onto\widehat F(A)$ 有同一个核对。两商间的典范比较因此可逆，$\widehat F$ 保持拉回。
+
+\key{自然变换}
+对两个正则函子 $G,H:\A\to\D$，给定限制间的自然变换 $\alpha$。延拓的每个分量都被下式唯一确定
+\[
+ \widetilde\alpha_h G(p_h)=H(p_h)\alpha_{P_h}.
+\]
+右边等化 $G(K_h)$，因为 $\alpha$ 对核对的两腿自然，故所求分量存在。对 $P$ 给出的提升用自然性，消去 $G(p_h)$ 就得到全体箭头上的自然性。若 $h\in\M$，所得分量由同一公式等于 $\alpha_h$。故限制全忠实，结合上一节完成定理 7。\finish
+
+\key{指定子集与逐纤维的区别}
+在集合情形，$(R,S)$ 在箭头范畴中的商为 $X/S\to B/R$，核对的两端正是 $S,R$。第 5 节的两点例得到两点集到单点的箭头。若只保留该箭头的像，就回到式 (5)，从而丢掉 $S$。逐纤维正合完备化不会产生这个商，因为每个子集偏序已经正合，逐纤维保持原系统所得总范畴仍不正合。
+
+{\footnotesize\raggedright\color{muted}文献背景可参看 \href{https://arxiv.org/abs/1403.4183}{Townsend，Principal bundles as Frobenius adjunctions}（切片互反律）、\href{https://arxiv.org/abs/2109.11381}{Bourn，On the cocartesian image of preorders and equivalence relations in regular categories}（关系的像与上确界）、\href{https://researchers.mq.edu.au/en/publications/a-note-on-the-exact-completion-of-a-regular-category-and-its-infi/}{Lack，A note on the exact completion of a regular category, and its infinitary generalizations}（正合完备化）。本文采用正则满比较，式 (8) 的证明不依赖文献中的完备化判据。\par}
+\end{document}

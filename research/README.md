@@ -4,7 +4,7 @@
 
 ## 收录范围
 
-以可单独回答的问题为单位。沿用 [v4 纲领](../reading/v4/RESEARCH.md) 的 42 项和题号，按篇补入已解决的核心问题、反例、后续讨论与原稿 15–21。旧版纲领作为历史记录保留。定义、例题中的引导问句和重复表述归到相应题目，逐节证明细节仍查 [审校记录](../reading/v4/AUDIT.md)。讨论中的建议用“讨论”标注，须与正文已经证明的结论区分。
+以可单独回答的问题为单位。沿用 [v4 纲领](../reading/v4/RESEARCH.md) 的 42 项和题号，按篇补入已解决的核心问题、反例、后续讨论与原稿 15–22。旧版纲领作为历史记录保留。定义、例题中的引导问句和重复表述归到相应题目，逐节证明细节仍查 [审校记录](../reading/v4/AUDIT.md)。讨论中的建议用“讨论”标注，须与正文已经证明的结论区分。
 
 | 原稿 | 主题与入口 |
 | --- | --- |
@@ -29,6 +29,7 @@
 | 19 | [带标记与无标记分类](records.md#c16)、[函子自等价](records.md#c17)、[实现与嵌入](records.md#c18)、[重数与子群](records.md#c19)、[实现数](records.md#c20)、[生成元限制](records.md#c21) |
 | 20 | [一般底环分类](records.md#b02)、[有限测试](records.md#b03)、[基本幂运算](records.md#b15)、[有限性](records.md#b16)、[延拓](records.md#b17) |
 | 21 | [齐次代表](records.md#c01)、[非自由源模](records.md#c22)、[提升障碍](records.md#c23)、[截断检测](records.md#c24) |
+| 22 | [正则性](records.md#f01)、[关系有效性](records.md#f02)、[余等化子](records.md#f03)、[正合完备化](records.md#f04)、[有限指标族](records.md#f14)、[正则总范畴中的商](records.md#f15) |
 
 ## 随研究更新
 
@@ -45,6 +46,10 @@ python3 research/index.py --check
 校验覆盖 v4 题号保留、锚点、状态、关联目标、本地文件、源码行号范围和汇总一致性。移动源码段落后仍须人工复核链接指向的命题。
 
 ## 修订记录
+
+### 2026-12-29　原稿 22 与正则商和关系下降
+
+[F01–F04](records.md#f01) 从待研究改为已证，依据为[原稿 22 定理 1](../raw/22-regular-quotients/regular-quotients.tex#L99) · [定理 2](../raw/22-regular-quotients/regular-quotients.tex#L153) · [命题 3](../raw/22-regular-quotients/regular-quotients.tex#L210) · [命题 6](../raw/22-regular-quotients/regular-quotients.tex#L287) · [定理 7](../raw/22-regular-quotients/regular-quotients.tex#L335)。新增 [F14](records.md#f14) 与 [F15](records.md#f15)，总计 129 项。F03 的失败例不满足 C，要求总范畴正则的加强问题单列为 F15。
 
 ### 2026-12-29　原稿 21 与朴素射影态射
 

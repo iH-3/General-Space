@@ -812,41 +812,49 @@
 
 ### F01　使 C 成立的基变换条件
 
-**待研究** · 原题 · [14](../raw/14-regularity/regularity.tex) §5、8
+**已证** · 原题 · [14](../raw/14-regularity/regularity.tex) §5、8 · [原稿 22 定理 1](../raw/22-regular-quotients/regular-quotients.tex#L99) · [§3](../raw/22-regular-quotients/regular-quotients.tex#L122)
 
 从 Beck–Chevalley 比较与 Frobenius 互反律出发，找出保证第 2 章条件 C 的充分条件。写出比较箭头的分解，并用三直线例检查删去某项假设后的结论。
 
-关联　[F09](#f09) · [F10](#f10)
+**结论**　条件 C 等价于两项正则满性。第一项是沿基正则满态射作任意基变换的 Beck–Chevalley 比较，第二项是沿基正则满态射的切片 Frobenius 比较。式 (3) 给出分解。三直线例表明普通乘积检验不够，带色三元组表明不能省去第一项。再加 V 即得到总范畴正则的充要条件。
+
+关联　[F09](#f09) · [F10](#f10) · [F02](#f02) · [F14](#f14)
 
 <a id="f02"></a>
 
 ### F02　有效商与下降
 
-**待研究** · 原题 · [14](../raw/14-regularity/regularity.tex) §6、8
+**已证** · 原题 · [14](../raw/14-regularity/regularity.tex) §6、8 · [原稿 22 定理 2](../raw/22-regular-quotients/regular-quotients.tex#L153) · [§5](../raw/22-regular-quotients/regular-quotients.tex#L176)
 
 沿基有效商 $e$ 比较 $e^*$ 的下降数据与纤维关系。找出保证关系比较为同构的假设，并解释指定子集系统中的失效；单独检验纤维余等化子存在性。
 
-关联　[F10](#f10) · [F03](#f03)
+**结论**　设总范畴正则，基及纤维 Barr 正合。取基商 $e$，则关系 $(R,S)$ 有效当且仅当它包含余笛卡尔箭头 $(e,1)$ 的核对。此时沿该箭头取关系的正则像，再在靶纤维内取商即可。指定子集例中对象下降有效，但核对只能恢复 $R$ 在指定子集上的限制，可能严格大于 $S$。
+
+关联　[F01](#f01) · [F03](#f03) · [F04](#f04) · [F10](#f10) · [F14](#f14)
 
 <a id="f03"></a>
 
 ### F03　余等化子的存在
 
-**待研究** · 边界 · [14](../raw/14-regularity/regularity.tex) §4、6
+**已证** · 边界 · [14](../raw/14-regularity/regularity.tex) §4、6 · [原稿 22 命题 3](../raw/22-regular-quotients/regular-quotients.tex#L210) · [定理 4](../raw/22-regular-quotients/regular-quotients.tex#L235) · [命题 6](../raw/22-regular-quotients/regular-quotients.tex#L287) · [§10](../raw/22-regular-quotients/regular-quotients.tex#L311)
 
 基与纤维均正合但纤维不假设余完备时，描述由总等价关系诱导的箭头对。何时能在纤维内生成有效等价关系并取商？给出构造或明确的失败例。
 
-关联　[F02](#f02) · [F04](#f04)
+**结论**　总商存在当且仅当诱导箭头对的共同像 $H$ 在靶纤维中生成最小等价关系。第 6–7 节给出稳定幂、递增可数并与有限指标族三种构造。仅假设基和纤维正合不能保证取商。第 9–10 节的带色三元组例中，若总商存在，就能为整数平面上的恒等与同时平移构造余等化子，而其所需核对在给定语言中不可定义。该系统不满足 C，增加总范畴正则性的情形另见 F15。
+
+关联　[F01](#f01) · [F02](#f02) · [F04](#f04) · [F14](#f14) · [F15](#f15)
 
 <a id="f04"></a>
 
 ### F04　正合完备化
 
-**待研究** · 延伸 · [14](../raw/14-regularity/regularity.tex) §7–8
+**已证** · 延伸 · [14](../raw/14-regularity/regularity.tex) §7–8 · [原稿 22 定理 7](../raw/22-regular-quotients/regular-quotients.tex#L335) · [§12](../raw/22-regular-quotients/regular-quotients.tex#L358) · [§13](../raw/22-regular-quotients/regular-quotients.tex#L382)
 
 为指定子集范畴构造 Barr 正合完备化的具体模型，比较它与集合箭头范畴。必须验证普遍性质，再考察逐纤维正合完备化能否给出同一结果。
 
-关联　[F03](#f03) · [F10](#f10)
+**结论**　指定子集范畴的正合完备化（ex/reg）等价于集合箭头范畴。关系 $(R,S)$ 的商是箭头 $X/S\to B/R$，核对两端分别恢复 $S,R$。逐纤维作正合完备化保持原有的子集偏序，无法得到这个模型。定理 7 对有二元余积且余积入射为单态射的 Barr 正合范畴证明了相应的正则函子延拓及自然变换的唯一延拓。
+
+关联　[F02](#f02) · [F03](#f03) · [F09](#f09) · [F10](#f10)
 
 <a id="f05"></a>
 
@@ -937,6 +945,26 @@
 在以 Cat 为底层的原稿模型中，单位对象与自身的余积不存在。
 
 关联　[F12](#f12)
+
+<a id="f14"></a>
+
+### F14　有限指标族系统如何检验正则性和正合性？
+
+**已证** · 专题 · [原稿 22 定理 4](../raw/22-regular-quotients/regular-quotients.tex#L235) · [定理 5](../raw/22-regular-quotients/regular-quotients.tex#L271) · [幂集例](../raw/22-regular-quotients/regular-quotients.tex#L281)
+
+基取有限集，纤维为 $\mathcal E^{T(B)}$，其中 $T$ 是有限集的自函子，$\mathcal E$ 非平凡、Barr 正合，有限余积不交且沿拉回稳定。总范畴正则当且仅当 $T$ 将沿满射的拉回送到弱拉回。此时每个等价关系都有商。对每个基满射 $e$，从对角指标出发作对称和合成闭包，有限步得到 $J_e$。总范畴正合当且仅当每次都覆盖两端投影相同的全部指标。幂集函子给出有商而未必有效的例子。
+
+关联　[F01](#f01) · [F02](#f02) · [F03](#f03) · [F06](#f06) · [F15](#f15)
+
+<a id="f15"></a>
+
+### F15　再假设总范畴正则，任一内部等价关系都有商吗？
+
+**待研究** · 延伸 · [原稿 22 §6](../raw/22-regular-quotients/regular-quotients.tex#L227) · [§7](../raw/22-regular-quotients/regular-quotients.tex#L234) · [§9](../raw/22-regular-quotients/regular-quotients.tex#L284)
+
+在 F03 的正合基与正合纤维上再要求 V 和 C，不假设纤维余完备。能否总为 $H$ 构造最小等价关系，或给出保持总范畴正则的失败例？第 7 节涵盖一类有限指标族，第 9 节反例不满足 C。这里只要求商存在，允许核对扩大原关系。
+
+关联　[F02](#f02) · [F03](#f03) · [F14](#f14)
 
 ## G　纯净映射与闭浸入
 
