@@ -1,0 +1,491 @@
+% !TeX program = xelatex
+% UTF-8. Run XeLaTeX twice. Fonts: Noto Serif CJK SC and Noto Sans CJK SC.
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec,amsmath,amssymb,booktabs,xcolor,fancyhdr,lastpage}
+\usepackage[left=25mm,right=25mm,top=25.5mm,bottom=24mm,headheight=26pt,headsep=8mm,footskip=12mm]{geometry}
+\definecolor{ink}{HTML}{193749}
+\definecolor{accent}{HTML}{006966}
+\definecolor{muted}{HTML}{506477}
+\definecolor{wash}{HTML}{EEF6F5}
+\usepackage[unicode,colorlinks,urlcolor=accent,linkcolor=accent,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={射影化的下降、模恢复与理想测试},pdfsubject={广义空间研究问题 B、C、D、I 组}}
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1.4pt
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}广义空间\quad{\color{accent} / }\quad 射影化与理想空间}
+\fancyhead[R]{\small\sffamily\color{accent}原始笔记\quad 25\enspace / \enspace B、C、D、I 组}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}射影化的下降、模恢复与理想测试}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage\enspace{\color{muted}/\enspace\pageref*{LastPage}}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\linespread{1.23}\raggedbottom\emergencystretch=3em
+\newcommand{\topic}[1]{\clearpage\section[#1]{\color{ink}\sffamily #1}}
+\newcommand{\key}[1]{\par\smallskip{\sffamily\bfseries\color{accent}#1}\quad}
+\newcommand{\focus}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}%
+\noindent\colorbox{wash}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+
+\newcommand{\N}{\mathbb N}
+\newcommand{\ZZ}{\mathbb Z}\newcommand{\QQ}{\mathbb Q}
+\newcommand{\id}{\mathrm{id}}\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Aut}{\operatorname{Aut}}\newcommand{\im}{\operatorname{Im}}
+\newcommand{\into}{\hookrightarrow}\newcommand{\onto}{\twoheadrightarrow}
+\newcommand{\src}[2]{\href{https://github.com/iH-3/General-Space/blob/61f3d7fedd4af2dc2b61f31e6a968aca0fcbdcd5/#1}{#2}}
+\newcommand{\vfour}[2]{\src{reading/v4/general-space.tex\#L#1}{#2}}
+\newcommand{\finish}{\hfill$\square$}
+\newcommand{\heading}[1]{{\sffamily\bfseries\color{ink}\fontsize{22}{31}\selectfont 射影化的下降、模恢复与理想测试}\par
+{\sffamily\large\color{accent}#1}\par\medskip}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\F}{\mathcal F}
+\newcommand{\G}{\mathcal G}
+\newcommand{\M}{\mathcal M}
+\newcommand{\A}{\mathcal A}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Set}{\mathbf{Set}}
+\newcommand{\Fin}{\mathbf{FinSet}}
+\newcommand{\Eq}{\operatorname{Eq}}
+\newcommand{\Reg}{\operatorname{Reg}}
+\newcommand{\Arr}{\operatorname{Arr}}
+\newcommand{\Mono}{\operatorname{Mono}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\kerp}{\operatorname{KerPair}}
+\newcommand{\bc}{\operatorname{BC}}
+\newcommand{\sfq}{\operatorname{Fr}}
+\newcommand{\nref}[3]{\src{raw/#1.tex\#L#2}{#3}}
+\newcommand{\twenty}[2]{\nref{20-ideal-operations/ideal-operations}{#1}{#2}}
+\newcommand{\twone}[2]{\nref{21-projective-morphisms/projective-morphisms}{#1}{#2}}
+\newcommand{\twtwo}[2]{\nref{22-regular-quotients/regular-quotients}{#1}{#2}}
+\newcommand{\twthree}[2]{\nref{23-marked-families/marked-families}{#1}{#2}}
+\newcommand{\C}{\mathcal C}\newcommand{\HH}{\mathcal H}
+\newcommand{\Iso}{\operatorname{Iso}}
+\newcommand{\stacks}[1]{\href{https://stacks.math.columbia.edu/tag/#1}{#1}}
+\newcommand{\V}{\mathbb V}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\gG}{\mathbb G_m}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Ann}{\operatorname{Ann}}
+\newcommand{\Nat}{\operatorname{Nat}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\Idl}{\mathbf{Idl}}
+\newcommand{\nrefe}[2]{\nref{18-orbit-reconstruction/orbit-reconstruction}{#1}{#2}}
+\begin{document}
+\heading{怎样同时处理局部坐标、缩放箭头和零点}
+\section[三个不同的射影化问题]{\color{ink}\sffamily 三个不同的射影化问题}
+固定交换幺环 $R$，测试全部交换幺 $R$-代数，允许零环。设 $X$ 为任意 $R$-模，写 $X_A=A\otimes_R X$。保留零向量。在原定义中，
+\[
+                   \V_X(A)=X_A,\qquad Q_X(A)=X_A/A^\times .
+\]
+全篇的模都不预设有限性或平坦性。遇到自由源或有限生成理想时另行说明。
+
+\key{问题一}
+若局部向量在交叠上相差单位，是否存在一个全局向量，或者至少来自一个可逆模上的截面？答案分两步。对 $n$ 列坐标生成的理想 $I$，先在 $A/\Ann_A(I)$ 上求一条线，再看它是否来自 $A$，以及是否平凡。第 2–4 节给出分类、换环公式和两种不同的反例。
+
+\key{问题二}
+如何既允许下降，又能恢复原模？将单位看作箭头并允许线丛下降。所得商栈记为 $\PP_X$。第 5–10 节分类其全部态射，证明
+\[
+ \PP_X\simeq\PP_Y
+ \quad\Longleftrightarrow\quad
+ X\simeq N\otimes_R Y\quad\text{对某个可逆模 }N .
+\]
+若指定零点 $(R,0)$，并要求等价把它送到指定零点的同构类，就可恢复 $X$ 的同构类。这里只指定一个对象，不预先附加整个向量空间函子。
+
+\key{问题三}
+如何保持相交和检测理想运算？第 11–12 节说明哪些相交可以逐点取轨道，哪些必须保留同构。第 13–15 节将\twenty{104}{原稿 20}的运算写成齐次态射的坐标理想，并给出固定次数范围内的最小统一测试规模。第 16–18 节回到这两种射影化的几何差别，处理局部主理想参数空间的可表性、除子与乘法纤维。
+
+\focus{三个层次均有用途。$Q_X$ 记录实际向量的单位轨道，层化记录局部轨道，商栈记录局部代表之间的同构及其复合。只有在说明保留的数据之后，才能谈论从射影化恢复什么。}
+
+\topic{坐标理想上方的轨道层}
+令 $n\ge1$，简记 $Q_n=Q_{R^n}$。理想函子 $\Idl$ 沿环同态取理想扩张。$\rho:Q_n\to\Idl$ 把元组送到坐标理想。取 Zariski、étale、fppf 或 fpqc 中任一拓扑，记集合层化为 $a$。理想按忠实平坦下降，所以 $\rho$ 延拓到 $aQ_n$。
+
+\key{定理 1（C03）}
+在 $A$ 上固定理想 $I$。若 $I$ 非有限生成，$(aQ_n)(A)$ 在 $I$ 上的纤维为空。若 $I$ 有限生成，令
+\[
+              J=\Ann_A(I),\qquad B=A/J .
+\]
+把 $I$ 看成忠实 $B$-模。所求纤维自然等于
+\begin{equation}
+ \boxed{\ \{(L,\lambda): L\text{ 为可逆 }B\text{-模},\
+            \lambda:B^n\onto I\otimes_B L\}/\simeq .\ }       \tag{1}
+\end{equation}
+同构由 $L$ 的同构给出并要求保留全部有序截面。等价地，给出 $L^\vee\to I^{\oplus n}$，局部取基后各坐标共同生成 $I$。此箭头由忠实性为单。$I=0$ 时 $B=0$，约定得到唯一类。
+
+\key{换环}
+对任意 $A\to A'$，记 $I'=IA'$，$B'=A'/\Ann_{A'}(I')$。存在 $B\to B'$。将 $L$ 伸为 $L'=B'\otimes_B L$，再复合
+\[
+ B'^n\onto (I\otimes_B B')\otimes_{B'}L'
+               \onto I'\otimes_{B'}L' .
+\]
+第二步取实际扩张理想，不假设张量保持原来嵌入。此公式对复合相容。取 $L=B$ 就得到原轨道到式 (1) 的映射。
+
+\key{两个已有特例}
+若 $I=A$，式 (1) 为通常的可逆商 $A^n\onto L$，即 $\mathbb P_R^{n-1}$ 的点。若 $n=1$，Zariski 局部主理想 $I$ 在 $B$ 上可逆，故唯一选择为 $L\simeq I^\vee$ 连同相应平凡化。反向式 (1) 在 $n=1$ 时局部给出一个生成元。由此统一得到\nref{03-ideal-space/ideal-space}{259}{原稿 03 第 9 节}的两个特例。
+
+\topic{轨道层的证明与两道提升检验}
+\key{证明式 (1)}
+同构若存在就唯一。局部平凡化后，固定所有截面的单位差在 $I$ 上作用为零，由 $I$ 对 $B$ 忠实，差只能为零。这里的单位差指该单位与 $1$ 之差。
+
+沿平坦映射 $A\to A'$，$\Ann_{A'}(I')=JA'$，因为 $J$ 是 $A\to A^m$、$a\mapsto(ax_1,\ldots,ax_m)$ 的核，其中 $x_1,\ldots,x_m$ 生成 $I$。此时 $I\otimes_A A'=I'$。所以对式 (1) 的相容局部数据，先下降理想及其包含。有限生成可忠实平坦下降。再在 $B$ 上下降可逆模和满射。唯一性自动给出三重交叠相容性。反向同理，故这些类组成 fpqc 层。这里使用有限局部自由模的下降，见 Stacks Project \stacks{023R}、\stacks{05AY}。
+
+任何式 (1) 的数据都 Zariski 局部来自元组。确实，在 $\Spec B=V(J)$ 上平凡化 $L$ 的主开可提升为 $\Spec A$ 上的主开。再加上 $V(J)$ 的补集，其上 $I=0$。两个元组在式 (1) 中相同，意味着在 $B$ 上相差单位 $b$。把 $b$ 提升为 $c\in A$，$D(c)$ 包含 $V(J)$，而在补集上两个元组都为零。因此它们已 Zariski 局部相差单位。由局部满射及局部相等判据，四种层化都给出式 (1)。\finish
+
+\key{定理 2（C25）}
+给定式 (1) 的一个类，以下两步有不同的判据。
+\begin{enumerate}
+\item 它来自某个可逆 $A$-模 $M$ 上的 $n$ 个截面，当且仅当 $[L]$ 落在 $\Pic(A)\to\Pic(B)$ 的像内。
+\item 它来自全局实际元组，当且仅当 $L\simeq B$。此时实际元组的单位轨道组成 $B^\times/\im(A^\times)$ 的一个主齐性集。
+\end{enumerate}
+事实上，坐标在 $I$ 内的截面正是 $I\otimes_A M=I\otimes_B M_B$ 中的元素，因为 $M$ 可逆。给定 $M_B\simeq L$ 就能将 $\lambda$ 读成这样的截面。所有 $L$ 的平凡化相差唯一的 $B^\times$ 元素，因 $I$ 忠实，其作用自由。再按 $A^\times$ 取商即可。\finish
+
+\key{全部延拓如何分类}
+记 $\Pic(A,J)$ 为带指定平凡化 $\tau:M_B\simeq B$ 的可逆 $A$-模的同构类群，运算为张量积。有正合列
+\[
+ A^\times\longrightarrow B^\times\longrightarrow
+ \Pic(A,J)\longrightarrow\Pic(A)\longrightarrow\Pic(B).
+\]
+第二箭头取平凡模并用所给单位作平凡化，第三箭头忘掉平凡化。直接比较可见，平凡模的两种平凡化给出同构的对象，当且仅当其比为 $A$ 中单位的像。在 $\Pic(A,J)$ 和 $\Pic(A)$ 处，核与像相等由定义得到。
+
+若第一步通过，所有带截面的延拓按同构分类，构成 $\Pic(A,J)$ 的主齐性集。确实，给定延拓就唯一确定 $M_B\simeq L$，因为保留有序截面的同构唯一。任意两种延拓的比 $M_2\otimes M_1^\vee$ 因此带指定平凡化，反向张量回去就恢复第二种延拓。第二步的单位群商恰是限制到底层模平凡的情形。
+
+\topic{在同一个圆周上检验两道障碍}
+取 $k=\mathbb R$、$C=k[x,y]$、$g=x^2+y^2-1$、$D=C/(g)$。矩阵
+\begin{equation}
+     E=\frac12\begin{pmatrix}1+x&y\\y&1-x\end{pmatrix},
+                   \qquad P=\im(E:D^2\to D^2)                 \tag{2}
+\end{equation}
+满足 $E^2=E$，迹为 $1$、行列式为零，所以 $P$ 是可逆模。
+
+\key{非平凡性}
+若 $P$ 自由，其生成元在圆周每一点给出连续的非零向量。代入 $(x,y)=(\cos t,\sin t)$，矩阵是到 $v(t)=(\cos(t/2),\sin(t/2))$ 张成直线的正交投影。生成元因而是 $c(t)v(t)$，其中 $c(t)$ 连续非零。因端点给出同一圆周点且 $v(2\pi)=-v(0)$，有 $c(2\pi)=-c(0)$，矛盾。
+
+\key{有线丛截面而无全局元组}
+取 $A=I=D$，$L=P$，满射由 $E$ 给出。这里 $B=A$。定理 2 第一项成立，第二项失败。
+
+\key{只有局部轨道}
+取 $A=C[z]/(zg)$、$I=(z)$。由多项式环中消去 $z$ 得 $J=(g)$，所以 $B=D[z]$，且乘 $z$ 给出 $B\simeq I$。令 $L=P\otimes_D B$，用式 (2) 和此同构给出 $B^2\onto I\otimes_B L$。若 $L$ 可延拓到 $A$，令 $z=0$，便得到 $C$ 上一条限制到 $D$ 后为 $P$ 的可逆模。
+
+这是不可能的。唯一分解整环 $C$ 上的可逆模都自由。确实，可将其嵌入分式域，清去分母，再除以生成元的最大公因式，得到生成元互素的可逆理想 $K$。使 $bK\subseteq C$ 的分式 $b$ 的分母必须整除全部生成元，故在 $C$ 中可逆。于是 $K^{-1}=C$，由 $KK^{-1}=C$ 得 $K=C$。
+
+\key{同一局部轨道还可能有多个全局轨道}
+在 $k[t,z]/(z(t^2-1))$ 中，$z$ 与 $tz$ 在 $B=k[t,z]/(t^2-1)$ 上相差单位 $t$。若在原环中相差单位，该单位模 $z$ 是常数，却在 $t=\pm1$、$z=0$ 时须分别取 $1,-1$，矛盾。
+
+\topic{保留缩放箭头与下降数据}
+对任意 $R$-模 $X$，定义群胚值广义空间
+\begin{equation}
+         \PP_X(A)=\{(L,x): L\text{ 为可逆 }A\text{-模},\
+                                      x\in L\otimes_A X_A\}.   \tag{3}
+\end{equation}
+下文也将可逆模简称为线模。箭头为将 $x$ 送到 $x'$ 的线模同构，换环取张量积。按可逆模及截面的下降，这是 fpqc 栈。平凡线模给出的子群胚等价于单位作用群胚，每个对象都 Zariski 局部同构于其中的对象。因此它给出该作用群胚的叠化。这里使用保留零点的商栈记号 $[\V_X/\gG]$，不预设任意模的 $\V_X$ 都由代数空间表示。经典商栈背景见 Stacks Project \stacks{04UI}。
+
+\key{和轨道层比较}
+$Q_X$ 是叠化以前的逐点同构类，$aQ_X$ 也是式 (3) 逐点同构类的层化。因为平凡线模子群胚全忠实且局部本质满。对 $X=R^n$，从 $(M,x)$ 到式 (1) 先取截面的坐标理想 $I$，再令 $L=M_B$。第 4 节第二例说明一个轨道层的全局点甚至未必来自全局栈对象。
+
+\key{为什么补足有效商仍不足以恢复模}
+在集合层范畴中，取 $(u,x)\mapsto(x,ux)$ 的像关系 $E_X\subseteq\V_X^2$。其成员条件为局部相差单位。故 $E_X$ 恰为 $\V_X\to aQ_X$ 的核对，而此映射局部满，已是有效商。取像时，同一对向量之间的不同单位都给出同一个关系点。例如在 $(0,0)$ 上，全部单位都被合并。
+
+因此原稿 24 所要求的关系恢复在这里已经成立。要恢复作用箭头，须在取像前保留作用群胚。更强地，\nrefe{169}{原稿 18 的两模}给出同构的 $Q_X$，却不互相同构。任何仅以轨道函子为输入且保持同构的后续构造，包括任一固定拓扑的层化，都不能把这两个模分开。
+
+\key{三种附加数据}
+\begin{itemize}
+\item 只给商栈 $\PP_X$，允许任何栈等价。
+\item 指定零点 $o_X=(R,0)$，等价须带 $F(o_X)\simeq o_Y$ 的识别。
+\item 给出忘却函子 $\ell_X:\PP_X\to B\gG$，$(L,x)\mapsto L$。这里 $B\gG$ 为可逆模的栈。态射还须带 $\ell_YF\simeq\ell_X$ 的识别。
+\end{itemize}
+第三种数据允许沿平凡线模拉回，直接得到 $\V_X$。因为给 $L$ 选定平凡化后，截面就是向量，且没有非恒等自同构保留平凡化。
+
+\focus{第 6–9 节证明，第二种数据已足够恢复模的同构类。第三种还把保留这项识别的全部态射精确还原成线性映射。两项都没有排除幂零元或有挠模。}
+
+\topic{任意源模上的商栈态射}
+栈态射均在 $R$ 上取，允许伪自然性，态射之间为可逆修改。令 $d:\Spec R\to\ZZ$ 局部常值。其像有限，可在相应正交幂等分片上取张量幂，负次用对偶。记 $N_A=A\otimes_R N$。
+
+\key{定理 3（C26）}
+从 $\PP_X$ 到 $\PP_Y$ 的态射群胚等价于如下三元组的群胚
+\begin{equation}
+    (N,d,P),\qquad N\text{ 为可逆 }R\text{-模},\qquad
+    P:\V_X\longrightarrow\V_{N\otimes_R Y}.                   \tag{4}
+\end{equation}
+$P$ 是自然映射，在次数为 $j$ 的片上要求 $P_A(ux)=u^jP_A(x)$ 对一切单位成立。负次数片上 $P=0$，零次片上 $P$ 为常值，正次数片上是通常对全部标量齐次的多项式律。同构要求次数相同，以及同构 $c:N\to N'$ 满足 $P'=(c\otimes1)P$。
+
+给定三元组，栈态射的公式为
+\begin{equation}
+        (L,x)\ \longmapsto\
+          (N_A\otimes_A L^{\otimes d},\, P^L_A(x)).          \tag{5}
+\end{equation}
+右端截面通过局部平凡化 $L$ 施加 $P$，再按 $d$ 次变换律粘合。单位箭头 $u$ 在靶中给出 $u^d$。
+
+\key{从单位推广到全部标量}
+将 $P$ 限制到任意 $R^m\to X$，在 $R[t_1,\ldots,t_m]$ 上对泛向量取值。这给出有限和的向量多项式。用独立 Laurent 变量 $u$ 作缩放，比较 $u$ 的次数，只有总次数 $j$ 的项可以留下。若 $j<0$ 则全为零。若 $j\ge0$ 就得到对全部标量的对应公式。任一测试向量来自某个有限元组，因此结论对任意源模成立。
+
+\key{接下来须证明的部分}
+式 (5) 直接构造态射。反向需证明输出线模在自由源的泛点上必由零点处的线模和单位作用确定，还要在非自由源上核对关系。尤其当 $P=0$ 时，箭头上的作用仍由 $d$ 决定，不能依靠截面本身读出。
+
+\topic{从零点伸到泛向量}
+\key{引理 4}
+在 $B=R[t_1,\ldots,t_m]$ 的仿射空间上让单位同时缩放所有变量。任一等变可逆模 $M$ 唯一等变同构于从零点纤维 $N=M/(t)M$ 拉回并带原有零点权的可逆模，要求同构在零点诱导恒等。
+
+\key{零点的权}
+单位在 $N$ 上的作用是群同态 $\gG\to\gG$。把泛单位 $u$ 的像写为 $\sum_j c_j u^j$。比较 $u,v$ 的乘法公式，得 $c_i c_j=0$（$i\ne j$）、$c_j^2=c_j$、$\sum c_j=1$。故作用在各开闭片上恰为 $u^d$。
+
+\key{分次与唯一延拓}
+逐片令 $d$ 为常数。记作用在纤维上的同构为 $\alpha_{u,t}:M_t\to M_{ut}$。把截面 $s$ 送到 $\alpha_{u,t}^{-1}s(ut)$，得到 $M\to M[u,u^{-1}]$。取 $u^j$ 系数定义投影 $p_j$。由作用复合律及代入 $u=1$，
+\[
+    p_i p_j=\delta_{ij}p_j,\qquad
+    s=\sum_jp_j s,\qquad t_k p_j M\subseteq p_{j+1}M.
+\]
+这给出与 $B$ 通常分次相容的整数分次，$N$ 集中在 $-d$ 次。$M$ 有限生成，取有限组生成元的全部齐次分量即可，看出分次有下界。
+
+因 $N$ 在 $R$ 上投射，取分次为 $-d$ 的 $R$-线性提升 $N\to M$，得到分次映射 $B\otimes_R N\to M$。余核 $C$ 有下界且 $C=(t)C$，比较最低非零次即得 $C=0$。两个可逆模间的满射是同构。经此同构，$M_{-d}$ 恰为 $N$，因此提升唯一。分次相容正是等变性。此证明也说明规范同构与保持零点的线性代入相容。\finish
+
+\key{用于栈态射}
+对每个 $w:R^m\to X$，将 $F$ 作用在平凡线模的泛向量 $\sum t_iw_i$ 上。伪自然性与单位箭头给出引理中的可逆模和作用，作用复合律来自函子性。零点纤维都识别为 $F(o_X)$ 的线模 $N$，权为同一个 $d$。于是输出截面有了取值于 $N\otimes_R Y$ 的规范代表。
+
+\topic{关系下降与二阶态射}
+\key{定理 3 的证明续}
+对 $w:R^m\to X$，任选 $R$-代数 $A$ 上的元组 $a\in A^m$。用 $t_i\mapsto a_i$ 特化引理 4 的规范同构，得到
+\[
+      \ell_Y F(A,w_Aa)\simeq N_A .
+\]
+写 $(A,w_Aa)$ 表示线模为 $A$ 的对象。若 $w'=wL$，其中 $L:R^s\to R^m$ 线性，则先在 $w$ 上取规范同构再沿 $L$ 代入，和在 $w'$ 上直接取规范同构相同。这里用伪自然比较识别两侧，识别在零点相容，再用引理 4 的唯一性即可。
+
+\key{同一向量的不同表示}
+先用拼接元组 $w\oplus w'$ 后接加法，把两种表示放到同一个 $w$ 上。设 $w_A a=w_A b$。我们先证明，适当扩大元组并给 $a,b$ 补零后，能写成
+\[
+      a-b=Lz,\qquad L:R^s\to R^m,\quad wL=0,\qquad z\in A^s.
+\]
+这里 $m,w$ 指扩大后的数据。原元组未必够用。例如 $w:\ZZ\to\ZZ$ 为乘 $2$，在 $\ZZ/2$ 上 $1,0$ 的像相同，而 $\ker w=0$。
+
+取含有当前元组并生成 $X$ 的一族，得到自由满射 $R^{(J)}\onto X$，原元组占其中独立的若干位置。把两个系数向量补零。由右正合性，差是该满射核中有限多个关系的 $A$-线性组合。所有关系的支撑并仍有限。把这些位置补到当前元组后，以上公式成立。补零与坐标入射相容，未改变规范同构。
+
+现在对 $(t,z)\mapsto t+Lz$ 与 $(t,z)\mapsto t$ 应用线性代入相容性。两者经扩大后的 $w$ 相同，故在 $a,b$ 上得到同一个识别。由此得到对所有 $A,x$ 自然且等变的识别，继而得到式 (4) 的 $P$。一般 $L$ 局部平凡，由栈下降得到式 (5)。
+
+\key{态射之间}
+两个栈态射的同构在零点给出 $c:N\simeq N'$，并交织两权，所以 $d=d'$。在每个泛向量上由规范同构的唯一性知它是 $c$ 的换环，故恰要求 $P'=(c\otimes 1)P$。反向这样的 $c$ 显然给出同构。局部平凡化再下降给出全忠实性。\finish
+
+\topic{恢复模的准确条件}
+\key{定理 5（C27）}
+任意模 $X,Y$ 满足
+\begin{align}
+  \PP_X\simeq\PP_Y
+       &\iff X\simeq N\otimes_R Y\quad\text{对某一可逆 }N, \tag{6}\\
+  (\PP_X,o_X)\simeq(\PP_Y,o_Y)
+       &\iff X\simeq Y .                                      \tag{7}
+\end{align}
+而带指定识别 $\ell_Y F\simeq\ell_X$ 的态射群胚等价于离散集合 $\Hom_R(X,Y)$。
+
+\key{证明}
+若 $F$ 是等价，则在 $o_X$ 处给出自同构群的同构，且对全部换环相容。由式 (5)，其到靶线模自同构群的复合为 $u\mapsto u^d$，故此幂映射作为群函子是单射。在任一非零片上，$d=0$ 时可用泛单位否定单性，$|d|\ge2$ 时用 $R'[t]/(t^{|d|}-1)$ 中的 $t\ne1$ 否定单性，这里 $R'$ 表示该片的环。因此 $d=\pm1$。
+
+在 $d=1$ 片上 $P$ 是线性映射的换环。事实上，取两向量的泛线性组合，只能出现一次项，沿两坐标轴代入即读出两个系数。于是在 $A$ 上
+\[
+        P_A(a x+b y)= aP_A(x)+bP_A(y).
+\]
+再用有限元组即知 $P$ 来自 $P_R$。它必须单射，因为任何映为零的向量都与零有同构，从而本身为零。它也必须满射。对靶对象 $(N,y)$ 取原像 $(L,x)$，同构 $N\otimes L\simeq N$ 给出 $L$ 的平凡化，按此平凡化读出 $y$ 的原像。
+
+在 $d=-1$ 片上 $P=0$，等价迫使 $X=Y=0$。故式 (6) 必要。反向用次数 $1$ 及给定模同构，逆函子由对偶线模给出。指定零点的识别迫使 $N\simeq R$，得到式 (7)。若给出到 $B\gG$ 的识别，则 $d=1$ 且 $N$ 带指定平凡化，剩下的自同构只有恒等。这证明末句。\finish
+
+\key{必要的标记}
+第 4 节的 $P\not\simeq D$，但 $\PP_P\simeq\PP_D$。所以只要求保留由所有零截面组成的子栈仍不够。指定其中的平凡线模零点才排除这项扭转。
+
+\topic{旧轨道态射何时能进入新理论}
+\key{命题 6（C28）}
+称栈态射实现 $F:Q_X\to Q_Y$，若它把平凡线模的对象送到线模可平凡化的对象，且所诱导的轨道映射为 $F$。实现存在，当且仅当 $F$ 有实际自然提升，并且在每个有限生成子模上都可用同一底环开闭分片和同一组次数表示。等价地，可直接要求一个全局分片齐次提升。
+
+\key{证明}
+在零点就能看出式 (4) 中的 $N$ 必须平凡。任选平凡化，得到全局提升，负次数上恒零可改标零次。反向若已有全局分片齐次提升，取 $N=R$ 即可。若给的是任意自然提升，按\twone{226}{原稿 21 定理 7}在每个有限生成子模上规范化，仍严格相容。非零部分在共同细分后的次数由该限制唯一决定，零部分可任选次数。故在所给统一分片上可以合成全局分片齐次提升。\finish
+
+\key{两项条件相互独立}
+\nrefe{169}{原稿 18 的不可数生成例}在每个有限生成子模上都有一次代表，但不存在全局自然提升，见\twone{260}{原稿 21 第 8 节}。反方向甚至可用次数上界 $2$。
+
+令 $R$ 为域 $k$ 中最终恒定的序列组成的环，$e_i$ 为第 $i$ 个坐标的幂等元，$X=\bigoplus_{i\ge1}e_iR$，$Y=R$。在任意 $A$ 上定义
+\begin{equation}
+     P_A((x_i))=\sum_{i\ {\rm even}}x_i+
+                 \sum_{i\ {\rm odd}}x_i^2,\qquad x_i\in e_iA . \tag{8}
+\end{equation}
+每个输入支撑有限。对单位 $u$，在该有限支撑的各坐标取 $u$ 或 $u^2$，补片取 $1$，得到一个单位将 $P_A(x)$ 送到 $P_A(ux)$。这给出自然提升和轨道态射。每个有限生成子模只用有限多个坐标，故分片次数均不超过 $2$。
+
+若有统一权，则沿每个坐标 $R\to k$ 换环，分别得到一次或二次幂。在 $k[t]$ 的泛点比较，二者与其他次数的非零单项式不可能相差单位。故次数须按奇偶交替。但 $R$ 的每个幂等元最终恒为 $0$ 或 $1$，有限开闭分片给出的次数最终恒定，矛盾。
+
+\topic{相交所需的同构数据}
+\key{命题 7（D05）}
+令 $X\to Z\leftarrow Y$ 为同一群 $G$ 作用的集合及等变箭头。自然映射
+\begin{equation}
+ (X\times_Z Y)/G\longrightarrow (X/G)\times_{Z/G}(Y/G)       \tag{9}
+\end{equation}
+总满。对右侧的一点，选代表 $x,y$ 使像同为 $z$，其纤维为双陪集
+\[
+                          G_x\backslash G_z/G_y .
+\]
+这里 $G_w$ 表示稳定子。事实上，调整 $y$ 使像相等即可得到满性。再固定第一坐标，每个提升可写作 $(x,gy)$，其中 $g\in G_z$。改变第二个代表给出右乘 $G_y$，第一坐标不变允许左乘 $G_x$，故得公式。
+
+因此固定左腿时，对所有右腿保持拉回当且仅当 $G_x=G_{f(x)}$ 对全部 $x$ 成立。必要性取自由轨道 $G\to Z$，$g\mapsto gz$。等变单射总满足此条件，特别是换环后仍逐点单的等变闭浸入。零点若为固定点，沿该单点的零纤维也保留。两自由二点轨道同时映到固定点，取 $G$ 为二阶群，右端一个点，左端两个点。这是按群阶和非空输入大小的最小失败例。
+
+\key{取连通分支}
+对群胚的同伦拉回，将前式分母改为两端自同构群在中间自同构群中的像即可。更明确地，取代表 $x,y$ 和同构 $\theta:f(x)\simeq g(y)$。所有可能的同构在两端自同构作用下的轨道就是所求纤维。用 $\theta$ 将两端作用搬到 $\Aut(f(x))$，得到相同的双陪集计算。对空间的 $\pi_0$ 亦如此，用路径与端点环路的同伦类替代同构与自同构。
+
+固定左腿，对所有右腿保持这一比较的充要条件是自同构群映射处处满，必要性取右腿为点。全忠实的嵌入满足此条件，特别是可表闭浸入。选定一个零点给出的映射则未必全忠实。最小反例为
+\[
+               *\longrightarrow B(\ZZ/2)\longleftarrow * .
+\]
+同伦拉回有两个分支，逐个取分支再拉回只剩一个。对式 (3) 的平凡线模零点，中间自同构群正是单位群。取分支会丢掉这些箭头。整个零截面子栈 $B\gG\into\PP_X$ 则是全忠实的。
+
+\key{若用严格群胚拉回}
+固定左腿，在每个连通分支上要求它到相应靶分支满于对象且为满函子。这恰是对所有右腿保持严格拉回比较的条件。检验右腿为点得对象满性。再取两对象间有唯一同构的群胚，将该同构送到指定箭头。比较的单性迫使任意两端提升在拉回中相连，故指定箭头有提升。反向，先用对象满性使代表的像相等，再用满性提升右端同构的像。若两个点分别选取上述两对象，严格拉回为空，取分支后拉回为点。
+
+\topic{保持相交的三种方式}
+\key{同一缩放群下先取带箭头的商}
+对层上的等变图 $X\to Z\leftarrow Y$，三个对象的结构群同为 $G$ 且两支箭头的群同态均为恒等，有
+\begin{equation}
+ [X\times_ZY\,/G]\ \simeq\
+             [X/G]\times^{(2)}_{[Z/G]}[Y/G].                \tag{10}
+\end{equation}
+右边对象包括两个 $G$-挠子和一个在 $Z$ 上的同构。沿该同构将第二个挠子搬到第一个，就得到同一挠子上的两个相容映射。反向取相同挠子和恒等识别。两构造对箭头也互逆到自然同构。该结论未假设两腿是单射，不适用于任意改变缩放权的两支箭头。
+
+\key{层化与换基}
+集合预层的层化保持全部有限极限。直接地，层化后的两个局部代表在靶层相等，细化覆盖即可使像已在预层相等，从而给出拉回的局部代表。单性同样由同时细化两端的相等见证得到。沿 $R\to S$ 将点函子限制到 $S$-代数是预合成，逐点保持全部已有极限，完全不要求平坦。
+
+\key{在模值中换标量}
+令 $d=(f,-g):X\oplus Y\to Z$，$K=\ker d$、$C=\im d$，以撇号表示与 $S$ 张量。由 $0\to K\to X\oplus Y\to C\to0$ 的长正合列得到
+\begin{equation}
+ \Tor_1^R(S,C)\longrightarrow K'
+ \longrightarrow\ker d'\longrightarrow
+                         \ker(C'\to Z')\longrightarrow0.     \tag{11}
+\end{equation}
+中间映射是拉回比较。其后的箭头是 $X'\oplus Y'\onto C'$ 的限制，仍满，核为 $K'$ 的像。故保持这一次拉回等价于第一箭头为零且 $\ker(C'\to Z')=0$。令 $Y=0$ 即得单个零纤维的判据。分裂的短正合列且 $C$ 为 $Z$ 的直和项时必成立。
+
+要保持所有拉回，等价于 $S$ 对 $R$ 平坦。只检验全部单射的拉回也强迫平坦，因为沿 $0\into R$ 拉回每个有限生成理想 $I\into R$ 即要求 $I'\to S$ 为单。见 Stacks Project \stacks{00HD}、\stacks{00M0}。按有限底环的阶数，最小失败例可取 $R=\ZZ/4$、$S=\ZZ/2$、$d:R\to R$ 为乘 $2$。取零纤维，$K=(2)$，比较 $K'\to S$ 为两个非零一维空间间的零映射。更小的底环是域或零环，张量均正合。模范畴的单射与空间的可表闭浸入在这里分别讨论。
+
+\topic{用齐次态射实现自然理想运算}
+设 $W$ 为有限自由模。对 $y\in M\otimes_A W_A$，其中 $M$ 可逆，用所有坐标在局部平凡化中生成的理想作为其坐标理想。改变基或平凡化不改变它。其内在定义是 $M^\vee\otimes W_A^\vee\to A$ 的像。局部取坐标可知它与任意换环的理想扩张相容。
+
+\key{命题 8（B18）}
+在 $X=R^n$ 上比较两个次数为 $d\ge1$ 的射影态射。第一支将 $x$ 送到 $\Sym^d(R^n)$ 中的 $x^d$，第二支按固定基将 $x$ 送到全部次数 $d$ 的单项式组成的向量。两者均由式 (5) 给出，取 $N=R$。若源的坐标理想为 $I$，两支输出的坐标理想依次为
+\[
+              D_d(I),\qquad I^d .
+\]
+这里 $D_d(I)$ 由所有有限元组 $(x_i)\in I^m$ 的 $(\sum t_i x_i)^d$ 的全部系数共同生成。更换生成元只是对参数作线性代入，故任取一组生成元都给同一理想，见\twenty{58}{原稿 20 式 (1)}。
+
+\key{证明}
+局部平凡化 $M$ 后，第一支的坐标为
+\[
+               \binom{d}{a_1,\ldots,a_n}\prod_i x_i^{a_i},
+                     \qquad\sum_i a_i=d .
+\]
+第二支将各多项式系数换为 $1$。对局部坐标直接取理想即得所求。因理想相等可局部检验，公式也适用于不平凡的 $M$。对第 4 节那类只有局部轨道的数据，同样可逐块计算理想再下降。\finish
+
+\key{从基本运算得到全部运算}
+独立输出向量的张量积以全部坐标乘积为坐标，所以对应理想积。若输出的线模不相同，先取各自的理想再求和。不要求先把向量写在同一条线中。加上底环理想作系数，即可实现\twenty{104}{原稿 20 定理 3}的全部有限元自然理想运算。先对各输入用有限元组，再对有限生成子理想组取有向并。严格自然性已经保证该并恢复全部输入。
+
+\focus{在 $(\ZZ/4)[x,y]$ 中，两个二次态射分别给出 $(x^2,2xy,y^2)$ 和 $(x^2,xy,y^2)$。它们在每个主理想上相同。只改变局部粘合方式无法弥补测试元组过短造成的信息损失。}
+
+\topic{已知次数时的最小统一测试规模}
+对 $r\ge1$ 个输入，限定两条待比较的自然运算都可写成
+\begin{equation}
+            \sum_\lambda J_\lambda
+              \prod_{i=1}^{r}\prod_j D_{\lambda_{ij}}(I_i),
+        \qquad  \sum_j\lambda_{ij}\le D\quad\text{对每个 }i .    \tag{12}
+\end{equation}
+$J_\lambda$ 为底环理想，空积为单位理想。$D\ge1$。所有测试仍用任意 $R$-代数，规模 $m\ge1$ 表示每个输入至多 $m$ 个生成元。把两条运算同时限制在式 (12) 是本节的关键假设。
+
+\key{定理 9（B19）}
+设 $R\ne0$。若所有素数在 $R$ 中可逆，主理想测试足够。否则令 $p$ 是最小的不可逆素数。区分这整个类所需的最小统一规模为
+\begin{equation}
+                  \boxed{\quad m_D=\left\lceil
+                            \frac{D}{p-1}\right\rceil .\quad}   \tag{13}
+\end{equation}
+
+\key{上界}
+对 $1\le d<p$，$d!$ 可逆，故 $D_d(I)=I^d$。固定式 (12) 中一行。保留所有至少为 $p$ 的部件，将小部件总量 $s$ 重新分成至多 $\lceil s/(p-1)\rceil$ 个不超过 $p-1$ 的部件。乘积不变。若保留了 $b$ 个大部件，则 $b(p-1)+s\le D$，所以总长度至多为 $m_D$。
+
+在每个压缩后的部件上放一个独立泛变量，取相应纯幂的乘积。两运算若在规模 $m_D$ 上相同，此单项式乘 $J_\lambda$ 必落在另一运算的泛值中。由\twenty{104}{原稿 20 定理 3}的逐项包含判据，整个加权乘积均包含于另一运算。双向应用即得相等。若所有素数可逆，每行可合成一个部件，同证。
+
+\key{下界}
+若 $m_D>1$，则 $D\ge p$。比较
+\[
+                I^D,\qquad D_p(I) I^{D-p}.
+\]
+当 $m<m_D$ 时，$D>m(p-1)$，每个生成单项式含有某个生成元的 $p$ 次幂，两式相等。取包含 $p$ 的极大理想的余域，再取 $D$ 个泛变量。在特征 $p$ 下 $D_p$ 只由各变量的 $p$ 次幂生成，故全一次单项式只属于前者。其他输入可忽略，所以下界对所有 $r$ 都成立。\finish
+
+\topic{无次数界时的一次泛测试}
+若 $p$ 不可逆，固定 $m$ 后可以任意增大 $D$ 使式 (13) 超过 $m$。若不预设次数界，另一种修复是允许一个可数生成的泛输入。这里的一次测试返回整个理想，信息量一般无限。
+
+\key{定理 10（B20）}
+令 $B_\infty=R[x_{ij}:1\le i\le r,\ j\ge1]$，$\mathfrak m_i=(x_{ij})_{j\ge1}$。在 $(B_\infty,\mathfrak m)$ 处求值，给出全部严格自然理想运算与下列理想 $K\subseteq B_\infty$ 的保序双射。
+
+对任意 $n\ge1$，在每行前 $n$ 个变量上作彼此独立的泛可逆线性替换，其他变量不动。要求替换后的 $K$ 与直接扩张的 $K$ 在加进矩阵参数并反演各行列式后的环中相等。这里用泛矩阵，不能只用底环中现成的可逆矩阵。
+
+\key{证明}
+必要性由各行理想不变立即得到。反向令 $B_n$ 只取每行前 $n$ 个变量，$K_n$ 为其余变量置零所得的理想。单变量乘独立可逆参数是上述替换的特化，故模 $K$ 比较 Laurent 系数可把每个多项式逐单项分离。于是 $K_n=K\cap B_n$，且 $K=\bigcup_n K_n$。
+
+$K_n$ 满足相应的有限泛矩阵条件。由\twenty{342}{原稿 20 第 11 节}，它给出至多 $n$ 个生成元上的严格自然运算，且能延拓到全部理想。按补零特化，各有限规模的运算相容。记在有限生成理想组上的共同取值为 $H$。它逐输入单调，因为任意两组比较可选同一有限规模，再用这一规模的延拓。
+
+定义 $F_A(I)=\sum_{J_i\subseteq I_i,\ J_i\ {\rm f.g.}}H_A(J)$。沿 $A\to A'$ 取扩张得到一个方向的包含。反向，$I_iA'$ 中任何有限多个元素都只使用 $I_i$ 的有限多个元素，故任一有限子理想组被某个 $JA'$ 控制。用单调性与有限规模的自然性即得等号。泛值为各 $K_n$ 扩张之和，恰为 $K$。唯一性与包含反映由原稿 20 定理 3 的有向并公式得到。\finish
+
+\focus{若只知道一个运算有次数界，而要排除任意未知运算，不可套用式 (13)。例如 $D_p$ 本身有次数界，但对每个 $m$ 都可加上 $I^{m(p-1)+1}$ 而通过同一规模的测试。该问题的完整判据仍是\twenty{281}{原稿 20 定理 10}。}
+
+\topic{轨道层最大的代数空间开子层}
+令 $H_n=aQ_n$，$P=\mathbb P_R^{n-1}$ 为坐标理想等于单位理想的部分。对任意测试对象，这一条件切出开集 $D(I)$。以下的开子层均指拉回到每个仿射测试对象都由开子概形表示。
+
+\key{定理 11（I03）}
+$P$ 是 $H_n$ 中能由代数空间表示的最大开子层。若 $R\ne0$，则 $H_n$ 的对角不能由代数空间表示，Zariski 局部满射 $\mathbb A_R^n\to H_n$ 也不能由代数空间表示。
+
+\key{平方零检验}
+取任一带 $R$-代数结构的代数闭域 $k$，选 $c\in k^\times$、$c\ne1$。令
+\[
+ A=k[s,t]/(s,t)^2=A_1\times_k A_2,\quad
+ A_1=k[s]/(s^2),\quad A_2=k[t]/(t^2).
+\]
+对代数空间 $Z$，自然映射 $Z(A)\to Z(A_1)\times_{Z(k)}Z(A_2)$ 双射。对概形，所有点可放到闭点像的同一张仿射图中，结论来自环的拉回。一般时，在公共闭点选一个到 étale 图的 $k$-提升，这由代数闭性保证。两轴上的点各自唯一提升到该图，再用概形情形。唯一性也用同一闭点提升和形式 étale 性，见 Stacks Project \stacks{0616}。
+
+在 $H_n(A)$ 中比较 $(s+t,0,\ldots,0)$ 与 $(s+ct,0,\ldots,0)$。它们沿两轴分别相等，但在 $A$ 上生成不同的一维理想。若某开子层含此几何零点，它也含这两个点，因为 $\Spec A$ 仅有一个拓扑点。故任何可由代数空间表示的开子层都避开所有几何零点，亦即包含于 $P$。
+
+将对角沿这两个点拉回到 $\Spec A$。两轴均有相容截面，而整体没有截面，违反上述双射的满性。对 $\mathbb A_R^n\to H_n$ 沿第一个点拉回，取第二个元组的两轴限制也无整体提升，因为仿射空间中唯一的拼接是第二个元组。这证明了余下断言。\finish
+
+\key{保留箭头后的覆盖}
+对 $\PP_{R^n}$，同一仿射空间的映射沿 $(M,x)$ 拉回得到 $M$ 的平凡化挠子，故为可表、光滑的满射。两对象的同构由线模同构挠子中满足截面相等的闭子概形表示，局部为 $ux_i=y_i$。因此对角仿射。这里得到代数栈，零点仍有整个乘法群作为稳定子。
+
+\topic{局部主理想、截面与除子}
+写 $\mathcal I_1(A)$ 为所有有限生成的局部主理想，允许零因子。由定理 1，$\mathcal I_1=H_1$。由\nref{15-purity/purity}{277}{原稿 15 定理 7}，它以乘法参数化相对逐点纯净算子。定理 11 表明，非零底环上它的最大代数空间开子层仅为单位理想截面。
+
+\key{开子层（I01）}
+更一般地，$H_n$ 的开子层对应于开集 $S\subseteq\Spec R$ 与 $W\subseteq P$，且 $P_S\subseteq W$。这里 $S$ 由零截面拉回，$W$ 由 $P$ 拉回。若开子层含某几何零点，在同一几何纤维中用 $t\mapsto tv$ 拉回到仿射直线，所得开集含 $0$，故也含某非零标量。这就含有 $v$ 的轨道。于是 $P_S\subseteq W$。反向取 $H_n|_S$ 与 $W$ 的开并。两构造互逆，因为每个测试上的开集由几何点决定。特别地，$\mathcal I_1$ 的开子层由底空间的一对嵌套开集决定。
+
+\key{推论 12（I04）}
+取 $I\in\mathcal I_1(A)$，仍记 $J=\Ann_A(I)$、$B=A/J$。作为 $B$-模的 $I$ 可逆，因其局部生成元在 $B$ 中没有非零消去子。定理 2 对唯一的 $L=I^\vee$ 给出
+\begin{equation}
+ \begin{aligned}
+   I=\im(M^\vee\xrightarrow{x^\vee} A)
+      \text{ 对某个线模及截面 }(M,x)
+       &\iff [I]\in\im(\Pic(A)\to\Pic(B)),\\
+   I\text{ 定义有效 Cartier 除子}
+       &\iff J=0 .
+ \end{aligned}                                                   \tag{14}
+\end{equation}
+第二式来自局部生成元为非零因子的定义。此时沿 $A\to A'$ 拉回仍是有效 Cartier 除子，当且仅当 $I\otimes_A A'\to A'$ 单，即 $\Tor_1^A(A/I,A')=0$。例如 $(t)$ 沿 $k[t]\to k[t]/(t^2)$ 变成有零因子的主理想。
+
+\key{线丛扭转也不足的例子}
+用第 4 节的 $C,D,P$，令 $A=C\oplus P$ 为平方零扩张，乘法为 $(c,p)(c',p')=(cc',cp'+c'p)$。取 $I=0\oplus P$，则 $J=(g)\oplus P$，$B=D$。$I$ 局部主，但 $\Pic(A)\to\Pic(D)$ 经 $\Pic(C)=0$ 分解，故第一式失败。对秩一纯净算子 $K\mapsto IK$，由线模映射 $M^\vee\to A$ 实现恰为第一式，因为取 $K=A$ 读出像，反向限制到 $KM^\vee$ 就得到 $IK$。无扭转时恰要求 $I$ 主。
+
+\topic{幂等元与全部乘法纤维}
+\key{命题 13（I02）}
+$\mathcal I_1$ 的幂等子函子由 $\Spec R[e]/(e^2-e)$ 表示。给定 $I,K\in\mathcal I_1(A)$，若 $K\not\subseteq I$，在 $A$ 上没有 $IH=K$ 的解。若 $K\subseteq I$，记 $B=A/\Ann_A(I)$，定义
+\begin{equation}
+   L=(K:I)/\Ann_A(I)\ \subseteq B .
+   \qquad IH=K\quad\Longleftrightarrow\quad HB=L .              \tag{15}
+\end{equation}
+$L\in\mathcal I_1(B)$。对任意 $A\to A'$，若 $I'=IA'$、$K'=KA'$、$B'=A'/\Ann_{A'}(I')$，则 $L'=LB'$。于是式 (15) 在所有换环上都直接计算乘法纤维。初始包含若不成立，换环后须先重验包含。
+
+\key{证明}
+有限生成理想 $I=I^2$ 局部只能是零或全环，由局部化和 Nakayama 引理即得。两种情形各在开集上成立，粘合 $0,1$ 得唯一幂等生成元。沿 $eA$ 乘法在 $e$ 片恒等，在 $1-e$ 片恒零。
+
+一般地，在 $B$ 上 $I$ 可逆。将 $K\subseteq I$ 张量 $I^\vee$ 就得到理想 $L$，其元素恰为将 $I$ 送入 $K$ 的标量。局部写 $I=(a)$、$K=(ab)$ 即得 $L=(\bar b)$，故式 (15) 成立。换环后仍由 $a',a'b'$ 生成，故在新的消去子商上仍有 $L'=(\bar b')$。这也说明为何不必假设冒号理想本身与换环交换。\finish
+
+\key{局部解与退化}
+可直接在 $A$ 的主开覆盖上取 $\bar b$ 的任意提升作为局部解的生成元，交叠上要求所生成的理想相同。具体地，给定 $L$ 的生成元，在局部环中任意另一个生成元是其单位倍，且到非零商环的映射在单位群上为满。若 $B=0$，任一有限生成局部主理想都可取。因 $\mathcal I_1$ 是层，满足交叠条件的解唯一粘合。
+
+取 $A=k[t]$，$I=(t)$、$K=(t^2)$。原解只有 $(t)$。模 $t^2$ 后解为 $0,(t)$，再模 $t$ 后任意理想都是解。一般地，乘 $I$ 在 $A$ 点上可消去，当且仅当 $\Ann_A(I)=0$，否则用消去子中非零元的主理想与零理想比较。任意换环后仍可消去，当且仅当 $I=A$，必要性沿 $A\to A/I$ 检验即可。
+\end{document}

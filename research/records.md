@@ -330,6 +330,36 @@
 
 关联　[B02](#b02) · [B03](#b03) · [H07](#h07)
 
+<a id="b18"></a>
+
+### B18　哪些射影态射给出自然理想运算的生成元？
+
+**已证** · 专题 · [原稿 25 命题 8](../raw/25-projective-descent/projective-descent.tex#L365) · [组合](../raw/25-projective-descent/projective-descent.tex#L380)
+
+在有限自由源上，对称代数中的 $x^d$ 保留多项式系数，输出坐标理想为 $D_d(I)$。全体单项式给出 $I^d$。输出张量积实现理想积，再取系数理想加权的和与有限输入的有向并，得到 B02 的所有运算。
+
+关联　[B02](#b02) · [B15](#b15) · [C26](#c26)
+
+<a id="b19"></a>
+
+### B19　两条理想运算都有次数界时，最少需要几个生成元？
+
+**已证** · 专题 · [原稿 25 定理 9](../raw/25-projective-descent/projective-descent.tex#L394) · [下界](../raw/25-projective-descent/projective-descent.tex#L406)
+
+非零底环上，固定正的有限元数。两条严格自然运算都能按式 (12) 表示，且每项每个输入的总次数至多 $D\ge1$。若 $p$ 是最小不可逆素数，统一最小生成元数为 $\lceil D/(p-1)\rceil$，否则主理想足够。下界由 $I^D$ 和 $D_p(I)I^{D-p}$ 在 $D\ge p$ 时给出。只知其中一条有界时回到 B03。
+
+关联　[B02](#b02) · [B03](#b03) · [B15](#b15) · [B18](#b18) · [B20](#b20)
+
+<a id="b20"></a>
+
+### B20　无次数界时能否用一组可数泛理想作测试？
+
+**已证** · 专题 · [原稿 25 定理 10](../raw/25-projective-descent/projective-descent.tex#L416)
+
+为每个输入取一行可数多个变量。取泛值给出全部严格自然运算与在每行有限块的独立泛可逆线性替换下不变的理想之间的保序同构。这一次求值可携带无穷信息。
+
+关联　[B02](#b02) · [B03](#b03) · [B17](#b17) · [B19](#b19)
+
 ## C　朴素射影化与关联几何
 
 <a id="c01"></a>
@@ -360,13 +390,13 @@
 
 ### C03　局部生成元与层化
 
-**部分** · 延伸 · [01](../raw/01-foundations/general-spaces.tex) §10、[03](../raw/03-ideal-space/ideal-space.tex) §9、[06](../raw/06-value-systems/systems.tex) §8 · [原稿 16 §6–7](../raw/16-pure-generation/generation.tex#L189)
+**已证** · 延伸 · [01](../raw/01-foundations/general-spaces.tex) §10、[03](../raw/03-ideal-space/ideal-space.tex) §9、[06](../raw/06-value-systems/systems.tex) §8 · [原稿 16 §6–7](../raw/16-pure-generation/generation.tex#L189) · [原稿 25 定理 1](../raw/25-projective-descent/projective-descent.tex#L106) · [换环](../raw/25-projective-descent/projective-descent.tex#L118) · [证明](../raw/25-projective-descent/projective-descent.tex#L130)
 
 一维层化与幺模部分已经辨认。对不生成单位理想的多列坐标，描述轨道预层的层化及其到坐标理想空间的纤维，检验哪些局部向量可粘合。
 
-**进展**　原稿 03 §9 处理一维及幺模部分；原稿 16 给出相关理想空间的生成性，未处理一般轨道的粘合。
+**结论**　对 $n\ge1$ 个坐标，Zariski、étale、fppf、fpqc 四种集合层化一致。非有限生成理想上方为空。对有限生成的 $I\subseteq A$，取 $B=A/\operatorname{Ann}_A(I)$，纤维由可逆 $B$-模 $L$ 及满射 $B^n\to I\otimes_B L$ 的同构类给出。换环后须重取像理想和消去子。局部轨道何时可由全局元组表示见 C25。
 
-关联　[C09](#c09) · [I03](#i03)
+关联　[C09](#c09) · [C25](#c25) · [C26](#c26) · [I01](#i01) · [I03](#i03)
 
 <a id="c04"></a>
 
@@ -580,6 +610,46 @@
 
 关联　[C01](#c01) · [C14](#c14) · [C23](#c23)
 
+<a id="c25"></a>
+
+### C25　局部轨道在何时能粘成线丛截面或实际向量？
+
+**已证** · 专题 · [原稿 25 定理 2](../raw/25-projective-descent/projective-descent.tex#L137) · [延拓分类](../raw/25-projective-descent/projective-descent.tex#L145) · [反例](../raw/25-projective-descent/projective-descent.tex#L155)
+
+沿用 C03 的 $B,L$。有全局线丛及截面当且仅当 $L$ 可延拓到 $A$，延拓同构类一旦非空就是相对 Picard 群的主齐性集。有实际元组当且仅当 $L$ 平凡，此时全局轨道由 $B^\times/\operatorname{im}(A^\times)$ 自由传递地作用。实圆上的投影矩阵分别给出两步失败的例子。
+
+关联　[C03](#c03) · [C09](#c09) · [C26](#c26) · [I03](#i03) · [I04](#i04)
+
+<a id="c26"></a>
+
+### C26　允许线丛下降后，如何分类两个保留零向量的射影商栈之间的态射？
+
+**已证** · 专题 · [原稿 25 定理 3](../raw/25-projective-descent/projective-descent.tex#L206) · [引理 4](../raw/25-projective-descent/projective-descent.tex#L228) · [关系下降](../raw/25-projective-descent/projective-descent.tex#L255)
+
+保留零向量，不预设保指定点。对任意 $R$-模，态射由可逆模 $N$、底环谱上的局部常值整数权 $d$ 与取值于 $N\otimes_R Y$ 的分片齐次律给出。负权部分为零，零权部分为常值。同构由交织截面的线模同构给出。非平坦换环下比较不同表示须允许扩大元组。
+
+关联　[C01](#c01) · [C15](#c15) · [C23](#c23) · [C25](#c25) · [C27](#c27) · [C28](#c28) · [D05](#d05)
+
+<a id="c27"></a>
+
+### C27　商栈需要哪一级标记才能恢复任意模？
+
+**已证** · 专题 · [原稿 25 定理 5](../raw/25-projective-descent/projective-descent.tex#L270) · [必要性例子](../raw/25-projective-descent/projective-descent.tex#L291)
+
+无标记的商栈等价当且仅当 $X\simeq N\otimes_R Y$ 对某个可逆模 $N$ 成立。指定平凡线模的零点 $(R,0)$ 即恢复模的同构类。再要求态射带与线丛忘却函子的相容识别，则态射群胚等价于离散集合 $\operatorname{Hom}_R(X,Y)$。
+
+关联　[C02](#c02) · [C13](#c13) · [C15](#c15) · [C16](#c16) · [C26](#c26)
+
+<a id="c28"></a>
+
+### C28　旧轨道态射何时可由商栈态射实现？
+
+**已证** · 专题 · [原稿 25 命题 6](../raw/25-projective-descent/projective-descent.tex#L295) · [独立性反例](../raw/25-projective-descent/projective-descent.tex#L301)
+
+要求平凡线模上的对象仍送到线模可平凡化的对象。实现存在当且仅当有实际自然提升，并且所有有限生成限制可采用同一开闭分片和同一组次数。原稿 18 的例子使第一项失败。最终恒定序列环上的奇偶次例子有提升且次数不超过二，却没有统一分片。
+
+关联　[C13](#c13) · [C23](#c23) · [C24](#c24) · [C26](#c26)
+
 ## D　相交、退化与取值变化
 
 <a id="d01"></a>
@@ -628,11 +698,13 @@
 
 ### D05　保持相交的取值变换
 
-**待研究** · 原题 · [06](../raw/06-value-systems/systems.tex) §7、[09](../raw/09-intersection-geometry/intersection.tex) §10
+**已证** · 原题 · [06](../raw/06-value-systems/systems.tex) §7、[09](../raw/09-intersection-geometry/intersection.tex) §10 · [原稿 25 命题 7](../raw/25-projective-descent/projective-descent.tex#L314) · [严格拉回](../raw/25-projective-descent/projective-descent.tex#L336) · [§12](../raw/25-projective-descent/projective-descent.tex#L339)
 
 把保持所有拉回、只保持闭浸入的拉回、仅保持某个零纤维分开。对取轨道、取连通分支、层化与换标量给出判据及最小反例。
 
-关联　[D08](#d08) · [F07](#f07)
+**结论**　等变集合逐点取轨道的比较总满，纤维由稳定子的双陪集给出。等变单射和固定点的拉回均保留。对同伦拉回取连通分支，使用两端自同构群的像，指定一个点与取整个零截面子栈有别。严格群胚拉回另需分支内对象满性与箭头满性。集合层化保有限极限，限制测试代数保极限。模张量用式 (11) 检验单个拉回，保全部单射的拉回等价于平坦。两种群胚比较、二阶群轨道与模换环各有小反例。
+
+关联　[D08](#d08) · [E09](#e09) · [F07](#f07) · [C26](#c26) · [C27](#c27)
 
 <a id="d06"></a>
 
@@ -1280,41 +1352,49 @@ $JA/JD$ 到旧对象有普遍箭头，等价于 $D$ 在旧范畴有余等化子�
 
 ### I01　纯净映射问题 C · 局部主理想参数空间的几何是什么？
 
-**部分** · 讨论 · [原稿 15 §10](../raw/15-purity/purity.tex#L274) · [原稿 16 §6](../raw/16-pure-generation/generation.tex#L189)
+**已证** · 讨论 · [原稿 15 §10](../raw/15-purity/purity.tex#L274) · [原稿 16 §6](../raw/16-pure-generation/generation.tex#L189) · [原稿 25 定理 1](../raw/25-projective-descent/projective-descent.tex#L106) · [定理 11](../raw/25-projective-descent/projective-descent.tex#L433) · [开子层](../raw/25-projective-descent/projective-descent.tex#L454) · [命题 13](../raw/25-projective-descent/projective-descent.tex#L474)
 
-已知乘法、参数化和理想系统分类；局部结构、可表性和除子关系分别跟踪。
+已知乘法、参数化和理想系统分类。局部结构、可表性和除子关系分别跟踪。
 
-关联　[G10](#g10) · [H07](#h07) · [I02](#i02) · [I03](#i03) · [I04](#i04)
+**结论**　就已列的 I02–I04，参数函子等于一维轨道层，开子层恰由底空间一对嵌套开集给出。非零底环上，能由代数空间表示的最大开子层为单位理想截面。除子与截面分别用消去子与可逆模延拓检验。乘法纤维由式 (15) 计算。
+
+关联　[G10](#g10) · [H07](#h07) · [C03](#c03) · [I02](#i02) · [I03](#i03) · [I04](#i04)
 
 <a id="i02"></a>
 
 ### I02　如何描述幂等子空间与乘法纤维？
 
-**部分** · 讨论 · [原稿 15 §11](../raw/15-purity/purity.tex#L297)
+**已证** · 讨论 · [原稿 15 §11](../raw/15-purity/purity.tex#L297) · [原稿 25 命题 13](../raw/25-projective-descent/projective-descent.tex#L474) · [局部解与退化](../raw/25-projective-descent/projective-descent.tex#L487)
 
-幂等生成的理想与自然右伴随已对应；待描述乘法纤维在换环下的变化及退化。
+幂等生成的理想与自然右伴随已对应。描述乘法纤维在换环下的变化及退化。
 
-关联　[G11](#g11) · [I01](#i01)
+**结论**　幂等子函子由幂等元方程表示。对 $K\subseteq I$ 取 $B=A/\operatorname{Ann}_A(I)$，则 $IH=K$ 等价于 $HB=(K:I)/\operatorname{Ann}_A(I)$。右侧在新的消去子商上直接扩张。乘 $I$ 在本环上可消去当且仅当消去子为零，在任意换环后都可消去当且仅当 $I=A$。取 $I=(t),K=(t^2)$ 得到退化例。
+
+关联　[G11](#g11) · [I01](#i01) · [I04](#i04)
 
 <a id="i03"></a>
 
 ### I03　如何判断局部主理想空间的可表性与覆盖结构？
 
-**待研究** · 讨论 · [原稿 15 §10](../raw/15-purity/purity.tex#L274) · [原稿 03 §9](../raw/03-ideal-space/ideal-space.tex#L248)
+**已证** · 讨论 · [原稿 15 §10](../raw/15-purity/purity.tex#L274) · [原稿 03 §9](../raw/03-ideal-space/ideal-space.tex#L248) · [原稿 25 定理 11](../raw/25-projective-descent/projective-descent.tex#L433) · [保留箭头后的覆盖](../raw/25-projective-descent/projective-descent.tex#L448)
 
 区分函子表示相对算子与概形表示该函子。核对一维轨道层化和仿射图的关系。
 
-关联　[C03](#c03) · [B08](#b08) · [I01](#i01)
+**结论**　一维轨道层由仿射直线局部满射覆盖，非零底环上这支覆盖及层的对角都不能由代数空间表示。对任意 $n\ge1$，轨道层的最大代数空间开子层为幺模部分 $\mathbb P_R^{n-1}$。保留缩放箭头后，仿射 $n$ 维空间给出商栈的可表光滑满射，且对角仿射。
+
+关联　[C03](#c03) · [C25](#c25) · [B08](#b08) · [I01](#i01) · [I04](#i04)
 
 <a id="i04"></a>
 
 ### I04　局部主理想何时来自带截面的线丛或有效 Cartier 除子？
 
-**待研究** · 讨论 · [原稿 16 §5](../raw/16-pure-generation/generation.tex#L168)
+**已证** · 讨论 · [原稿 16 §5](../raw/16-pure-generation/generation.tex#L168) · [原稿 25 推论 12](../raw/25-projective-descent/projective-descent.tex#L457) · [平方零扩张](../raw/25-projective-descent/projective-descent.tex#L470)
 
 区分像理想与可逆理想，检验任意换环中零因子的影响及所需附加数据。
 
-关联　[I01](#i01) · [H05](#h05)
+**结论**　有限生成局部主理想 $I$ 在 $B=A/\operatorname{Ann}_A(I)$ 上可逆。它是某个线丛截面的像理想，当且仅当 $[I]$ 来自 $\operatorname{Pic}(A)$。平方零扩张给出不延拓例。它定义有效 Cartier 除子恰在消去子为零时，此时换环后仍是有效 Cartier 除子恰在 $\operatorname{Tor}_1^A(A/I,A^\prime)=0$ 时。
+
+关联　[I01](#i01) · [I02](#i02) · [I03](#i03) · [I06](#i06) · [C25](#c25) · [H05](#h05)
 
 <a id="i05"></a>
 
@@ -1330,9 +1410,11 @@ $JA/JD$ 到旧对象有普遍箭头，等价于 $D$ 在旧范畴有余等化子�
 
 ### I06　何时可由一个模同态或线丛扭转诱导这些变换？
 
-**待研究** · 讨论 · [原稿 15 §9–10](../raw/15-purity/purity.tex#L257)
+**部分** · 讨论 · [原稿 15 §9–10](../raw/15-purity/purity.tex#L257) · [原稿 25 §17](../raw/25-projective-descent/projective-descent.tex#L470)
 
 秩一时单个线性自映射只能给出主理想乘法。需给出实现条件与扭转后仍不实现的障碍。
+
+**进展**　对秩一自由模上的纯净自映射，允许线丛扭转的实现恰由 I04 的可逆模延拓条件刻画，已有扭转仍不实现的例子。一般源、靶模的实现判据仍待研究。
 
 关联　[I05](#i05) · [I04](#i04)
 

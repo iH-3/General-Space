@@ -1,6 +1,6 @@
 # General Space · 广义空间
 
-[研究问题总表](QUESTIONS.md) · [逐题记录](research/records.md) · [修订与维护](research/README.md)
+[研究问题总表](QUESTIONS.md) · [逐题记录](research/records.md) · [修订与维护](research/README.md) · [研究结果与修复方案](research/REPAIRS.md)
 
 新增或修订研究笔记时，同步更新问题状态、依据和关联，并按维护说明刷新总表。
 
@@ -45,6 +45,7 @@
 | 22 | 索引系统的正则商与关系下降 | [PDF](raw/22-regular-quotients/regular-quotients.pdf) · [TeX](raw/22-regular-quotients/regular-quotients.tex) |
 | 23 | 正则总范畴中没有商的等价关系 | [PDF](raw/23-marked-families/marked-families.pdf) · [TeX](raw/23-marked-families/marked-families.tex) |
 | 24 | 固定基上的有效商与正合完备化 | [PDF](raw/24-effective-quotients/effective-quotients.pdf) · [TeX](raw/24-effective-quotients/effective-quotients.tex) |
+| 25 | 射影化的下降、模恢复与理想测试 | [PDF](raw/25-projective-descent/projective-descent.pdf) · [TeX](raw/25-projective-descent/projective-descent.tex) |
 
 第 01 篇第 1–3 节讨论广义点、仿射化与态射，第 4–5 节讨论零点闭包和理想系统，第 6–7 节讨论基变换与下降，第 8–11 节讨论朴素射影化、齐次理想与射影态射。
 
@@ -94,6 +95,8 @@
 
 第 24 篇证明在固定基上补入有效商时，可以保留逆像和旧对象之间的映射，但有些正向传递必须改变。第 6–9 节给出[最小关系公式](research/records.md#f20)与两组旧反例的新商，第 10–11 节处理总范畴不正则的情形，第 12–15 节给出[拓扑斯判据](research/records.md#f06)与[重建定理](research/records.md#f24)。
 
+第 25 篇先分类[局部轨道](research/records.md#c03)，再证明对任意模，在保留零向量的商栈中[指定平凡线模的零点就能恢复原模](research/records.md#c27)。第 11–12 节检验[相交](research/records.md#d05)，第 13–15 节给出[理想测试的最优规模](research/records.md#b19)，第 16–18 节处理可表开子层、[局部主理想](research/records.md#i01)和乘法纤维。
+
 ## 编译
 
 各篇均使用 XeLaTeX，需安装 Noto Serif CJK SC 和 Noto Sans CJK SC 字体。在仓库根目录运行
@@ -127,4 +130,5 @@
 (cd raw/22-regular-quotients && latexmk -xelatex regular-quotients.tex)
 (cd raw/23-marked-families && latexmk -xelatex marked-families.tex)
 (cd raw/24-effective-quotients && latexmk -xelatex effective-quotients.tex)
+(cd raw/25-projective-descent && latexmk -xelatex projective-descent.tex)
 ```

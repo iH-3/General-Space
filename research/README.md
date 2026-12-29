@@ -1,10 +1,10 @@
 # 研究问题的维护与修订
 
-[问题总表](../QUESTIONS.md) · [逐题记录](records.md) · [原稿目录](../README.md) · [v4 阅读稿](../reading/v4/general-space.pdf)
+[问题总表](../QUESTIONS.md) · [逐题记录](records.md) · [原稿目录](../README.md) · [v4 阅读稿](../reading/v4/general-space.pdf) · [研究结果与修复方案](REPAIRS.md)
 
 ## 收录范围
 
-以可单独回答的问题为单位。沿用 [v4 纲领](../reading/v4/RESEARCH.md) 的 42 项和题号，按篇补入已解决的核心问题、反例、后续讨论与原稿 15–24。旧版纲领作为历史记录保留。定义、例题中的引导问句和重复表述归到相应题目，逐节证明细节仍查 [审校记录](../reading/v4/AUDIT.md)。讨论中的建议用“讨论”标注，须与正文已经证明的结论区分。
+以可单独回答的问题为单位。沿用 [v4 纲领](../reading/v4/RESEARCH.md) 的 42 项和题号，按篇补入已解决的核心问题、反例、后续讨论与原稿 15–25。旧版纲领作为历史记录保留。定义、例题中的引导问句和重复表述归到相应题目，逐节证明细节仍查 [审校记录](../reading/v4/AUDIT.md)。讨论中的建议用“讨论”标注，须与正文已经证明的结论区分。
 
 | 原稿 | 主题与入口 |
 | --- | --- |
@@ -32,6 +32,7 @@
 | 22 | [正则性](records.md#f01)、[关系有效性](records.md#f02)、[余等化子](records.md#f03)、[正合完备化](records.md#f04)、[有限指标族](records.md#f14)、[正则总范畴中的商](records.md#f15) |
 | 23 | [正则总范畴反例](records.md#f15)、[标记的合并](records.md#f16)、[正合完备化](records.md#f17)、[核对比较](records.md#f18) |
 | 24 | [固定基上的完备化](records.md#f19)、[正向传递](records.md#f20)、[与旧商比较](records.md#f21)、[充分条件](records.md#f22)、[切片扩充](records.md#f23)、[拓扑斯判据](records.md#f06)、[重建](records.md#f24) |
+| 25 | [轨道层](records.md#c03)、[提升](records.md#c25)、[商栈态射](records.md#c26)、[模恢复](records.md#c27)、[实现](records.md#c28)、[相交](records.md#d05)、[理想运算](records.md#b18)、[次数界](records.md#b19)、[可数泛测试](records.md#b20)、[局部主理想](records.md#i01) |
 
 ## 随研究更新
 
@@ -48,6 +49,10 @@ python3 research/index.py --check
 校验覆盖 v4 题号保留、锚点、状态、关联目标、本地文件、源码行号范围和汇总一致性。移动源码段落后仍须人工复核链接指向的命题。
 
 ## 修订记录
+
+### 2026-12-29　原稿 25 与射影化的下降、模恢复及理想测试
+
+[C03](records.md#c03)、[D05](records.md#d05)、[I01–I04](records.md#i01) 按所列问题改为已证。[I06](records.md#i06) 从待研究改为部分，仅完成秩一情形。依据为[原稿 25 定理 1](../raw/25-projective-descent/projective-descent.tex#L106) · [命题 7](../raw/25-projective-descent/projective-descent.tex#L314) · [定理 11](../raw/25-projective-descent/projective-descent.tex#L433) · [§17](../raw/25-projective-descent/projective-descent.tex#L451) · [命题 13](../raw/25-projective-descent/projective-descent.tex#L474)。新增 [B18–B20](records.md#b18)、[C25–C28](records.md#c25)，总计 145 项。保留 [C09](records.md#c09)、[C13](records.md#c13) 的反例。　[修复方案对照表](REPAIRS.md) 汇总原稿 18–25 的适用条件和反例。
 
 ### 2026-12-29　原稿 24 与固定基上的有效商
 
