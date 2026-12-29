@@ -43,6 +43,7 @@
 | 20 | 一般底环上的自然理想运算 | [PDF](raw/20-ideal-operations/ideal-operations.pdf) · [TeX](raw/20-ideal-operations/ideal-operations.tex) |
 | 21 | 朴素射影态射的齐次代表 | [PDF](raw/21-projective-morphisms/projective-morphisms.pdf) · [TeX](raw/21-projective-morphisms/projective-morphisms.tex) |
 | 22 | 索引系统的正则商与关系下降 | [PDF](raw/22-regular-quotients/regular-quotients.pdf) · [TeX](raw/22-regular-quotients/regular-quotients.tex) |
+| 23 | 正则总范畴中没有商的等价关系 | [PDF](raw/23-marked-families/marked-families.pdf) · [TeX](raw/23-marked-families/marked-families.tex) |
 
 第 01 篇第 1–3 节讨论广义点、仿射化与态射，第 4–5 节讨论零点闭包和理想系统，第 6–7 节讨论基变换与下降，第 8–11 节讨论朴素射影化、齐次理想与射影态射。
 
@@ -88,6 +89,8 @@
 
 第 22 篇回答 [F01–F04](research/records.md#f01)。第 2–5 节分别检验总范畴正则性与关系有效性。第 6–10 节给出取商的构造和失败例，并对[有限指标族](research/records.md#f14)给出正合性判据。第 11–13 节证明指定子集范畴的正合完备化等价于集合箭头范畴。
 
+第 23 篇给出 [F15](research/records.md#f15) 的反例。总范畴正则、基和纤维都正合时，两个指标上的等价关系仍可能没有商。第 4 节给出带标记有限族的判据，第 8–10 节计算正合完备化，第 11–12 节回到一般索引系统，证明[保证商存在的充分条件](research/records.md#f18)。
+
 ## 编译
 
 各篇均使用 XeLaTeX，需安装 Noto Serif CJK SC 和 Noto Sans CJK SC 字体。在仓库根目录运行
@@ -119,4 +122,5 @@
 (cd raw/20-ideal-operations && latexmk -xelatex ideal-operations.tex)
 (cd raw/21-projective-morphisms && latexmk -xelatex projective-morphisms.tex)
 (cd raw/22-regular-quotients && latexmk -xelatex regular-quotients.tex)
+(cd raw/23-marked-families && latexmk -xelatex marked-families.tex)
 ```

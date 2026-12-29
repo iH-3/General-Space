@@ -1,0 +1,373 @@
+% !TeX program = xelatex
+% UTF-8. Run XeLaTeX twice. Fonts: Noto Serif CJK SC and Noto Sans CJK SC.
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec,amsmath,amssymb,booktabs,xcolor,fancyhdr,lastpage}
+\usepackage[left=25mm,right=25mm,top=25.5mm,bottom=24mm,headheight=26pt,headsep=8mm,footskip=12mm]{geometry}
+\definecolor{ink}{HTML}{193749}
+\definecolor{accent}{HTML}{006966}
+\definecolor{muted}{HTML}{506477}
+\definecolor{wash}{HTML}{EEF6F5}
+\usepackage[unicode,colorlinks,urlcolor=accent,linkcolor=accent,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={正则总范畴中没有商的等价关系},pdfsubject={广义空间研究问题 F15–F18}}
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1.4pt
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}广义空间\quad{\color{accent} / }\quad 索引系统}
+\fancyhead[R]{\small\sffamily\color{accent}原始笔记\quad 23\enspace / \enspace F15–F18}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}正则总范畴中没有商的等价关系}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage\enspace{\color{muted}/\enspace\pageref*{LastPage}}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\linespread{1.23}\raggedbottom\emergencystretch=3em
+\newcommand{\topic}[1]{\clearpage\section[#1]{\color{ink}\sffamily #1}}
+\newcommand{\key}[1]{\par\smallskip{\sffamily\bfseries\color{accent}#1}\quad}
+\newcommand{\focus}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}%
+\noindent\colorbox{wash}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+
+\newcommand{\N}{\mathbb N}
+\newcommand{\ZZ}{\mathbb Z}\newcommand{\QQ}{\mathbb Q}
+\newcommand{\id}{\mathrm{id}}\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Aut}{\operatorname{Aut}}\newcommand{\im}{\operatorname{Im}}
+\newcommand{\into}{\hookrightarrow}\newcommand{\onto}{\twoheadrightarrow}
+\newcommand{\src}[2]{\href{https://github.com/iH-3/General-Space/blob/4fb9331b8559928fbe33744dc61696c9789e0a7d/#1}{#2}}
+\newcommand{\vfour}[2]{\src{reading/v4/general-space.tex\#L#1}{#2}}
+\newcommand{\finish}{\hfill$\square$}
+\newcommand{\heading}[1]{{\sffamily\bfseries\color{ink}\fontsize{22}{31}\selectfont 正则总范畴中没有商的等价关系}\par
+{\sffamily\large\color{accent}#1}\par\medskip}
+\newcommand{\B}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\F}{\mathcal F}
+\newcommand{\G}{\mathcal G}
+\newcommand{\M}{\mathcal M}
+\newcommand{\A}{\mathcal A}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Set}{\mathbf{Set}}
+\newcommand{\Fin}{\mathbf{FinSet}}
+\newcommand{\Eq}{\operatorname{Eq}}
+\newcommand{\Reg}{\operatorname{Reg}}
+\newcommand{\Arr}{\operatorname{Arr}}
+\newcommand{\Mono}{\operatorname{Mono}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\kerp}{\operatorname{KerPair}}
+\newcommand{\bc}{\operatorname{BC}}
+\newcommand{\sfq}{\operatorname{Fr}}
+\newcommand{\prev}[2]{\src{raw/22-regular-quotients/regular-quotients.tex\#L#1}{#2}}
+\newcommand{\MU}{\mathcal M_U}
+\newcommand{\GU}{\mathcal G_U}
+\newcommand{\AU}{\mathcal A_U}
+\newcommand{\flag}{\varepsilon}
+\newcommand{\cop}[1]{\coprod_{#1}}
+\newcommand{\Gr}{\operatorname{Gr}}
+\begin{document}
+\heading{有限族、标记的合并与正合完备化}
+\section[两个指标就能产生的障碍]{\sffamily\color{ink}两个指标就能产生的障碍}
+\prev{210}{原稿 22 命题 3}把总商的存在归结到靶纤维中的等价关系生成问题。那里的失败例不满足条件 C。问题 F15 要求加上 C 和 V，使总范畴正则，再问每个内部等价关系能否取商。这里的商只要求是两条投影的余等化子，允许其核对比原关系大。
+
+\key{定理 1（F15）}
+存在以有限集合为基的索引系统，基和每个纤维都 Barr 正合，各纤维有有限余积，正向传递有右伴随，总范畴正则，但某个内部等价关系没有商。甚至所有基拉回方块的 Beck--Chevalley 比较都可逆。
+
+\key{两个指标}
+想象一个对象 $V$ 的两份副本。第一份带标记 $a:U\to V$，第二份带标记 $b:U\to V$。同一份内用带标记的对角关系，不同份间用不带标记的恒等图。它允许把两份中相同的元素配对。任何商都要把两个指标合并为一个。若到商的两支箭头为 $h_0,h_1$，则
+\begin{equation}
+ h_0=h_1 \quad\text{且}\quad h_0a=h_1b . \tag{1}
+\end{equation}
+第一个等式来自跨指标的关系，第二个来自商对象在合并后的指标上只能有一个标记。于是公共映射必须等化 $a,b$。第 4 节证明这恰好要求 $a,b$ 的余等化子存在。
+
+\focus{正向传递只要求把 $U\to V_0$ 与 $U\to V_1$ 沿 $U$ 作推出。式 (1) 还要求在同一个 $V$ 内把两支箭头等化。第 5–7 节构造一个正合范畴，前一种运算总能做，后一种运算可以失败。}
+
+\key{继续追问}
+第 8–10 节计算这一类系统的正合完备化。在一个指标上允许保留多个不同的标记，商便有了具体的表示。原范畴中是否总能取商又等价于这个包含函子是否有左伴随。
+
+第 11–12 节回到一般索引系统。为了保证商存在，可以要求正向传递把分裂满态射的核对送到新核对的一个正则满覆盖。证明只在一个具体的分裂满态射上使用这个条件。
+
+\topic{一个对象上至多给一个标记}
+设 $\E$ 为 Barr 正合范畴，有限余积不交且沿拉回稳定，包括空余积。这里的稳定性指沿同一箭头拉回有限余积的各入射后仍得到余积。不交性指各入射为单且不同入射的拉回为始对象。记始、终对象为 $0,1$，固定 $U\in\E$。按需扩大宇宙。
+
+\key{定义}
+令 $\MU$ 的对象是 $X\in\E$ 加上标志 $\flag_X\in\{0,1\}$。当且仅当 $\flag_X=1$ 时指定标记 $a_X:U\to X$。箭头 $h:X\to Y$ 要求 $\flag_X\le\flag_Y$，若源带标记，还要求 $h a_X=a_Y$。不带标记的对象总能按底层箭头映到带标记的对象。记忘掉标记与标志的函子为 $|-|$。
+
+\key{引理 2}
+$\MU$ 为 Barr 正合范畴。有限极限在 $\E$ 中计算底层对象，标志取相应有限极限，即取交，空交为 $1$。正则满态射恰好是底层正则满且标志不变的箭头。
+
+\key{证明}
+当图中对象全带标记时，标记给出从 $U$ 出发的锥，故有唯一诱导标记。否则极限不带标记。单态射由底层判定，反向检验可用所有不带标记的测试对象。
+
+对任意箭头作底层正则像分解。中间对象用源的标志，若有标记就取其像。前段是核对的余等化子。事实上，底层等化映射唯一下降，若源带标记，下降后仍保标记。后段为单，故若原箭头正则满，后段必可逆。这证明了判据，拉回稳定性随即由底层稳定性及标志取交得到。
+
+内部等价关系在底层仍是等价关系。由自反性和两条投影，关系对象的标志等于原对象的标志。有标记时，关系上的标记被两腿强制为 $(a_X,a_X)$。取底层有效商，保留标志并将标记推到商上，核对便逐项恢复原关系。\finish
+
+\key{引理 3}
+$\MU$ 有有限余积，当且仅当 $\E$ 中所有 $X\leftarrow U\to Y$ 都有推出。此时余积标志取并，底层各入射联合正则满，即由底层余积出发的比较正则满。
+
+\key{证明}
+始对象是无标记的 $0$。两个输入都带标记时，余积的底层对象由推出给出，标记为两腿的公共复合。反向，对任意底层余锥，只要两腿在 $U$ 上相等，就用公共复合给顶点加标记，从而得到推出的普遍性质。至多一个输入带标记时用底层余积即可。推出时底层余积到推出的箭头是两支标记入射到余积后的余等化子。对有限项归纳，使用有限余积保持正则满态射，即得最后一句。这里逐项取余等化子再取有限余积，仍是两支余积箭头的余等化子。\finish
+
+\topic{所有基变换比较都可逆的正则系统}
+本节至第 7 节假设引理 3 的推出存在。取
+\[
+ \B=\Fin,\qquad \F(B)=\MU^B,\qquad
+ (f_!X)_c=\cop{f(i)=c}X_i,\qquad (f^*Y)_i=Y_{f(i)} .
+\]
+有 $f_!\dashv f^*$，相容同构由余积的普遍性质给出。总范畴 $\GU$ 的箭头为函数 $f:B\to C$ 和保标记箭头 $X_i\to Y_{f(i)}$。基和纤维均正合，后者由引理 2 逐项得到。
+
+\key{命题 4}
+$\GU$ 正则。对任意基方块，若它是拉回，则正向与逆向传递的 Beck--Chevalley 比较可逆。切片 Frobenius 比较总正则满。
+
+\key{证明}
+重编号逐项保持正则满态射，即条件 V。基拉回方块只把每个原像的求和指标作双射重排，故基变换比较可逆。由\prev{99}{原稿 22 定理 1}，余下只须验证下式在 $\MU$ 中正则满
+\begin{equation}
+ \cop{i\in I}(X_i\times_W Z)
+ \longrightarrow \left(\cop{i\in I}X_i\right)\times_W Z . \tag{2}
+\end{equation}
+这里输入为余积到 $W$ 的箭头以及 $Z\to W$，式 (2) 中的余积均在 $\MU$ 内取。两侧标志相同，因为
+\[
+ \bigvee_i(\flag_{X_i}\wedge\flag_Z)
+       =\left(\bigvee_i\flag_{X_i}\right)\wedge\flag_Z .
+\]
+记 $L=\cop{i\in I} X_i$。在 $\E$ 里，引理 3 给出的正则满态射 $\cop{i\in I}|X_i|\onto |L|$ 沿 $|L|\times_{|W|}|Z|\to|L|$ 拉回。由底层余积稳定性，拉回后的源就是
+\[
+ \cop{i\in I}\bigl(|X_i|\times_{|W|}|Z|\bigr)\qquad\text{（在 $\E$ 中取余积）}.
+\]
+由各分量到左端余积的箭头，所得正则满态射经式 (2) 的底层箭头分解。由像分解，复合正则满迫使后段正则满。再用引理 2 即得所需结论，包括空指标情形。\finish
+
+\key{和有限指标族定理的边界}
+\prev{235}{原稿 22 定理 4} 要求用来组成族的范畴具有不交且稳定的有限余积。这里有此性质的是 $\E$。在 $\MU$ 中，两份 $(U,\id_U)$ 的余积仍是 $(U,\id_U)$，两个入射的拉回也带标记，因而不同于无标记的始对象。余积不交性在这一步失效。
+
+\topic{取商归结为固定源的平行箭头}
+\key{定理 5（F16）}
+下列条件等价。
+\begin{enumerate}
+\item $\GU$ 的每个内部等价关系都有商。
+\item 两个指标上第 1 节的关系对任意 $a,b:U\rightrightarrows V$ 都有商。
+\item 在 $\E$ 中每对 $a,b:U\rightrightarrows V$ 都有余等化子。
+\end{enumerate}
+
+\key{两个指标的检验}
+取基关系为 $\{0,1\}^2$。每块关系的底层都是 $V$ 的恒等图，同指标块有该副本的标记，异指标块无标记。它们给出到两份对象之积的单态射。自反与对称显然。两块的可复合对带标记只可能发生在三个指标都相同时，此时合成保标记。其他合成从无标记对象出发，故底层恒等图的合成就足够。
+
+若有商，它的基只有一个指标，因为投影到基有右伴随，即将有限集送到每个分量都取带标记终对象的族。靶对象必须带标记。式 (1) 给出公共底层箭头 $q:V\to Y$。对任何等化 $a,b$ 的 $h:V\to Z$，在 $Z$ 上指定标记 $ha=hb$，即可应用总商的普遍性质。得到唯一底层分解，因任何这样的分解都自动保标记。这说明 $q$ 是所需余等化子。于是前两项依次推出后一项。
+
+\key{从第三项构造任意商}
+任给内部等价关系，先取基等价类集合。投影保持有限极限，故保持单态射与等价关系。每个关系块 $S_{ij}$ 在底层嵌入 $|X_i|\times |X_j|$，这也可直接用单指标、无标记的对象检验。固定一个等价类 $C$，擦去各分量的标记，在 $\E$ 中形成
+\[
+ \cop{i,j\in C}|S_{ij}|\ \into\
+ \left(\cop{i\in C}|X_i|\right)\times\left(\cop{j\in C}|X_j|\right).
+\]
+这是等价关系。有限余积的不交性和拉回稳定性使右端按指标对分解，合成只需处理同一中间指标的两块。逐块使用原关系的三条公理即可。取有效商 $V_C$，记商的各腿为 $v_i$。
+
+若没有标记，直接用无标记的 $V_C$。否则将所有 $v_i a_i:U\to V_C$ 等化，取其共用余等化子 $q_C$，再用公共复合为商加标记。这里只需有限次两两等化，每次把剩余箭头推到新靶上。任一等化总关系的箭头先按基等价类下降，再在各类中经 $V_C$ 唯一分解。它保标记，故还唯一经 $q_C$ 分解。反向由构造给出等化，总商的普遍性质得证。\finish
+
+\topic{可定义的等价关系只有有限多个非单点类}
+取集合 $U=\ZZ\times\N$，$\N=\{0,1,\ldots\}$。只保留以下结构
+\begin{equation}
+ s(z,n)=(z+1,n),\qquad s^{-1}(z,n)=(z-1,n),\qquad
+ P_j=\ZZ\times\{j\}\quad(j\in\N). \tag{3}
+\end{equation}
+这里 $P_j$ 是各自独立的一元谓词。语言中没有坐标投影，也没有在一个公式里让 $j$ 变化的变量。允许有限多个来自 $U$ 的参数。
+
+\key{底层范畴}
+$\E$ 的对象为 $A/D$，其中 $A$ 是 $U$ 的有限笛卡尔幂中的可定义集，$D$ 是可定义等价关系。箭头为商集之间的函数，要求图拉回到代表元上可定义。将 $U$ 也记作此范畴中以相等为关系的对象。
+
+这个范畴 Barr 正合。积用代表元的积，等化子取像等价的可定义子集，像与复合用存在量词。满射沿拉回稳定，且为核对的余等化子，因为下降后函数的图可用原图作存在量化。带参数的点检测单性，单射在像上的逆图仍可定义。故子对象就是饱和可定义子集，内部等价关系恰来自包含 $D$ 的可定义等价关系 $D'$，其商是 $A/D'$。选取不同参数作标签，用固定参数补齐维数，即有不交且沿拉回稳定的有限余积。
+
+\key{引理 6}
+$U$ 上任一可定义等价关系只有有限多个非单点等价类。
+
+\key{消去量词}
+每个公式都等价于以下条件的有限布尔组合
+\[
+ P_j(x),\qquad x=c,\qquad y=s^k x\qquad(c\in U,\ k\in\ZZ).
+\]
+函数项合并为平移，平移保持每个谓词。消去存在量词时先写成析取范式。若有等式确定待消变量，直接代入。自平移等式恒真或恒假。其余情形只剩一元谓词及其否定和有限个禁值。满足谓词条件的集合非空就必无限，可以同时避开这些值。否定处理全称量词。
+
+\key{等价类的限制}
+对等价关系的二元公式，将公式中的全部常数放在有限集 $A$ 中，去掉这些点，按出现的谓词真值把余下元素分成有限种。取 $L$ 不小于全部 $|k|$。固定一种，两点若不满足任何 $y=s^k x$、$|k|\le L$，则关系真值恒定。若为真，取同时避开两点所有这些平移的第三点，这一种就全在同一类。若为假，下一节说明同种中没有两个不同点等价。
+
+\topic{所有以标记为公共源的推出都存在}
+\key{引理 6 的证明续}
+若后一情形仍有 $x$ 与 $s^k x$ 等价，$0<|k|\le L$，则任意同种的 $w,s^k w$ 都等价，因为其二元公式的全部原子真值相同。选 $m$ 使 $m|k|>L$，并在同一条无限轨道上选 $w$ 使
+\[
+                      w,s^k w,\ldots,s^{mk} w
+\]
+全都避开 $A$。传递性使首尾等价，矛盾。两个不同种之间不可能由平移相连，故一旦有一对跨种等价，就有这两种中所有跨种点对等价。最后，与 $A$ 相交的等价类至多 $|A|$ 个。非单点类因而只有有限多个。\finish
+
+\key{推论 7}
+$U$ 上两个可定义等价关系 $D,D'$ 在集合意义下生成的最小等价关系 $D\vee D'$ 仍可定义。
+
+\key{证明}
+列出两者全部非单点类。这是有限表，每个类用一个代表元作参数即可定义。把有公共元素的类连边。每个连通分量的并给出生成关系的一个非单点类，余下各点保持单点。有限并和相等关系足以写出生成关系。\finish
+
+\key{命题 8}
+对任意 $\E$ 中的 $a:U\to X$ 和 $b:U\to Y$，其集合意义下的推出也是 $\E$ 中的推出。
+
+\key{证明}
+令 $D$ 为 $a,b$ 的两个核对在 $U$ 上共同生成的最小等价关系，按推论 7 可定义。令 $h_0,h_1$ 为 $a,b$ 各自接到 $X\amalg Y$ 后的映射。在 $X\amalg Y$ 上取
+\begin{equation}
+ \Delta\ \cup\!
+ \bigcup_{i,j\in\{0,1\}}\{(h_i(u),h_j(v)):u\,D\,v\}. \tag{4}
+\end{equation}
+此式可定义。若两条这样的边首尾相接，中间点相等迫使它们使用同一指标，因为余积不交。相应的两个参数落在同一个核对中，故由 $D$ 的传递性可以合成。自反、对称直接成立。
+
+任一共同余锥在两个分量给出的 $U$ 上映射相同。该映射的核对包含 $D$，所以余锥恰能通过式 (4) 的有效商。反向，式 (4) 包含每对 $(h_0(u),h_1(u))$。这就证明了推出的普遍性质。\finish
+
+\topic{平移没有余等化子}
+\key{命题 9}
+在第 5 节的 $\E$ 中，$\id_U,s:U\rightrightarrows U$ 没有余等化子。
+
+\key{证明}
+若 $q$ 为余等化子，则 $q$ 在每条 $s$ 轨道上常值。对每个固定的 $j$，谓词 $P_j$ 的示性函数 $\chi_j:U\to 1\amalg1$ 是可定义的等化箭头，所以它经 $q$ 分解。这些箭头分离任意两条不同轨道。于是 $q$ 的核对恰为
+\[
+                       (z,n)\sim(z',n')\ \Longleftrightarrow\ n=n' .
+\]
+它有无穷多个非单点类，违反引理 6。\finish
+
+\key{定理 1 的完成}
+命题 8 保证引理 3 要求的全部推出，命题 4 保证总范畴正则。用 $V=U$、$a=\id_U$、$b=s$ 作第 4 节的两个指标关系，命题 9 与定理 5 表明该关系没有商。\finish
+
+\key{直接计算原稿 22 中的障碍}
+沿 $e:\{0,1\}\to *$ 作正向传递，两个带标记对象的余积取为 $(U,\id_U)$。两条入射分别为 $\id_U$ 和 $s^{-1}$，因为第二条复合标记 $s$ 后正好等于第一条。将原关系的四块映到这个余积的平方并取像。两个同指标块落在对角，两块异指标图分别给出 $s^{-1}$ 和 $s$。按引理 2–3，联合像带标记，底层像就是这三张图的并。于是\prev{202}{原稿 22 第 6 节}中的 $H$ 满足
+\begin{equation}
+ |H|=\Delta\cup\Gr(s)\cup\Gr(s^{-1}),\qquad
+ |H^m|=\bigcup_{k=-m}^{m}\Gr(s^k)\quad(m\ge1). \tag{5}
+\end{equation}
+第二式由拉回与像的底层计算得出。每一步都严格增长。更强的是，这里不存在包含 $H$ 的最小内部等价关系。否则它包含整条轨道，又包含于每个 $\chi_j$ 的核对，仍与引理 6 矛盾。这里 $\chi_j$ 的靶取标记 $\chi_j$。
+
+\focus{式 (5) 的严格增长本身不足以否定商的存在。例如在集合中，同样的递增并是一个等价关系，可以取轨道商。上面的反例由引理 6 和分离不同轨道的全部 $\chi_j$ 共同保证。}
+
+\topic{允许同一指标上保留多个标记}
+本节起只用第 2 节对 $\E$ 的假设。即使没有引理 3 的推出，$\GU$ 仍由有限指标族和第 3 节的箭头定义，此时不预设正向传递。
+
+\key{定义}
+令 $\AU$ 的对象为两个有限集 $L,B$，映射 $\pi:L\to B$，一族 $X_i\in\E$ 及标记
+\[
+                  a_l:U\to X_{\pi(l)}\qquad(l\in L).
+\]
+同一指标允许多个标记，即使它们的箭头相等也保留各自的编号。箭头由交换方块 $(g,f):\pi\to\pi'$ 及一族 $h_i:X_i\to X'_{f(i)}$ 给出，要求 $h_{\pi(l)}a_l=a'_{g(l)}$。$\GU$ 正好等价于其中 $\pi$ 为单射的满子范畴。记包含为 $J$。
+
+\key{命题 10}
+$\AU$ 为 Barr 正合范畴。以下三项共同计算有限极限、正则像和等价关系的有效商
+\[
+                  B,\qquad L,\qquad X=\cop{i\in B}X_i\quad\text{（在 $\E$ 中）}.
+\]
+特别地，正则满态射由两支集合满射与一支底层正则满态射判定。
+
+\key{有限极限}
+终对象有一个指标、一个标记及终对象值。拉回时先取两个有限集的拉回，再逐对取对应分量的拉回。匹配的标记由拉回的普遍性质给出。有限余积不交且稳定，故这些分量的和正是总值的拉回。三项共同反映同构，因为 $X_i$ 可沿第 $i$ 个入射 $1\to\cop{j\in B}1$ 从典范映射 $X\to\cop{j\in B}1$ 拉回得到。用对角判据可知单态射也由三项共同判定。
+
+\key{正则像}
+对三项分别取像。总值的像在目标各指标上的分量由该指标原像内的分量共同生成。形式上，这是将像沿目标余积入射拉回，使用正则像的拉回稳定性。未击中的指标上为空。标记的像落在相应分量中，因为可任选一个原像标记来给出分解，而分量包含为单。这样得到的前段是核对的余等化子。三项上的等化映射各自唯一下降，指标与取值的相容性由源的联合正则满性保证，保标记由标记集上的满性保证。故前段正则满。后段为单，所得判据由像分解及三项反映同构得到，并且沿拉回稳定。具体地，若三项都正则满，后段三项都可逆，故后段可逆。反向若原箭头正则满，后段必可逆，故原箭头三项都正则满。
+
+\topic{计算有效商与正合完备化}
+\key{命题 10 的证明续}
+设内部等价关系的三项分别为 $R$、$T$、$S$。基与标记的商给出 $L/T\to B/R$。第三项 $S$ 由各块 $S_{ij}$ 组成，只在 $i\,R\,j$ 时有块。因此 $X/S$ 按 $B/R$ 分解，亦可对每个 $R$ 类分别按第 4 节的方法取商。若 $l\,T\,l'$，原关系上对应的标记给出 $U\to S_{\pi(l),\pi(l')}$，故 $a_l,a_{l'}$ 在商上相同。于是得到
+\begin{equation}
+                  L/T\longrightarrow B/R,\qquad
+                  X/S,\qquad \bar a_{[l]}:U\to (X/S)_{[\pi(l)]}. \tag{6}
+\end{equation}
+到此对象的箭头三项均正则满，原关系到核对的比较三项均为同构。命题得证。\finish
+
+\key{定理 11（F17）}
+$\GU$ 正则，且 $J$ 实现其 Barr 正合完备化
+\begin{equation}
+ (\GU)_{\mathrm{ex/reg}}\simeq\AU .
+ \tag{7}
+\end{equation}
+对 $\GU$ 中的内部等价关系，有效性当且仅当式 (6) 的 $L/T\to B/R$ 单射。
+
+\key{子对象与覆盖}
+$\pi$ 单射的条件对有限极限和子对象封闭。子对象情形用标记分量的单性与方块交换即可。因而 $\AU$ 的像分解留在这个满子范畴内，前段仍是核对的余等化子。反过来，满子范畴中的正则满态射在此分解中的单态后段必可逆。故 $\GU$ 正则，$J$ 保持并反映正则满态射。
+
+给定 $A\in\AU$，取有限集 $B\amalg L$。在 $B$ 部分保留原来的 $X_i$，全部不带标记。在 $L$ 部分取 $X_{\pi(l)}$ 的一个副本，且只带 $a_l$。记所成对象为 $P_A$。得到
+\[
+ p_A:JP_A\onto A,\qquad
+ ([\id_B,\pi],\ \id_L,\ \text{各分量上的恒等映射}).
+\]
+由命题 10 这是正则满态射。对方块 $(g,f)$ 用 $f\amalg g$，在各副本上沿用原分量映射，故覆盖是函子性的。其核对 $K_A$ 是 $JP_A\times JP_A$ 的子对象，也在 $J$ 的像内。下一节核验普遍性质。
+
+\topic{普遍性质与原范畴中的商}
+\key{正合完备化的普遍性质}
+对任意 Barr 正合范畴 $\D$，预合成诱导等价
+\[
+       J^*:\Reg(\AU,\D)\ \simeq\ \Reg(\GU,\D).
+\]
+这里态射为所有自然变换。为便于核对，说明\prev{358}{原稿 22 第 12–13 节}的覆盖证明在此处所用的数据。省去 $J$，给定正则函子 $F:\GU\to\D$，按函子性覆盖定义
+\[
+          q_A:F(P_A)\onto\widehat F(A)=F(P_A)/F(K_A).
+\]
+覆盖的自然性使箭头下降为商间箭头，且在 $\GU$ 上用 $F(p_A)$ 识别限制与 $F$。在此识别下 $\widehat F(p_A)=q_A$，因为 $P(p_A)$ 与 $p_{P_A}$ 在 $p_A$ 后相同，故经 $K_A$ 配对，应用 $F$ 后再消去正则满态射 $F(p_{P_A})$ 即可。
+
+对任意正则满 $p:P\onto A$、$P\in\GU$，拉回 $W=P\times_A P_A$ 仍在 $\GU$ 中，且两投影 $s,t$ 正则满。由 $\widehat F(p)F(s)=q_A F(t)$ 知 $\widehat F(p)$ 正则满。其核对和 $F(P\times_A P)$ 沿 $F(s)\times F(s)$ 的拉回都等于
+\[
+ (F(t)\times F(t))^* F(K_A)=F(W\times_A W).
+\]
+这里右端可用 $K_A$ 或 $P\times_A P$ 在子范畴内计算。正则满的逆像反映子对象相等，故 $\widehat F(p)$ 的核对就是 $F(P\times_A P)$。把这一结论用于正则满与 $p_A$ 的复合，便知延拓保持正则满。
+
+对 $A\to C\leftarrow A'$，可用 $P_A\times_C P_{A'}$ 覆盖拉回。该对象由 $P_A\times P_{A'}$ 沿两支提升拉回 $K_C$ 得到，其覆盖核对为 $K_A\times K_{A'}$ 的限制。故施加 $F$ 后，覆盖到两商的拉回与覆盖到拉回的商有相同核对，比较可逆。终对象已在子范畴中。自然变换按 $p_A$ 的核对唯一下降，故限制全忠实。这证明式 (7)。
+
+若式 (6) 的 $L/T\to B/R$ 单射，商就在原范畴内，核对不变。若原关系有效，其正则商被 $J$ 保持，必给出与式 (6) 同构的对象。定理 11 得证。\finish
+
+\key{推论 12}
+定理 5 的三项还等价于 $J$ 有左伴随。若固定源的余等化子存在，在每个指标上依次等化全部标记并改为至多一个，任意到每个指标至多一个标记的族的箭头都唯一经此对象分解。反之，左伴随把式 (6) 的商送回原范畴中的商，因为左伴随保持余等化子且 $J$ 全忠实。这里不需要引理 3 的推出。第 4 节的证明只用有限族及其箭头，投影的两个伴随由常值始对象族、终对象族给出。
+
+\key{回到反例}
+第 7 节的关系在完备化中有一个指标，值为 $U$，两个标记分别为 $\id_U,s$。强行合并这两个标记恰好要求不存在的余等化子。即使两标记最初就是同一个箭头，原商虽存在，核对仍会把两个标记等同，因此关系仍无效。
+
+\topic{一般索引系统中的核对比较}
+回到\prev{83}{原稿 22 第 2 节}的系统。设基和纤维 Barr 正合，纤维有始对象，$f_!\dashv f^*$，总范畴正则。于是条件 V 和 C 成立，下文用到 C 的两项正则满比较。各左伴随保持正则满态射。
+
+\key{定理 13（F18）}
+对每个基正则满态射 $e:B\onto C$ 和 $\F(B)$ 中每个分裂满态射 $v:Y\to X$，假设
+\begin{equation}
+ \lambda_{e,v}:e_!(Y\times_XY)\longrightarrow
+                    e_!Y\times_{e_!X}e_!Y \tag{8}
+\end{equation}
+正则满。则每个内部等价关系都有商。更确切地，给定一个关系，只需检验下文构造的一对 $e,v$，就能保证\prev{202}{原稿 22 第 6 节}的 $H$ 已经传递。
+
+\key{构造分裂满态射}
+令 $(R,S)$ 为 $(B,X)$ 上的内部等价关系，基商为 $e$。取 $R=B\times_C B$，投影为 $r_1,r_2$，写 $r=r_2$、$k=er$。令 $u:S\to r^*X$ 是第二腿，取转置
+\[
+                     v:Y=r_!S\longrightarrow X .
+\]
+对角 $d:B\to R$ 上的自反性给出 $d_!X\to S$，沿 $r$ 传递就得到 $v$ 的截面。令 $b_1,b_2:k_!S\rightrightarrows e_!X$ 为两腿推到商纤维后的箭头，故 $b_2=e_!v$，$H$ 为这对箭头的共同像。
+
+\key{先拼合右端相同的两条边}
+置 $P=R\times_{r,B,r}R$，投影为 $l,m$，$n=rl=rm$。有
+\[
+ M=l^*S\times_{n^*X}m^*S,\qquad
+                   n_!M\longrightarrow Y\times_XY .
+\]
+后一箭头正则满。为证此点，先作比较
+\[
+ m_!M\longrightarrow m_!l^*S\times_{r^*X}S
+       \longrightarrow r^*Y\times_{r^*X}S .
+\]
+第一步用沿 $m$ 的切片 Frobenius 比较。第二步是沿 $r$ 自身拉回的 Beck--Chevalley 比较的拉回，因为其后接 $r^*v$ 正是 $l^*u$ 的转置。$r$ 有对角截面，$m$ 是其拉回，故两步都正则满。再施加 $r_!$ 并沿 $r$ 作一次切片 Frobenius 比较，终点就是 $Y\times_XY$，交换两因子的顺序即可。
+
+\topic{一个比较足以保证传递性}
+\key{定理 13 的证明续}
+由上一节和式 (8)，有正则满态射
+\begin{equation}
+ (en)_!M\ \onto\ e_!(Y\times_XY)
+       \ \onto\ k_!S\times_{b_2,e_!X,b_2} k_!S . \tag{9}
+\end{equation}
+对右端两因子各取 $b_1$，得到两支到 $e_!X$ 的箭头。它们的共同像是 $H^\circ H$，上标表示反向，关系从右往左复合。确实，$k_!S\onto H$ 正则满，故右端正则满覆盖 $H$ 中第二端相同的边对。此处 $H=H^\circ$，所以这个共同像就是 $H^2$。
+
+在式 (9) 左端，原关系的对称性、传递性给出
+\[
+          M\longrightarrow c^*S,\qquad c=(r_1l,r_1m):P\to R .
+\]
+它把两条同终点的边变成连接两起点的边。将第二条边反向后再合成，即得此箭头。利用 $kc=en$，将该箭头转置并推到 $C$，得到 $(en)_!M\to k_!S$。该箭头后接 $b_1,b_2$ 就是前段所述的两支箭头预合成式 (9)，因为两腿分别取自 $l,m$ 上的第一端。正则满预合成不改变像，故 $H^2\subseteq H$。
+
+$H$ 自反且对称，现已证明传递性。取其在正合纤维内的有效商 $q$，则 $(e,q)$ 为总商。核对是否扩大仍由\prev{153}{原稿 22 定理 2}的包含判据决定。\finish
+
+\key{适用范围}
+例如取 $\F(B)=\E/T(B)$，其中 $\E$ 正合且有始对象，$T:\B\to\E$ 将沿正则满态射的基拉回送到比较正则满的方块。正向传递为后复合，逆向为拉回。切片的正合性由底层计算，逆向保持正则满，基变换比较是 $T$ 的方块比较的拉回，切片 Frobenius 比较可逆。后复合保持拉回，故式 (8) 也可逆。在原稿 22 第 7 节的有限指标族中，正向传递也保持该核对。将目标余积上的拉回按分量分解，不交性排除不同分量间的配对，剩下的正是各分量核对的余积。
+
+\key{反例中缺少的条件}
+第 7 节的 $H$ 不传递，所以该关系的 $\lambda_{e,v}$ 必不正则满。具体地，$Y$ 在每个指标有两份 $U$，分别来自同指标边和异指标边，标记在前一份。施加 $e_!$ 只粘合两份同指标边。右端核对允许来自不同指标的两条异指标边配对，左端先逐指标取核对，无法覆盖这样的配对。
+
+\key{式 (8) 对商存在并非必要}
+换成 $\E=\Set$，保留同一集合 $U$ 和平移 $s$。由定理 5，所有总等价关系都有商。式 (5) 的计算不变，$H^2$ 仍严格大于 $H$，故式 (8) 仍失败。此时可以取真正的轨道商 $U\to\N$，在可定义范畴内缺失的正是这一步。
+\end{document}
