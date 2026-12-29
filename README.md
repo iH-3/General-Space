@@ -40,6 +40,7 @@
 | 17 | 参数化广义空间族及其性质 | [PDF](raw/17-families/families.pdf) · [TeX](raw/17-families/families.tex) |
 | 18 | 由朴素射影轨道恢复模 | [PDF](raw/18-orbit-reconstruction/orbit-reconstruction.pdf) · [TeX](raw/18-orbit-reconstruction/orbit-reconstruction.tex) |
 | 19 | 同一轨道函子的模与线性提升 | [PDF](raw/19-orbit-forms/orbit-forms.pdf) · [TeX](raw/19-orbit-forms/orbit-forms.tex) |
+| 20 | 一般底环上的自然理想运算 | [PDF](raw/20-ideal-operations/ideal-operations.pdf) · [TeX](raw/20-ideal-operations/ideal-operations.tex) |
 
 第 01 篇第 1–3 节讨论广义点、仿射化与态射，第 4–5 节讨论零点闭包和理想系统，第 6–7 节讨论基变换与下降，第 8–11 节讨论朴素射影化、齐次理想与射影态射。
 
@@ -79,6 +80,8 @@
 
 第 19 篇回答 [C16](research/records.md#c16)。用稳定子上的第一上同调群分类带指定轨道同构的模，再取商得到模同构类。第 4–5 节将分类推广到[保持轨道的函子](research/records.md#c17)。第 6–10 节固定一个整环和一族稳定子，构造出[实现数](research/records.md#c20)从 $1$ 到 $2^{\aleph_1}$ 的所有基数。若再固定生成元数，已知结果与余下问题见 [C21](research/records.md#c21)。
 
+第 20 篇回答 [B02](research/records.md#b02) 与 [B03](research/records.md#b03)。在任意交换幺环上，用幂展开的系数理想分类全部有限元自然理想运算。第 5 节计算包含判据中的整数权重，第 8–11 节给出有限生成元测试的恢复判据和延拓定理。
+
 ## 编译
 
 各篇均使用 XeLaTeX，需安装 Noto Serif CJK SC 和 Noto Sans CJK SC 字体。在仓库根目录运行
@@ -107,4 +110,5 @@
 (cd raw/17-families && latexmk -xelatex families.tex)
 (cd raw/18-orbit-reconstruction && latexmk -xelatex orbit-reconstruction.tex)
 (cd raw/19-orbit-forms && latexmk -xelatex orbit-forms.tex)
+(cd raw/20-ideal-operations && latexmk -xelatex ideal-operations.tex)
 ```

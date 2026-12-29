@@ -1,0 +1,347 @@
+% !TeX program = xelatex
+% UTF-8. Run XeLaTeX twice. Fonts: Noto Serif CJK SC and Noto Sans CJK SC.
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec,amsmath,amssymb,booktabs,xcolor,fancyhdr,lastpage}
+\usepackage[left=25mm,right=25mm,top=25.5mm,bottom=24mm,headheight=26pt,headsep=8mm,footskip=12mm]{geometry}
+\definecolor{ink}{HTML}{193749}
+\definecolor{accent}{HTML}{006966}
+\definecolor{muted}{HTML}{506477}
+\definecolor{wash}{HTML}{EEF6F5}
+\usepackage[unicode,colorlinks,urlcolor=accent,linkcolor=accent,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={一般底环上的自然理想运算},pdfsubject={广义空间研究问题 B02、B03}}
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1.4pt
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}广义空间\quad{\color{accent} / }\quad 理想空间}
+\fancyhead[R]{\small\sffamily\color{accent}原始笔记\quad 20\enspace / \enspace B02、B03}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}一般底环上的自然理想运算}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage\enspace{\color{muted}/\enspace\pageref*{LastPage}}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\linespread{1.23}\raggedbottom\emergencystretch=3em
+\newcommand{\topic}[1]{\clearpage\section[#1]{\color{ink}\sffamily #1}}
+\newcommand{\key}[1]{\par\smallskip{\sffamily\bfseries\color{accent}#1}\quad}
+\newcommand{\focus}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}%
+\noindent\colorbox{wash}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+
+\newcommand{\N}{\mathbb N}
+\newcommand{\ZZ}{\mathbb Z}\newcommand{\QQ}{\mathbb Q}
+\newcommand{\id}{\mathrm{id}}\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Aut}{\operatorname{Aut}}\newcommand{\im}{\operatorname{Im}}
+\newcommand{\into}{\hookrightarrow}\newcommand{\onto}{\twoheadrightarrow}
+\newcommand{\src}[2]{\href{https://github.com/iH-3/General-Space/blob/79f467823dab72994b210cc7322e9dcc6cb5ccf4/#1}{#2}}
+\newcommand{\vfour}[2]{\src{reading/v4/general-space.tex\#L#1}{#2}}
+\newcommand{\finish}{\hfill$\square$}
+\newcommand{\heading}[1]{{\sffamily\bfseries\color{ink}\fontsize{22}{31}\selectfont 一般底环上的自然理想运算}\par
+{\sffamily\large\color{accent}#1}\par\medskip}
+\newcommand{\D}{\mathbf{Idl}_R}
+\newcommand{\m}{\mathfrak m}
+
+\newcommand{\calP}{\mathcal P}
+\begin{document}
+\heading{从幂展开的系数到有限生成元测试}
+固定交换幺环 $R$ 与有限元数 $r\ge1$。理想空间 $\D$ 把交换幺 $R$-代数 $A$ 送到其理想集，把环同态 $A\to B$ 送到理想扩张。本文研究 $F:\D^r\to\D$，要求对所有这样的同态严格满足
+\[
+ F_B(I_1B,\ldots,I_rB)=F_A(I_1,\ldots,I_r)B .
+\]
+输入可无限生成，允许零理想。两个运算相等指它们在全部测试代数上逐点相等。下文的包含也按逐点理解。
+
+\section[为什么保留展开系数]{\sffamily\color{ink}为什么保留展开系数}
+在 $R=\ZZ/4\ZZ$ 上，若想把主理想上的 $(x)\mapsto(x^2)$ 延拓到全部理想，至少有两个选择。在 $R[x,y]$ 的泛理想 $(x,y)$ 上分别得到
+\[
+ (x^2,2xy,y^2)\ \subsetneq\ (x^2,xy,y^2).
+\]
+左边来自 $(sx+ty)^2$ 的全部系数。只留下 $x^2,y^2$ 则连生成元替换 $x\mapsto x+y$ 都无法通过。这个例子提示我们用系数定义基本运算。
+
+\key{定义}
+令 $D_0(I)=A$。对 $d\ge1$，令
+\begin{equation}
+ D_d(I)=\left(\binom d{a_1,\ldots,a_s}x_1^{a_1}\cdots x_s^{a_s}
+ : s\ge1,\ x_j\in I,\ a_j\ge0,\ \textstyle\sum_j a_j=d\right).
+ \tag{1}
+\end{equation}
+多项式系数先在整数中计算，再映入 $A$，整个定义不要求阶乘可逆。
+
+\focus{\textbf{\sffamily 主要结论}\quad 一切自然理想运算都由系数理想、有限积和任意和从 $D_1$ 及 $D_{p^j}$ 生成，其中 $p$ 只取在 $R$ 中不可逆的素数，$j\ge1$。第 2–5 节给出唯一的系数表和包含公式，第 6–7 节确定最小的幂运算族和有限性。第 8–10 节回答固定生成元数能否唯一确定一个未知运算。}
+
+\key{与整合稿的联系}
+问题 B02 和 B03 见\src{reading/v4/RESEARCH.md\#group-b}{研究纲领 B 组}。下面沿用\vfour{2368}{第 10 章定理 4A} 的泛理想方法，把正特征域上非零系数的取舍改为一般环内的理想运算。
+
+\topic{泛理想与分拆}
+\key{引理 1（按任意生成族展开）}
+若 $I=(x_j:j\in J)$，则式 (1) 只取此生成族的有限子族就够了。特别地，每个 $D_d$ 都严格自然。
+
+\key{证明}
+把 $y_i\in I$ 写成有限和 $\sum_j b_{ij}x_j$。多项式 $(\sum_i t_i y_i)^d$ 等于把 $(\sum_j s_j x_j)^d$ 中的 $s_j$ 替换为 $\sum_i b_{ij}t_i$。替换后关于 $t$ 的每一个系数都是替换前系数的 $A$-线性组合。反向包含由定义成立。沿 $A\to B$ 取原生成族的像作为 $IB$ 的生成族，便得到自然性。\finish
+
+\key{分拆记号}
+用 $\lambda=(\lambda_1,\ldots,\lambda_r)$ 表示 $r$ 行分拆。第 $i$ 行为有限非增正整数列 $(\lambda_{ij})_{j=1}^{l_i}$，可为空。记长度 $\ell_i(\lambda)=l_i$，行和 $|\lambda_i|=\sum_j\lambda_{ij}$。用 $\calP$ 记所有这样的表。置
+\[
+ P_\lambda(I)=\prod_{i=1}^r\prod_{j=1}^{l_i}D_{\lambda_{ij}}(I_i),\qquad
+ x^\lambda=\prod_{i,j} x_{ij}^{\lambda_{ij}} .
+\]
+空积为单位理想。令 $B_\lambda=R[x_{ij}]$，每个部件使用一个独立变量，$\m_i=(x_{ij})_j$，空行给出零理想。定义
+\begin{equation}
+ C_\lambda(F)=\{c\in R:c x^\lambda\in F_{B_\lambda}(\m)\}.
+ \tag{2}
+\end{equation}
+这是 $R$ 的理想。对 $J\triangleleft R$，$JP_\lambda$ 在 $A$ 上指 $(JA)P_\lambda(I)$。
+
+\key{引理 2（逐项分离与增加变量）}
+在每组变量任意多的泛环 $B$ 中，记 $K=F_B(\m)$。若 $f\in K$，则每个带系数的单项式项都在 $K$ 中。增加任意多泛变量后，旧单项式的系数理想不变。
+
+\key{证明}
+只把一个变量 $x$ 换为 $tx$，其中 $t$ 为新增的可逆参数。各组理想在 $B[t,t^{-1}]$ 中不变，故 $f(tx)$ 模 $K$ 为零。比较 Laurent 系数可按 $x$ 的次数分离。逐个处理 $f$ 中出现的有限多个变量即可。
+
+把新增泛变量置零是满射，故扩大后的理想映满 $K$。把旧单项式提升，再把提升中含新变量的项逐一删去，便得到原项。反向只需置零。组内换序同样不影响式 (2)。\finish
+
+\key{允许无限多个变量}
+一个泛环可以有任意多变量。每次分离只对一个多项式操作，故内含变量总是有限的。对零输入可用空变量组，也可加入一个随后送到零的变量。特别地，式 (2) 在所有行都为空时读出的正是 $F_R(0,\ldots,0)$。
+
+\topic{全部运算的生成公式}
+\key{定理 3（B02）}
+对任意交换幺环 $R$，有
+\begin{equation}
+ \boxed{\quad F=\sum_{\lambda\in\calP} C_\lambda(F)P_\lambda,\qquad
+ JP_\lambda\le F\ \Longleftrightarrow\ J\subseteq C_\lambda(F).\quad}
+ \tag{3}
+\end{equation}
+反过来，任取系数理想族 $J_\lambda$，和 $\sum_\lambda J_\lambda P_\lambda$ 都是自然运算。给出的 $J_\lambda$ 可以有冗余，式 (2) 给出由运算本身唯一决定的最大系数。
+
+\key{从一个单项式推出整个乘积}
+固定 $c\in C_\lambda(F)$、测试代数 $A$ 和理想组 $I$。对每个部件 $\lambda_{ij}$ 取有限多个 $y_{ijk}\in I_i$，使用彼此独立的参数 $t_{ijk}$。由引理 2 可在每组添加足够多的备用变量。将它们送到 $I_i$ 的一组生成元，并令
+\[
+ x_{ij}\longmapsto\sum_k t_{ijk}y_{ijk}\quad\text{于 }A[t]\text{ 中}.
+\]
+此时每组扩张理想恰为 $I_i A[t]$。由自然性，
+\[
+ c\prod_{i,j}\left(\sum_k t_{ijk}y_{ijk}\right)^{\lambda_{ij}}
+ \in F_A(I)A[t].
+\]
+模掉 $F_A(I)$ 后比较每个参数单项式的系数，得到 $cP_\lambda(I)\subseteq F_A(I)$。这里没有预设 $F$ 保持理想的包含关系。备用变量保证了应用自然性时的输入完全相同。
+
+\key{反向与唯一性}
+若 $JP_\lambda\le F$，在 $B_\lambda$ 上逐部件取一个变量的纯幂，便得 $J\subseteq C_\lambda(F)$。对任意 $I$，从所选生成族的泛环特化到 $A$。引理 2 表明 $F_A(I)$ 由式 (2) 中各项的特化生成。每个特化都落在相应的 $C_\lambda(F)P_\lambda(I)$ 中。最后，引理 1 及扩张对和与有限积的保持性给出逆向构造。\finish
+
+\focus{\textbf{\sffamily 两个推论}\quad 所有这样的 $F$ 都对每个输入单调，且由有限生成子理想组上的值取有向并得到。这两个性质都从严格自然性推出。若只知道所有有限生成输入的值，则已唯一确定全部输入上的运算。固定同一个生成元上界则需要进一步判别。}
+
+\topic{包含关系中的整数权重}
+给定两行分拆 $a=(a_1,\ldots,a_s)$、$b=(b_1,\ldots,b_t)$，考察非负整数矩阵 $M=(m_{jl})$，要求
+\[
+ \sum_l m_{jl}=a_j,\qquad \sum_j m_{jl}\le b_l .
+\]
+取下列整数的最大公因数
+\begin{equation}
+ w(a,b)=\gcd_M\ \prod_{j=1}^{s}\binom{a_j}{m_{j1},\ldots,m_{jt}},
+ \qquad w(\lambda,\mu)=\prod_i w(\lambda_i,\mu_i).
+ \tag{4}
+\end{equation}
+无矩阵时约定值为零，即 $|a|>|b|$。空来源行的权重为 $1$。若 $|a|\le |b|$，逐个安排单位即可填出矩阵。所有权重均先在 $\ZZ$ 中算出。
+
+\key{命题 4（任意表达式的系数表）}
+若 $F=\sum_\lambda J_\lambda P_\lambda$，则
+\begin{equation}
+ \boxed{C_\mu(F)=\sum_\lambda w(\lambda,\mu)J_\lambda.}
+ \tag{5}
+\end{equation}
+对固定 $\mu$ 只有有限多个 $\lambda$ 可能有贡献。特别地，$F\le G$ 当且仅当每个 $J_\lambda\subseteq C_\lambda(G)$。
+
+\key{证明}
+在 $B_\mu$ 中按引理 1 展开各个 $D_{a_j}$。一个生成单项式整除 $x^\mu$ 的指数条件恰为上述列和限制，系数则是对应的多项式系数之积。乘以余下的变量幂可补到 $x^\mu$。反过来，取理想中任一表达式的 $x^\mu$ 系数，也只会得到这些整数的理想倍数之和。各行独立，所有乘积生成的整数理想等于各行整数理想之积。由 Bézout 等式映到 $R$ 就给出式 (5)，即使 $R$ 有零因子也成立。最后用定理 3。\finish
+
+\key{完整分类}
+因 $w(\lambda,\lambda)=1$，式 (3)–(5) 表明，能作为规范系数表的理想族 $C$ 恰满足
+\begin{equation}
+ w(\lambda,\mu)C_\lambda\subseteq C_\mu\qquad(\lambda,\mu\in\calP).
+ \tag{6}
+\end{equation}
+充分性可直接将 $J=C$ 代入式 (5)。规范表按逐格包含排序。系数理想之间的和可能由多个真子理想共同给出，故一般不能用单一求和项的整除性代替式 (5)。
+
+\key{换环}
+将 $F$ 限制到 $S$-代数，其中 $S$ 为任意 $R$-代数。按式 (3) 换环，再用式 (5)，得到 $C_\mu(F|_S)=C_\mu(F)S$。这里不需要平坦性。若 $S$ 忠实平坦，则包含与相等也可在换环后反映，因为理想扩张再收缩回到原理想。
+
+\topic{不枚举矩阵的素数赋值公式}
+对素数 $p$ 和 $h\ge0$，记
+\[
+ A_h=\sum_j\lfloor a_j/p^h\rfloor,\qquad B_h=\sum_l\lfloor b_l/p^h\rfloor,
+ \qquad u_+=\max(u,0).
+\]
+\key{定理 5}
+若 $|a|\le |b|$，则
+\begin{equation}
+ \boxed{\quad v_p(w(a,b))=\sum_{h\ge1}(A_h-B_h)_+.\quad}
+ \tag{7}
+\end{equation}
+只需考虑 $p^h\le\max_j a_j$，来源行为空时和为零。计算每个素数时允许采用不同矩阵。
+
+\key{下界}
+数出阶乘中各个 $p^h$ 的倍数，得 $v_p(n!)=\sum_{h\ge1}\lfloor n/p^h\rfloor$。式 (4) 中矩阵 $M$ 的权重项在 $p$ 处的赋值因而为
+\[
+ \sum_{h\ge1}(A_h-U_h),\qquad U_h=\sum_{j,l}\lfloor m_{jl}/p^h\rfloor .
+\]
+分别按行与列求和得 $U_h\le\min(A_h,B_h)$，这就给出下界。
+
+\key{同时达到每一层的上界}
+从全零矩阵开始。按 $h$ 从大到小直到 $0$，每次向一个格子加 $p^h$，不超过该行的总量和该列的容量。处理第 $h$ 层前，所有已填数字都是 $p^{h+1}$ 的倍数。设已填总和为 $W$，则各行尚可给出的整份数合计 $A_h-W/p^h$，各列尚能接纳的整份数合计 $B_h-W/p^h$。
+
+每一行都可分给任意一列，故总能把较少的一方用完。此层结束时，已填总和为 $p^h\min(A_h,B_h)$，每格都是 $p^h$ 的倍数。以后只会向格中增加数字，故最终的 $U_h$ 不小于 $\min(A_h,B_h)$。结合上界得到相等。第 $0$ 层结束时所有行和都已填足。这一矩阵便达到式 (7) 的下界。\finish
+
+\focus{\textbf{\sffamily 四次算例}\quad 取 $a=(4)$，当 $b$ 依次为 $(4),(3,1),(2,2),(2,1,1),(1,1,1,1)$ 时，权重分别为 $1,4,6,12,24$。模 $4$ 后只留下第一项与系数为 $2$ 的第三项。特别地，$D_4((x,y))=(x^4,2x^2y^2,y^4)$ 在 $(\ZZ/4\ZZ)[x,y]$ 中成立。}
+
+\key{混合特征}
+在 $\ZZ/p^e\ZZ$ 上，若 $J_\lambda=(p^{b_\lambda})$，约定零理想的指数为 $e$，则式 (5) 给出的指数是 $e$ 与各个 $b_\lambda+\sum_i v_p(w(\lambda_i,\mu_i))$ 的最小值。只计行和允许的来源。正特征域的包含判据恰好只需判断这个赋值是否为零。
+
+\topic{哪些基本幂运算不可省}
+\key{定理 6}
+允许理想系数、任意和与有限积。生成全部自然运算只需恒等运算 $D_1$ 和
+\[
+ D_{p^j}\qquad(j\ge1,\ p\text{ 为在 }R\text{ 中不可逆的素数}).
+\]
+对非零环，在这个生成方式下，每个列出的次数都不可删去。
+
+\key{充分性}
+对 $0<i<d$，在同一泛线性式的 $d$ 次幂中先拆出 $i$ 次和 $d-i$ 次，得左边的包含。对两个独立线性式取和，再比较次数为 $(i,d-i)$ 的部分，得右边的包含
+\[
+ D_d\ \le\ D_i D_{d-i},\qquad
+ \binom di D_i D_{d-i}\ \le\ D_d .
+\]
+因此若所有中间二项式系数在 $R$ 中生成单位理想，则
+\[
+ D_d=\sum_{0<i<d}\binom di D_iD_{d-i}.
+\]
+若它们未生成单位理想，取包含它们的极大理想。余域特征必为某一素数 $p$。写 $d=p^s u$，$p\nmid u$。在余域中 $(1+t)^d=(1+t^{p^s})^u$，若 $u>1$，次数 $p^s$ 的系数非零，矛盾。故 $d=p^s$。结合定理 3 对次数归纳即可。
+
+\key{必要性}
+若遗漏 $d=p^s$，在特征 $p$ 的余域 $k$ 上测试单个输入。此时 $D_d((x,y))=(x^d,y^d)$。代入主理想 $(x)$ 可知，任何表达式必须含有一项系数在 $k$ 中非零、总次数恰为 $d$。省去 $D_d$ 后该项有至少两个正次数因子。把其中一个因子取在 $x$ 上，其余取在 $y$ 上，便得到一个不在 $(x^d,y^d)$ 中的混合项。$D_1$ 的必要性直接看一次项。多输入时将其余输入取为单位理想即可。\finish
+
+\key{两类底环}
+在 $\mathbb F_p$-代数上，写 $d=\sum_j d_jp^j$。展开 $(\sum t_i x_i)^d$，各位独立且位内的多项式系数可逆，因而 $D_d=\prod_j(I^{[p^j]})^{d_j}$。系数理想可以任意取在 $R$ 中。这包含 $k[\epsilon]/(\epsilon^2)$ 的正特征情形。若 $R$ 为 $\QQ$-代数，式 (1) 中的全一次项给出 $D_d=I^d$，也包含特征零域上的对偶数环。
+
+\key{平方零系数不能靠域点读出}
+在 $R=k[\epsilon]/(\epsilon^2)$、$\operatorname{char}k=p>0$ 上，$I\mapsto\epsilon D_p(I)$ 与 $I\mapsto\epsilon I^p$ 在主理想上相等，在所有域值测试上都为零。在 $(x,y)\subset R[x,y]$ 上只有后者包含 $\epsilon x^{p-1}y$。这也说明要把系数理想保留在原环中。
+
+\topic{普通幂的范围与有限表达式}
+\key{何时只需普通幂}
+记 $\mathbf d=(d_i)_i$，$s(\mathbf d)$ 的每行只有一个部件 $d_i$，$t(\mathbf d)$ 的每行有 $d_i$ 个 $1$，零行都取空分拆。对行和为 $\mathbf d$ 的 $\lambda$ 有
+\[
+ C_{t(\mathbf d)}\subseteq C_\lambda\subseteq C_{s(\mathbf d)} .
+\]
+这由式 (4) 中整块合并的权重为 $1$ 得到。因此 $F$ 是系数理想加权的普通幂和，当且仅当对每个 $\mathbf d$ 两端相等。充分性由式 (3) 只取 $t(\mathbf d)$ 得到。必要性来自普通幂的单项式只检验行和。由定理 6，全部运算都可如此表示当且仅当所有正整数在 $R$ 中可逆。
+
+\key{定理 7（有限性）}
+每个自然运算都能写成有限和 $\sum_{a=1}^s J_aP_{\lambda^a}$，当且仅当 $R$ 是 Noether 环。此处允许每个 $J_a$ 为任意理想。
+
+\key{分拆的序}
+若每行的部件能分别单射到另一表的同行，且像的大小不小于原部件，记为 $\lambda\sqsubseteq\mu$。此时 $w(\lambda,\mu)=1$。任意无限表列有无限不降子列。以下给出证明。
+
+先对正整数的有限字，按保序嵌入且字母不减排序。若有无上升对的坏列，则逐位选取能延续为坏列的最短字。每个字都非空。抽出末字母不降的无限子列。从第一个入选位置起，将余下部分换成各入选字删去末字母所得的字列。新列仍坏，因为前段若嵌入某个短字也嵌入原字，短字之间的嵌入则能补回末字母。这和最短选择矛盾。
+
+在任一无限列中必有一项被后面无穷多项支配，否则可逐次避开有限多项造出坏列。在这些后继中重复即可得到不降子列。把每行看作一个字，逐行抽取，因行数有限即得断言。
+
+\key{有限性证明}
+若无法取有限项，从零和开始，逐次选取 $c_j\in C_{\lambda^j}(F)$，使 $c_j P_{\lambda^j}$ 不包含于此前各项之和。沿不降子列，较早的各系数都属于较后位置上已生成的系数理想。由式 (3)，新系数不属于它们生成的理想，这与升链条件矛盾。反向若有严格升链 $J_0\subsetneq J_1\subsetneq\cdots$，取 $\sum_d J_d I^d$。在 $(x)$ 上各次系数理想为 $J_d$，而有限和的系数理想最终恒定。\finish
+
+\topic{有限生成元测试能确定多少信息}
+固定 $m\ge1$，每个输入至多取 $m$ 个生成元，不限制测试代数。记
+\[
+ V_m=\{\lambda:\ell_i(\lambda)\le m\text{ 对所有 }i\},\qquad
+ C=C(F).
+\]
+\key{引理 8}
+这些测试恰好读出 $C|_{V_m}$。只需在每组有 $m$ 个变量的单个泛环上求值。
+
+\key{证明}
+向每组补零再特化即给出所有这些输入。引理 2 说明该泛环中每个单项式的系数理想由相应分拆给出，且每个可见分拆都能出现。\finish
+
+\key{定理 9（B03）}
+对任意底环，在全部与测试结果相同的自然运算中，最小和最大的规范系数表分别为
+\begin{align}
+ C^-_\mu&=\sum_{\lambda\in V_m} w(\lambda,\mu)C_\lambda , \tag{8}\\
+ C^+_\lambda&=\bigcap_{\substack{\mu\in V_m\\|\mu_i|=|\lambda_i|\ (\forall i)}}
+             (C_\mu:w(\lambda,\mu)). \tag{9}
+\end{align}
+其中 $(J:n)=\{a\in R:na\in J\}$。每一格都只需有限次理想运算。测试唯一确定 $F$ 当且仅当 $C^-=C^+$。若两者不同，则两个端点直接给出在测试范围内无法区分的运算。
+
+\key{下端点}
+由定理 3，任何相容运算都包含 $F^-=\sum_{\lambda\in V_m}C_\lambda P_\lambda$。此和包含于 $F$，并在可见的每格都达到指定系数。式 (5) 给出其余各格。
+
+\key{上端点}
+固定一个 $\lambda$。要求 $cP_\lambda$ 在测试范围内包含于 $F$，只需在泛环中检查它的生成单项式。这些单项式的行和正好为 $|\lambda_i|$。按式 (5) 这就等于 $c\in C^+_\lambda$，无需再考察次数较高的倍数。
+
+令 $F^+=\sum_{\lambda\in\calP} C^+_\lambda P_\lambda$。它包含每个相容运算，且由刚才的检验在可见范围内包含于 $F$，故也与测试相容。若其规范系数表有更大的系数，按式 (3) 该系数仍须通过同一检验，矛盾。下端点与上端点同时在全部自然运算中取得。\finish
+
+\key{比较两条已知表达式}
+若 $F,G$ 都已给成有限和，取两式所有项的最大单行长度与 $1$ 中较大者作为 $m$。这时所有生成项都可见，故双向包含可由 $m$ 个生成元的测试确定。若两式不同，从 $1$ 开始递增检查，至迟在这个界内找到区分它们的最小规模。未知运算没有预定的表达式长度，不能使用同一个论证。
+
+\topic{何时存在某个统一的有限上界}
+以下假设给定一个有限表达式 $F=\sum_{a=1}^s J_a P_{\lambda^a}$，不要求底环 Noether。取 $E_i=\max(\{1\}\cup\{|\lambda_i^a|:1\le a\le s\})$，$E=\max_i E_i$。记 $\lambda[i:b]$ 为只把第 $i$ 行换成 $b$ 的表，$1^n$ 表示 $n$ 个 $1$。
+
+\key{定理 10}
+以下三项等价。比较对象始终允许是未知的任意自然运算。
+\begin{enumerate}
+\item 存在某个有限 $m$，至多 $m$ 个生成元的测试唯一确定 $F$。
+\item 对每个 $a,i$，有
+\begin{equation}
+ J_a\subseteq C_{\lambda^a[i:1^{E_i}]}(F). \tag{10}
+\end{equation}
+\item 每个输入至多取 $E$ 个生成元就能唯一确定 $F$。
+\end{enumerate}
+
+\key{一项包含失败时的反例}
+若式 (10) 失败，对任意 $m$ 取 $N=m(E_i-1)+1\ge E_i$，在 $F$ 上加一项
+\[
+ J_a I_i^N\prod_{j\ne i} P_{\lambda_j^a}(I_j).
+\]
+这里单行的 $P$ 按第 2 节定义。对至多 $m$ 个生成元，次数 $N$ 的每个生成单项式至少含一个生成元的 $E_i$ 次幂，故新增项已包含于第 $a$ 项。但在第 $i$ 行取 $1^N$、其余各行仍取 $\lambda^a_j$ 时，原系数与式 (10) 右边相同。事实上，来源行总量不超过 $E_i$，分到全一次变量的权重始终是来源各部件阶乘之积。新系数含有整个 $J_a$，故严格增大。
+
+\key{全部通过时的恢复}
+对任意 $\mu$，若 $|\mu_i|\ge E_i$，把这一行换成 $(E_i)$ 或 $1^{E_i}$ 都不会改变 $C_\mu(F)$。首先，把这一行换成 $(E_i)$ 后，式 (5) 的该行权重全为 $1$，故这是上界。其次，式 (10) 及定理 3 允许在 $F$ 中加入每个 $J_a P_{\lambda^a[i:1^{E_i}]}$。这些项在任意总量至少为 $E_i$ 的目标行上权重都是 $1$，所以也达到上界。
+
+若 $G$ 通过 $E$ 个生成元的测试，则 $G\ge F$，因为每个生成项都可见。任给 $\mu$，把所有总量至少为 $E_i$ 的行各自合并为同总量的一部件，得 $\nu\in V_E$。于是 $C_\mu(G)\subseteq C_\nu(G)=C_\nu(F)=C_\mu(F)$。故 $G=F$。\finish
+
+\topic{最小测试规模与实例}
+\key{命题 11（有限检验）}
+通过定理 10 后，对每个 $1\le m\le E$，先用式 (8) 检查 $J_a\subseteq C^-_{\lambda^a}$ 是否对所有 $a$ 成立，再用式 (9) 检查下列有限范围内是否 $C_\lambda^+\subseteq C_\lambda$
+\begin{equation}
+ |\lambda_i|\le E_i\qquad(1\le i\le r). \tag{11}
+\end{equation}
+两项都通过的最小 $m$ 就是最小统一生成元数。这里的有限性指归结为有限次底环理想运算与包含判断。对未给出有效运算的底环，不主张存在通用判定算法。
+
+\key{证明}
+第一项由定理 3 等价于 $F^-=F$。对第二项，若 $|\lambda_i|>E_i$，在式 (9) 的每个目标中，第 $i$ 行总量至少为 $E_i$。按上节的恢复证明，固定其他各行后，该目标的系数理想与这行的形状及总量无关。第 $i$ 行的权重为整数，而让目标行合在一个变量上便取到 $1$。所以这一行对交式的作用与把来源行换成 $(E_i)$ 完全相同。$C_\lambda$ 也不变。逐行替换即得有限检验。\finish
+
+\key{逐项实施}
+首先按式 (5)、(7) 由给定表达式算出截断范围内的系数表。对式 (8) 中要检验的位置，只需枚举逐行总量不超过该位置的可见来源。式 (9) 只含同一行和向量的可见目标。两步都不会读到截断范围外的系数。
+
+\key{例一}
+在 $\ZZ/4\ZZ$ 上，$D_2$ 不满足式 (10)，因为 $C_{(1,1)}=(2)$。改取 $F=D_2+I^3$，式 (10) 成立。一个生成元不能区分它与 $I^2$。两个生成元仍不够。计算 $1^3$ 的下端点时，来源 $(3)$ 和 $(2,1)$ 分别给出权重 $6$ 和 $2$，来源 $(2)$ 的权重为 $2$，$(1,1)$ 的系数理想为 $(2)$，其余可见来源没有贡献。因此 $C^-_{1^3}=(2)\ne R=C_{1^3}$。三个生成元由定理 10 保证足够。
+
+\key{例二}
+同一底环上取 $G=I^2$。一个生成元无法排除 $D_2$。两个生成元则能看到整个生成项 $(1,1)$，上端点在总次数小于 $2$ 时为零，在其余位置已经是单位理想。因此最小数为 $2$。两个例子的主理想数据完全相同。
+
+\key{一般障碍}
+若 $p$ 在 $R$ 中不可逆，则 $D_p$ 对任何有限 $m$ 都不能由该规模的测试唯一确定。可加上 $I^{m(p-1)+1}$，再到特征 $p$ 的余域中用全一次项区分。若 $R$ 是 $\QQ$-代数，第 7 节说明主理想测试足够。
+
+\topic{受限定义域上的运算总能延拓}
+\key{定理 12}
+以 $\mathbf{Idl}_{R,\le m}$ 表示至多由 $m$ 个元素生成的理想子函子。每个严格自然运算 $H:(\mathbf{Idl}_{R,\le m})^r\to\D$ 都能延拓到 $\D^r$。式 (8)、(9) 就是全部延拓的两个端点。若把定义域改成每个输入在 Zariski 局部至多由 $m$ 个元素生成的理想，结论仍成立。
+
+\key{缺少备用变量时}
+记 $B=R[x_{ij}:1\le i\le r,1\le j\le m]$ 及 $K=H_B(\m)$。按引理 2 的可逆参数论证，$K$ 可逐项分离。对 $\lambda\in V_m$ 直接在 $B$ 中定义其系数理想，未用的变量指数为零。现在须在不扩大输入生成元数的条件下证明
+\[
+ c x^\lambda\in K\quad\Longrightarrow\quad cP_\lambda(\m)\subseteq K .
+\]
+为每组引入独立的 $m$ 阶泛矩阵 $T_i$，令 $\Delta=\prod_i\det T_i$。在 $B[T,\Delta^{-1}]$ 中把每列 $x_i$ 换成 $T_i x_i$。各组扩张理想不变，故变换后的 $c x^\lambda$ 模 $K$ 为零。
+
+在 $(B/K)[T]$ 中乘 $\Delta$ 是单射，因为任一单项式序下 $\Delta$ 的首项系数是 $\pm1$。故变换后的多项式在反演前已模 $K$ 为零。比较各矩阵行的独立参数系数，恰好得到所需包含。若 $K=B$，包含直接成立。
+
+因此 $\sum_{\lambda\in V_m} C_\lambda P_\lambda$ 延拓 $H$。由泛环特化可在全部受限输入上验证。再用定理 9 得所有延拓的上下界。对局部生成的输入，取限制后作此延拓，按主开覆盖比较两个输出理想即可。理想相等可局部检验，不要求输出有限生成。\finish
+
+\key{只从一张泛环上的理想出发}
+上述证明还给出可独立检查的输入条件。任取理想 $K\subseteq B$，若沿各组泛可逆矩阵替换后，它与直接扩张所得的理想相同，则它恰是一个受限运算的泛值。确实，特化为单变量缩放与置换给出逐项分离和组内对称，随后同一证明构造延拓。必要性直接由严格自然性给出。仅对底环中实际取值的可逆矩阵验证不在此结论之内。
+
+\key{文献与范围}
+\href{https://arxiv.org/abs/1802.02705}{Hernández、Teixeira、Witt，\textsf{Frobenius Powers}，命题 3.5} 给出素特征下整数次 Frobenius 幂的生成元描述。第 6 节的素特征公式与之相合。\href{https://arxiv.org/abs/math/0411514}{Aschenbrenner、Hillar，\textsf{Finite generation of symmetric ideals}} 研究 Noether 底环上无限变量对称理想的有限生成。第 7 节只需分拆的序，已单独证明。主理想情形可对照\src{raw/16-pure-generation/generation.tex\#L189}{原稿 16 定理 6}。本文不对文献优先权作判断。
+\end{document}

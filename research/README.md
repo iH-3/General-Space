@@ -4,7 +4,7 @@
 
 ## 收录范围
 
-以可单独回答的问题为单位。沿用 [v4 纲领](../reading/v4/RESEARCH.md) 的 42 项和题号，按篇补入已解决的核心问题、反例、后续讨论与原稿 15–19。旧版纲领作为历史记录保留。定义、例题中的引导问句和重复表述归到相应题目，逐节证明细节仍查 [审校记录](../reading/v4/AUDIT.md)。讨论中的建议用“讨论”标注，须与正文已经证明的结论区分。
+以可单独回答的问题为单位。沿用 [v4 纲领](../reading/v4/RESEARCH.md) 的 42 项和题号，按篇补入已解决的核心问题、反例、后续讨论与原稿 15–20。旧版纲领作为历史记录保留。定义、例题中的引导问句和重复表述归到相应题目，逐节证明细节仍查 [审校记录](../reading/v4/AUDIT.md)。讨论中的建议用“讨论”标注，须与正文已经证明的结论区分。
 
 | 原稿 | 主题与入口 |
 | --- | --- |
@@ -27,6 +27,7 @@
 | 17 | [族的重构](records.md#j01)、[包含与重合](records.md#d02)、[参数族 A–E](records.md#j05)、[成员交比](records.md#j10) |
 | 18 | [轨道恢复](records.md#c02)、[有挠模反例](records.md#c13)、[一阶测试](records.md#c14)、[作用群胚](records.md#c15)、[分类问题](records.md#c16) |
 | 19 | [带标记与无标记分类](records.md#c16)、[函子自等价](records.md#c17)、[实现与嵌入](records.md#c18)、[重数与子群](records.md#c19)、[实现数](records.md#c20)、[生成元限制](records.md#c21) |
+| 20 | [一般底环分类](records.md#b02)、[有限测试](records.md#b03)、[基本幂运算](records.md#b15)、[有限性](records.md#b16)、[延拓](records.md#b17) |
 
 ## 随研究更新
 
@@ -43,6 +44,10 @@ python3 research/index.py --check
 校验覆盖 v4 题号保留、锚点、状态、关联目标、本地文件、源码行号范围和汇总一致性。移动源码段落后仍须人工复核链接指向的命题。
 
 ## 修订记录
+
+### 2026-12-29　原稿 20 与自然理想运算
+
+[B02](records.md#b02)、[B03](records.md#b03) 从部分改为已证。依据为[原稿 20 定理 3](../raw/20-ideal-operations/ideal-operations.tex#L104) · [定理 9–10](../raw/20-ideal-operations/ideal-operations.tex#L258)。新增 [B15–B17](records.md#b15)，总计 124 项。保留 v4 中域上的结果与原稿 16 的受限输入结论。
 
 ### 2026-12-29　原稿 19 与同一轨道函子的模分类
 

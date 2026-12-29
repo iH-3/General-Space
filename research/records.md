@@ -168,25 +168,25 @@
 
 ### B02　一般底环的系数理想
 
-**部分** · 原题 · [03](../raw/03-ideal-space/ideal-space.tex) §6 · [原稿 16 §6](../raw/16-pure-generation/generation.tex#L189)
+**已证** · 原题 · [03](../raw/03-ideal-space/ideal-space.tex) §6 · [原稿 16 §6](../raw/16-pure-generation/generation.tex#L189) · [原稿 20 定理 3](../raw/20-ideal-operations/ideal-operations.tex#L104) · [命题 4](../raw/20-ideal-operations/ideal-operations.tex#L143) · [定理 5](../raw/20-ideal-operations/ideal-operations.tex#L171)
 
 分类任意交换底环上的自然理想运算。先对含平方零元的环和混合特征商环，判定系数理想加权的幂和能描述哪些运算；给出所需附加生成元或反例。
 
-**进展**　原稿 16 §6 已处理以主理想或有限生成局部主理想为输入的单元运算；尚缺任意理想输入的一般底环分类。
+**结论**　任意交换幺环上，固定有限个输入，要求沿全部代数同态与理想扩张严格交换。以泛线性式的 $d$ 次幂的所有系数生成 $D_d$。每个运算都可写成底环理想加权的 $D_d$ 的有限积之和。分拆上的系数表唯一，表间的包含与换环可逐格检验。式 (7) 给出整数权重的素数赋值公式。
 
-关联　[B01](#b01) · [H07](#h07)
+关联　[B01](#b01) · [B03](#b03) · [B15](#b15) · [B16](#b16) · [B17](#b17) · [H07](#h07)
 
 <a id="b03"></a>
 
 ### B03　小测试与全部生成族
 
-**部分** · 边界 · [03](../raw/03-ideal-space/ideal-space.tex) §2、5 · [原稿 16 §6](../raw/16-pure-generation/generation.tex#L189)
+**已证** · 边界 · [03](../raw/03-ideal-space/ideal-space.tex) §2、5 · [原稿 16 §6](../raw/16-pure-generation/generation.tex#L189) · [原稿 20 定理 9](../raw/20-ideal-operations/ideal-operations.tex#L258) · [定理 10](../raw/20-ideal-operations/ideal-operations.tex#L281) · [命题 11](../raw/20-ideal-operations/ideal-operations.tex#L305)
 
 特征零域上，主理想测试足够。正特征域上，第 89 页给出[两式的最小区分规模](../reading/v4/general-space.tex#L2492)，第 90 页给出[固定生成元数的恢复判据](../reading/v4/general-space.tex#L2515)。一般底环上，哪些运算可由有限生成元测试唯一确定？
 
-**进展**　域上的结果见 v4。原稿 16 §6 的受限定义域分类不能推出所有自然运算均由主理想恢复。
+**结论**　全部有限生成输入总能恢复运算。固定每个输入至多有 $m$ 个生成元时，式 (8)、(9) 由可见系数给出最小和最大延拓，二者相等恰好刻画唯一恢复。对给定有限表达式，式 (10) 判定是否存在统一有限上界，式 (11) 将寻找最小规模化为有限次底环理想运算与包含判断。
 
-关联　[B01](#b01) · [B02](#b02) · [H07](#h07)
+关联　[B01](#b01) · [B02](#b02) · [B16](#b16) · [B17](#b17) · [H07](#h07)
 
 <a id="b04"></a>
 
@@ -299,6 +299,36 @@
 严格幂等自函子还配有从基到其像的指定同构，以此恢复收缩图；需保留该识别数据。
 
 关联　[E06](#e06) · [F11](#f11)
+
+<a id="b15"></a>
+
+### B15　一般底环上哪些幂运算不可省？
+
+**已证** · 专题 · [原稿 20 定理 6](../raw/20-ideal-operations/ideal-operations.tex#L197) · [§7](../raw/20-ideal-operations/ideal-operations.tex#L225)
+
+允许系数理想、任意和与有限积时，在非零底环上只需且不能删去 $D_1$ 及所有在底环中不可逆的素数 $p$ 对应的 $D_{p^j}$，其中 $j\ge1$。一个给定运算可写成加权普通幂和，当且仅当每个行和向量下的全一次分拆与单部件分拆的系数理想相同。
+
+关联　[B01](#b01) · [B02](#b02) · [B09](#b09)
+
+<a id="b16"></a>
+
+### B16　何时每个自然理想运算都有有限表达式？
+
+**已证** · 专题 · [原稿 20 定理 7](../raw/20-ideal-operations/ideal-operations.tex#L233)
+
+固定任意正的有限元数，全部运算都可写为有限个系数理想加权的分拆乘积之和，当且仅当底环为 Noether 环。必要性在主理想上由严格递增的理想列检出。
+
+关联　[B02](#b02) · [B03](#b03) · [H07](#h07)
+
+<a id="b17"></a>
+
+### B17　定义在生成元数有界的理想上的运算总能延拓吗？
+
+**已证** · 专题 · [原稿 20 定理 12](../raw/20-ideal-operations/ideal-operations.tex#L328) · [泛环判据](../raw/20-ideal-operations/ideal-operations.tex#L342)
+
+每个输入至多由 $m\ge1$ 个元素生成，或 Zariski 局部满足这个界时，严格自然运算都能延拓到任意理想。证明使用独立的泛可逆矩阵和行列式消去。可能的延拓有最大元与最小元。
+
+关联　[B02](#b02) · [B03](#b03) · [H07](#h07)
 
 ## C　朴素射影化与关联几何
 
