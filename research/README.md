@@ -4,7 +4,7 @@
 
 ## 收录范围
 
-以可单独回答的问题为单位。沿用 [v4 纲领](../reading/v4/RESEARCH.md) 的 42 项和题号，按篇补入已解决的核心问题、反例、后续讨论与原稿 15–20。旧版纲领作为历史记录保留。定义、例题中的引导问句和重复表述归到相应题目，逐节证明细节仍查 [审校记录](../reading/v4/AUDIT.md)。讨论中的建议用“讨论”标注，须与正文已经证明的结论区分。
+以可单独回答的问题为单位。沿用 [v4 纲领](../reading/v4/RESEARCH.md) 的 42 项和题号，按篇补入已解决的核心问题、反例、后续讨论与原稿 15–21。旧版纲领作为历史记录保留。定义、例题中的引导问句和重复表述归到相应题目，逐节证明细节仍查 [审校记录](../reading/v4/AUDIT.md)。讨论中的建议用“讨论”标注，须与正文已经证明的结论区分。
 
 | 原稿 | 主题与入口 |
 | --- | --- |
@@ -28,6 +28,7 @@
 | 18 | [轨道恢复](records.md#c02)、[有挠模反例](records.md#c13)、[一阶测试](records.md#c14)、[作用群胚](records.md#c15)、[分类问题](records.md#c16) |
 | 19 | [带标记与无标记分类](records.md#c16)、[函子自等价](records.md#c17)、[实现与嵌入](records.md#c18)、[重数与子群](records.md#c19)、[实现数](records.md#c20)、[生成元限制](records.md#c21) |
 | 20 | [一般底环分类](records.md#b02)、[有限测试](records.md#b03)、[基本幂运算](records.md#b15)、[有限性](records.md#b16)、[延拓](records.md#b17) |
+| 21 | [齐次代表](records.md#c01)、[非自由源模](records.md#c22)、[提升障碍](records.md#c23)、[截断检测](records.md#c24) |
 
 ## 随研究更新
 
@@ -44,6 +45,10 @@ python3 research/index.py --check
 校验覆盖 v4 题号保留、锚点、状态、关联目标、本地文件、源码行号范围和汇总一致性。移动源码段落后仍须人工复核链接指向的命题。
 
 ## 修订记录
+
+### 2026-12-29　原稿 21 与朴素射影态射
+
+[C01](records.md#c01) 从待研究改为已证，依据为[原稿 21 定理 3](../raw/21-projective-morphisms/projective-morphisms.tex#L81) · [推论 4](../raw/21-projective-morphisms/projective-morphisms.tex#L131)。新增 [C22–C24](records.md#c22)，总计 127 项。保留 [C02](records.md#c02) 与 [C14](records.md#c14) 对同构的独立结论。
 
 ### 2026-12-29　原稿 20 与自然理想运算
 

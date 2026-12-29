@@ -41,6 +41,7 @@
 | 18 | 由朴素射影轨道恢复模 | [PDF](raw/18-orbit-reconstruction/orbit-reconstruction.pdf) · [TeX](raw/18-orbit-reconstruction/orbit-reconstruction.tex) |
 | 19 | 同一轨道函子的模与线性提升 | [PDF](raw/19-orbit-forms/orbit-forms.pdf) · [TeX](raw/19-orbit-forms/orbit-forms.tex) |
 | 20 | 一般底环上的自然理想运算 | [PDF](raw/20-ideal-operations/ideal-operations.pdf) · [TeX](raw/20-ideal-operations/ideal-operations.tex) |
+| 21 | 朴素射影态射的齐次代表 | [PDF](raw/21-projective-morphisms/projective-morphisms.pdf) · [TeX](raw/21-projective-morphisms/projective-morphisms.tex) |
 
 第 01 篇第 1–3 节讨论广义点、仿射化与态射，第 4–5 节讨论零点闭包和理想系统，第 6–7 节讨论基变换与下降，第 8–11 节讨论朴素射影化、齐次理想与射影态射。
 
@@ -82,6 +83,8 @@
 
 第 20 篇回答 [B02](research/records.md#b02) 与 [B03](research/records.md#b03)。在任意交换幺环上，用幂展开的系数理想分类全部有限元自然理想运算。第 5 节计算包含判据中的整数权重，第 8–11 节给出有限生成元测试的恢复判据和延拓定理。
 
+第 21 篇回答 [C01](research/records.md#c01)。在底环谱的开闭分片上选取齐次代表。第 5–6 节将分类推广到有限生成源模，并用第 20 篇的运算计算循环模上的下降条件。第 7–8 节给出一般提升障碍和按次数界截断的检测定理。
+
 ## 编译
 
 各篇均使用 XeLaTeX，需安装 Noto Serif CJK SC 和 Noto Sans CJK SC 字体。在仓库根目录运行
@@ -111,4 +114,5 @@
 (cd raw/18-orbit-reconstruction && latexmk -xelatex orbit-reconstruction.tex)
 (cd raw/19-orbit-forms && latexmk -xelatex orbit-forms.tex)
 (cd raw/20-ideal-operations && latexmk -xelatex ideal-operations.tex)
+(cd raw/21-projective-morphisms && latexmk -xelatex projective-morphisms.tex)
 ```

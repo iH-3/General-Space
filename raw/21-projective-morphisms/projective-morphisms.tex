@@ -1,0 +1,267 @@
+% !TeX program = xelatex
+% UTF-8. Run XeLaTeX twice. Fonts: Noto Serif CJK SC and Noto Sans CJK SC.
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec,amsmath,amssymb,booktabs,xcolor,fancyhdr,lastpage}
+\usepackage[left=25mm,right=25mm,top=25.5mm,bottom=24mm,headheight=26pt,headsep=8mm,footskip=12mm]{geometry}
+\definecolor{ink}{HTML}{193749}
+\definecolor{accent}{HTML}{006966}
+\definecolor{muted}{HTML}{506477}
+\definecolor{wash}{HTML}{EEF6F5}
+\usepackage[unicode,colorlinks,urlcolor=accent,linkcolor=accent,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={朴素射影态射的齐次代表},pdfsubject={广义空间研究问题 C01}}
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1.4pt
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}广义空间\quad{\color{accent} / }\quad 朴素射影化}
+\fancyhead[R]{\small\sffamily\color{accent}原始笔记\quad 21\enspace / \enspace C01}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}朴素射影态射的齐次代表}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage\enspace{\color{muted}/\enspace\pageref*{LastPage}}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\linespread{1.23}\raggedbottom\emergencystretch=3em
+\newcommand{\topic}[1]{\clearpage\section[#1]{\color{ink}\sffamily #1}}
+\newcommand{\key}[1]{\par\smallskip{\sffamily\bfseries\color{accent}#1}\quad}
+\newcommand{\focus}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}%
+\noindent\colorbox{wash}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+
+\newcommand{\N}{\mathbb N}
+\newcommand{\ZZ}{\mathbb Z}\newcommand{\QQ}{\mathbb Q}
+\newcommand{\id}{\mathrm{id}}\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Aut}{\operatorname{Aut}}\newcommand{\im}{\operatorname{Im}}
+\newcommand{\into}{\hookrightarrow}\newcommand{\onto}{\twoheadrightarrow}
+\newcommand{\src}[2]{\href{https://github.com/iH-3/General-Space/blob/79f467823dab72994b210cc7322e9dcc6cb5ccf4/#1}{#2}}
+\newcommand{\vfour}[2]{\src{reading/v4/general-space.tex\#L#1}{#2}}
+\newcommand{\finish}{\hfill$\square$}
+\newcommand{\heading}[1]{{\sffamily\bfseries\color{ink}\fontsize{22}{31}\selectfont 朴素射影态射的齐次代表}\par
+{\sffamily\large\color{accent}#1}\par\medskip}
+\newcommand{\V}{\mathbb V}
+\newcommand{\Q}{Q}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Nat}{\operatorname{Nat}}
+\newcommand{\Law}{\operatorname{Pol}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\Nrm}{\operatorname{nor}}
+\newcommand{\fm}{\mathfrak m}
+\begin{document}
+\heading{从对偶数环到任意模的提升障碍}
+固定交换幺环 $R$，对 $R$-模 $X$ 记
+\[
+ \V_X(A)=A\otimes_R X,\qquad Q_X(A)=\V_X(A)/A^\times .
+\]
+测试全部交换幺 $R$-代数。保留零轨道，逐点取商。问题 C01 问，底环上出现幂零元后，一个轨道态射还能否用齐次多项式组表示。
+
+\section[可表锥上的缩放等式]{\sffamily\color{ink}可表锥上的缩放等式}
+令 $B=\bigoplus_{d\ge0} B_d$ 为非负分次 $R$-代数，$B_0=R$。对 $h_B(A)=\Hom_{R\text{-alg}}(B,A)$ 的点 $x$，定义 $(u x)(b_d)=u^d x(b_d)$，$u\in A^\times$。记逐点轨道为 $Q(h_B)$。取 $B=R[x_1,\ldots,x_n]$、每个变量次数为 $1$ 就得到 $Q_{R^n}$。
+
+\key{引理 1}
+给定任意模 $Y$。从 $Q(h_B)$ 到 $Q_Y$ 的自然变换，与满足下式的 $f=\sum_d f_d\in B\otimes_R Y$ 的 $B^\times$-轨道一一对应，其中 $f_d\in B_d\otimes_R Y$
+\begin{equation}
+ \sum_d t^d f_d=u(t) f,\qquad u(t)\in B[t,t^{-1}]^\times . \tag{1}
+\end{equation}
+
+\key{证明}
+预合成 $h_B\to Q(h_B)$，在恒等点取值并选代表 $f$。由 Yoneda 引理，任意 $x$ 处的值是 $[(x\otimes1)f]$。取 $B[t,t^{-1}]$ 上的泛点和泛单位，就得到式 (1)。反之，把 $t$ 送到任意单位、$B$ 沿 $x$ 特化，说明式 (1) 保证下降。恒等点也说明两个代表诱导同一态射恰在它们相差 $B^\times$ 时。\finish
+
+\focus{\textbf{\sffamily 关键点}\quad 在含幂零元的环上，$u(t)$ 可能有多项。我们只需找到在适当分片上可逆的某个系数。比较同一次数就会把原代表变成齐次代表，整个过程不约去 $f$。}
+
+\key{阅读指引}
+第 2–3 节处理分次锥，第 4 节给出对偶数环上的显式判别。第 5–8 节去掉源模的自由性假设，区分逐个有限生成子模上的齐次性与全局提升。
+
+\topic{一个可逆系数足以选出齐次代表}
+\key{引理 2（Laurent 单位的分片）}
+若 $u(t)=\sum_j u_jt^j\in B[t,t^{-1}]^\times$，则有有限个两两正交的幂等元 $e_j\in R$，和为 $1$，使得每个非零分量 $e_jB$ 中 $e_j u_j$ 可逆。这里 $j$ 暂可为负数。
+
+\key{证明}
+对 $B$ 的任一素理想取余域，Laurent 多项式的单位是单项式，这由最高和最低指数在乘法下分别相加得到。因此各 $D(u_j)$ 互不相交且覆盖 $\Spec B$。只有有限个非空，故都开又闭。由开闭集与幂等元的对应，得到 $e_j\in B$，且 $e_j u_j$ 不属于 $e_jB$ 的任何极大理想，因而可逆。
+
+还需证明这些幂等元来自 $R$。对任一幂等元 $e=\sum e_d'$，其零次项 $e_0'$ 幂等。若 $d>0$ 为首个非零正次数，比较 $e^2=e$ 的该次项，得 $(2e_0'-1)e_d'=0$。而 $(2e_0'-1)^2=1$，矛盾。\finish
+
+\key{定理 3（齐次代表）}
+称 $h\in B\otimes_R Y$ 分片齐次，若存在有限正交幂等分解 $1=\sum_\nu e_\nu$，使 $e_\nu h$ 在每片上齐次，零分量允许任意标次。用 $\mathcal H(h_B,Y)$ 表示这样的元素集。则
+\begin{equation}
+ \boxed{\Nat(Q(h_B),Q_Y)\simeq\mathcal H(h_B,Y)/R^\times .} \tag{2}
+\end{equation}
+每个非零片上的次数在共同细分后唯一。
+
+\key{存在性}
+对式 (1) 的 $u(t)$ 使用引理 2，比较 $t^j$ 系数可得
+\[
+ e_j f_j=e_j u_j f .
+\]
+约定 $j<0$ 时 $f_j=0$，则负次数片上的 $f$ 必为零。将各片相加，$\sum_j e_j u_j$ 是单位，所以 $h=\sum_j e_j f_j$ 是分片齐次代表。反之，若 $e_\nu h$ 齐次且次数为 $d_\nu$，用 $\sum_\nu e_\nu t^{d_\nu}$ 就能验证式 (1)。
+
+\key{唯一性}
+若 $h'=v h$，$v\in B^\times$，先对两组分片取共同细分。每片上 $v$ 的零次项 $v_0$ 可逆，因为投影 $B\to R$ 是环同态。若 $h$ 非零，乘积的最低非零项就是 $v_0 h$。由 $h'$ 齐次，必有 $h'=v_0h$。零片上同式成立，合并即得式 (2)。\finish
+
+\topic{规范化、复合与分片的必要性}
+\key{规范化与限制}
+对满足式 (1) 的实际向量 $f$，令 $\Nrm(f)=\sum_j e_j f_j$，这里的 $e_j$ 来自某个见证 $u(t)$。这一定义与见证无关，且
+\begin{equation}
+ \Nrm(vf)=v_0\Nrm(f)\quad(v\in B^\times),\qquad
+ \Nrm(f)=f\quad(f\in\mathcal H(h_B,Y)). \tag{3}
+\end{equation}
+确实，在两种见证的共同分片上，若选出的次数不同，两个非零齐次代表就会相差一个单位，这与定理 3 的唯一性矛盾。若次数相同，选出的都是 $f$ 的同一次项。因而可直接在每个非零片上取 $f$ 的最低非零项。乘以单位后该项乘上 $v_0$，即为式 (3)。
+
+若 $\psi:B\to B'$ 保持分次且 $B'_0=R$，则
+\[
+ \Nrm((\psi\otimes1)f)=(\psi\otimes1)\Nrm(f).
+\]
+将见证一同映过去，引理 2 的分片仍可用。即使某片的齐次项变为零，原向量在该片上也一同变为零。这一步将在第 7 节用于模之间的限制。
+
+\key{连通底环}
+若 $\Spec R$ 连通，非零态射只有一个次数。特别地，对于标准次数的自由源，令 $H_d=R[x_1,\ldots,x_n]_d\otimes_R Y$，则
+\[
+ \Nat(Q_{R^n},Q_Y)=\{0\}\ \amalg\
+ \coprod_{d\ge0}(H_d\setminus\{0\})/R^\times .
+\]
+允许 $d=0$ 的常值态射。对自由模之间的两支可复合态射，细分到共同分片后代入多项式组，若所得不为零，次数为两次数之积。若代入后为零，就不赋予唯一的次数。
+
+\key{分片确实必要}
+取 $R=k\times k$，$e=(1,0)$，令 $h(x)=ex+(1-e)x^2$。则 $h(tx)=(et+(1-e)t^2)h(x)$，故它诱导 $Q_R$ 的自态射。在两个投影下的非零次数分别为 $1,2$。由定理 3，任意多项式单位都不能把该代表变成全环上单一次数的齐次式。
+
+\key{单位因子的唯一性}
+给定两个分片齐次代表，相差的常数单位可能不唯一。对 $h$ 固定，所有可能的倍数构成 $\{a\in R^\times:(a-1)h=0\}$ 的一个陪集。即使底环连通，这个稳定子仍可能非平凡。
+
+\key{带方程的目标}
+若 $C\subseteq\V_Y$ 是对单位作用封闭的子函子，则 $Q(C)\to Q_Y$ 逐点单射。式 (2) 中的态射经 $Q(C)$ 分解，恰好要求齐次代表属于 $C(B)$。必要性看恒等点，充分性沿每个 $B\to A$ 特化。因此源和目标同时带齐次方程时，只需在源的分次坐标代数中检验目标的方程。
+
+\topic{对偶数环上的显式分类}
+\key{推论 4（C01）}
+取域 $k$、$R=k[\epsilon]/(\epsilon^2)$，源与目标为 $R^n,R^m$。写 $f=f_0+\epsilon f_1$，其中 $f_i$ 是 $k$ 上的向量多项式。本节下标 $0,1$ 表示 $\epsilon$ 的次数，记 $[f_i]_j$ 为变量的总次数 $j$ 部分。
+
+若 $f_0=0$，当且仅当 $f_1$ 为零或齐次时能下降。非零时按 $k^\times$ 取商即可。若 $f_0\ne0$，下降的充要条件是 $f_0$ 齐次，设其次数为 $d$，并且
+\begin{equation}
+ [f_1]_j=0\ (j<d),\qquad [f_1]_j\in k[x]_{j-d} f_0\ (j>d).
+ \tag{4}
+\end{equation}
+次数 $d$ 的校正项可任意选取。
+
+\key{证明}
+环 $R[x]$ 的单位正是 $a(1+\epsilon b(x))$，其中 $a\in k^\times$。这是先约化再取逆得到的。又因 $\Spec R$ 只有一个点，定理 3 给出齐次代表。将其乘以上述一般单位，便得到式 (4) 的必要性。反向，把所有高于 $d$ 次的部分写成 $b(x) f_0$，用 $1-\epsilon b(x)$ 乘原向量即得齐次代表。若 $f_0=0$，任一单位只在 $f_1$ 上给出常数倍。\finish
+
+\key{约化映射的纤维}
+固定非零约化类 $[f_0]$，在其中选定代表 $f_0$，记 $W_d=k[x]_d^m$。所有提升均可写为 $f_0+\epsilon g$，且
+\begin{equation}
+ g\sim g'\quad\Longleftrightarrow\quad g'-g\in k f_0.
+ \tag{5}
+\end{equation}
+由此纤维可内在地写作 $\Hom_k(k f_0,W_d/k f_0)$，对应把 $f_0$ 送到 $g$ 的剩余类。更换代表会同时缩放两者。零约化类的纤维则由零以及所有次数的非零纯 $\epsilon$ 项模 $k^\times$ 组成。
+
+\focus{\textbf{\sffamily 两个检验}\quad $(x,y)+\epsilon(x^2,xy)$ 等于 $(1+\epsilon x)(x,y)$，代表恒等态射。向量 $(x,y)+\epsilon(x^2,0)$ 不能下降，因为不存在一次式 $b$ 同时满足 $bx=x^2$ 和 $by=0$。仅在域点上测试会看漏这一区别。}
+
+\key{结论}
+在这里真正的限制是式 (4) 规定哪些向量能下降。只要已能下降，就存在齐次代表。其次数对非零态射唯一，等价关系正是常数单位倍。
+
+\topic{从有限自由模降到有限生成模}
+称关于 $A$ 自然的映射族 $P_A:A\otimes_R X\to A\otimes_R Y$ 为多项式律。它称为 $d$ 次齐次，若
+\[
+ P_A(a x)=a^d P_A(x)\qquad(a\in A)
+\]
+在每个测试代数上成立，包括非单位 $a$。约定 $a^0=1$。分片齐次指存在底环的有限正交幂等分解，使得每个 $e_\nu P$ 齐次，可取不同次数。记这样的律组成的集合为 $\mathcal H(X,Y)$。它们都诱导轨道态射。
+
+\key{定理 5}
+若 $X$ 有限生成、$Y$ 任意，则
+\begin{equation}
+ \boxed{\quad \mathcal H(X,Y)/R^\times\ \xrightarrow{\ \sim\ }\ \Nat(Q_X,Q_Y).\quad}
+ \tag{6}
+\end{equation}
+无需假设 $X$ 有限表示或投射。对任一组生成元，代表的分片与次数都可在这组生成元的泛线性组合上判定。
+
+\key{证明}
+取满射 $u:R^n\onto X$。给定 $F:Q_X\to Q_Y$，由定理 3 为 $FQ(u)$ 选分片齐次代表 $p(x)\in R[x]\otimes_R Y$。对任一有限矩阵 $L:R^s\to R^n$ 满足 $uL=0$，两支代入 $(x,z)\mapsto x+Lz$ 与 $(x,z)\mapsto x$ 经 $u$ 后相同。它们保持总次数，所以 $p(x+Lz)$ 与 $p(x)$ 都已分片齐次。按定理 3 的唯一性，
+\[
+ p(x+Lz)=c\,p(x)\qquad(c\in R^\times).
+\]
+令 $z=0$ 就有 $cp(x)=p(x)$，从而
+\begin{equation}
+                       p(x+Lz)=p(x). \tag{7}
+\end{equation}
+
+对任意 $A$，$A^n\to A\otimes_R X$ 满射，核是 $A\otimes_R\ker u$ 的像。核中每个向量都是有限个关系的 $A$-线性组合，故恰能用某个 $Lz$ 表示。式 (7) 说明 $p_A$ 沿满射下降为实际映射 $P_A$。由满射性可验证其自然性、分片齐次性及它诱导 $F$。
+
+若两个这样的律给出同一轨道态射，在自由源上拉回后由定理 3 相差同一个常数单位。再用 $A^n\onto A\otimes_R X$ 的满射性将等式推回原处。\finish
+
+\key{作用}
+这里从相差单位得到严格相等，利用的是将全部关系参数同时置零。即使换环不平坦或 $\ker u$ 无限生成，也没有额外的关系障碍。
+
+\topic{循环模的显式公式与自然理想运算}
+对任意理想 $I\triangleleft R$ 及 $d\ge0$，记 $D_j(I)$ 为 $(\sum_i t_i a_i)^j$ 的所有系数生成的理想，其中 $a_i$ 取遍 $I$ 中任意有限元组。令
+\[
+ J_d(I)=\sum_{j=1}^d\binom dj D_j(I),\qquad J_0(I)=0 .
+\]
+这是\href{https://github.com/iH-3/General-Space/blob/f5fca0185ae07e43ecdf16302a200e80dd6702e6/raw/20-ideal-operations/ideal-operations.tex\#L58}{原稿 20 式 (1)} 的直接应用。$J_d$ 本身也与任意理想扩张交换。
+
+\key{命题 6}
+给定 $y\in Y$。单个生成元上的多项式 $x^d y$ 能诱导 $R/I$ 上的 $d$ 次齐次律，当且仅当 $J_d(I)y=0$。若底环谱连通，则
+\[
+ \boxed{\Nat(Q_{R/I},Q_Y)\simeq
+ \{0\}\amalg\coprod_{d\ge0}
+ \big((0:_Y J_d(I))\setminus\{0\}\big)/R^\times .}
+\]
+
+\key{证明}
+关系矩阵在这里只有一行，其条目是 $I$ 的任意有限元组。按式 (7)，所需等式为
+\[
+ 0=\left((x+\textstyle\sum_i a_i t_i)^d-x^d\right)y
+   =\sum_{j=1}^d\binom dj x^{d-j}\left(\sum_i a_i t_i\right)^j y .
+\]
+比较 $x$ 次数，再比较各个 $t_i$ 的次数，就得到全部且仅有 $J_d(I)y=0$ 这些条件。反向同样成立。连通情形中每个非零代表只有一个次数，定理 5 就给出公式。\finish
+
+\key{正特征}
+若 $pR=0$ 且 $d=p^s$，则 $J_d(I)=(a^d:a\in I)$。此时只需 $a^dy=0$，未必要求 $ay=0$。例如取 $R=\mathbb F_p[z]$、$I=(z)$、$Y=R/(z^p)$，则 $y=1\bmod z^p$ 给出 $[x]\mapsto [x^p]$ 的态射。系数相同的一次式无法下降。对任意测试代数，改变 $x$ 的提升为 $x+zb$ 只会把 $x^p$ 改变 $z^p b^p$。
+
+\key{混合特征}
+在 $R=(\ZZ/4\ZZ)[z]$ 中取 $I=(z)$。有 $J_2(I)=(2z,z^2)$。目标 $Y=R/(z^2)$ 中的 $1$ 被 $z^2$ 消去，但 $2z$ 在该模中非零，因此 $x^2$ 不能下降。把目标换成 $R/(2z,z^2)$ 就可以下降。
+
+\topic{任意源模上的相容性与提升障碍}
+记 $U$ 遍历 $X$ 的有限生成子模，按包含排序。任意 $Y$ 都有
+\begin{equation}
+ \Nat(Q_X,Q_Y)\simeq\varprojlim_U \bigl(\mathcal H(U,Y)/R^\times\bigr).
+ \tag{8}
+\end{equation}
+因为张量积保持有向余极限，取固定群 $A^\times$ 的轨道也保持余极限，所以 $Q_X=\varinjlim_U Q_U$。再用定理 5 即得。若 $\Spec R$ 连通且 $F$ 非零，则所有非零限制次数相同。把两个子模放入它们的和中即可比较。
+
+\key{定理 7}
+给定 $F$，在各 $U$ 上选择式 (8) 的代表 $P_U$。置
+\[
+ K_U=\{c\in R^\times:cP_U=P_U\},\qquad G_U=R^\times/K_U .
+\]
+当 $U\subseteq V$ 时 $K_V\subseteq K_U$，存在唯一 $a_{UV}\in G_U$ 使 $P_V|_U=a_{UV}P_U$。记 $G_V\to G_U$ 的投影为 $b\mapsto b|_U$。则 $F$ 存在实际的自然提升 $\V_X\to\V_Y$，当且仅当下列余循环的类为零
+\begin{equation}
+ a_{UW}=a_{UV}(a_{VW}|_U),\qquad
+ a'_{UV}=b_U^{-1}a_{UV}(b_V|_U),\quad b_U\in G_U .
+ \tag{9}
+\end{equation}
+零类指能用右式把所有项改成 $1$。在可提升时，逐个有限生成子模上分片齐次的提升由 $\varprojlim G_U$ 自由且传递地作用。
+
+\key{证明}
+式 (9) 来自复合限制和更换代表。零类给出严格相容的代表，从 $\V_X=\varinjlim_U\V_U$ 得到提升。两组严格相容代表逐层相差唯一的 $G_U$ 元素，且这些元素严格相容，反之亦然。
+
+若原有自然提升 $P$ 未必齐次，则对每个 $u:R^n\onto U$，在自由源上对 $P\V(u)$ 取第 3 节的规范化，再由式 (7) 下降。这里将 $u$ 视为映入 $X$ 的映射。若 $U\subseteq V$，选定 $V$ 的自由表示 $v$，将 $u$ 提升为这两个自由模之间的线性映射。规范化与线性代入交换，故下降所得代表严格相容。取 $U=V$ 也说明这个过程与生成族无关。于是式 (9) 的类为零。\finish
+
+\key{可数生成推论}
+每次限制代表集都是满射，因为任一所需调整可用 $R^\times$ 中的单位完成。若 $X$ 可数生成，沿递增共尾列逐次延拓即可。对于连通底环，非零情形由式 (8) 得到单一次数的全局齐次提升。
+
+\topic{截断检测与两种不同的失败}
+\key{命题 8（次数界给出的精确截断）}
+设 $F,G:Q_X\to Q_Y$ 在所有有限生成子模上的非零分片次数均不超过 $D\ge0$。取
+\[
+ A_{n,D}=R[t_1,\ldots,t_n]/(t_1,\ldots,t_n)^{D+1}.
+\]
+则 $F=G$ 当且仅当对全部有限元组 $(x_1,\ldots,x_n)$，两者在 $A_{n,D}$ 的点 $[\sum t_i\otimes x_i]$ 上相同。若 $X$ 有限生成，只取一组生成元就够了。
+
+\key{证明}
+把两者拉回以该元组为像的自由模。取分片齐次代表并共同细分。测试相等说明在截断模中，两者相差截断环的一个单位。该单位常数项可逆，乘法保留最低非零项的次数，并把它乘以此常数。两代表在每片上各有至多一个次数，且 $D$ 次以下连同 $D$ 次系数在截断后完全保留。故两者相差常数单位。再由定理 5 和式 (8) 得结论。\finish
+
+若 $R\ne0$ 且 $D\ge1$，在这些以零为中心的测试中不能统一降到 $D-1$。在 $Q_R$ 上比较 $[x]\mapsto[x^D]$ 和零态射即可。两者在截断阶数 $D-1$ 的全部指定点上一致，在 $R$ 点 $[1]$ 上不同。
+
+\key{没有提升}
+\src{raw/18-orbit-reconstruction/orbit-reconstruction.tex\#L169}{原稿 18 第 5–6 节} 的轨道同构在每一有限生成子模上都有一次线性代表。若它有任意自然提升，定理 7 会把它规范化成逐层线性的提升，粘合后仍为线性映射。轨道同构反映这个线性映射可逆，与原稿的无嵌入结论矛盾。因此允许任意多项式律也无法消除该例的障碍。
+
+\key{有提升但无统一次数界}
+令 $R=\prod_{j\ge1} k$，$e_j$ 为单坐标幂等元，$X=\bigoplus_{j\ge1} e_jR$。对 $(x_j)\in\bigoplus_j e_j A$ 令 $P_A((x_j))=\sum_j x_j^j$。每个输入仅涉及有限个分量，在任一有限生成子模上用这些分量和补片即可分片齐次。因此 $P$ 诱导轨道态射。限制到各 $e_j$ 片再投影到 $k$，得到非零 $j$ 次幂，故不存在统一有限次数界。
+
+{\footnotesize\color{muted}背景见 \href{https://stacks.math.columbia.edu/tag/0EKJ}{Stacks Project 0EKJ}（分次作用）、\href{https://stacks.math.columbia.edu/tag/00EE}{00EE}（开闭分解）及 \href{https://doi.org/10.24033/asens.1124}{Roby，1963}（多项式律）。整环情形见\vfour{2703}{整合稿第 11 章}，余循环的同构情形见\src{raw/19-orbit-forms/orbit-forms.tex\#L78}{原稿 19 第 2 节}。}
+\end{document}
