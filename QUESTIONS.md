@@ -31,15 +31,21 @@ flowchart TD
   J10 -.-> J08["J08 内蕴交比"]
   C14["C14 一阶测试"] --> C02["C02 轨道同构的线性提升"]
   C14 --> C15["C15 作用群胚恢复"]
-  C02 -.-> C16["C16 同一轨道函子的所有实现"]
-  C13["C13 不可数生成反例"] -.-> C16
+  C14 --> C16["C16 带标记与无标记分类"]
+  C16 --> C17["C17 保持轨道的函子"]
+  C13["C13 不可数生成反例"] --> C18["C18 实现与嵌入"]
+  C16 --> C18
+  C18 --> C19["C19 重数与子群"]
+  C19 --> C20["C20 实现数"]
+  C20 -.-> C21["C21 固定生成元数"]
   H03 -.-> H09["H09 非概形的覆盖检验"]
 ```
 
 | 研究线索 | 已有依据 | 接下来要区分的情形 |
 | --- | --- | --- |
 | 理想运算与有限测试 | [B09](research/records.md#b09) 与 [B01](research/records.md#b01) 处理域，[H07](research/records.md#h07) 处理一般底环上的受限输入 | [B02](research/records.md#b02) 的运算分类与 [B03](research/records.md#b03) 的可恢复性是两问。[H08](research/records.md#h08) 排除的是泛理想的纯净生成。 |
-| 由轨道恢复模 | [C14](research/records.md#c14) 将同构化为矩阵相容的一阶数据，[C02](research/records.md#c02) 给出提升判据，[C15](research/records.md#c15) 处理作用群胚 | [C13](research/records.md#c13) 给出一般有挠模反例。[C16](research/records.md#c16) 比较指定轨道同构与只保留模同构类的分类。 |
+| 由轨道恢复模 | [C14](research/records.md#c14) 将同构化为矩阵相容的一阶数据，[C02](research/records.md#c02) 给出提升判据，[C15](research/records.md#c15) 处理作用群胚 | [C16](research/records.md#c16) 区分给定同构可提升与模同构类唯一。[C17](research/records.md#c17) 对保持轨道的函子要求两个变量上的自然性。 |
+| 同一轨道函子的模实现 | [C18](research/records.md#c18) 算出 [C13](research/records.md#c13) 反例的全部实现，[C19](research/records.md#c19) 由重数构造任意子群 | [C20](research/records.md#c20) 允许生成元数变化。[C21](research/records.md#c21) 追问恰需 $\aleph_1$ 个生成元时能否有中间值。 |
 | 轨道、关联与交点 | [C10](research/records.md#c10) 给出域上提升，[C11](research/records.md#c11) 保留辅助对象 | [C05](research/records.md#c05) 研究遗忘后能否恢复见证，[D03](research/records.md#d03) 区分指定交点与存在交点，[D04](research/records.md#d04) 追问有限阶信息。 |
 | 从普通相交到同伦信息 | [D10](research/records.md#d10) 否定相切必有正次 Tor，[E11](research/records.md#e11) 保留零同伦 | [D06](research/records.md#d06) 研究过剩相交的同调，[E02](research/records.md#e02) 研究方程表示的恢复。 |
 | 截面与高阶提升 | [B13](research/records.md#b13) 建立截面语言，[E08](research/records.md#e08) 给出截断反例 | [B07](research/records.md#b07) 改变基箭头，[E03](research/records.md#e03) 固定零阶数据作提升，[E05](research/records.md#e05) 检验下降与收敛。 |
@@ -51,13 +57,13 @@ flowchart TD
 
 ## 按状态查找
 
-共 **116** 项，其中 **53** 项仍有待完成的工作。
+共 **121** 项，其中 **53** 项仍有待完成的工作。
 
 | 主题 | 部分 | 待研究 | 已证 | 反例 | 合计 |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | [A　测试代数、消失理想与局部化](research/records.md#a01) | 1 | 5 | 6 | 2 | 14 |
 | [B　理想运算、代数值与截面](research/records.md#b01) | 3 | 3 | 8 | 0 | 14 |
-| [C　朴素射影化与关联几何](research/records.md#c01) | 1 | 6 | 7 | 2 | 16 |
+| [C　朴素射影化与关联几何](research/records.md#c01) | 1 | 6 | 12 | 2 | 21 |
 | [D　相交、退化与取值变化](research/records.md#d01) | 0 | 6 | 4 | 1 | 11 |
 | [E　高阶截面与导出零点](research/records.md#e01) | 0 | 7 | 3 | 1 | 11 |
 | [F　索引系统、正则性与正合性](research/records.md#f01) | 0 | 7 | 4 | 2 | 13 |
@@ -65,7 +71,7 @@ flowchart TD
 | [H　纯净生成性与闭包](research/records.md#h01) | 0 | 2 | 6 | 2 | 10 |
 | [I　纯净参数空间与子模空间](research/records.md#i01) | 3 | 3 | 0 | 0 | 6 |
 | [J　参数化广义空间族](research/records.md#j01) | 2 | 3 | 4 | 1 | 10 |
-| **合计** | 11 | 42 | 51 | 12 | 116 |
+| **合计** | 11 | 42 | 56 | 12 | 121 |
 
 ### 部分（11）
 
@@ -96,7 +102,7 @@ flowchart TD
 - [C05](research/records.md#c05)　从关联像恢复见证
 - [C06](research/records.md#c06)　线性作图的最少辅助对象
 - [C07](research/records.md#c07)　有限域上的检测层次
-- [C16](research/records.md#c16)　怎样分类具有同一轨道函子的所有模？
+- [C21](research/records.md#c21)　固定生成元数为 $\aleph_1$ 时，能否出现中间的实现数？
 - [D01](research/records.md#d01)　维数跳跃轨迹
 - [D03](research/records.md#d03)　奇异与高阶接触
 - [D04](research/records.md#d04)　有限阶喷射恢复重数
@@ -126,7 +132,7 @@ flowchart TD
 - [J07](research/records.md#j07)　参数族问题 C · 哪些分类空间的保关联自同构由环境诱导？
 - [J08](research/records.md#j08)　参数族问题 D · 能否由万有族的关联恢复内蕴交比？
 
-### 已证（51）
+### 已证（56）
 
 - [A08](research/records.md#a08)　广义点如何恢复空间与态射？
 - [A09](research/records.md#a09)　在全部仿射测试上能恢复定义理想吗？
@@ -149,6 +155,11 @@ flowchart TD
 - [C12](research/records.md#c12)　有限域中单个齐次方程的检测与平面弧极值怎样计算？
 - [C14](research/records.md#c14)　平方零测试能决定全部轨道同构吗？
 - [C15](research/records.md#c15)　单位作用群胚能否恢复任意模？
+- [C16](research/records.md#c16)　怎样分类具有同一轨道函子的所有模？
+- [C17](research/records.md#c17)　同时对模和测试代数自然的轨道同构能决定哪些函子？
+- [C18](research/records.md#c18)　C13 反例中的轨道函子有多少个模实现，彼此能否嵌入？
+- [C19](research/records.md#c19)　在 C18 的整环和稳定子族上，哪些子群能由轨道自同构实现？
+- [C20](research/records.md#c20)　固定 C18 的整环和稳定子族，轨道函子的模实现数可取哪些基数？
 - [D02](research/records.md#d02)　重合与包含的参数
 - [D08](research/records.md#d08)　相交如何改变定义理想与局部闭包？
 - [D09](research/records.md#d09)　移动直线与幂曲线如何显示重数和退化？

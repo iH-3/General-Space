@@ -434,7 +434,7 @@
 
 同一整环上两个被同一非零元消去的模各恰需 $\aleph_1$ 个生成元。轨道函子自然同构，且保留商环零点检测理想、对偶求值理想及逐点稳定子，原模之间却没有从第一个到第二个的线性单射。
 
-关联　[C02](#c02) · [C15](#c15) · [C16](#c16)
+关联　[C02](#c02) · [C15](#c15) · [C16](#c16) · [C18](#c18)
 
 <a id="c14"></a>
 
@@ -460,11 +460,63 @@
 
 ### C16　怎样分类具有同一轨道函子的所有模？
 
-**待研究** · 延伸 · [原稿 18 §4](../raw/18-orbit-reconstruction/orbit-reconstruction.tex#L148) · [§6](../raw/18-orbit-reconstruction/orbit-reconstruction.tex#L207)
+**已证** · 延伸 · [原稿 18 §4](../raw/18-orbit-reconstruction/orbit-reconstruction.tex#L148) · [原稿 19 定理 2](../raw/19-orbit-forms/orbit-forms.tex#L102) · [定理 3](../raw/19-orbit-forms/orbit-forms.tex#L120)
 
 固定 $X$，从有限生成子模上的单位倍差异构造分类不变量。先分类带指定轨道同构的模，再忘掉指定同构。区分给定同构不能提升与两个模本身不同构。
 
-关联　[C02](#c02) · [C13](#c13) · [C14](#c14)
+**结论**　以有限生成子模的逐点稳定子 $K$ 为指标，按逆包含排序，取系数群 $G_K=R^\times/K$。局部线性代表之间的单位倍给出类 $\delta(F)\in H_X=H^1(\mathcal K_X,G_\bullet)$。带标记的实现 $(Y,F:Q_X\simeq Q_Y)$ 由 $H_X$ 分类，每一类都由扭转构造实现。给定的 $F$ 能线性提升当且仅当它的类为零。令 $D_X=\delta(\operatorname{Aut}(Q_X))$，则忘掉标记后的模同构类由 $H_X/D_X$ 分类。
+
+关联　[C02](#c02) · [C13](#c13) · [C14](#c14) · [C17](#c17) · [C18](#c18) · [C19](#c19) · [C20](#c20)
+
+<a id="c17"></a>
+
+### C17　同时对模和测试代数自然的轨道同构能决定哪些函子？
+
+**已证** · 专题 · [原稿 19 定理 4](../raw/19-orbit-forms/orbit-forms.tex#L151) · [定理 5](../raw/19-orbit-forms/orbit-forms.tex#L193)
+
+设 $\mathcal C_X$ 由满足 $M=\bigcup_{K\in\mathcal K_X} M^K$ 的模组成。若普通函子 $E:\mathcal C_X\to R\text{-}\mathrm{Mod}$ 附有对两个变量都自然的同构 $Q_M\simeq Q_{E(M)}$，则 $E$ 与同一个余循环给出的扭转函子自然同构，自动成为 $R$-线性正合自等价。在 $X$ 处求值给出带标记的函子群胚与带标记的模实现群胚之间的等价。
+
+关联　[C14](#c14) · [C16](#c16) · [C19](#c19)
+
+<a id="c18"></a>
+
+### C18　C13 反例中的轨道函子有多少个模实现，彼此能否嵌入？
+
+**已证** · 专题 · [原稿 19 定理 7](../raw/19-orbit-forms/orbit-forms.tex#L258) · [推论 8](../raw/19-orbit-forms/orbit-forms.tex#L272) · [定理 9](../raw/19-orbit-forms/orbit-forms.tex#L280)
+
+以支撑有界的有理阶梯函数模 $M_0$ 为基准。$Q_{M_0}$ 恰有 $2^{\aleph_1}$ 个模同构类的实现，均为同一整环上恰需 $\aleph_1$ 个生成元的有挠模。不同类的两个实现之间，任一方向的线性映射都在某个尾段上为零，因而没有线性单射。这里 $D_{M_0}=0$。
+
+关联　[C13](#c13) · [C16](#c16) · [C19](#c19) · [C21](#c21)
+
+<a id="c19"></a>
+
+### C19　在 C18 的整环和稳定子族上，哪些子群能由轨道自同构实现？
+
+**已证** · 专题 · [原稿 19 §6](../raw/19-orbit-forms/orbit-forms.tex#L211) · [重数公式](../raw/19-orbit-forms/orbit-forms.tex#L311) · [定理 10](../raw/19-orbit-forms/orbit-forms.tex#L325)
+
+固定 C18 的整环和 $\mathcal K_{M_0}$，记 $H=H_{M_0}$。以 $a\in H$ 标记各实现 $M_a$。对重数函数 $\mu$ 给出的非零直和 $X_\mu$，可从模自身读出各重数，$D_{X_\mu}$ 恰是保持 $\mu$ 的平移子群。取任意子群的指示函数作重数就实现该子群。特别地，$D_X=H\ne0$ 时模同构类唯一，仍存在不能线性提升的轨道自同构。
+
+关联　[C16](#c16) · [C17](#c17) · [C18](#c18) · [C20](#c20) · [C21](#c21)
+
+<a id="c20"></a>
+
+### C20　固定 C18 的整环和稳定子族，轨道函子的模实现数可取哪些基数？
+
+**已证** · 专题 · [原稿 19 定理 11](../raw/19-orbit-forms/orbit-forms.tex#L339) · [有限与无限指数](../raw/19-orbit-forms/orbit-forms.tex#L369)
+
+让 $X$ 遍历满足 $\mathcal K_X=\mathcal K_{M_0}$ 的模，记 $n(X)$ 为满足 $Q_Y\simeq Q_X$ 的模 $Y$ 的同构类数。则 $1\le n(X)\le 2^{\aleph_1}$，区间内每个基数都能达到。证明用到 $H$ 无挠以及各素数 $p$ 下 $H/pH$ 的维数为 $2^{\aleph_1}$。这里没有限制生成元数。
+
+关联　[C16](#c16) · [C19](#c19) · [C21](#c21)
+
+<a id="c21"></a>
+
+### C21　固定生成元数为 $\aleph_1$ 时，能否出现中间的实现数？
+
+**待研究** · 延伸 · [原稿 19 §7 直和例子](../raw/19-orbit-forms/orbit-forms.tex#L268) · [§8](../raw/19-orbit-forms/orbit-forms.tex#L280) · [§9 生成元限制](../raw/19-orbit-forms/orbit-forms.tex#L335)
+
+在 C20 的条件下，要求 $X$ 恰需 $\aleph_1$ 个生成元。循环层的外直和与递增并分别给出 $n(X)=1$ 和 $n(X)=2^{\aleph_1}$。C19 中由各个实现 $M_a$ 构成的直和在此限制下只能达到上端点。是否存在满足 $1<n(X)<2^{\aleph_1}$ 的模，特别是能否恰有两个模同构类？
+
+关联　[C18](#c18) · [C19](#c19) · [C20](#c20)
 
 ## D　相交、退化与取值变化
 

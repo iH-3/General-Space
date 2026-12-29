@@ -1,0 +1,376 @@
+% !TeX program = xelatex
+% UTF-8. Run XeLaTeX twice. Fonts: Noto Serif CJK SC and Noto Sans CJK SC.
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec,amsmath,amssymb,xcolor,fancyhdr,lastpage}
+\usepackage[left=25mm,right=25mm,top=25.5mm,bottom=24mm,headheight=26pt,headsep=8mm,footskip=12mm]{geometry}
+\definecolor{ink}{HTML}{193749}
+\definecolor{accent}{HTML}{006966}
+\definecolor{muted}{HTML}{506477}
+\definecolor{wash}{HTML}{EEF6F5}
+\usepackage[unicode,colorlinks,urlcolor=accent,linkcolor=accent,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={同一轨道函子的模与线性提升},pdfsubject={广义空间研究问题 C16}}
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1.4pt
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}广义空间\quad{\color{accent} / }\quad 朴素射影化}
+\fancyhead[R]{\small\sffamily\color{accent}原始笔记\quad 19\enspace / \enspace C16}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}同一轨道函子的模与线性提升}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage\enspace{\color{muted}/\enspace\pageref*{LastPage}}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\linespread{1.23}\raggedbottom\emergencystretch=3em
+\newcommand{\topic}[1]{\clearpage\section[#1]{\color{ink}\sffamily #1}}
+\newcommand{\key}[1]{\par\smallskip{\sffamily\bfseries\color{accent}#1}\quad}
+\newcommand{\focus}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}%
+\noindent\colorbox{wash}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+
+\newcommand{\N}{\mathbb N}
+\newcommand{\QQ}{\mathbb Q}\newcommand{\ZZ}{\mathbb Z}
+
+\newcommand{\fg}{\mathrm{fg}}
+\DeclareMathOperator{\Stab}{Stab}
+\DeclareMathOperator{\Ann}{Ann}
+\DeclareMathOperator{\Isom}{Isom}
+\DeclareMathOperator{\Hom}{Hom}
+\newcommand{\src}[2]{\href{https://github.com/iH-3/General-Space/blob/a93c75984b28a3797395c0700efac2347fa97bdf/#1}{#2}}
+\newcommand{\K}{\mathcal K}\newcommand{\C}{\mathcal C}
+
+
+\newcommand{\Mod}{R\text{-}\mathrm{Mod}}
+\newcommand{\id}{\mathrm{id}}\newcommand{\xto}{\xrightarrow{\sim}}
+\newcommand{\bd}{\mathrm{bd}}
+\newcommand{\im}{\operatorname{im}}\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\End}{\operatorname{End}}\newcommand{\supp}{\operatorname{supp}}
+
+\begin{document}
+{\sffamily\bfseries\color{ink}\fontsize{22}{31}\selectfont 同一轨道函子的模与线性提升}\par
+{\sffamily\large\color{accent}标记、单位作用与自等价}\par
+\medskip
+固定交换幺环 $R$，记 $G=R^\times$。对 $R$-模 $X$，记 $Q_X(A)=(A\otimes_R X)/A^\times$，其中 $A$ 遍历交换幺 $R$-代数。保留零轨道，逐点取商。给定 $X$，我们要找出所有满足 $Q_Y\simeq Q_X$ 的模 $Y$。
+
+\focus{\textbf{\sffamily 分类结论}\quad 保留一个指定同构 $F:Q_X\xto Q_Y$ 时，分类集为一个阿贝尔群 $H_X$。忘掉 $F$ 后，分类集为商群 $H_X/D_X$ 的底集。第 6–10 节固定一个整环和一组稳定子，证明 $D_X$ 可以是 $H_X$ 的任意子群。实现的模同构类数恰可取遍 $1$ 到 $2^{\aleph_1}$ 的所有基数。}
+
+\section[在固定子模上选取线性代表]{\sffamily\color{ink}在固定子模上选取线性代表}
+\key{出发点}
+给定 $F:Q_X\xto Q_Y$。依照\src{raw/18-orbit-reconstruction/orbit-reconstruction.tex\#L74}{原稿 18 定理 1}，$F$ 在每个有限生成子模 $U\subseteq X$ 上由线性单射 $f_U:U\to Y$ 诱导。$f_U$ 唯一到整体单位倍。这些单射在包含下相容到单位倍，所有像的并为 $Y$。具体说，对 $x_i\in U$ 有
+\begin{equation}
+ F_A([\textstyle\sum a_i\otimes x_i])=[\textstyle\sum a_i\otimes f_U(x_i)] . \tag{1}
+\end{equation}
+反之，这样的数据决定唯一的 $F$。该结果也说明 $F$ 保持每个元素的标量稳定子。
+
+\key{固定子模}
+令 $K_U=\{u\in G:(u-1)U=0\}$，以 $\K_X$ 表示所有有限生成子模给出的 $K_U$。按逆包含排序，即 $K\le L$ 表示 $K\supseteq L$。因 $K_{U+V}=K_U\cap K_V$，这是有向集。任一模 $M$ 上记 $M^K=\{m:um=m\ (u\in K)\}$。由于 $K_U=K_{f_U(U)}$，对 $F$ 和 $F^{-1}$ 各用一次便得 $\K_X=\K_Y$。
+
+\key{引理 1}
+每个 $K\in\K_X$ 上存在满足式 (1) 的线性同构 $f_K:X^K\xto Y^K$。群 $G/K$ 在所有这样的代表上自由且传递地作用。
+
+\key{证明}
+取 $K_U=K$，固定 $f_U$。对 $U\subseteq V\subseteq X^K$ 中有限生成的 $V$，可把 $f_V$ 乘以单位使它延拓 $f_U$。这样的延拓唯一，因为固定 $U$ 的单位固定整个 $X^K$。在和子模上比较，即可把这些代表粘为单射 $f_K$。由 $F_R$ 的满射性与稳定子不变性，每个 $y\in Y^K$ 都是某个 $f_K(x)$ 的单位倍。故 $f_K$ 满射。若另选一个代表，在 $U$ 上两者相差 $G/K$ 中的唯一元素，由延拓唯一性知同一元素适用于整个 $X^K$。
+
+\key{例子}
+若 $X$ 含有零化理想为零的元素，则 $\{1\}\in\K_X$，引理直接给出全局线性代表。一般情况下，$X^K$ 本身可为无限生成模。选择一个有限生成的 $U$ 就能在全部 $X^K$ 上固定代表，这使下面的系数系统只依赖于稳定子。
+
+\topic{带标记的分类与扭转构造}
+带标记的实现为 $(Y,F)$。两个实现等价，指有线性同构 $u:Y\xto Y'$ 满足 $Q(u)F=F'$。这里 $Q(u)$ 在 $A$ 上由 $1\otimes u$ 诱导。记 $G_K=G/K$。当 $K\le L$ 时，把 $a\in G_L$ 在 $G_K$ 中的像记为 $a|_K$。
+
+\key{第一上同调群}
+选取引理 1 的 $f_K$。对 $K\le L$，存在唯一 $c_{KL}\in G_K$ 使
+\begin{equation}
+ f_L|_{X^K}=f_K c_{KL},\qquad
+ c_{KN}=c_{KL}(c_{LN}|_K)\quad(K\le L\le N). \tag{2}
+\end{equation}
+第二式是余循环条件，故 $c_{KK}=1$。将 $f_K$ 换成 $f_K b_K$（$b_K\in G_K$）后得到
+\begin{equation}
+ c'_{KL}=b_K^{-1} c_{KL}(b_L|_K). \tag{3}
+\end{equation}
+所有余循环在逐项乘法下构成阿贝尔群。对式 (3) 给出的等价关系取商，所得群记为 $H_X=H^1(\K_X,G_\bullet)$。记 $\delta(F)=[c]$，它与各个线性代表的选取无关。后文用加法表示这个群的运算。
+
+\key{构造所有实现}
+令 $\C_X$ 为满足 $M=\bigcup_{K\in\K_X}M^K$ 的模组成的全子范畴。它对子模、商模和直和封闭，核及余核与模范畴相同。固定余循环 $c$，定义
+\begin{equation}
+ T_c M=\varinjlim_{K\in\K_X} M^K,\qquad
+ M^K\longrightarrow M^L,\quad m\longmapsto c_{KL}^{-1}m . \tag{4}
+\end{equation}
+这里 $G_K$ 在 $M^K$ 上的作用有定义，式 (2) 保证传递性。记典范单射为 $i_K^c$，于是 $i_L^c(m)=i_K^c(c_{KL}m)$。并且
+\[
+ i_K^c(M^K)=(T_cM)^K .
+\]
+事实上，若 $i_L^c(m)$ 被 $K$ 固定，则单射性给出 $m\in M^K$。取 $N\ge K,L$。在 $M^N$ 内，$i_L^c(m)$ 由 $c_{LN}^{-1}m$ 代表，仍被 $K$ 固定，故它属于从 $M^K$ 出发的过渡映射的像。
+
+\key{定理 2}
+带标记实现的等价类与 $H_X$ 典范双射。$F$ 可线性提升当且仅当 $\delta(F)=0$。
+
+\key{证明}
+轨道上式 (4) 的过渡与通常包含相同。张量积及逐点轨道商与有向余极限交换，故 $i_K^c$ 给出自然标记 $\eta_{c,M}:Q_M\xto Q_{T_c M}$。即使换环不平坦，这个余极限论证仍成立。取 $M=X$，则 $i_K^c$ 就是引理 1 的代表，故标记的类恰为 $[c]$。反向，式 (2) 使 $f_K$ 粘成 $T_c X\xto Y$，且由式 (1) 保持标记。式 (3) 对应 $i_K^c(x)\mapsto i_K^{c'}(b_K^{-1}x)$，所以同类给出等价实现。保持标记的同构也保持式 (2) 的类。最后，零类对应 $(X,\id)$。
+
+\topic{忘掉标记与线性提升的正合列}
+\key{复合公式}
+若 $F:Q_X\xto Q_Y$、$P:Q_Y\xto Q_Z$，则三个模给出的稳定子有向集相同。在每个 $K$ 上取两组线性代表 $f_K,p_K$，则 $p_K f_K$ 代表 $PF$。由于 $p_K$ 线性，标量可以移过它。故
+\begin{equation}
+ \delta(PF)=\delta(P)+\delta(F). \tag{5}
+\end{equation}
+这里的系数群由 $R^\times$ 的具体子群确定，复合中没有额外的系数置换。特别地，$\delta_X:\Aut(Q_X)\to H_X$ 是群同态。记
+\[
+ D_X=\im\delta_X,\qquad \widehat G_X=\varprojlim_{K\in\K_X}G_K .
+\]
+由共轭和式 (5)，若 $Q_X\simeq Q_Y$，则 $D_X=D_Y$。
+
+\key{定理 3（无标记分类）}
+以 $X$ 为基点，存在双射
+\begin{equation}
+ \boxed{\ \{\,Y:Q_Y\simeq Q_X\,\}/\simeq_R\ \longleftrightarrow\ H_X/D_X.\ } \tag{6}
+\end{equation}
+左边只按模同构分类。选定 $Q_X\xto Q_Y$ 后，取其类模掉 $D_X$ 即得右边的元素。
+
+\key{证明}
+改变标记等于预合成一个轨道自同构，由式 (5)，其作用就是加上 $D_X$ 中的元素。反过来，两类相差 $D_X$ 中的元素时，预合成适当的自同构可使两类相同，再用定理 2。每个陪集由某个 $T_c X$ 实现。
+
+\key{自同构群}
+还有群的正合列
+\begin{equation}
+ 1\longrightarrow\widehat G_X\longrightarrow\Aut_R(X)
+ \xrightarrow{\,Q\,}\Aut(Q_X)
+ \xrightarrow{\,\delta_X\,} H_X\longrightarrow H_X/D_X\longrightarrow 0. \tag{7}
+\end{equation}
+若线性自同构在轨道上诱导恒等，它在 $X^K$ 上由引理 1 给出唯一标量 $b_K\in G_K$，这些标量严格相容。反之，相容标量在 $X$ 上粘成一个自同构。它与每个线性自映射交换，因为这些自映射保持全部 $X^K$。其余各项的正合性由定理 2 和定义给出。
+
+\focus{\textbf{\sffamily 三个不同的问题}\quad 一个给定的同构能提升，要求它的类为零。允许目标模变化时，每个从 $Q_X$ 出发的轨道同构都能提升，等价于 $H_X=0$。所有实现都与 $X$ 同构，只要求 $D_X=H_X$。第 9 节给出 $D_X=H_X\ne0$ 的例子。}
+
+\key{可数情形}
+若 $\K_X$ 有可数共尾子集，取递增共尾列，沿满射 $G_L\to G_K$ 逐次调整代表，使相邻过渡为恒等。因 $X$ 为这些固定子模的并，得到线性提升，故 $H_X=0$。这包含可数生成模的情形。
+
+\topic{从一个模推广到整个子范畴}
+式 (4) 对所有 $M\in\C_X$ 同时有意义。对线性映射 $h:M\to N$ 在各层取限制，就得到 $T_ch$。这给出 $R$-线性函子。由 $(T_cM)^K=i_K^c(M^K)$，第二次扭转只需把两次过渡标量相乘，故
+\[
+ T_dT_c\simeq T_{dc},\qquad T_1\simeq\id_{\C_X}.
+\]
+因此 $T_c$ 是阿贝尔范畴 $\C_X$ 的正合自等价，逆等价由 $c^{-1}$ 给出。它保持直和，且 $\eta_{c,M}$ 对 $M$ 自然。
+
+\key{定理 4（保持轨道的函子）}
+设 $E:\C_X\to\Mod$ 是普通函子，给定关于模和测试代数都自然的同构
+\[
+ \Phi_M:Q_M\xto Q_{E(M)}\qquad(M\in\C_X).
+\]
+则存在余循环 $c$ 及自然线性同构 $l:T_c\xto E$ 使 $Q(l_M)\eta_{c,M}=\Phi_M$。特别地，$E$ 自动取值于 $\C_X$，且是 $R$-线性正合自等价。这里不预设 $E$ 可加。
+
+\key{循环测试模}
+给定 $K\in\K_X$，置
+\[
+ I_K=(u-1:u\in K)\subseteq R,\qquad P_K=R/I_K .
+\]
+有 $P_K\in\C_X$，且 $1\in P_K$ 的稳定子恰为 $K$。确实，取 $U$ 使 $K_U=K$，则 $I_K U=0$，故固定 $1$ 的单位也固定 $U$。另有自然双射 $\Hom_R(P_K,M)=M^K$，以 $m$ 对应 $e_m:P_K\to M$，$1\mapsto m$。
+
+选 $v_K\in E(P_K)$ 代表 $\Phi_{P_K,R}([1])$，其稳定子也恰为 $K$。定义
+\begin{equation}
+ l_{K,M}(m)=E(e_m)(v_K)\qquad (m\in M^K). \tag{8}
+\end{equation}
+这对 $M$ 自然，取值于 $E(M)^K$。关键在于证明它线性。
+
+\key{同时选定标准生成元的像}
+取 $n\ge1$。由原稿 18 的有限生成结论，$\Phi_{P_K^n}$ 由某个线性同构 $B:P_K^n\xto E(P_K^n)$ 诱导。记 $j_i:P_K\to P_K^n$ 为第 $i$ 个包含，$p_i=j_i(1)$。自然性给出 $B(p_i)=u_i E(j_i)(v_K)$，其中 $u_i\in G$。令 $s:P_K^n\to P_K$ 为求和。由于 $s(p_i-p_j)=0$，由自然性及保零性得
+\[
+ 0=E(s)B(p_i-p_j)=u_i v_K-u_j v_K .
+\]
+因此同乘 $u_1^{-1}$ 后可令 $B(p_i)=E(j_i)(v_K)$ 对所有 $i$ 同时成立。这里用的只是 $E(s)$ 为模同态以及 $E(s)E(j_i)=\id$。
+
+\topic{函子分类及其与单个模的关系}
+\key{定理 4 的证明续}
+给定 $m_i\in M^K$，取线性映射 $h:P_K^n\to M$，$h(p_i)=m_i$。上一节的归一化给出 $E(h)B(p_i)=l_{K,M}(m_i)$。对任意测试代数 $A$，自然性给出
+\begin{equation}
+ \Phi_{M,A}([\textstyle\sum_i a_i\otimes m_i])
+ =[\textstyle\sum_i a_i\otimes l_{K,M}(m_i)]. \tag{9}
+\end{equation}
+取 $A=R$，对元组 $(m,m',m+m')$ 取系数 $(1,1,-1)$，对 $(m,am)$ 取系数 $(a,-1)$，左边都是零轨道，故右边的线性关系都成立，得到可加性与标量相容性。若 $l_{K,M}(m)=0$，则 $\Phi_{M,R}([m])=[0]$，故 $m=0$。若 $y\in E(M)^K$，把 $[y]$ 沿 $\Phi_{M,R}$ 拉回得到 $[m]$。由稳定子不变性 $m\in M^K$，且 $y$ 是 $l_{K,M}(m)$ 的单位倍。故 $l_{K,M}$ 给出 $M^K\xto E(M)^K$。又因每个 $E(M)$ 中的元素在轨道上来自 $M$，故 $E(M)\in\C_X$。
+
+若 $K\le L$，记 $q_{LK}:P_L\twoheadrightarrow P_K$ 为商映射。由自然性有唯一的 $c_{KL}\in G_K$ 满足
+\[
+ E(q_{LK})v_L=c_{KL}v_K.
+\]
+商映射的复合给出式 (2)。对 $m\in M^K$，从 $P_L$ 出发的求值映射为 $e_m q_{LK}$，故 $l_{L,M}(m)=c_{KL}l_{K,M}(m)$。它们粘成 $l_M:T_cM\xto E(M)$。由式 (9) 它保持标记，定理 4 得证。
+
+\key{定理 5（在一个模处求值）}
+以 $(E,\Phi)$ 为对象，以满足 $Q(u_M)\Phi_M=\Phi'_M$ 的自然同构 $u:E\xto E'$ 为箭头，得到群胚。在 $X$ 处求值的函子
+\[
+ (E,\Phi)\longmapsto (E(X),\Phi_X)
+\]
+给出这个群胚与第 2 节带标记实现群胚之间的等价。具体地，给出在 $X$ 处保持标记的线性同构，就有唯一一种把它延拓到所有 $M\in\C_X$ 的自然方式。
+
+\key{证明}
+定理 2 给出本质满性。由定理 4，只需比较 $T_c,T_d$。保持标记的线性同构 $T_c X\xto T_d X$ 在各固定子模上由引理 1 唯一写为
+\[
+ i_K^c(x)\longmapsto i_K^d(b_K x),\qquad
+ b_K c_{KL}=d_{KL}(b_L|_K),\qquad b_K\in G_K .
+\]
+同一公式对每个 $M$ 定义保持标记的自然同构。为证唯一性，任一此类延拓在 $P_K$ 的生成元上必须给出某个 $G_K$ 中的标量。沿 $P_K\to X$ 的全部求值映射比较，该标量在 $X^K$ 上与 $b_K$ 相同，故等于 $b_K$。再沿 $P_K\to M$ 比较即得唯一性。
+
+\key{全体模的特例}
+取 $X=R$，此时 $\{1\}\in\K_X$ 是最大指标，$\C_X=\Mod$，$H_X=0$。所以在全体模上有双变量自然标记的函子总与恒等函子自然同构。
+
+\topic{在原稿 18 的整环上计算分类群}
+以下固定 $\Omega=\omega_1$ 和整环 $R=\QQ[T_\alpha^{\pm1}:\alpha<\Omega]$。令
+\[
+ e_\alpha=\mathbf 1_{[0,\alpha)},\qquad
+ \rho:R\longrightarrow\QQ^\Omega,\quad T_\alpha\longmapsto 1+e_\alpha,\qquad S=\rho(R).
+\]
+若定义域能分成有限个左闭右开的序数区间，且函数在每段上为常值，就称其为阶梯函数。分段允许在极限序数处改变。记 $B_\alpha(A)$ 为 $[0,\alpha)$ 上取值于阿贝尔群 $A$ 的阶梯函数群。因为 $e_\alpha=\rho(T_\alpha-1)$，且有限个初段的指示函数可以生成任意有限分段，$S=B_\Omega(\QQ)$。
+
+\key{共尾的稳定子}
+以 $M_0=\bigcup_{\alpha<\Omega} Se_\alpha$ 为基准模，即支撑有界的阶梯函数。对 $0<\alpha<\Omega$ 令 $K_\alpha$ 为 $e_\alpha$ 在 $G$ 中的稳定子。它由在 $[0,\alpha)$ 上取值为 $1$ 的单位组成。每个有限元组的支撑都包含于某个这样的初段，故 $K_\alpha$ 在 $\K_{M_0}$ 中共尾。若 $\alpha<\beta$，则 $T_{\alpha+1}/T_\alpha$ 属于 $K_\alpha$ 而不属于 $K_\beta$。
+
+在这条链上计算 $H_{M_0}$ 已足够。事实上，令 $p(K)$ 为满足 $K\le K_\alpha$ 的最小正序数 $\alpha$，写 $P(K)=K_{p(K)}$。映射 $p$ 保序。链上的余循环 $d$ 延拓为
+\[
+ c_{KL}=d_{p(K),p(L)}|_K .
+\]
+这保持式 (3)，且限制回链上不变。反向先限制再延拓，由 $K\le L\le P(L)$ 及 $K\le P(K)\le P(L)$，结果与原余循环相差式 (3) 中的 $b_K=c_{K,P(K)}$。
+
+\key{系数分解}
+设 $\nu_2$ 为有理数的 $2$ 进赋值，$C=\{a\in\QQ^\times:\nu_2(a)=0\}$。把 $G/K_\alpha$ 看成单位在 $[0,\alpha)$ 上的限制函数，便有相容的群同构
+\[
+ C\times B_\alpha(\ZZ)\xrightarrow{\ \sim\ }G/K_\alpha,\qquad
+ (a,b)\longmapsto a\,2^{b(\cdot)} .
+\]
+确实，$R$ 的单位是非零有理数乘以 Laurent 单项式，这可对有限多个变量逐个比较最高与最低次幂得到。反之，整数阶梯函数是有限多个初段指示函数的整线性组合。此分解由 $\nu_2$ 的取值唯一确定。常值系统 $C$ 的余循环满足 $c_{\alpha\beta}=c_{1\alpha}^{-1}c_{1\beta}$，均为余边界。
+
+\key{显式结果}
+记 $H=H_{M_0}$。设 $\mathcal Z$ 为整数函数族 $(z_\alpha: [0,\alpha)\to\ZZ)_{0<\alpha<\Omega}$ 中满足 $z_\beta|_\alpha-z_\alpha\in B_\alpha(\ZZ)$ 对每对 $\alpha<\beta$ 成立的全体。则
+\begin{equation}
+ H\simeq\mathcal Z\big/\big(\Delta\ZZ^\Omega+\textstyle\prod_{0<\alpha<\Omega}B_\alpha(\ZZ)\big), \tag{10}
+\end{equation}
+其中 $\Delta$ 表示把一个全局函数限制到各初段。对应取 $d_{\alpha\beta}=z_\beta|_\alpha-z_\alpha$。给定加法余循环 $d$，令 $z_\alpha(i)=d_{i+1,\alpha}(i)$，即得原差值。差值为零恰表示来自全局函数，式 (3) 则恰允许逐段加入阶梯函数。
+
+\topic{每个上同调类给出一个模}
+对式 (10) 的函数族 $z$ 定义
+\[
+ g_\alpha^z(i)=
+ \begin{cases}2^{z_\alpha(i)},&i<\alpha,\\0,&i\ge\alpha,\end{cases}
+ \qquad M_z=\bigcup_{0<\alpha<\Omega} Sg_\alpha^z\subset\QQ^\Omega.
+\]
+对 $\alpha<\beta$，$e_\alpha g_\beta^z=2^{z_\beta|_\alpha-z_\alpha}g_\alpha^z$，其中右边的乘子能在该初段上由 $R^\times$ 实现。故各层递增，且 $e_\alpha M_z=Sg_\alpha^z$。对任意 $z$，有限元组的支撑之并恰好遍历所有有界且能写成有限个区间之并的集合。一方面，乘上 $g_\alpha^z$ 在初段内不改变支撑，另一方面，可用 $S$ 中的指示函数作任意这样的截取。元组的稳定子正是像在支撑上恒为 $1$ 的单位群。因此 $\K_{M_z}=\K_{M_0}$。
+
+\key{标记}
+$M_z^{K_\alpha}=e_\alpha M_z$。确实，对 $i\ge\alpha$，单位 $T_{i+1}/T_i$ 属于 $K_\alpha$，其像仅在 $i$ 处取值 $2$，其余处取值 $1$。各层线性同构 $se_\alpha\mapsto sg_\alpha^z$ 在轨道上相容，诱导 $Q_{M_0}\xto Q_{M_z}$。在共尾链上按式 (2) 计算，它的类正是 $[z]$。由定理 2，每个带标记实现均如此得到。
+
+\key{引理 6（阶梯函数的判别）}
+若一个定义在 $\Omega$ 上的函数限制到每个可数初段都为阶梯函数，它就是阶梯函数。否则可任意长地选取严格递增的点列，使相邻值不同。事实上，若点列长度有上界，则从 $0$ 开始，每次选其后第一个值不同的位置（可能是极限序数），有限步即得分段。对每个正整数各选一条相应长度的点列，它们的并可数，落在某个可数初段中，与该初段只需有限段矛盾。
+
+\key{定理 7（线性映射）}
+有 $\End_R(M_z)=S$。若 $[z]\ne[w]$，每个 $R$-线性映射 $f:M_z\to M_w$ 都在某个尾段上为零，即 $f((1-e_\gamma)M_z)=0$ 对某个 $\gamma<\Omega$ 成立。
+
+\key{证明}
+映射 $f$ 是 $S$-线性的。记 $\delta_i=e_{i+1}-e_i$，这是 $S$ 中的单点指示函数，也属于每个 $M_z$。由 $f(\delta_i)=\delta_i f(\delta_i)$ 可写 $f(\delta_i)=q(i)\delta_i$。对 $x\in M_z$，比较 $f(\delta_i x)$ 与 $\delta_i f(x)$，得到 $f(x)(i)=q(i)x(i)$。在每个初段上，由 $f(g_\alpha^z)\in Sg_\alpha^w$ 有
+\begin{equation}
+ q|_\alpha=s_\alpha\, 2^{w_\alpha-z_\alpha},\qquad s_\alpha\in B_\alpha(\QQ). \tag{11}
+\end{equation}
+当 $z=w$ 时引理 6 给出 $q\in S$，反向显然。一般地，支撑的指示函数也满足引理 6，故若 $\supp q$ 无界，它必包含某个尾段 $[\gamma,\Omega)$，可取 $\gamma>0$。令 $b$ 在该尾段取 $\nu_2(q)$，在此前取 $w_\gamma-z_\gamma$。则 $w_\alpha-z_\alpha-b|_\alpha$ 在尾段内等于 $-\nu_2(s_\alpha)$，在此前由相容性也是阶梯函数。由式 (10) 得 $[w]=[z]$，矛盾。
+
+\key{直接取和会怎样}
+把 $M_0$ 的递增并换为外直和 $P=\bigoplus_{0<\alpha<\Omega} Se_\alpha$。各元素仍只涉及有限个有界区间，每个有界的有限区间并也能在一个分量内实现，故 $\K_P=\K_{M_0}$。分量 $Se_\alpha$ 被 $K_\alpha$ 逐点固定，式 (4) 中的 $i_{K_\alpha}^c$ 在该分量上给出到其扭转的同构。扭转保持直和，故 $T_c P\simeq P$ 对所有 $c$ 成立，即 $D_P=H$。这个模只有一种无标记实现，且恰需 $\aleph_1$ 个生成元，因为每个元素只有有限个非零分量。
+
+\topic{一个轨道函子有多少个不同的实现}
+\key{推论 8}
+记 $M_a$ 为 $a\in H$ 的任一代表族给出的模。由定理 2 和定理 7，
+\[
+ M_a\simeq M_b\quad\Longleftrightarrow\quad
+ M_a\hookrightarrow M_b\quad\Longleftrightarrow\quad a=b .
+\]
+因为每个尾段内都有非零单点指示函数，消去某个尾段的映射不能单射。特别地，$D_{M_0}=0$。带标记与无标记的分类在这里完全一致。
+
+\key{定理 9（精确计数）}
+轨道函子 $Q_{M_0}$ 共有 $2^{\aleph_1}$ 个模同构类的实现，且每个实现恰需 $\aleph_1$ 个生成元。这些都是同一整环上的有挠模，均被 $T_0-1$ 消去。
+
+\key{证明}
+取\src{raw/18-orbit-reconstruction/orbit-reconstruction.tex\#L176}{原稿 18 引理 4} 的函数 $h_\alpha:\alpha\to\N$。每个值的原像有限，且 $h_\beta|_\alpha$ 和 $h_\alpha$ 仅在有限处不同。为便于核对，先回顾构造。从空函数开始，在后继步增加一个值 $0$。若 $\lambda$ 为非零可数极限序数，取 $0=\alpha_0<\alpha_1<\cdots$ 趋于 $\lambda$，在 $[\alpha_n,\alpha_{n+1})$ 上取 $\max\{n,h_{\alpha_{n+1}}\}$。每个值只涉及有限多段，每段只改动有限个点。任意较小初段也只涉及有限多段，这就给出两条性质。
+
+对任意函数 $a:\Omega\to\ZZ$，置 $z_\alpha^a(i)=a(i)h_\alpha(i)$。初段间的差有有限支撑，所以 $z^a\in\mathcal Z$。我们得到群单射
+\begin{equation}
+ \ZZ^\Omega\big/\{a:\supp a\text{ 可数}\}
+ \ \lhook\joinrel\longrightarrow H,\qquad a\longmapsto [z^a]. \tag{12}
+\end{equation}
+若 $\supp a$ 可数，取包含它的一个正初段 $\gamma$，把 $z_\gamma^a$ 补零为全局函数。在每个初段上它与 $z_\alpha^a$ 只差有限多项，故类为零。
+
+反之，若支撑不可数，则某个固定的 $m\ne0$ 在不可数集 $B$ 上出现。若 $[z^a]=0$，存在全局整数函数 $b$，使 $z_\alpha^a-b|_\alpha$ 为阶梯函数。故在 $B\cap\alpha$ 上，$b$ 是 $m h_\alpha$ 减去一个有限值域函数，每个值只出现有限次。若 $b|_B$ 的某个纤维无限，取其中可数无穷多个点即在某个初段内产生矛盾。可数个有限集无法覆盖 $B$，故式 (12) 成立。
+
+由 $|\Omega\times\Omega|=\aleph_1$，可将 $\Omega$ 分成 $\aleph_1$ 个不交的不可数集，任取其中若干集之并的指示函数就给出 $2^{\aleph_1}$ 个不同的类。式 (10) 中函数族的总坐标数是 $\aleph_1$，每项只取整数值，故 $|H|\le\aleph_0^{\aleph_1}=2^{\aleph_1}$。最后，每个 $M_a$ 是 $\aleph_1$ 个循环层的并，任意可数多个元素的支撑之并有界，故生成元界精确。
+
+\key{无挠性}
+分类群 $H$ 本身无挠。若 $n[z]=0$ 且 $n>0$，则 $n z_\alpha=b|_\alpha+s_\alpha$，其中 $b$ 为全局整数函数，$s_\alpha$ 为阶梯函数。逐点计算得
+\[
+ z_\alpha-\lfloor b/n\rfloor|_\alpha=\lceil s_\alpha/n\rceil \in B_\alpha(\ZZ).
+\]
+故 $[z]=0$。这里讨论的群 $H$ 与它所分类的有挠 $R$-模有不同的代数性质。
+
+\topic{直和的重数与任意子群的实现}
+设 $\mu$ 给每个 $a\in H$ 指定一个基数，且不恒为零。取
+\[
+ X_\mu=\bigoplus_{a\in H} M_a^{(\mu(a))}.
+\]
+有限元组只涉及有限多个直和分量，由第 7 节的支撑描述，$\K_{X_\mu}\subseteq\K_{M_0}$。反过来，任一非零分量就已实现这些稳定子中的每一个。因而所有 $X_\mu$ 共享同一个分类群 $H$。以下计算其中的子群 $D_{X_\mu}$。
+
+\key{从模本身读出重数}
+对任意 $R$-模 $N$，令 $\Hom_{\bd}(M_a,N)$ 为所有在某个尾段上为零的映射组成的子空间，定义
+\[
+ W_a(N)=\Hom_R(M_a,N)/\Hom_{\bd}(M_a,N).
+\]
+这是 $\QQ$-向量空间，且 $\dim_{\QQ} W_a(X_\mu)=\mu(a)$。首先，$M_a$ 到任意直和的映射只有有限多个非零分量。每个循环层上只涉及有限多个分量，这些有限集递增。若总共出现无限多个分量，选可数无穷多个并取其出现层的共同上界，就与这一层的有限性矛盾。因此 $W_a$ 与直和交换，有限多个尾段可取共同尾段。
+
+由定理 7，$W_a(M_b)=0$ 对 $b\ne a$ 成立，而 $W_a(M_a)$ 为阶梯函数环 $S$ 模去支撑有界的函数。取最终常值给出 $W_a(M_a)\simeq\QQ$。重数公式得证。后合成单射保持 $W_a$ 上的单射性，因为后合成后为零的尾段在原映射下已为零。故
+\begin{equation}
+ X_\mu\hookrightarrow X_\lambda\iff \mu\le\lambda\text{ 逐点成立},
+ \qquad X_\mu\simeq X_\lambda\iff\mu=\lambda .\tag{13}
+\end{equation}
+充分性只需逐分量选取直和包含或同构。
+
+\key{定理 10（实现任意子群）}
+令 $(\tau_c\mu)(a)=\mu(a-c)$。对任意 $c\in H$，选其余循环代表作扭转。由式 (5) 或两次扭转的复合律，$T_c M_a\simeq M_{a+c}$。因扭转保持直和，
+\begin{equation}
+ T_cX_\mu\simeq X_{\tau_c\mu},\qquad
+ D_{X_\mu}=\{c\in H:\tau_c\mu=\mu\}. \tag{14}
+\end{equation}
+后一式用到式 (6) 与式 (13)。故与 $X_\mu$ 轨道函子同构的全部模，恰为这些重数平移所得的模，重复由式 (14) 精确控制。
+
+\focus{任取子群 $L\le H$，令 $\mu=\mathbf 1_L$，则 $D_{X_\mu}=L$。当 $L=\{0\}$ 时得到第 8 节的全部不同实现。当 $L=H$ 时只有一个模同构类，却有 $2^{\aleph_1}$ 个不同的标记类。取 $0\ne c\in H$，按平移重排直和分量得线性同构 $u:T_cX_\mu\xto X_\mu$，则 $Q(u)\eta_{c,X_\mu}$ 的类是 $c$，故不能线性提升。}
+
+\key{限制生成元数}
+若 $X_\mu$ 可由至多 $\aleph_1$ 个元素生成，则非零直和分量至多有 $\aleph_1$ 个，因为每个生成元只涉及有限多个分量。取 $\mu(a)>0$，由式 (14) 有 $a+D_{X_\mu}\subseteq\supp\mu$。故 $|D_{X_\mu}|\le\aleph_1$，从而 $[H:D_{X_\mu}]=2^{\aleph_1}$。这一步只对上述直和作出结论。
+
+\topic{实现的同构类数可以取哪些值}
+\key{定理 11}
+固定第 6 节的整环 $R$。当 $X$ 遍历满足 $\K_X=\K_{M_0}$ 的模时，令 $n(X)$ 表示满足 $Q_Y\simeq Q_X$ 的模 $Y$ 的同构类数。则
+\begin{equation}
+ \{n(X):\K_X=\K_{M_0}\}
+ =\{\lambda:\lambda\text{ 为基数},\ 1\le\lambda\le 2^{\aleph_1}\} . \tag{15}
+\end{equation}
+上界由式 (6) 与定理 9 给出。由定理 10，只需在 $H$ 中找到各个指数的子群。
+
+\key{模素数的独立性}
+对每个素数 $p$，有 $\dim_{\mathbb F_p} H/pH=2^{\aleph_1}$。为证此式，将 $\Omega$ 分成连续的可数块 $B_i=[\omega i,\omega(i+1))$，乘法为序数乘法。沿共尾初段 $\gamma_\alpha=\omega\alpha$，对任意 $a:\Omega\to\ZZ$ 定义
+\[
+ u^a_{\gamma_\alpha}(\omega i+n)=
+ \begin{cases}
+ a(i),& n=h_\alpha(i),\\
+ 0,& n\ne h_\alpha(i)
+ \end{cases}\quad (i<\alpha,\ n<\omega).
+\]
+其余初段上的函数由包含它的最小整块初段限制得到。两层在共同初段上只有有限个块的特殊位置不同，每块至多两处差异，故 $u^a\in\mathcal Z$。可数支撑的 $a$ 给出零类，只需在包含这些块的初段上取值再补零，与第 8 节同理。而 $u^a$ 关于 $a$ 可加，换整数提升只改动 $p$ 的倍数，故有线性映射
+\[
+ (\mathbb F_p)^\Omega/\{a:\supp a\text{ 可数}\}\longrightarrow H/pH,\quad
+ \bar a\longmapsto [u^a]\bmod pH .
+\]
+若像为零，则 $[u^a]\in pH$。由式 (10) 对等式的代表逐点模 $p$，存在全局函数 $b:\Omega\to\mathbb F_p$，使每个 $u^a_{\gamma_\alpha}\bmod p$ 与 $b|_{\gamma_\alpha}$ 相差一个阶梯函数。这个阶梯函数只有有限多个分段点，故除有限多个块外，它在每块内恒定。
+
+令 $B=\{i:\bar a(i)\ne0\}$。对 $i\in B$，若 $n\mapsto b(\omega i+n)$ 在唯一位置偏离其余各项的共同值，记该位置为 $k(i)$，否则令 $k(i)=0$。上述分段性质保证对每个 $\alpha$ 都有
+\[
+ k(i)=h_\alpha(i)\quad\text{对 }B\cap[0,\alpha)\text{ 中除有限多个点外的所有 }i\text{ 成立。}
+\]
+由第 8 节的有限纤维论证，$\supp\bar a$ 可数。这就证明了单射性。左侧基数由同样的不交划分得 $2^{\aleph_1}$，无限维向量空间在有限域上的基数等于维数，断言得证。
+
+\key{无限与有限指数}
+对无限 $\lambda\le 2^{\aleph_1}$，把 $H/2H$ 投影到 $\lambda$ 个基向量张成的子空间即可。对整数 $m>1$，取 $x=[u^{\mathbf 1}]$，上段表明对所有素数 $p$ 都有 $x\notin pH$。由 $H$ 无挠，$x$ 在 $H/mH$ 中的阶恰为 $m$，否则对某真因数 $d\mid m$ 有 $dx=my$，可约去 $d$ 得矛盾。
+
+把 $\langle\bar x\rangle\to\ZZ/m$ 的同构延拓到 $H/mH$。取极大部分延拓 $\phi:B\to\ZZ/m$，存在性由链的并及 Zorn 引理保证。若 $y\notin B$，设 $y+B$ 的阶为 $d\mid m$。则 $(m/d)\phi(dy)=0$，故可选 $t$ 使 $dt=\phi(dy)$。指定 $y\mapsto t$ 即可延拓至 $B+\ZZ y$，矛盾。所求满射的核给出指数 $m$，指数 $1$ 则取 $H$ 本身。
+
+\key{回到模}
+对上面的核 $L$ 取 $X=X_{\mathbf 1_L}$。式 (14) 给出 $n(X)=[H:L]$，从而证明式 (15)。这里固定了底环及稳定子有向集，允许直和的分量数随 $L$ 改变。
+\end{document}
