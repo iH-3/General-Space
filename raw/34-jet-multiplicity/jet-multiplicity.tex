@@ -1,0 +1,226 @@
+% !TeX program = xelatex
+% UTF-8. Run XeLaTeX twice. Fonts: Noto Serif CJK SC and Noto Sans CJK SC.
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec,amsmath,amssymb,booktabs,xcolor,fancyhdr,lastpage}
+\usepackage[left=25mm,right=25mm,top=25.5mm,bottom=24mm,headheight=26pt,headsep=8mm,footskip=12mm]{geometry}
+\definecolor{ink}{HTML}{193749}
+\definecolor{accent}{HTML}{006966}
+\definecolor{muted}{HTML}{506477}
+\definecolor{wash}{HTML}{EEF6F5}
+\usepackage[unicode,colorlinks,urlcolor=accent,linkcolor=accent,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={单参数喷射恢复孤立完全交的重数},pdfsubject={广义空间研究问题 D04}}
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1.4pt
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}广义空间\quad{\color{accent} / }\quad 单参数喷射与相交重数}
+\fancyhead[R]{\small\sffamily\color{accent}原始笔记\quad 34\enspace / \enspace D04}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}单参数喷射与相交重数}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage\enspace{\color{muted}/\enspace\pageref*{LastPage}}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\linespread{1.23}\raggedbottom\emergencystretch=3em
+\newcommand{\topic}[1]{\clearpage\section[#1]{\color{ink}\sffamily #1}}
+\newcommand{\key}[1]{\par\smallskip{\sffamily\bfseries\color{accent}#1}\quad}
+\newcommand{\focus}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}%
+\noindent\colorbox{wash}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Spec}{Spec}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\nn}{\mathfrak n}
+\newcommand{\JJ}{\mathcal J}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\len}{\ell}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\st}[2]{\href{https://stacks.math.columbia.edu/tag/#1}{#2}}
+\newcommand{\src}[2]{\href{https://github.com/iH-3/General-Space/blob/bae1b34c2defb9c6ea0715f3386907ab79694c57/raw/#1}{#2}}
+\begin{document}
+{\sffamily\bfseries\color{ink}\LARGE 单参数喷射恢复孤立完全交的重数\par}
+{\sffamily\color{accent}广义空间原始笔记 34\quad 2026 年 12 月 31 日\quad D04}
+
+\section[测试数据与最优逐阶界]{\sffamily\color{ink}测试数据与最优逐阶界}
+沿用 \src{09-intersection-geometry/intersection.tex\#L155}{原稿 09 第 6 节} 的测试。设 $k$ 是任意特征的代数闭域，在光滑 $d$ 维环境的标记点处取形式坐标，$d\ge1$。记
+\[
+ C=k[[x_1,\ldots,x_d]],\qquad \mm=(x_1,\ldots,x_d),\qquad D_n=k[t]/(t^{n+1}).
+\]
+孤立完全交由参数理想 $I=(f_1,\ldots,f_d)\subseteq\mm$ 定义，其重数为 $a=\len(C/I)=\dim_k C/I<\infty$。完备化不改变此长度。我们知道的是同一环境坐标下的集合
+\[
+ \JJ_n(I)=\{\xi\in(tD_n)^d:\ f(\xi)=0\text{ 对所有 } f\in I\}.
+\]
+不使用喷射概形的非约化结构，也不把这些集合替换成抽象基数。
+
+\key{定理 1（D04）} 若已知 $a\le L$，则从第 $0$ 阶到第 $L-1$ 阶的全部喷射集合可以恢复 $I$ 的整闭包 $\overline I$ 和重数 $a$。逐阶上界 $L-1$ 最优。对平面上次数至多为 $p,q$ 的两条曲线，在孤立交点可取 $L=pq$。一般 $d$ 个多项式可取各次数上界之积。
+
+\focus{逐阶测试与只给最高阶不同。例如 $(y,x^2)$ 和 $(y,x^3)$ 的第 3 阶喷射完全相同：$y=0$，$x\in(t^2)\subset D_3$。但在第 2 阶，$(t,0)$ 只属于后者。低阶喷射未必能提升到高阶。第 6 节给出单独给定某一阶的精确判据。}
+
+\key{最优性} 取 $I_b=(x_2,\ldots,x_d,x_1^b)$，其长度为 $b$。直接计算
+\[
+ \JJ_n(I_b)=\{(\xi,0,\ldots,0):\xi\in(t^{\lfloor n/b\rfloor+1})\subset D_n\}.
+ \tag{1}
+\]
+若 $L\ge2$，长度 $L-1,L$ 的两例在所有 $n\le L-2$ 时相同，在 $n=L-1$ 时才分开。$L=1$ 时长度已定且 $I=\mm$。若不设上界，则 $b=N+1,N+2$ 已能避开全部 $0\le n\le N$ 的测试。
+
+\key{证明路线} 第 2–3 节用参数映射上方的直线和特征多项式给出有限阶判据。第 4 节将其化为有限维秩计算，并证明次数界。第 5 节只对一方给出长度界。第 7 节说明输入假设的作用。
+
+\topic{参数映射上方的直线与弧}
+令 $S=k[[u_1,\ldots,u_d]]$，$\nn=(u_1,\ldots,u_d)$，令 $S\to C$ 由 $u_i\mapsto f_i$ 给出。因为 $C/I$ 长度为 $a$，其极大理想的幂在归零前严格下降（Nakayama 引理），所以 $\mm^a\subseteq I$。
+
+\key{引理 2（有限自由性）} $C$ 是秩 $a$ 的自由 $S$-模。于是对 $q\ge1$，
+\[
+ \len(C/I^q)=a\binom{q+d-1}{d}.
+ \tag{2}
+\]
+\key{证明} 将 $C/I$ 的一组 $k$-基提升为 $b_1,\ldots,b_a$。任意元素先模 $I$ 用这些基表示，余项写为 $\sum_i f_i h_i$；再对各 $h_i$ 重复。每一步增加一次总次数，取极限得到 $\sum_j s_j(f)b_j$，其中 $s_j\in S$。这用到了 $C$ 的完备性和 $I\subseteq\mm$。
+
+$C$ 是正则局部环，因而是 Cohen–Macaulay 环，参数系 $f_1,\ldots,f_d$ 是正则序列。故 $C$ 是正则局部环 $S$ 上的极大 Cohen–Macaulay 模，从而自由（\st{00N7}{参数系判据}、\st{00NT}{自由性判据}）。模 $\nn$ 后得到秩，模 $\nn^q$ 后数次数小于 $q$ 的单项式即得式 (2)。\done
+
+\key{引理 3（直线上方的弧）} 取 $0\ne\lambda\in k^d$，沿 $u_i=\lambda_i z$ 作换环，令
+\[
+ F=k((z)),\qquad E_\lambda=C\otimes_{S} F,\qquad \dim_F E_\lambda=a .
+\]
+将 $z$-进赋值延拓到 $F$ 的代数闭包，记为 $v$，取 $v(z)=1$。每个 $F$-代数同态 $\sigma:E_\lambda\to\overline F$ 都给出一条弧 $\gamma:C\to k[[t]]$ 和整数 $1\le e\le a$，满足
+\[
+ \ord_t\gamma(g)=e\,v(\sigma(g\otimes1)),\qquad \ord_t\gamma(I)=e .
+ \tag{3}
+\]
+约定零的阶为无穷，理想的阶取其中各元素阶的最小值。
+
+\key{证明} $\sigma$ 的像为域 $F'$，$[F':F]\le a$。由\st{00I8}{赋值延拓}与\st{0ASF}{值群及剩余域的基本不等式}，其值群为 $\frac1e\mathbb Z$，$e\le[F':F]$，剩余域是 $k$。取一致化元 $t$，此离散赋值环的完备化为 $k[[t]]$：用 $k$ 中代表逐项取余即得唯一展开。$C$ 对 $S$ 整，故像在该赋值环中。记 $z$ 在完备化中的像为 $z(t)$，则 $\ord_t z(t)=e$ 且 $\gamma(f_i)=\lambda_i z(t)$。由 $\mm^a\subseteq I$，各 $x_i$ 均映入 $(t)$，所以所得映射是以原点为中心的弧，且式 (3) 成立。\done
+
+\focus{引理 3 的关键是 $e$ 有统一上界 $a$。直线由参数 $u_i$ 而非环境坐标 $x_i$ 给出。即使直线的逆像有重分支，选取剩余域仍给出弧，且不必将 $z(t)$ 化为 $t^e$。后者在正特征下尤其需要小心。}
+
+\topic{从有限阶喷射恢复整闭包}
+对任意 $N\ge0$，直接由喷射集合构造理想
+\[
+ \KK_N(I)=\bigcap_{n=0}^{N}\ \bigcap_{\xi\in\JJ_n(I)}
+        \ker(C\xrightarrow{x\mapsto\xi}D_n).
+ \tag{4}
+\]
+$I$ 的整闭包由满足某个方程 $g^s+c_1g^{s-1}+\cdots+c_s=0$、$c_i\in I^i$ 的 $g\in C$ 组成。
+
+\key{定理 4（阶数截断）} 对每个 $N\ge a-1$，有 $\KK_N(I)=\overline I$。
+
+\key{证明：整元素必消失} 将任一 $\xi\in\JJ_n(I)$ 提升为环境空间中的弧 $\gamma$，即任取各坐标的级数代表，不要求它在交上延拓。此时 $\ord_t\gamma(I)\ge n+1$。若 $\ord_t\gamma(g)$ 更小，整方程中 $g^s$ 的阶严格小于其余各项的阶，矛盾。故 $\overline I\subseteq\KK_N(I)$，这对所有 $N$ 都成立。
+
+\key{反向：检测特征多项式的系数} 设 $g\in\KK_N(I)$，在引理 2 的自由模上写出乘以 $g$ 的特征多项式
+\[
+ \chi_g(T)=T^a+c_1(u)T^{a-1}+\cdots+c_a(u)\in S[T].
+\]
+对引理 3 中任意 $\lambda,\sigma$，弧 $\gamma$ 在第 $e-1$ 阶属于 $\JJ_{e-1}(I)$。因为 $e-1\le a-1\le N$，由式 (4) 得 $\ord_t\gamma(g)\ge e$，所以 $v(\sigma(g\otimes1))\ge1$。
+
+在 $\overline F$ 上，换环后的有限维交换代数分解为局部 Artin 代数的直积。在每个分量上，乘以 $g$ 是剩余标量加幂零算子，故特征根就是各 $\sigma(g\otimes1)$，按各分量维数计重。特别地，代数不必约化，扩张不必可分。基本对称式给出
+\[
+ \ord_z c_i(\lambda z)\ge i
+ \quad(1\le i\le a,\ 0\ne\lambda\in k^d).
+\]
+若 $c_i$ 有次数低于 $i$ 的最低非零齐次项，因 $k$ 无限，可选 $\lambda$ 使该项不消失，矛盾。故 $c_i\in\nn^i$。由 Cayley–Hamilton 定理，$\chi_g(g)=0$ 且 $c_i(f)\in I^i$，即 $g\in\overline I$。\done
+
+\key{重数为何随之确定} 令 $K=\overline I$，$w$ 为不定元。在 $C[w]$ 内记 $C[Kw]=\bigoplus_{q\ge0} K^qw^q$。取 $K$ 的有限个生成元 $g_j$ 及上述整方程，则 $C[Kw]$ 由有限个整元素 $g_jw$ 在 $C[Iw]$ 上生成，因而为有限模。取齐次模生成元的最大次数 $r$，得 $K^q=I^{q-r}K^r$（$q\ge r$）。由 $I^q\subseteq K^q\subseteq I^{q-r}$ 及式 (2)，$\lim_{q\to\infty}d!\,\len(C/K^q)/q^d=a$。
+
+\topic{有限维恢复公式与次数界}
+\key{推论 5（只需算一次泛秩）} 已知 $a\le L$。令 $V=C/\mm^L$。由于 $\mm^L$ 在这些喷射上为零，可由式 (4) 在 $V$ 中算出 $W=\KK_{L-1}(I)/\mm^L$。则
+\[
+ a=\dim_k V-\max_{g_1,\ldots,g_d\in W}
+ \rank_k\left(V^d\longrightarrow V,\ (b_i)\longmapsto\sum_i b_i g_i\right).
+ \tag{5}
+\]
+各喷射给出线性条件，虽可能有无穷多个测试，有限维性保证有有限子族给出同一交核。取 $W$ 的一组基，以独立不定元作 $d$ 个泛元素的系数；在对应有理函数域上算矩阵秩即得最大秩，因为非零子式在无限域上能取非零值。
+
+\key{证明} 取 $g_i=f_i\bmod\mm^L$ 时余维为 $a$。反之若有余维 $b<a$，将 $g_i$ 提升到 $K=\overline I$，令 $J$ 为这些提升生成的理想。此时 $\len(C/(J+\mm^L))=b<L$，故 $\mm^b\subseteq J+\mm^L\subseteq J+\mm^{b+1}$。对 $(\mm^b+J)/J$ 用 Nakayama 引理，得 $\mm^b\subseteq J$。于是 $J$ 为长度 $b$ 的参数理想。由 $J^q\subseteq K^q$、式 (2) 及上页极限得 $b\ge a$，矛盾。\done
+
+\key{例} 取 $I=(x^2,y^2)$、$L=4$，则 $V$ 维数为 10。第 $n$ 阶允许的两坐标均有平方为零，故它们的阶均至少为 $\lceil(n+1)/2\rceil$，乘积也为零；第 1 阶喷射又排除了非零线性项，得 $W=\mm^2/\mm^4$。取 $x^2,y^2$，像含两个二次单项式和全部四个三次单项式。任意一对的二次部分至多二维，故最大秩为 6，重数为 4，而非 $\dim_k(V/W)=3$。
+
+\key{命题 6（多项式次数界）} 若各 $f_i$ 是次数至多为 $\delta_i\ge1$ 的多项式，则 $a\le\prod_i\delta_i$。不要求原点以外的交集也是零维。
+
+\key{证明} 令 $G_i=(1-s)f_i+s x_i^{\delta_i}$，取
+\[
+ H=k[[s,x_1,\ldots,x_d]]/(G_1,\ldots,G_d).
+\]
+因模 $s$ 后长度为 $a$，$G_1,\ldots,G_d,s$ 是参数系，故 $s$ 在 $H$ 中为非零因子。将 $C/I$ 的一组单项式基提升到 $H$，逐次模 $s$ 展开，与引理 2 同理得到 $H$ 是 $k[[s]]$ 上有限无挠、从而自由的秩 $a$ 模。
+
+在 $k((s))$ 上，次数至多为 $m$ 的多项式空间对充分大的 $m$ 满射到 $H[1/s]$。其核包含 $x^\alpha G_i$（$|\alpha|\le m-\delta_i$）的张成。此组向量的系数矩阵在 $k[s]$ 上，故在 $k((s))$ 上的秩不小于代入 $s=1$ 的秩。代入后恰张成所有被某个 $x_i^{\delta_i}$ 整除的次数不超过 $m$ 的单项式，余维至多 $\prod_i\delta_i$。故 $a\le\prod_i\delta_i$。\done
+
+\focus{这里只对多项式矩阵代入 $s=1$，没有对形式级数环作此代入。平面曲线次数界 $p,q$ 因而给出逐阶上界 $pq-1$；不主张对每组给定次数都最优。}
+
+\topic{只知道一方长度时再多测一阶}
+\key{定理 7（单边长度界）} 设 $I,J$ 都是参数理想，只知 $\len(C/I)=a\le L$，不限制 $\len(C/J)$。若 $\JJ_n(I)=\JJ_n(J)$ 对所有 $0\le n\le L$ 成立，则 $\len(C/J)=a$。逐阶上界 $L$ 最优。
+
+\key{证明} 由定理 4 有 $J\subseteq K=\overline I$。要证 $J$ 与 $K$ 有相同重数，不能直接对未知长度的 $J$ 套用该定理。改用第 2 节的直线。对任一 $0\ne\lambda\in k^d$，每条式 (3) 的弧满足
+\[
+ \ord_t\gamma(J)=\ord_t\gamma(I)=e.
+\]
+事实上第 $e-1$ 阶的测试给出下界，而第 $e$ 阶时该弧不再消去 $I$，故也不消去 $J$。这正是需要额外一阶之处。
+
+固定 $\lambda$。在 $J$ 的生成元中取一个 $k$-线性组合 $h$，使上述各弧上其阶都等于相应的 $e$。这是可能的，因为只有有限个 $\sigma$，每条弧只排除使首项抵消的一个真线性子空间。由第 3 节特征根的计重公式，$h$ 的每个特征根在 $v$ 下恰为 1 阶。因此
+\[
+ \ord_z c_a(\lambda z)=a,\qquad c_a^{[a]}(\lambda)\ne0,
+ \tag{6}
+\]
+其中 $c_i$ 为 $\chi_h$ 的系数，$c_i^{[i]}$ 取其次数 $i$ 齐次部分。$h$ 可以随 $\lambda$ 改变。
+
+沿用第 3 节的记号。考虑由一次元生成的有限型分次 $k$-代数
+\[
+ B=C[Kw]\big/\big(\mm,\ Jw\big).
+\]
+若存在 $k$-代数同态 $\rho:B\to k$ 使某个一次元取值非零，则 $\lambda=(\rho(f_iw))_i$ 非零。确实，对任意 $g\in K$，将 $\chi_g(g)=0$ 乘以 $w^a$ 并在 $B$ 中取像，得到
+\[
+ (gw)^a+\sum_{i=1}^a c_i^{[i]}(f_1w,\ldots,f_dw)(gw)^{a-i}=0 .
+ \tag{7}
+\]
+这里 $c_i\in\nn^i$，高于 $i$ 次的余项在代入后属于 $I^{i+1}\subseteq\mm K^i$。若 $\lambda=0$，式 (7) 迫使所有一次元都取零值。现在取式 (6) 的 $h\in J$ 代入式 (7)。因 $hw=0$ 于 $B$，得到 $c_a^{[a]}(\lambda)=0$，矛盾。
+
+由\st{00FV}{零点定理}，$B$ 的有限个一次生成元都幂零，故高次分量为零，即 $K^q=\mm K^q+JK^{q-1}$ 对充分大的 $q$ 成立。由 Nakayama 引理得 $K^q=JK^{q-1}$。沿用第 3 节的夹逼，$\len(C/J)=a$。式 (1) 中的 $I_L,I_{L+1}$ 说明不能少测一阶。\done
+
+\topic{若只给某几阶，哪些组合足够？}
+\key{定理 8（任意阶集）} 固定共同长度界 $L\ge1$，给定阶数集合 $S_0\subseteq\mathbb Z_{\ge0}$。这批嵌入喷射集合能对所有上述完全交确定重数，当且仅当
+\[
+ \forall\,1\le b<L,\quad\exists\,n\in S_0:
+ \quad \lfloor n/b\rfloor>\lfloor n/(b+1)\rfloor .
+ \tag{8}
+\]
+\key{证明} 必要性由式 (1) 中相邻长度的例子给出。反之，对每个 $1\le b<L$，按式 (8) 选 $n$，令 $s=\lfloor n/b\rfloor$。则 $s\ge1$ 且 $sb\le n<s(b+1)$，从而存在单射
+\[
+ \varphi:D_b\hookrightarrow D_n,\qquad t\longmapsto t^s .
+\]
+确实，$t^{s(b+1)}=0$ 而 $1,t^s,\ldots,t^{sb}$ 线性无关。故 $\xi\in\JJ_b(I)$ 当且仅当 $\varphi(\xi)\in\JJ_n(I)$。由此逐个恢复所需的低阶集合；第 0 阶只有原点。再用定理 1 即可。\done
+
+同理，若只对一方假定长度上界 $L$，式 (8) 的范围改成 $1\le b\le L$ 即为充要条件。必要性仍来自相邻长度，充分性改用定理 7。
+
+\key{推论 9（只测单个阶数的最小选择）} 只给单独的第 $n$ 阶时，最小可行值为
+\[
+ m_0=\max\{0,L-\lfloor\sqrt{4L-1}\rfloor\},\qquad
+ n_{\min}=\left\lfloor\frac{(L+m_0)^2}{4}\right\rfloor .
+ \tag{9}
+\]
+若要求此后每个单阶都可行，则最小起点为 $(L-1)^2$。
+
+\key{证明} 令 $m=\lfloor n/L\rfloor$。式 (8) 等价于 $\lfloor n/i\rfloor\ge m+L-i$ 对所有 $1\le i\le L$ 成立。必要性由严格递减得到。若相邻两项在 $i,i+1$ 处相等，则 $n<i(i+1)$，此后每次下降至多 1，故从 $i$ 到 $L$ 总降幅不足 $L-i$，矛盾。
+
+取 $n=L^2$ 一定可行，故求最小时只需 $m\le L$。固定这样的 $m$，所需最小下界为 $\max_{1\le i\le L}i(m+L-i)=\lfloor(m+L)^2/4\rfloor$，已不小于 $mL$。它严格小于 $(m+1)L$ 当且仅当 $(L-m)^2<4L$，故最小 $m$ 正是 $m_0$。
+
+若 $\lfloor n/i\rfloor=\lfloor n/(i+1)\rfloor=h$，则 $h(i+1)\le n\le(h+1)i-1$，从而 $h\le i-1$，$n\le i^2-1$。当 $L\ge2$ 时在 $i=L-1$ 取 $n=i^2-1$ 正好失败。$L=1$ 时显然。\done
+
+\focus{取 $L=4$。逐阶测至 3 足够；单测第 6 阶也足够，单测第 8 阶反而失败。从第 9 阶起每一阶单独都足够。}
+
+\topic{能恢复什么，不能恢复什么}
+\key{整闭包而非原理想} 对任意 $\mm$-准素理想 $H$，第 3 节整方程的阶数论证仍给出 $\JJ_n(H)=\JJ_n(\overline H)$。因此即使知道全部阶的单参数集合，也不一定恢复原理想。以 $C=k[[x,y]]$ 为例，
+\[
+ I=(x^2,y^2),\qquad J=(x^2+xy,y^2)
+\]
+是不同的参数理想，却在每一阶给出相同的喷射集合。事实上任取环境弧，若 $x,y$ 的阶为 $u,v$，当 $u<v$ 时 $x^2$ 的阶严格小于 $xy$ 的阶；当 $u\ge v$ 时 $y^2$ 实现最小阶。故两理想的阶都为 $2\min(u,v)$，而 $xy\notin I$。两者长度均为 4：第二个商先模 $y^2$，再用 $x^2=-xy$，它是 $k[y]/(y^2)$ 上以 $1,x$ 为基的自由模。
+
+\key{完全交假设} 仍取 $I=(x^2,y^2)$，另取 $H=(x,y)^2$。同样逐弧检验可知各阶喷射集合相同，但 $\len(C/H)=3$。这里丢失的是局部代数长度，不能把参数理想上的长度公式直接用于任意零维理想。
+
+\key{仅用非代数闭域的有理喷射} 在 $\mathbb R[[x,y]]$ 中，取
+\[
+ I=(x^2+y^2,x^3),\qquad J=(x^2+y^2,x^4).
+\]
+沿每条实弧，平方和的阶都是两坐标最低阶的两倍，故两者的实喷射集合逐阶相同。但先除去首个方程得到 $\mathbb R[[x]]$ 上以 $1,y$ 为基的自由模，故长度为 6 和 8。对一般域上的有理标记点，可先扩到代数闭包做几何喷射测试；有限维局部代数的维数在扩域后不变。
+
+\key{与多变量无穷小邻域的区别} 若直接知道 $I$ 在 $C/\mm^L$ 中的像且 $a\le L$，由 $\mm^L\subseteq I$ 就已恢复整个理想。若只知一方长度有界而另一方不受限，比较模 $\mm^{L+1}$ 的像也足够：若 $I+\mm^{L+1}=J+\mm^{L+1}$，则 $\mm^L\subseteq J+\mm^{L+1}$，由 Nakayama 引理得 $\mm^L\subseteq J$，故 $I=J$。这两个结论均不需要完全交假设。对 $L\ge2$，取式 (1) 中长度为 $L-1,L$ 和 $L,L+1$ 的两对例子，分别可见这两个幂次不能降低。
+
+\focus{原稿 09 的单参数测试只给集合 $\JJ_n$。这些集合即使给到所有阶，也不能确定全部多变量邻域。对孤立完全交，它们却足以在有限阶内恢复重数，且无须预先知道局部方程。}
+\end{document}

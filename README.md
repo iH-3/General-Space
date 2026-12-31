@@ -54,6 +54,7 @@
 | 31 | 二阶广义空间、张量升阶与恢复定理 | [PDF](raw/31-tensor-lift/tensor-lift.pdf) · [TeX](raw/31-tensor-lift/tensor-lift.tex) |
 | 32 | 截断环上的理想提升与幂零邻域 | [PDF](raw/32-ideal-lifts/ideal-lifts.pdf) · [TeX](raw/32-ideal-lifts/ideal-lifts.tex) |
 | 33 | 单位轨道的集合层化与局部生成元数 | [PDF](raw/33-orbit-sheaves/orbit-sheaves.pdf) · [TeX](raw/33-orbit-sheaves/orbit-sheaves.tex) |
+| 34 | 单参数喷射恢复孤立完全交的重数 | [PDF](raw/34-jet-multiplicity/jet-multiplicity.pdf) · [TeX](raw/34-jet-multiplicity/jet-multiplicity.tex) |
 
 第 01 篇第 1–3 节讨论广义点、仿射化与态射，第 4–5 节讨论零点闭包和理想系统，第 6–7 节讨论基变换与下降，第 8–11 节讨论朴素射影化、齐次理想与射影态射。
 
@@ -121,6 +122,8 @@
 
 第 33 篇解决 [C29](research/records.md#c29)。任意模的单位轨道在 Zariski、fpqc 和有限纯净拓扑下的集合层化均为局部循环子模函子。第 2–4 节给出局部生成元数的纤维公式和子模下降的直接证明，第 5 节同时处理一般线性群作用下的元组轨道。
 
+第 34 篇解决 [D04](research/records.md#d04)。对代数闭域上光滑环境中的孤立完全交，长度上界为 $L$ 时，逐阶给到 $L-1$ 阶的嵌入单参数喷射恰好足以恢复整闭包与重数。第 4 节给出秩公式和次数界，第 5–6 节分别讨论单边长度界与只给部分阶数的情形。
+
 ## 编译
 
 各篇均使用 XeLaTeX，需安装 Noto Serif CJK SC 和 Noto Sans CJK SC 字体。在仓库根目录运行
@@ -163,4 +166,5 @@
 (cd raw/31-tensor-lift && latexmk -xelatex tensor-lift.tex)
 (cd raw/32-ideal-lifts && latexmk -xelatex ideal-lifts.tex)
 (cd raw/33-orbit-sheaves && latexmk -xelatex orbit-sheaves.tex)
+(cd raw/34-jet-multiplicity && latexmk -xelatex jet-multiplicity.tex)
 ```

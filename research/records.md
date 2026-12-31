@@ -774,11 +774,13 @@
 
 ### D04　有限阶喷射恢复重数
 
-**待研究** · 原题 · [09](../raw/09-intersection-geometry/intersection.tex) §6、10
+**已证** · 原题 · [原稿 09 §6](../raw/09-intersection-geometry/intersection.tex#L155) · [原稿 34 定理 1](../raw/34-jet-multiplicity/jet-multiplicity.tex#L55) · [整闭包判据](../raw/34-jet-multiplicity/jet-multiplicity.tex#L104) · [秩公式及次数界](../raw/34-jet-multiplicity/jet-multiplicity.tex#L124) · [单边长度界](../raw/34-jet-multiplicity/jet-multiplicity.tex#L149) · [阶集判据](../raw/34-jet-multiplicity/jet-multiplicity.tex#L178)
 
 对孤立完全交，在给定次数或局部长度上界时，求足以恢复重数的喷射阶数。先给出平面曲线的界，再构造去掉界后任意固定阶均失效的族。
 
-关联　[D09](#d09) · [A01](#a01)
+**结论**　代数闭域、任意特征、光滑环境中同一标记点的嵌入单参数喷射集合，逐阶给到 $L-1$ 阶可恢复长度至多 $L$ 的完全交的整闭包与重数，且此界最优。平面曲线次数至多 $p,q$ 时可取 $L=pq$，高维可取方程次数上界之积。只对一方有长度界时最优逐阶界为 $L$。只给第 $n$ 阶且有共同长度界时，充要条件是 $\lfloor n/b\rfloor$ 在 $b=1,\ldots,L$ 上严格递减。去掉上界后无固定有限阶可用；[第 7 节](../raw/34-jet-multiplicity/jet-multiplicity.tex#L208) 说明不能据此恢复原理想或省去几何点与完全交假设。
+
+关联　[D09](#d09) · [A01](#a01) · [J09](#j09)
 
 <a id="d05"></a>
 
