@@ -4,7 +4,7 @@
 
 ## 收录范围
 
-以可单独回答的问题为单位。沿用 [v4 纲领](../reading/v4/RESEARCH.md) 的 42 项和题号，按篇补入已解决的核心问题、反例、后续讨论与原稿 15–46。旧版纲领作为历史记录保留。定义、例题中的引导问句和重复表述归到相应题目，跨篇复核见 [v5 总审计](../reading/v5/AUDIT.md) 和各卷证据表，v4 逐节证明细节见[原审校记录](../reading/v4/AUDIT.md)。讨论中的建议用“讨论”标注，须与正文已经证明的结论区分。
+以可单独回答的问题为单位。沿用 [v4 纲领](../reading/v4/RESEARCH.md) 的 42 项和题号，按篇补入已解决的核心问题、反例、后续讨论与原稿 15–47。旧版纲领作为历史记录保留。定义、例题中的引导问句和重复表述归到相应题目，跨篇复核见 [v5 总审计](../reading/v5/AUDIT.md) 和各卷证据表，v4 逐节证明细节见[原审校记录](../reading/v4/AUDIT.md)。讨论中的建议用“讨论”标注，须与正文已经证明的结论区分。
 
 | 原稿 | 主题与入口 |
 | --- | --- |
@@ -54,6 +54,7 @@
 | 44 | [非交换换底](records.md#k01)、[可表闭子空间](records.md#k02)、[双边理想运算](records.md#k03)、[单位轨道](records.md#k04)、[矩阵测试](records.md#k05)、[有限维表示](records.md#k06)、[零元检测](records.md#k07)、[线性提升](records.md#k08) |
 | 45 | [线性提升](records.md#k08)、[矩阵点](records.md#k09)、[闭子空间](records.md#k10)、[直接有限性](records.md#k11)、[任意模恢复](records.md#k12)、[固定一次项](records.md#k13)、[矩阵关联](records.md#k14)、[中心缩放](records.md#k15)、[轨道层化](records.md#k16) |
 | 46 | [交换限制](records.md#k17)、[仿射提升](records.md#k18)、[子函子提升](records.md#k19)、[函子性障碍](records.md#k20)、[射影闭提升](records.md#k21)、[同构分类](records.md#k22)、[相容代入](records.md#k23)、[逐阶恢复](records.md#k24)、[层化相容性](records.md#k25) |
+| 47 | [张量对角反例与带标记恢复](records.md#j16)、[仿射可表性](records.md#j17)、[滤过余极限](records.md#j18)、[置换相容性](records.md#j19)、[强下降条件](records.md#j20) |
 
 ## 随研究更新
 
@@ -70,6 +71,14 @@ python3 research/index.py --check
 校验覆盖 v4 题号保留、锚点、状态、关联目标、本地文件、源码行号范围和汇总一致性。移动源码段落后仍须人工复核链接指向的命题。
 
 ## 修订记录
+
+### 2027-01-01　原稿 47 · 张量对角函子及其恢复问题
+
+[J16](records.md#j16) 由待研究改为反例。新增 J17–J20，总计 189 项。v5 的审计和分卷索引保留当时的状态。
+
+- [定理 2](../raw/47-tensor-diagonal/tensor-diagonal.tex#L70) 适用于任意非零交换幺环。逐项检查了[配对的逆与换环自然性](../raw/47-tensor-diagonal/tensor-diagonal.tex#L119)、[引理 3 的分支集与特征 2 坐标图](../raw/47-tensor-diagonal/tensor-diagonal.tex#L142)、[相对 Frobenius 分解](../raw/47-tensor-diagonal/tensor-diagonal.tex#L175)及[自嵌入的交换性](../raw/47-tensor-diagonal/tensor-diagonal.tex#L181)。[定理 4](../raw/47-tensor-diagonal/tensor-diagonal.tex#L219) 区分了对乘法纤维取商与提升指定的自然同构。
+- [J17](records.md#j17) 为部分结果。[命题 6](../raw/47-tensor-diagonal/tensor-diagonal.tex#L264) 证明域上有限 étale 代数可恢复。[J18](records.md#j18) 为反例。[命题 5](../raw/47-tensor-diagonal/tensor-diagonal.tex#L243) 在有有限剩余域时给出保持滤过余极限的 Zariski 层。
+- [J19](records.md#j19) 和 [J20](records.md#j20) 待研究。分别检查了[换位相容性的障碍](../raw/47-tensor-diagonal/tensor-diagonal.tex#L283)及[沿有限 étale 覆盖不分离](../raw/47-tensor-diagonal/tensor-diagonal.tex#L209)的现象。
 
 ### 2027-01-01　九卷专题总稿 v5 与全库审计
 

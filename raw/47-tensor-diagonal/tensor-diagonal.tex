@@ -1,0 +1,288 @@
+% !TeX program = xelatex
+% UTF-8. Run XeLaTeX twice. Fonts: Noto Serif CJK SC and Noto Sans CJK SC.
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec,mathrsfs,amsmath,amssymb,booktabs,xcolor,fancyhdr,lastpage}
+\usepackage[left=25mm,right=25mm,top=25.5mm,bottom=24mm,headheight=26pt,headsep=8mm,footskip=12mm]{geometry}
+\definecolor{ink}{HTML}{193749}
+\definecolor{accent}{HTML}{006966}
+\definecolor{muted}{HTML}{506477}
+\definecolor{wash}{HTML}{EEF6F5}
+\usepackage[unicode,colorlinks,urlcolor=accent,linkcolor=accent,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={张量对角函子及其恢复问题},pdfsubject={广义空间研究问题 J16–J20}}
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1.4pt
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}广义空间\quad{\color{accent} / }\quad 张量对角函子及其恢复问题}
+\fancyhead[R]{\small\sffamily\color{accent}原始笔记\quad 47\enspace / \enspace J16–J20}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}张量对角函子及其恢复问题}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage\enspace{\color{muted}/\enspace\pageref*{LastPage}}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\linespread{1.29}\raggedbottom\emergencystretch=3em
+\newcommand{\topic}[1]{\clearpage\section[#1]{\color{ink}\sffamily #1}}
+\newcommand{\key}[1]{\par\smallskip{\sffamily\bfseries\color{accent}#1}\quad}
+\newcommand{\focus}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}%
+\noindent\colorbox{wash}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Map}{Map}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\Eq}{Eq}
+\newcommand{\V}{\mathbb V}
+\newcommand{\W}{\mathbb W}
+\newcommand{\D}{\mathscr D}
+\newcommand{\A}{\mathcal A_R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\stacks}[2]{\href{https://stacks.math.columbia.edu/tag/#1}{#2}}
+\newcommand{\old}[2]{\href{https://github.com/iH-3/General-Space/blob/ec3b1092e86a615a54d764bba4ebc38dbb26b154/raw/31-tensor-lift/tensor-lift.tex\#L#1}{#2}}
+\begin{document}
+{\sffamily\bfseries\color{ink}\LARGE 张量对角函子及其恢复问题\par}
+{\sffamily\color{accent}广义空间原始笔记 47\quad 2027 年 1 月 1 日\quad J16–J20}
+\section[反映同构与恢复对象]{\sffamily\color{ink}反映同构与恢复对象}
+张量升阶给出双函子 $(A,B)\mapsto\V(A\otimes_R B)$。令 $B=R$ 便可恢复 $\V$。若只知道 $B=A$ 时的取值和同时换环，能否恢复 $\V$？这是\old{190}{原稿 31 末尾的 J16}。
+
+\focus{对任意非零底环，都有两两不同构的 Zariski 层，在每个固定的 $n\ge2$ 阶张量对角上自然同构。第 2–6 节给出证明。第 7 节说明如何补回乘法的纤维关系，第 8 节处理保持滤过余极限的空间。}
+
+固定交换幺环 $R$，以含幺交换 $R$-代数和保幺同态组成 $\A$，允许零环。固定测试对象的宇宙，按需扩大取值宇宙。广义 $R$-空间是协变函子 $\V:\A\to\mathbf{Set}$，态射是自然变换。写 $P_nA=A^{\otimes_R n}$。对 $n\ge1$ 定义
+\[
+ \D_n\V=\V\circ P_n,\qquad (\D_n f)_A=f_{P_nA}.
+\]
+这里 $\D_1\simeq\id$，而 $\D_2$ 是\old{67}{原稿 31 第 2 节}的 $DT$。
+
+\key{定理 1} $\D_m\D_n\simeq\D_{mn}$。$\D_n$ 保持小极限和小余极限，忠实，保持并反映单态射、满态射和同构。每个 $\V$ 都是 $\D_n\V$ 的自然收缩对象。
+
+\key{证明} 张量因子按块重排给出合成公式。极限、余极限、单射和满射逐点计算。令 $s_A(a)=a\otimes1\otimes\cdots\otimes1$，令 $\mu_A:P_nA\to A$ 将各因子相乘。两箭头自然，$\mu_A s_A=\id_A$。对 $f:\V\to\W$，自然性给出
+\[
+ f_A=\W(\mu_A)\,(\D_n f)_A\,\V(s_A). \tag{1}
+\]
+若 $\D_n f=\D_n f'$，式 (1) 给出 $f=f'$，故 $\D_n$ 忠实。两端的截面和收缩使 $f_A$ 成为 $(\D_n f)_A$ 在集合箭头范畴中的收缩。单射、满射及双射均对收缩封闭，反映性随之成立。\done
+
+\key{不全性} 若 $R\ne0$ 且 $n\ge2$，在 $\D_n\mathbb A^1$ 上交换前两因子，其中 $\mathbb A^1(A)=|A|$。若此自同构为 $\D_n f$，式 (1) 迫使 $f=\id$。但在 $A=R[t]$ 上，交换把 $t_1$ 送到 $t_2$。这一例子只排除了指定同构的提升，J16 还须排除原空间间的一切同构。
+
+\topic{不同的群作用为何给出相同的对角}\label{sec:main}
+\key{定理 2（J16）} 对每个 $R\ne0$，存在一列广义 $R$-空间 $\V_j$，$j\ge1$，满足
+\[
+ \boxed{\quad i\ne j\ \Longrightarrow\ \V_i\not\simeq\V_j,\qquad
+       \D_n\V_i\simeq\D_n\V_j\quad(n\ge2).\quad} \tag{2}
+\]
+这些空间可同时取为 Zariski 层。这里每个阶数各给一个自然同构，未要求同构与因子置换、阶数间的映射或乘法相容。若 $R=0$，测试范畴等价于终范畴，$\D_n$ 自然同构于恒等函子。
+
+\key{证明的安排} 先在群作用下找出可由一个群元素区分、却可借助成对取值相互变换的集合。随后把成对取值的构造搬到张量对角上。最后选取一个测试域，使原空间仍能检测那个群元素移动的点数。
+
+\key{引理 1} 取四阶交换群 $G$，固定满同态 $\chi:G\to C=\mathbb Z/2\mathbb Z$。令 $g\cdot c=c+\chi(g)$。用 $\sqcup$ 表示不交并，定义
+\[
+ Y_j=\mathbb N\sqcup (G\times\{1,\ldots,j\}),\qquad Z_j=C\times Y_j.
+\]
+$G$ 平凡作用于 $\mathbb N$，在每份 $G$ 上左乘，积上取对角作用。则
+\[
+ Z_i\not\simeq_G Z_j\quad(i\ne j),\qquad
+ Y_i^2\simeq_G Y_j^2\quad(i,j\ge1).
+\]
+
+\key{证明} 取 $1\ne h\in\ker\chi$。它在 $Z_j$ 上恰移动 $2\cdot4j=8j$ 个点。另一方面，$Y_j^2$ 的不动点集为 $\mathbb N^2$。只要有一个坐标在自由轨道上，点的稳定子就平凡。自由轨道至多可数，固定一份 $G$ 与任意自然数配对已给出可数无穷多个。分别匹配不动点和自由轨道，并在对应自由轨道间等变延拓，即得所需双射。\done
+
+\key{从测试域构造空间} 取带 $R$-代数结构的域 $K$，设 $G$ 通过 $R$-代数自同构作用于 $K$。令
+\[
+ S_A=\Hom_{R\text{-alg}}(A,K),\quad g s=g\circ s,\qquad
+ \V_j(A)=\Map_G(S_A,Z_j). \tag{3}
+\]
+$u:A\to B$ 给出 $u^*:S_B\to S_A$，再取 $F\mapsto F\circ u^*$ 得协变函子。由余积泛性质，$S_{P_n A}\simeq S_A^n$，对应将同态限制到各因子。这一对应等变，且把 $P_n u$ 诱导的箭头变成 $(u^*)^n$。故
+\[
+ (\D_n\V_j)(A)\simeq\Map_G(S_A^n,Z_j). \tag{4}
+\]
+
+\topic{配对同构及其对任意换环的自然性}\label{sec:pair}
+\key{引理 2} 对每个 $n\ge2$ 和任意 $G$-集合 $S$，存在双射
+\[
+ \Map_G(S^n,Z_i)\xrightarrow{\ \sim\ }\Map_G(S^n,Z_j),
+\]
+关于 $S$ 的所有等变映射逆变自然。
+
+\key{第一步，分组} 固定等变双射 $b:Y_i^2\to Y_j^2$ 和 $\chi(\tau)=1$ 的 $\tau\in G$。对输入 $F=(c,y):S^n\to C\times Y_i$，取
+\[
+ r(s)=c(s,\ldots,s),\qquad
+ U_a=\{p=(s_1,\ldots,s_n):r(s_1)+r(s_2)=a\}\quad(a\in C).
+\]
+$r(gs)=r(s)+\chi(g)$，故两部分均为 $G$-稳定子集。只改变第二个坐标的映射
+\[
+ T(s_1,s_2,\ldots,s_n)=(s_1,\tau s_2,\ldots,s_n)
+\]
+因 $G$ 交换而等变。它把 $U_0$ 双射到 $U_1$，逆向使用 $\tau^{-1}$。在循环四阶群中 $\tau$ 可有四阶，因此这里不假设 $T^2=\id$。
+
+\key{第二步，传递取值} 保留 $c$，对每个 $p\in U_0$ 唯一规定
+\[
+ \boxed{\bigl(y'(p),y'(Tp)\bigr)=b\bigl(y(p),y(Tp)\bigr).} \tag{5}
+\]
+这恰好给每个位置赋值一次。由 $b,T$ 等变可知 $y'$ 等变。输出 $(c,y')$ 给出的 $r$ 和分组完全相同，故用 $b^{-1}$ 便得到逆变换。
+
+\key{第三步，自然性} 对等变映射 $v:S'\to S$，先拉回所得的函数是 $r\circ v$，两组为 $(v^n)^{-1}(U_a)$，且 $v^n T'=T v^n$。在第一组的任一点代入式 (5)，两种次序都对同一有序对应用 $b$。第二组由配对覆盖。这也适用于非单、非满的 $v$ 以及空集。\done
+
+由式 (4)，引理 2 已证明式 (2) 的所有对角同构。还须选择 $K$ 来区分原空间。
+
+\key{先看有限剩余域} 若 $R\twoheadrightarrow k=\F_q$，取 $K=\F_{q^4}$。此时 $S_K=\End_k(K)=G$ 是由 $q$ 次幂生成的四阶循环群。于是
+\[
+ \V_j(K)=\Map_G(G,Z_j)\xrightarrow{\ \sim\ }Z_j,\qquad F\longmapsto F(1_G).
+\]
+此双射的逆为 $z\mapsto(g\mapsto gz)$。换环给出 $(\V_j(g)F)(u)=F(u\circ g)$，在 $1_G$ 上取值为 $gF(1_G)$。故原空间同构必给出 $Z_i\simeq_G Z_j$，引理 1 迫使 $i=j$。例如可取 $\F_2\subset\F_{16}$。
+
+\topic{用二重覆盖构造测试域}\label{sec:curve}
+\key{引理 3} 对任意域 $k$，存在扩域 $K/k$、四阶交换群 $G=\Aut_k(K)$ 和与 $G$ 逐元交换的 $k$-自嵌入 $\sigma$，使得
+\[
+ \End_{k\text{-alg}}(K)=\{g\sigma^m:g\in G,\ m\ge0\}. \tag{6}
+\]
+若 $\sigma\ne\id$，表示唯一。对每个自嵌入 $\alpha$，扩张 $K/\alpha(K)$ 纯不可分，允许次数为一。有限域已由上节解决，取 $\sigma=\id$。下设 $k$ 无限。
+
+\key{选择分支集} 在 $\PP^1_k$ 上，特征异于 $2$ 时取 $\iota(x)=-x$，特征 $2$ 时取 $\iota(x)=x+1$。可选 $a_1,\ldots,a_6\in k$，使
+\[
+ B=\{a_i,\iota(a_i):1\le i\le6\}
+ \quad\text{有十二点，且}\quad
+ \operatorname{Stab}_{\mathrm{PGL}_2(\bar k)}(B)=\{1,\iota\}.
+\]
+先把六个 $a_i$ 换成代数独立的 $t_i$。若分式线性变换 $M$ 实现这十二点的给定置换，$t_1,\iota(t_1),t_2$ 及其像便决定 $M$。这六点涉及至多五个参数，所以 $M$ 可定义在漏掉某个 $t_\ell$ 的有理函数域上。$M(t_\ell)$ 在该域上超越，故它只能等于 $t_\ell$ 或 $\iota(t_\ell)$。这迫使 $M=1$ 或 $\iota$。
+
+在十二点互异的开集上，每种置换由前三点唯一确定候选变换，其余点的对应是闭条件（也可逐点比较交比）。除上述两种外，每种置换都只在真闭集上实现。无限域的仿射空间中 $k$-点稠密，故能同时避开这些闭集。
+
+\key{光滑模型} 令 $P(x)=\prod_{b\in B}(x-b)$，则 $P(\iota x)=P(x)$。令 $K=k(x,y)$，以 $X$ 表示它的光滑射影模型。按特征选取二重覆盖方程
+\[
+ y^2=P(x)\quad(\mathrm{char}\,k\ne2),\qquad
+ y^2+y=1/P(x)\quad(\mathrm{char}\,k=2). \tag{7}
+\]
+两式在 $\bar k(x)$ 上均不可约。前者有单零点，后者右端有单极点，而 $z^2+z$ 的极点必为偶数阶。两式可分。第一式在分支点处由 $P'(b)\ne0$ 保证光滑，在无穷远用 $u=1/x,\ v=y/x^6$，有两个光滑点 $v=\pm1$。
+
+特征 $2$ 时，分支集外的方程对 $y$ 的导数为 $1$，无穷远有 $y=0,1$ 两点。分支点附近改用 $z=1/y$，方程为 $z^2=P(x)(1+z)$。在 $(b,0)$ 处对 $x$ 的偏导非零，且 $x-b$ 在局部参数 $z$ 中恰为二阶。在 $P(x)\ne0$ 的有限坐标处，$y$ 和 $z$ 均可逆，故两图确实在交上粘合。两种特征下，这些图在底的相应开集上均由首一二次方程给出。由于 $X\to\PP^1_k$ 有限，$X$ 为射影曲线。上述计算也验证了光滑性、几何整性和分支集恰为 $B$。
+
+\topic{自同构与正特征下的自嵌入}\label{sec:endo}
+\key{确定自同构群} 由 \stacks{0C1B}{Riemann–Hurwitz 公式}，每个几何分支点对分歧除子的次数至少贡献一，故 $2g(X)-2\ge-4+12$。在 $\bar k$ 上，若两个二次映射 $X\to\PP^1$ 生成不同的有理子域，两子域的复合域就等于整个函数域，因为各子域的指数均为二。于是 $X$ 双有理于 $\PP^1\times\PP^1$ 中的 $(2,2)$ 曲线。由伴随公式其算术属为 $(2-1)(2-1)=1$，正规化的属至多为一，矛盾。故二次映射唯一到目标的射影变换。
+
+所以几何自同构必下降到保持 $B$ 的射影变换，核为二阶覆盖群。令 $\delta$ 为覆盖对合，$\lambda(x,y)=(\iota x,y)$。式 (7) 给出两个交换的对合，它们给出的四个元素已达到上界，故几何自同构全部定义在 $k$ 上，且 $G=\langle\delta,\lambda\rangle\simeq C_2\times C_2$。下表按互异的几何不动点计数。
+\[
+\begin{array}{c|c|ccc}
+ &\delta(x,y)&\#\mathrm{Fix}(\delta)&\#\mathrm{Fix}(\lambda)&
+ \#\mathrm{Fix}(\delta\lambda)\\ \hline
+ \mathrm{char}\,k\ne2 &(x,-y)&12&4&0\\
+ \mathrm{char}\,k=2 &(x,y+1)&12&2&0
+\end{array}
+\]
+$\delta$ 恰固定分支点上方的点。第一行中 $\iota$ 只固定 $0,\infty$，两处均未分支，且 $6$ 为偶数，$\lambda$ 固定无穷远的 $v$。第二行中 $\iota$ 只固定 $\infty$，$\lambda$ 固定其上两点。两行中 $\delta\lambda$ 在这些纤维上都交换两点。
+
+\key{分解自嵌入} 由\stacks{0BXX}{曲线与函数域的对应}，$k$-自嵌入 $\alpha$ 对应非恒定自映射。特征零时，属大于一及 Riemann–Hurwitz 公式迫使次数为一，取 $\sigma=\id$ 即可。特征 $p>0$ 时，按\stacks{0CCV}{相对 Frobenius 分解}，自映射为 $X\to X^{(p^e)}$ 后接可分映射到 $X$。扭转不改变属，故可分部分仍为同构。因此
+\[
+ \alpha(K)=kK^{p^e},\qquad [K:\alpha(K)]=p^e. \tag{8}
+\]
+相对 Frobenius 的拉回像由常数和 $p^e$ 次幂生成，故保留 $k$，无须假设它完美。若无正指数，取 $\sigma=\id$。否则取最小正指数 $d$ 的自嵌入 $\sigma$。当 $e\ge d$ 时，$\alpha(K)\subseteq\sigma(K)$，故 $\sigma^{-1}\alpha$ 是 $k$-自嵌入，指数由塔式公式降为 $e-d$。反复提出左因子得 $\alpha=\sigma^m g$，其中 $m$ 由次数唯一确定，$g$ 由单射性唯一确定。
+
+\key{交换性} 每个 $g\in G$ 保持 $kK^{p^d}$，故 $g'=\sigma^{-1}g\sigma\in G$。以 $u^\sharp$ 表示域嵌入 $u$ 对应的曲线映射。对 $g\sigma=\sigma g'$ 用反变性得 $\sigma^\sharp g^\sharp=(g')^\sharp\sigma^\sharp$。\stacks{0CC6}{相对 Frobenius} 在几何点上双射，故 $g,g'$ 的几何不动点数相同。上表的三数互异，恒等元则固定所有点，故 $g'=g$。由此 $\sigma^m g=g\sigma^m$，得式 (6)。\done
+
+\topic{从原空间读出群作用与层条件}\label{sec:finish}
+\key{完成定理 2 的证明} 取极大理想 $\mathfrak m\subset R$，令 $k=R/\mathfrak m$，用引理 3 的 $K$ 定义式 (3)。由于 $R\to k$ 满射，$S_K=\End_{k\text{-alg}}(K)$。令
+\[
+ E_j=\{F\in\V_j(K):\V_j(\sigma)F=F\}.
+\]
+测试同态按右复合换环，即 $(\V_j(v)F)(u)=F(u\circ v)$。由于 $\sigma$ 与 $G$ 交换，$E_j$ 对所有 $\V_j(g)$ 稳定。按式 (6)，若 $F\in E_j$，则
+\[
+ F(g\sigma^m)=F(g)=gF(\id_K).
+\]
+反之，每个 $z\in Z_j$ 都给出 $F_z(g\sigma^m)=gz$。若 $\sigma\ne\id$，分解唯一。若 $\sigma=\id$，右端与 $m$ 无关。故 $F_z$ 良定义，按左复合等变，按右复合被 $\sigma$ 固定。于是
+\[
+ E_j\xrightarrow{\ \sim\ }Z_j,\qquad F\longmapsto F(\id_K) \tag{9}
+\]
+是 $G$-等变双射，因为 $(\V_j(g)F)(\id_K)=F(g)=gF(\id_K)$。
+
+任何自然同构都与 $\sigma$ 及所有 $g$ 的换环交换，从而诱导 $E_i\simeq_G E_j$。引理 1 给出 $i=j$。结合引理 2 与下述层性质，定理 2 得证。\done
+
+\key{定理 3} 式 (3) 中的 $\V_j$ 是 Zariski 层，且保持有限直积。
+
+\key{证明} 同态 $A\times B\to K$ 把两个互补幂等元分别映到 $0,1$ 的某个排列，故 $S_{A\times B}=S_A\sqcup S_B$，又 $S_0=\varnothing$。取等变映射集即得乘积和终对象的结论。对于主开覆盖 $\{D(f_\ell)\}$，有
+\[
+ S_{A_{f_\ell}}=\{s\in S_A:s(f_\ell)\ne0\},\qquad
+ S_{A_f}\cap S_{A_g}=S_{A_{fg}}.
+\]
+这些稳定子集覆盖 $S_A$。在交上相等的映射唯一粘合，等变性可在每个稳定子集上检查。主开覆盖生成 Zariski 拓扑，故得证。\done
+
+\key{更强下降的边界（J20）} 式 (3) 给出的反例不满足 étale 分离性。取非平凡有限可分扩张 $L/K$。有限域可取二次扩张。曲线情形在 $X$ 的一个闭点取局部参数 $t$，选素数 $\ell\ne\mathrm{char}\,k$ 并添入 $T^\ell-t$ 的根。该多项式由 Eisenstein 判据不可约，且可分。若有 $R$-同态 $L\to K$，则其像在某个 $\alpha(K)$ 上是非平凡可分扩张，与引理 3 矛盾。故 $\V_j(L)$ 为单点，而式 (9) 给出多个 $K$-点。沿此有限 étale 覆盖已失去单射性，不能用此例判定 étale、fppf 或 fpqc 层上的恢复问题。
+
+\topic{保留乘法的纤维关系即可恢复原空间}\label{sec:repair}
+记 $i_{\V,A}=\V(s_A)$，$q_{\V,A}=\V(\mu_A)$，并在 $\D_n\V$ 上定义
+\[
+ e_{\V}=i_{\V}q_{\V},\qquad
+ x\sim_{\V,A}y\ \Longleftrightarrow\ q_{\V,A}(x)=q_{\V,A}(y).
+\]
+由 $q_\V i_\V=\id$ 可知 $e_\V^2=e_\V$。等价关系也可由 $e_\V(x)=e_\V(y)$ 读出。以下省略逐点下标。
+
+\key{定理 4（带标记的恢复）} 存在自然同构
+\[
+ \V\simeq\im(e_\V)=\Eq(\id,e_\V),\qquad
+ \V\simeq(\D_n\V)/{\sim_\V}. \tag{10}
+\]
+给定 $\Phi:\D_n\V\xrightarrow{\sim}\D_n\W$。存在同构 $f:\V\to\W$ 使 $f q_\V=q_\W\Phi$，当且仅当每个测试代数上均有
+\[
+ x\sim_\V y\quad\Longleftrightarrow\quad \Phi(x)\sim_\W\Phi(y). \tag{11}
+\]
+这样的 $f$ 唯一。特别地，$\Phi e_\V=e_\W\Phi$ 足以恢复原空间。
+
+\key{证明} $i_\V$ 是到 $e_\V$ 的不动点集的双射，逆由 $q_\V$ 限制得到。又 $q_\V$ 是逐点满射，商映射 $[x]\mapsto q_\V(x)$ 逐点双射。各映射自然，得式 (10)。
+
+若 $f$ 存在，因 $f$ 单射可得式 (11)。反过来，式 (11) 使 $\Phi$ 和 $\Phi^{-1}$ 均能在商上诱导映射，且所诱导的映射互逆。具体为
+\[
+ f=q_\W\Phi i_\V,\qquad f^{-1}=q_\V\Phi^{-1}i_\W.
+\]
+$q_\V$ 满射保证唯一性。若 $\Phi$ 与幂等变换交换，则 $\Phi$ 与逆映射都保持幂等变换的纤维，故满足式 (11)。\done
+
+\key{两个容易混淆的要求} 式 (11) 从左到右的蕴含使商映射良定义且满，反向蕴含恰好检验这个商上态射的单射性。即使式 (11) 双向成立，诱导出的 $f$ 也未必满足 $\Phi=\D_n f$。第 1 节的换位保持乘法纤维，诱导恒等态射，却与恒等态射的张量对角不同。这里的下降只要求商图交换。对二变量升阶本身的态射降阶，参见\old{147}{原稿 31 命题 7}。
+
+\focus{式 (10) 中，幂等变换给出了每条纤维的指定代表。只求原空间的同构类时，记住哪些点属于同一条纤维就够了。定理 2 表明，从没有这些标记的对角函子出发，连所得商的同构类也无法普遍确定。}
+
+\topic{保持滤过余极限的反例}\label{sec:filtered}
+\key{命题 5（J18）} 若 $R$ 有有限剩余域，则定理 2 中的空间还可同时取为保持所有小滤过余极限的 Zariski 层。因此仅要求保持滤过余极限，恢复命题一般仍为假。
+
+\key{构造} 仍取 $R\twoheadrightarrow\F_q$，$K=\F_{q^4}$，$G=\Aut_{\F_q}(K)$。给 $K,Z_j$ 离散拓扑，给 $S_A$ 赋予从 $K^{|A|}$ 诱导的逐点收敛拓扑。环运算和底环相容条件为闭条件，故 $S_A$ 为紧 Hausdorff 空间，有开闭集基。取
+\[
+ \W_j(A)=\{F:S_A\to Z_j:F\text{ 连续且 }G\text{-等变}\}. \tag{12}
+\]
+换环的预复合连续。有限积与主开覆盖的证明仍成立，因为 $S_{A_f}$ 同胚于开闭子集 $\{s:s(f)\ne0\}$，逆向延拓在分式上由除法给出。$S_{P_nA}\simeq S_A^n$ 是紧空间到 Hausdorff 空间的连续双射，故为同胚。引理 2 中的 $U_0,U_1$ 开闭，$T$ 是同胚，$b$ 与 $b^{-1}$ 在离散集合间连续。式 (5) 因而双向保持连续性。又 $S_K=G$ 有限离散，在 $K$ 上仍由 $Z_j$ 区分各空间。
+
+\key{滤过余极限} 设 $A=\varinjlim A_\lambda$ 为任意小滤过图的余极限。记 $S_\lambda=S_{A_\lambda}$，则 $S_A\simeq\varprojlim S_\lambda$，由泛性质得到双射，拓扑由紧性和 Hausdorff 性确定。先记录消去闭集的条件。
+
+\focus{若闭集 $D\subseteq S_\lambda$ 避开 $S_A$ 的投影，则有箭头 $\lambda\to\nu$ 使 $D$ 在 $S_\nu$ 中的逆像为空。否则相容方程和第 $\lambda$ 坐标属于 $D$ 的要求具有有限交性质，因为每个有限子图都有共同余锥。各因子均非空（取与 $\lambda$ 的共同后继），乘积紧性便给出矛盾。}
+
+\key{满射性} 给定 $F\in\W_j(A)$，每点附近都有一个使 $F$ 为常值的开闭柱集。由紧性取有限子覆盖，故有限多个投影足以决定 $F$。取共同后继 $\lambda$，则 $F$ 在 $S_A$ 的投影像上给出连续映射（紧空间到其 Hausdorff 像是商映射）。该像闭，映射只有有限个值。对每条纤维，用避开其他纤维的开闭集作有限覆盖，取并后依次扣除之前的并，就得到两两不交的开闭邻域。在各邻域上取对应值，余处任选常值，得到连续延拓 $F_\lambda:S_\lambda\to Z_j$。它违反等变性的点组成闭集，因为 $G$ 有限、目标离散。该闭集避开投影像，由上框可到某一阶段使延拓等变，故比较映射满射。
+
+\key{单射性} 两个代表若在极限上一致，先送往共同阶段，再对二者取值不同的闭集使用同一事实，便知它们在更晚阶段相等。故 $\varinjlim\W_j(A_\lambda)\to\W_j(A)$ 也是单射。\done
+
+这里的连续性只限制式 (12) 中的映射。$\W_j$ 仍为集合值空间。论证用到 $K$ 有限。对于没有有限剩余域的底环，本节未给出相应的反例。
+
+\topic{仿射可表性与因子置换}\label{sec:boundary}
+\key{J17（部分结果）} 记 $h_B(A)=\Hom_{R\text{-alg}}(B,A)$。一般的 $\D_n h_B\simeq\D_n h_C$ 是否迫使 $B\simeq C$？下面证明域上有限 étale 代数的情形。
+
+\key{命题 6} 设 $R=k$ 为域，$B,C$ 为有限 étale $k$-代数。对于任意固定 $n\ge2$，若 $\D_n h_B\simeq\D_n h_C$，则 $B\simeq C$。
+
+\key{证明} 取同时分裂两者的有限 Galois 扩张 $L/k$，记 $\Gamma=\Aut_k(L)$，$X=h_B(L)$，$Y=h_C(L)$。令 $I=\Gamma^{n-1}$，$\Gamma$ 同时共轭各坐标。由 $L\otimes_k L\simeq\prod_{\gamma\in\Gamma}L$ 迭代，得到
+\[
+ L^{\otimes_k n}\xrightarrow{\ \sim\ }\prod_{\boldsymbol\gamma\in I}L,\qquad
+ a_1\otimes\cdots\otimes a_n\longmapsto
+ \left(a_1\prod_{r=2}^n\gamma_r(a_r)\right)_{\boldsymbol\gamma}.
+\]
+以 $X^I$ 表示从 $I$ 到 $X$ 的函数集。同时施加 $g\in\Gamma$ 后，函数的作用是 $(gu)(t)=g\,u(g^{-1}t)$，其中 $g^{-1}t$ 指共轭作用。自然性在 $L$ 上给出 $\Gamma$-集同构 $X^I\simeq Y^I$。
+
+对每个子群 $H\le\Gamma$，在每条 $H$-轨道上选代表 $t$，其稳定子为 $H_t$。不动函数在代表处可独立取 $H_t$-不动值，故
+\[
+ |(X^I)^H|=|X^H|^{|I^H|}
+ \prod_{[t]\in H\backslash(I\setminus I^H)} |X^{H_t}|. \tag{13}
+\]
+$I^H$ 至少含单位元组。按 $|H|$ 递增比较两侧数据，乘积中的真子群因子已经相等。若其中有零，则两边的 $H$-不动点集均空。否则可消去乘积并取唯一非负整数根。故 $|X^H|=|Y^H|$ 对所有 $H$ 成立。
+
+依稳定子阶数递减，扣掉已知较大稳定子的轨道后，$H$-不动点数除以 $|N_\Gamma(H)/H|$ 就是 $\Gamma/H$ 型轨道数。故 $X\simeq_\Gamma Y$。分裂同构 $B\otimes_k L\simeq L^X$ 取 $\Gamma$-不动元即得 $B$（取 $k$-基逐项检查），$C$ 同理。\done
+
+\key{J19（待研究）} 要求同构与 $\mathfrak S_n$ 的因子置换交换，能否恢复一般空间？即使 $n=2$，式 (5) 也有具体障碍。取第 3 节的 $S=G=C_4$，$c(s,t)=\chi(s)$，写 $y(s,t)=s\,v_{s^{-1}t}$，各 $v_u\in Y_i$ 任意。换位前后的 $r(s)$ 同为 $\chi(s)$。若式 (5) 与换位交换，在 $(1,1)$ 比较 $b$ 的第一分量 $b_1$ 得
+\[
+ b_1(v_1,v_\tau)=b_1(v_1,\tau v_{\tau^{-1}}).
+\]
+$\tau\ne\tau^{-1}$，故 $b_1$ 与第二个变量无关。对逆映射同理，两者的第一分量便给出 $Y_i\simeq_G Y_j$，与自由轨道数矛盾。这只排除了循环四阶群情形的式 (5)，其他自然同构仍待检验。
+\end{document}

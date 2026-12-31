@@ -81,6 +81,7 @@
 | 44 | 非交换广义 R-空间及其基本性质 | [PDF](raw/44-noncommutative/noncommutative.pdf) · [TeX](raw/44-noncommutative/noncommutative.tex) |
 | 45 | 非交换朴素射影空间 | [PDF](raw/45-nc-projective/nc-projective.pdf) · [TeX](raw/45-nc-projective/nc-projective.tex) |
 | 46 | 交换空间的非交换化（算符化） | [PDF](raw/46-operatorization/operatorization.pdf) · [TeX](raw/46-operatorization/operatorization.tex) |
+| 47 | 张量对角函子及其恢复问题 | [PDF](raw/47-tensor-diagonal/tensor-diagonal.pdf) · [TeX](raw/47-tensor-diagonal/tensor-diagonal.tex) |
 
 第 01 篇第 1–3 节讨论广义点、仿射化与态射，第 4–5 节讨论零点闭包和理想系统，第 6–7 节讨论基变换与下降，第 8–11 节讨论朴素射影化、齐次理想与射影态射。
 
@@ -142,7 +143,7 @@
 
 第 30 篇解决 [B06](research/records.md#b06)，给出指定幂等复合同构的单子单位判据、严格幂等却无单位的 Frobenius 像反例，以及有界 Frobenius 幂零性下的精确稳定指标与自然单位。
 
-第 31 篇讨论 [J11–J16](research/records.md#j11)。张量因子的自然转移刻画升阶的本质像，保持平衡的态射可唯一降阶。纯张量反例说明单位限制和对称性仍不足；仅从对角恢复原空间的问题保留为 [J16](research/records.md#j16)。
+第 31 篇讨论 [J11–J16](research/records.md#j11)。张量因子的自然转移刻画升阶的本质像，保持平衡的态射可唯一降阶。纯张量反例说明单位限制和对称性仍不足。末尾提出的 [J16](research/records.md#j16) 由第 47 篇回答。
 
 第 32 篇解决 [B04](research/records.md#b04)。任意阶截断环上，指定垂直核的理想提升归结为一次模同态延拓。第 2–3 节给出三阶障碍及首次平坦提升失败的例子，第 4–5 节讨论相容塔、换环与两种幂零邻域。
 
@@ -173,6 +174,8 @@
 第 45 篇从左单位轨道出发，描述[矩阵环上的射影点](research/records.md#k09)和[可表闭子空间](research/records.md#k10)，给出有限生成源模的[线性提升判据](research/records.md#k08)。在域上使用全部结合代数测试时，所有保零态射都能线性提升等价于底代数[直接有限](research/records.md#k11)。[从同构恢复任意模](research/records.md#k12)则无需直接有限性，也无需预先标记零截面。
 
 第 46 篇用指定的交换限制定义算符化，构造[左右伴随](research/records.md#k17)，刻画[仿射方程的提升](research/records.md#k18)和[固定环境中的子函子提升](research/records.md#k19)。第 6–7 节证明[自由坐标的复合障碍](research/records.md#k20)，并确定二次截断的精确界限。第 9–11 节在任意交换底环上给出[射影可表闭提升](research/records.md#k21)的存在与唯一性判据。
+
+第 47 篇给出 [J16 的反例](research/records.md#j16)。在任意非零交换底环上，存在两两不同构的 Zariski 层，对每个固定的 $n\ge 2$，它们的 $n$ 阶张量对角都自然同构。保留乘法的纤维关系即可恢复原空间。第 8–9 节分别讨论[保持滤过余极限的反例](research/records.md#j18)和[域上有限 étale 代数的恢复](research/records.md#j17)。
 
 ## 编译
 
@@ -230,4 +233,5 @@
 (cd raw/44-noncommutative && latexmk -xelatex noncommutative.tex)
 (cd raw/45-nc-projective && latexmk -xelatex nc-projective.tex)
 (cd raw/46-operatorization && latexmk -xelatex operatorization.tex)
+(cd raw/47-tensor-diagonal && latexmk -xelatex tensor-diagonal.tex)
 ```
