@@ -52,6 +52,7 @@
 | 29 | 张量幂的自然标量 | [PDF](raw/29-tensor-scalars/tensor-scalars.pdf) · [TeX](raw/29-tensor-scalars/tensor-scalars.tex) |
 | 30 | 幂等迭代与自然单位 | [PDF](raw/30-idempotent-iteration/idempotent-iteration.pdf) · [TeX](raw/30-idempotent-iteration/idempotent-iteration.tex) |
 | 31 | 二阶广义空间、张量升阶与恢复定理 | [PDF](raw/31-tensor-lift/tensor-lift.pdf) · [TeX](raw/31-tensor-lift/tensor-lift.tex) |
+| 32 | 截断环上的理想提升与幂零邻域 | [PDF](raw/32-ideal-lifts/ideal-lifts.pdf) · [TeX](raw/32-ideal-lifts/ideal-lifts.tex) |
 
 第 01 篇第 1–3 节讨论广义点、仿射化与态射，第 4–5 节讨论零点闭包和理想系统，第 6–7 节讨论基变换与下降，第 8–11 节讨论朴素射影化、齐次理想与射影态射。
 
@@ -115,6 +116,8 @@
 
 第 31 篇讨论 [J11–J16](research/records.md#j11)。张量因子的自然转移刻画升阶的本质像，保持平衡的态射可唯一降阶。纯张量反例说明单位限制和对称性仍不足；仅从对角恢复原空间的问题保留为 [J16](research/records.md#j16)。
 
+第 32 篇解决 [B04](research/records.md#b04)。任意阶截断环上，指定垂直核的理想提升归结为一次模同态延拓。第 2–3 节给出三阶障碍及首次平坦提升失败的例子，第 4–5 节讨论相容塔、换环与两种幂零邻域。
+
 ## 编译
 
 各篇均使用 XeLaTeX，需安装 Noto Serif CJK SC 和 Noto Sans CJK SC 字体。在仓库根目录运行
@@ -155,4 +158,5 @@
 (cd raw/29-tensor-scalars && latexmk -xelatex tensor-scalars.tex)
 (cd raw/30-idempotent-iteration && latexmk -xelatex idempotent-iteration.tex)
 (cd raw/31-tensor-lift && latexmk -xelatex tensor-lift.tex)
+(cd raw/32-ideal-lifts && latexmk -xelatex ideal-lifts.tex)
 ```

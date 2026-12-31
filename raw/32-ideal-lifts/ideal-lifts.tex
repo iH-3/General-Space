@@ -1,0 +1,186 @@
+% !TeX program = xelatex
+% UTF-8. Run XeLaTeX twice. Fonts: Noto Serif CJK SC and Noto Sans CJK SC.
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec,amsmath,amssymb,booktabs,xcolor,fancyhdr,lastpage}
+\usepackage[left=25mm,right=25mm,top=25.5mm,bottom=24mm,headheight=26pt,headsep=8mm,footskip=12mm]{geometry}
+\definecolor{ink}{HTML}{193749}
+\definecolor{accent}{HTML}{006966}
+\definecolor{muted}{HTML}{506477}
+\definecolor{wash}{HTML}{EEF6F5}
+\usepackage[unicode,colorlinks,urlcolor=accent,linkcolor=accent,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={截断环上的理想提升与幂零邻域},pdfsubject={广义空间研究问题 B04}}
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1.4pt
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}广义空间\quad{\color{accent} / }\quad 截断环上的理想提升}
+\fancyhead[R]{\small\sffamily\color{accent}原始笔记\quad 32\enspace / \enspace B04}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}截断环上的理想提升}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage\enspace{\color{muted}/\enspace\pageref*{LastPage}}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\linespread{1.23}\raggedbottom\emergencystretch=3em
+\newcommand{\topic}[1]{\clearpage\section[#1]{\color{ink}\sffamily #1}}
+\newcommand{\key}[1]{\par\smallskip{\sffamily\bfseries\color{accent}#1}\quad}
+\newcommand{\focus}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}%
+\noindent\colorbox{wash}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\Nil}{Nil}
+\newcommand{\D}{\mathbb I}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\src}[2]{\href{https://github.com/iH-3/General-Space/blob/0c805c1512a64b8ca17a1f3517deaa7d50f8d287/raw/#1}{#2}}
+\begin{document}
+{\sffamily\bfseries\color{ink}\LARGE 截断环上的理想提升与幂零邻域\par}
+{\sffamily\color{accent}广义空间原始笔记 32\quad 2026 年 12 月 31 日\quad B04}
+
+\section[一步提升的全部参数]{\sffamily\color{ink}一步提升的全部参数}
+沿用 \src{03-ideal-space/ideal-space.tex\#L192}{原稿 03 第 7 节}，记 $\D(A)$ 为交换幺环 $A$ 的理想集合，换环取扩张理想。对 $r\ge1$ 令 $B_r=A[t]/(t^r)$，记 $\pi_r:B_{r+1}\to B_r$ 为截断。给定 $K\in\D(B_r)$，求所有满足 $\pi_r(J)=K$ 的理想 $J$。
+
+\focus{若不限制最高次项，总可取完整逆像 $\pi_r^{-1}K$。真正的障碍出现在指定垂直核 $J\cap At^r=Dt^r$ 之后。下面不要求商平坦，也不要求 $K$ 有限生成。}
+
+记 $c_i$ 为次数 $i$ 的系数映射，$D\triangleleft A$。在 $B_r$ 中定义
+\[
+ N=c_{r-1}(K\cap At^{r-1}),\qquad tK=\{tf:f\in K\}.
+\]
+\key{定理 1（一步提升）} 若 $N\not\subseteq D$，指定垂直核的纤维为空。若 $N\subseteq D$，则有良定义的 $A$-线性映射
+\[
+ \lambda_D:tK\longrightarrow A/D,\qquad tf\longmapsto c_{r-1}(f)+D.
+ \tag{1}
+\]
+纤维与所有满足 $\theta|_{tK}=\lambda_D$ 的 $A$-线性映射 $\theta:K\to A/D$ 典范一一对应。对应的理想为
+\[
+ J_\theta=\{\widetilde f+a t^r:f\in K,\ a\in A,\ a+D=\theta(f)\},
+ \tag{2}
+\]
+其中 $\widetilde f$ 取次数小于 $r$ 的多项式代表。
+
+\key{证明} 截断的上述截面只按 $A$-模使用，不假设它保乘法。在分解 $B_{r+1}=B_r\oplus At^r$ 下，取模 $Dt^r$。具有指定像和核的子模恰为式 (2)：同一 $f$ 的两个提升的最高次系数之差在 $D$ 中，取剩余类得到线性的 $\theta$；反之图的逆像具有指定像和核。
+
+作为 $A$-代数，$B_{r+1}$ 由 $t$ 生成。由
+\[
+ t(\widetilde f+a t^r)=\widetilde{tf}+c_{r-1}(f)t^r
+\]
+知理想条件恰是 $\theta(tf)=c_{r-1}(f)+D$。而 $t:K\to K$ 的核为 $K\cap At^{r-1}$，故该等式迫使 $N\subseteq D$，也正是这一包含保证式 (1) 良定义。\done
+
+\key{改变垂直核} 若 $D\subseteq D'$ 且 $D$ 可行，将 $\theta$ 与 $A/D\to A/D'$ 复合可知 $D'$ 也可行。这相当于把 $J_\theta$ 扩大为 $J_\theta+D't^r$，而不是改变低阶理想 $K$。
+
+\topic{障碍类与三阶反例}
+\key{推论 2（障碍与纤维）} 固定 $D\supseteq N$，记 $Q=K/tK$，$M=A/D$。沿 $\lambda_D$ 推出短正合列 $0\to tK\to K\to Q\to0$，所得扩张类
+\[
+ o(K,D)\in\Ext_A^1(Q,M)
+\]
+为零当且仅当提升存在。非空时，$\Hom_A(Q,M)$ 在该纤维上自由且传递地作用。全部提升是按 $D\supseteq N$ 分层的这些纤维的不交并。
+
+\key{证明} 具体取 $P=(M\oplus K)/\{(-\lambda_D(z),z):z\in tK\}$。映射 $m\mapsto[m,0]$ 与 $[m,f]\mapsto f+tK$ 给出正合列
+\[
+ 0\longrightarrow M\longrightarrow P\longrightarrow Q\longrightarrow0 .
+\]
+它分裂恰当且仅当存在收缩 $P\to M$，而这样的收缩必形如 $[m,f]\mapsto m+\theta(f)$，良定义恰要求 $\theta|_{tK}=\lambda_D$。这也直接证明了此处的连接映射判据（参见 \href{https://stacks.math.columbia.edu/tag/05E2}{Stacks Project, Tag 05E2}）。两个延拓之差唯一经 $Q$ 分解，反过来加上任一来自 $Q$ 的映射仍是延拓。\done
+
+\key{从二阶到三阶} 从 $B_1=A$ 中的 $I$ 出发，$tI=0$。定理 1 给出原稿 03 定理 5 在方向模为 $A$ 时的公式：$B_2$ 中的提升由 $N\supseteq I$ 及 $\delta\in\Hom_A(I,A/N)\simeq\Hom_{A/I}(I/I^2,A/N)$ 参数化。写成
+\[
+ K=\{a+bt:a\in I,\ b+N=\delta(a)\}.
+\]
+于是 $K\cap At=Nt$，$tK=It$。再升入 $B_3$，先取 $D\supseteq N$，再将 $at\mapsto\delta(a)\bmod D$ 从 $It$ 延拓至 $K$。这一步未必能做。
+
+\key{例 3（包含不充分）} 设 $k$ 为任意域，$A=k[x]/(x^2)$。在 $B_2$ 中取 $K=(u)$，$u=x+t$。令 $v=xt$，则
+\[
+ xu=tu=v,\qquad xv=tv=0.
+\]
+因此 $K=ku\oplus kv$，$I=N=(x)$，$\delta(x)=1\bmod (x)$。若要求 $D=(x)$，则 $\lambda_D(v)=1\in k$，但任意 $A$-线性 $\theta:K\to k$ 都满足 $\theta(v)=x\theta(u)=0$。故 $o(K,D)\ne0$。由于 $(x)$ 极大，只剩 $D=A$，给出唯一的完整逆像。
+
+\focus{反观 $K'=(x)$，它与 $K$ 有相同的 $I,N$，却有 $\delta=0$。取 $D=(x)$ 时，$K'/tK'\simeq (x)$，所有提升恰为 $(x+ct^2)\subset B_3$，$c\in k$。仅记录各层理想会遗漏下一步的障碍。}
+
+\topic{平坦商与首次提升失败的阶数}
+现设 $A$ 是域 $k$ 上的交换代数，$R_r=k[t]/(t^r)$。给定 $K\triangleleft B_r$，记其在 $B_i$ 中的像为 $K_i$（$1\le i\le r$），并令
+\[
+ I_j=\{a\in A:a t^j\in K_{j+1}\}\quad(0\le j<r),\qquad I=I_0.
+\]
+即 $I_j$ 收集 $K$ 中低于 $j$ 次的项全为零时可能的 $j$ 次系数。乘 $t$ 得 $I_0\subseteq\cdots\subseteq I_{r-1}$。
+
+\key{命题 4（平坦层）} 令 $L=B_r/K$。下列条件等价：
+\[
+ L\text{ 在 }R_r\text{ 上平坦}
+ \iff I_0=\cdots=I_{r-1}
+ \iff L\text{ 在 }R_r\text{ 上自由}.
+\]
+在这一层上，取常数项给出 $K/tK\simeq I$。保持平坦的下一步提升恰取 $D=I$，故障碍属于 $\Ext_A^1(I,A/I)$，非空纤维由 $\Hom_A(I,A/I)$ 自由传递地作用。
+
+\key{证明} 由定义，$t^jL/t^{j+1}L\simeq A/I_j$。若 $L$ 平坦，把 $R_r$ 的 $t$-进过滤与 $L$ 张量，各层均由乘 $t^j$ 诱导同构 $L/tL\simeq t^jL/t^{j+1}L$，即自然商 $A/I\to A/I_j$ 为同构。反之，选 $k$-线性截面 $A/I\to A$，诱导 $R_r$-线性映射 $(A/I)\otimes_k R_r\to L$。若各 $I_j=I$，此映射在每一层上都是同构，有限过滤遂给出同构，故 $L$ 自由。自由蕴含平坦。
+
+若 $f\in K$ 的常数项为零，依次处理 $j=1,\ldots,r-1$。低于 $j$ 次的项消去后，第 $j$ 次系数在 $I_j=I$ 中，故可减去 $t^j$ 乘以具有该常数项的 $K$ 中元素，消去此项。最终得到 $f\in tK$。于是常数项诱导所述同构。提升后只增加最后一个系数理想 $D$，应用推论 2 即得结论。\done
+
+\key{三阶的二次障碍} 具体到 $r=2$ 且 $I=N=D$，令 $e$ 为短正合列 $0\to I\to A\to A/I\to0$ 的扩张类。对上一页的 $\delta:I\to A/I$ 有
+\[
+ o(K,I)=\delta_*(\delta^*e)\in\Ext_A^1(I,A/I).
+\]
+事实上 $K=\{a+bt:b+I=\delta(a),\ a\in I\}$ 正是沿 $\delta$ 拉回的中间模，核 $It$ 按 $at\leftrightarrow a$ 识别为 $I$。式 (1) 在此核上又是 $\delta$，故再沿 $\delta$ 推出即得。拉回与推出分别对映射线性，故 $\delta$ 乘以 $c\in k$ 时，障碍乘以 $c^2$。
+
+\key{例 5（首次失败可在任意一步）} 取 $A=k[x]/(x^n)$，$n\ge2$，固定 $I=(x)$。平坦商中 $R_r\to L$ 是同构（上述截面可取常数），故 $x$ 的像是唯一的 $h\in tR_r$，满足 $h^n=0$。反之，代入 $x=h$ 的核为 $(x-h)$，商为 $R_r$。这是满足条件的 $h$ 与平坦提升的双射。
+
+从 $B_2$ 取 $h=t$，直到 $r=n$ 均可取 $K_r=(x-t)$。升至 $n+1$ 时，任何候选都是 $h'=t+ct^n$，但 $(h')^n=t^n\ne0\bmod t^{n+1}$，故无法继续保持平坦。更一般地，非零 $h$ 的最低次数为 $d$ 时，$h^n=0$ 恰当且仅当 $nd\ge r$。故若一层的 $h$ 非零，此后至多延续到第 $nd$ 层。无限相容的平坦塔只能逐层取 $h=0$。
+
+\topic{相容塔、闭理想与换环}
+回到任意交换幺环 $A$。一族理想 $K_r\triangleleft B_r$ 称为相容塔，若对每个 $r\ge1$ 都有 $\pi_r(K_{r+1})=K_r$。这里要求像相等，不只是包含。
+
+\key{定理 6（逐层与极限）} 相容塔等价于给定 $K_1$ 并在每一步对实际的 $K_r$ 选取定理 1 中可行的 $(D_r,\theta_r)$。进一步，有典范双射
+\[
+ \{\text{相容理想塔}\}
+ \ \longleftrightarrow\
+ \{A[[t]]\text{ 中的 }t\text{-进闭理想}\}.
+\]
+\key{证明} 式 (2) 递归地确定下一层，反向由该层唯一读出垂直核与图映射。对相容塔取
+\[
+ J=\{f\in A[[t]]: f\bmod t^r\in K_r\ \text{对所有 }r\ge1\}.
+\]
+这是各截断逆像的交，故为闭理想。每个 $f_r\in K_r$ 可逐层选取提升，较低层由截断给出；相容的系数唯一确定一个级数，故 $J$ 在每一级的像恰为 $K_r$。反之任意理想 $H\triangleleft A[[t]]$ 的截断像组成相容塔，由它恢复的是
+\[
+ \overline H=\bigcap_{r\ge1}\bigl(H+(t^r)\bigr).
+\]
+于是恰在闭理想上互逆。\done
+
+\key{闭性不能删去} 取 $A=k[x_1,x_2,\ldots]$，在 $A[[t]]$ 内令 $H$ 为所有 $x_i$ 生成的理想。级数 $\sum_{i\ge1} x_i t^i$ 的每个截断都来自 $H$，但它不在 $H$ 中：若可写成有限和 $\sum_{i\in E}x_i f_i(t)$，所有系数都属于有限个变量生成的理想 $(x_i:i\in E)$，与任取 $j\notin E$ 时的系数 $x_j$ 矛盾。
+
+\key{命题 7（换环）} 沿 $A\to A'$ 扩张各层理想总保持截断相容性。若 $A'$ 对 $A$ 平坦，垂直核及图映射也按张量积换环，因而给定的延拓与提升保持对应。
+
+\key{证明} 扩张理想与截断的像可交换，因为两个复合环同态相同。平坦时，$K_r\otimes_A A'$ 嵌入 $B_r\otimes_A A'$ 且像为扩张理想；同理对 $D_r$ 成立。张量保持垂直核的短正合列，且保留图等式 (2) 所定义的核，故新图映射为 $\theta_r\otimes_A A'$。\done
+
+没有平坦性时垂直核可能增大。例如沿 $k[x]\to k$ 令 $x=0$，$B_2$ 中 $(x+t)$ 的垂直核原为 $(x)t$（$ax=0$ 迫使 $a=0$），换环后理想为 $(t)$，垂直核为 $kt$，而 $(x)t$ 的像是零。
+
+\topic{零截面的两种幂零邻域}
+\src{03-ideal-space/ideal-space.tex\#L220}{原稿 03 第 8 节} 比较理想空间的两个子函子：
+\[
+ \begin{aligned}
+ \widehat{\D}_0^{\,\mathrm{nilp}}(A)&=\{I\triangleleft A:\exists n\ge1,\ I^n=0\},\\
+ \widehat{\D}_0^{\,\mathrm{red}}(A)&=\{I\triangleleft A:I\subseteq\Nil(A)\}.
+ \end{aligned}
+\]
+前者要求存在一个 $n$，使任意 $n$ 个理想元素的乘积都为零；后者只要求每个元素各自幂零。前者包含于后者。要比较二者，须分清固定环、固定理想和固定生成元的量词。
+
+\key{命题 8（相等判据与最优界）} 对固定的 $A$，两集合相等当且仅当 $\Nil(A)$ 是幂零理想。若 $I=(a_1,\ldots,a_s)$ 且 $a_i^{d_i}=0$，$d_i\ge1$，则
+\[
+ I^{\,1+\sum_{i=1}^s(d_i-1)}=0 .
+ \tag{3}
+\]
+只给出这些指数时，式 (3) 的统一上界最优。
+
+\key{证明} 必要性取 $I=\Nil(A)$；充分性由包含即得。对有限生成情形，式 (3) 指定总次数的每个单项式必含某个 $a_i^{d_i}$。为证最优，取域 $k$ 上的 $A=k[x_1,\ldots,x_s]/(x_i^{d_i}:1\le i\le s)$。各指数严格小于对应 $d_i$ 的单项式构成基，故 $\prod_i x_i^{d_i-1}$ 非零，恰比式 (3) 低一次。\done
+
+\key{有限生成并非必要} 取域 $k$ 上无限维向量空间 $V$，在平方零扩张 $k\oplus V$ 中，幂零根 $0\oplus V$ 平方为零，但作为理想不有限生成，因为环对它的作用经 $k$ 分解。此环上两种邻域仍相等。
+
+\key{一致的逐元指数仍可能不够} 在素特征 $p$ 下取
+\[
+ A=\mathbb F_p[x_1,x_2,\ldots]/(x_i^p:i\ge1),\qquad I=(x_1,x_2,\ldots).
+\]
+Frobenius 可加，故每个 $z\in I$ 都满足 $z^p=0$，且 $A/I$ 为域，因而 $I=\Nil(A)$。然而 $x_1\cdots x_n\ne0$ 对每个 $n$ 成立。于是 \src{30-idempotent-iteration/idempotent-iteration.tex\#L117}{原稿 30 定理 3} 的有界 Frobenius 幂零性并不保证理想幂零。
+
+\focus{若 $n!$ 在 $A$ 中可逆，逐元条件 $z^n=0$（$z\in I$）却能推出 $I^n=0$。事实上对任意 $a_1,\ldots,a_n\in I$，展开
+\[
+ n!\,a_1\cdots a_n=\sum_{E\subseteq\{1,\ldots,n\}}(-1)^{n-|E|}
+ \left(\sum_{i\in E}a_i\right)^n .
+\]
+容斥消去缺少某一变量的项，剩下的只有全体变量各出现一次的项。}
+\end{document}

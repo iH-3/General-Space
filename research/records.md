@@ -262,11 +262,13 @@
 
 ### B04　理想空间的高阶邻域
 
-**待研究** · 延伸 · [03](../raw/03-ideal-space/ideal-space.tex) §7–8
+**已证** · 延伸 · [原稿 32 定理 1](../raw/32-ideal-lifts/ideal-lifts.tex#L48) · [推论 2 与三阶反例](../raw/32-ideal-lifts/ideal-lifts.tex#L71) · [平坦商](../raw/32-ideal-lifts/ideal-lifts.tex#L104) · [相容塔](../raw/32-ideal-lifts/ideal-lifts.tex#L129) · [邻域比较](../raw/32-ideal-lifts/ideal-lifts.tex#L163)
 
-平方零方向和两类幂零邻域已知。对三阶截断环描述理想提升的存在、纤维和迭代相容性，识别有限生成假设在比较两类邻域时的作用。
+从 [原稿 03 §7–8](../raw/03-ideal-space/ideal-space.tex#L192) 的平方零方向出发，描述三阶截断环中理想提升的存在、纤维和迭代相容性，并比较两类幂零邻域。
 
-关联　[B10](#b10) · [D03](#d03)
+**结论**　将 $K\subseteq A[t]/(t^r)$ 提升至模 $t^{r+1}$ 时，不限垂直核总有完整逆像。指定核 $Dt^r$ 后，先要求 $D$ 包含 $K$ 中纯最高次项的系数理想，再检验唯一的障碍类是否在 $\operatorname{Ext}^1_A(K/tK,A/D)$ 中消失；非空纤维上 $\operatorname{Hom}_A(K/tK,A/D)$ 的作用自由且传递。相容塔与 $A[[t]]$ 的 $t$-进闭理想一一对应。两种邻域在 $A$ 上相等恰当且仅当幂零根为幂零理想；有限生成情形有最优指数界。
+
+关联　[B10](#b10) · [B06](#b06) · [D03](#d03)
 
 <a id="b05"></a>
 
