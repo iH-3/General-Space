@@ -906,11 +906,13 @@
 
 ### E04　截断与截面交换
 
-**待研究** · 边界 · [10](../raw/10-higher-spaces/higher.tex) §4
+**已证** · 边界 · [原稿 10 §4](../raw/10-higher-spaces/higher.tex#L115) · [原稿 42 定理 5](../raw/42-section-truncation/section-truncation.tex#L139) · [定理 6](../raw/42-section-truncation/section-truncation.tex#L171) · [例 7](../raw/42-section-truncation/section-truncation.tex#L192) · [推论 8–9](../raw/42-section-truncation/section-truncation.tex#L218) · [零阶端点](../raw/42-section-truncation/section-truncation.tex#L239)
 
 已知群基反例。给出保证某一阶截断与取截面交换的有限维或连通性假设，并在临界阶算出比较映射的纤维。
 
-关联　[E08](#e08) · [E05](#e05)
+**结论**　固定小指标 $\mathcal I$ 和 $n\ge 1$、$0\le m\le n$。对所有空间值图，先逐点截到 $n$ 阶再取相容截面保留 $m$ 型，当且仅当所有阿贝尔系数图在 $n-m$ 以上的上同调为零。临界阶的提升空间与截断后比较映射的纤维不同：正阶要取连接映射的余核，零阶要取环路作用的轨道。对 CW 底，普遍同阶交换等价于各分量可缩；普通小范畴则等价于每个分量的幂等完备化有始对象。一般高阶指标的零阶情形还须检验连通群胚图。
+
+关联　[E08](#e08) · [E05](#e05) · [E07](#e07)
 
 <a id="e05"></a>
 
@@ -936,11 +938,13 @@
 
 ### E07　截面上同调与局部系数
 
-**待研究** · 延伸 · [07](../raw/07-base-examples/examples.tex) §3、[10](../raw/10-higher-spaces/higher.tex) §4
+**已证** · 延伸 · [原稿 07 §3](../raw/07-base-examples/examples.tex#L99) · [原稿 10 §4](../raw/10-higher-spaces/higher.tex#L115) · [原稿 42 命题 1](../raw/42-section-truncation/section-truncation.tex#L63) · [连接映射](../raw/42-section-truncation/section-truncation.tex#L80) · [例 2–3](../raw/42-section-truncation/section-truncation.tex#L93) · [一般图的截面群](../raw/42-section-truncation/section-truncation.tex#L120)
 
 从平凡群作用系数推广到非平凡作用及可变纤维，计算截面空间的同伦群，构造短正合系数列诱导的连接映射并核对自然性。
 
-关联　[E03](#e03) · [E08](#e08)
+**结论**　对任意小指标上的阿贝尔系数图 $M$，$\pi_i\Gamma K(M,r)=H^{r-i}(\mathcal I;M)$（$0\le i\le r$），更高次为零。短正合系数列的连接映射来自截面谱的边界，对系数列映射和指标限制自然。符号作用与变纤维图分别给出显式计算。一般空间值图按实际截面拉回各层系数，逐层用提升纤维的长正合列，并在极限处保留 $\lim^1$ 项。
+
+关联　[E03](#e03) · [E08](#e08) · [E04](#e04)
 
 <a id="e08"></a>
 

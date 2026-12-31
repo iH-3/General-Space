@@ -1,0 +1,261 @@
+% !TeX program = xelatex
+% UTF-8. Run XeLaTeX twice. Fonts: Noto Serif CJK SC and Noto Sans CJK SC.
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec,amsmath,amssymb,booktabs,xcolor,fancyhdr,lastpage}
+\usepackage[left=25mm,right=25mm,top=25.5mm,bottom=24mm,headheight=26pt,headsep=8mm,footskip=12mm]{geometry}
+\definecolor{ink}{HTML}{193749}
+\definecolor{accent}{HTML}{006966}
+\definecolor{muted}{HTML}{506477}
+\definecolor{wash}{HTML}{EEF6F5}
+\usepackage[unicode,colorlinks,urlcolor=accent,linkcolor=accent,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={截面上同调与截断的精确阶差},pdfsubject={广义空间研究问题 E04、E07}}
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1.4pt
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}广义空间\quad{\color{accent} / }\quad 截面上同调与截断}
+\fancyhead[R]{\small\sffamily\color{accent}原始笔记\quad 42\enspace / \enspace E04、E07}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}截面上同调与截断}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage\enspace{\color{muted}/\enspace\pageref*{LastPage}}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\linespread{1.23}\raggedbottom\emergencystretch=3em
+\newcommand{\topic}[1]{\clearpage\section[#1]{\color{ink}\sffamily #1}}
+\newcommand{\key}[1]{\par\smallskip{\sffamily\bfseries\color{accent}#1}\quad}
+\newcommand{\focus}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}%
+\noindent\colorbox{wash}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+
+\DeclareMathOperator{\Map}{Map}
+\DeclareMathOperator{\Fun}{Fun}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\coker}{coker}
+\DeclareMathOperator{\fib}{fib}
+\DeclareMathOperator{\cd}{cd}
+\DeclareMathOperator{\End}{End}
+\newcommand{\I}{\mathcal I}
+\newcommand{\Spc}{\mathcal S}
+\newcommand{\Ab}{\mathrm{Ab}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\G}{\Gamma}
+\newcommand{\pt}{\mathbf 1}
+\newcommand{\tr}[1]{\tau_{\le #1}}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\htt}[2]{\href{https://www.math.ias.edu/~lurie/papers/HTT.pdf\#page=#1}{#2}}
+\newcommand{\src}[2]{\href{https://github.com/iH-3/General-Space/blob/9b09b720df796ca57f99f2c95e5f6ff85e86ee96/raw/#1}{#2}}
+\begin{document}
+{\sffamily\bfseries\color{ink}\LARGE 截面上同调与截断的精确阶差\par}
+{\sffamily\color{accent}广义空间原始笔记 42\quad 2026 年 12 月 31 日\quad E04、E07}
+
+\section[比较哪两个截断？]{\sffamily\color{ink}比较哪两个截断？}
+\src{10-higher-spaces/higher.tex\#L115}{原稿 10 第 4 节}给出群基上的反例。现在固定小 $\infty$-范畴 $\I$，只讨论空间值图 $X:\I\to\Spc$ 的相容截面，记
+\[
+       \G X=\lim_{\I}X,\qquad X_n(i)=\tr n X(i).
+\]
+极限均为同伦极限。若 $\I=\Pi_\infty B$ 是空间的基本 $\infty$-群胚，这就是对 $B$ 上的空间纤维化取截面，$X_n$ 是纤维逐点截断，不是把总空间截断。比较映射为
+\[
+       c_{m,n}(X):\tr m\G X\longrightarrow\tr m\G X_n,
+       \qquad 0\le m\le n.                                \tag{1}
+\]
+\focus{若 $n\ge1$，对一切 $X$ 都不丢失 $m$ 型所需的阶差 $n-m$，恰由指标的阿贝尔系数上同调维数控制。少保留一层且 $m\ge1$ 时，提升空间的第 $m$ 个群还要除掉连接映射的像，才是比较映射在该阶的核。}
+
+\key{命题 1（可变系数）} 给定 $M:\I\to\Ab$，无需各箭头可逆。以 $HM$ 表示逐项 Eilenberg--Mac Lane 谱，设
+\[
+ H^j(\I;M)=\pi_{-j}\lim_{\I} HM\quad(j\ge0).
+\]
+对 $r\ge0$，写 $K(M,r)$ 为逐项的空间值图。以零截面为基点，有
+\[
+ \pi_i\G K(M,r)=
+ \begin{cases} H^{r-i}(\I;M),&0\le i\le r,\\
+                0,&i>r .
+ \end{cases}                                               \tag{2}
+\]
+这里 $\pi_0$ 也带加法。任一其他截面处的计算由平移得到。
+
+\key{证明} $\Omega^\infty$ 保极限，谱的移位是等价，故 $\G K(M,r)\simeq\Omega^\infty((\lim HM)[r])$，其中 $[r]$ 表示悬挂 $r$ 次。又 $r$ 型的极限仍为 $r$ 型，得式 (2)。等价地，$H^j(\I;M)=\pi_0\G K(M,j)$。这正是预层 $\infty$-拓扑斯 $\Fun(\I,\Spc)$ 中的上同调。见 \htt{748}{HTT §7.2.2}。\done
+
+\key{指标与截面的范围} 空间值图对应左纤维化，任意截面均为余笛卡尔截面。取极限的截面描述见 \htt{234}{Lurie，Higher Topos Theory（HTT），推论 3.3.3.2} 的对偶。这里不把任意范畴值图的松截面当作空间的极限。也不能用指标的同伦范畴代替原指标；第 8 节给出反例。
+
+\topic{系数列的连接映射如何计算}
+短正合系数列 $0\to M'\to M\to M''\to0$ 给出逐项谱纤维序列，取极限仍为纤维序列。对任意 $j\ge0$ 得连接映射
+\[
+ \delta:H^j(\I;M'')\longrightarrow H^{j+1}(\I;M').
+\]
+在式 (2) 中取 $r>j$，它就是截面纤维序列从 $\pi_{r-j}$ 到 $\pi_{r-j-1}$ 的边界。短正合列之间的交换图诱导纤维序列的映射。沿 $\I'\to\I$ 限制给出从原极限到限制后极限的自然映射。因此这两种变换都与 $\delta$ 交换。
+
+\key{普通小范畴的计算} 此时 $H^j=R^j\lim$。用每条非退化链贡献一个因子的正规化复形
+\[
+ C^a(\I;M)=\prod_{i_0\to\cdots\to i_a}M(i_a).
+\]
+微分为逐个删点的交错和；删末点时沿末箭头搬运系数，退化项置零。事实上，用每条链对应的自由可表模 $\Z[\Hom(i_a,-)]$ 的直和分解常值 $\Z$；在对象 $i$ 处是切片 $\I_{/i}$ 的增广链复形，该切片有终对象。施行 $\Hom(-,M)$ 得上式。它也计算谱极限：在 $H\Z$-模图中从常值 $H\Z$ 映到 $HM$，将每个自由可表模换成相应的自由 $H\Z$-模图。其增广仍逐点为等价（取几何实现后），映入 $HM$ 的全化正由上述正规化上链复形计算。由此，$\delta$ 可用提升余循环、取微分、读回子模来算。
+
+\key{例 2（非平凡作用）} 对照\src{07-base-examples/examples.tex\#L99}{原稿 07 第 3 节}。令 $G=C_2=\langle t\rangle$，$L=\Z$ 上 $t$ 按取负作用。由交替使用 $t-1$ 和 $1+t$ 的周期自由分解，得到
+\[
+ C^\bullet(BG;L):\quad
+ \Z\xrightarrow{-2}\Z\xrightarrow{0}\Z\xrightarrow{-2}\Z\to\cdots .
+\]
+故奇数次上同调为 $\F_2$，偶数次含第零次均为零。对 $0\to L\xrightarrow{2}L\to\F_2\to0$，偶数次的 $\delta$ 是同构，奇数次的 $\delta$ 为零。这也可直接将模 2 的生成元提升为 $1$，求微分后除以 $2$ 得到。
+
+\key{例 3（纤维改变）} 在 $0\to2\leftarrow1$ 上写系数为 $A\xrightarrow u C\xleftarrow v B$。截面谱是 $HA\oplus HB\xrightarrow{u-v}HC$ 的纤维。故 $H^0=\ker(u-v)$，$H^1=\coker(u-v)$，更高次为零。对一对相容的商模元素，提升到中间模后取两像之差，模掉子模图的差映射像，正是连接类。此处约定以 $u-v$ 为差映射的方向。
+
+例如取 $A=B=0$，$C=\Z$，$r\ge1$。图的两端是点，中间是 $K(\Z,r)$，截面恰为 $K(\Z,r-1)$。指标的神经可缩，但可变系数仍使截面损失一阶。
+
+\topic{逐层提升与无限塔}
+对 $r\ge2$ 和 $s\in\G X_{r-1}$，用自然变换 $s:\pt\to X_{r-1}$ 作拉回
+\[
+       P_s=\pt\times^h_{X_{r-1}}X_r,\qquad
+       \G P_s=\fib_s(\G X_r\to\G X_{r-1}).
+\]
+每个 $P_s(i)$ 是 $(r-1)$-连通的 $r$ 型。它非空且单连通，故不必选相容基点就能定义阿贝尔系数图 $M_s=\pi_r P_s$。箭头由纤维间的映射诱导；基点搬运不依赖路径。以下称非空且连通、$\pi_1,\ldots,\pi_a$ 全零的空间为 $a$-连通（$a\ge0$）。
+
+\focus{\textbf{引理 4（单层提升）}\quad 存在障碍
+\[
+                  o_r(s)\in H^{r+1}(\I;M_s).
+\]
+它为零当且仅当 $s$ 能相容提升。选一提升后，$\G P_s\simeq\G K(M_s,r)$；特别地，提升分支组成 $H^r(\I;M_s)$ 的主齐性集。}
+
+\key{证明} 在预层 $\infty$-拓扑斯中，$P_s$ 是以 $M_s$ 为带的 $r$-gerbe，即逐点只有第 $r$ 阶可能非平凡的连通 $r$ 型。由 \htt{753}{HTT 推论 7.2.2.27、注 7.2.2.28}，其分类就是上述障碍。等价地，它由一个全局点 $\pt\to K(M_s,r+1)$ 与零点作同伦拉回得到。取截面就是求两点间的路径空间。选一条路径后，路径平移把它化成零点处的环路空间，用式 (2) 即得结论。\done
+
+\key{一般图的截面群} 固定一个实际截面，以其各阶截断为基点。各层映射在 $i\ge1$ 给出正合段
+\[
+ \pi_{i+1}\G X_{r-1}\to H^{r-i}(\I;M_s)\to
+ \pi_i\G X_r\to\pi_i\G X_{r-1}\to H^{r-i+1}(\I;M_s),
+\]
+其中负次数群取零，末端遇到分支时用选定的提升作原点。箭头依赖塔的连接数据，不能只取各上同调群的直和。
+
+\key{不能略去的极限步骤} 逐点有 $X\simeq\lim_r X_r$，因而 $\G X\simeq\lim_r\G X_r$。在选有相容基点的塔 $Y_r$ 上，用\href{https://arxiv.org/pdf/1507.01627\#page=2}{逆极限的 Milnor 正合列}：
+\[
+ 0\to\lim\nolimits_r^1\pi_{i+1}Y_r\longrightarrow
+ \pi_i(\lim_r Y_r)\longrightarrow\lim_r\pi_iY_r\to0 .       \tag{3}
+\]
+$i=0$ 时读作带基点集合，左项描述所选分支列上方的纤维。其他相容分支列可换基点计算。若每个固定阶的群最终稳定，则相应的 $\lim^1$ 项消失。
+
+若从某层的一个点出发，此后每个点的提升空间都非空且连通度趋于无穷，就可在纤维化塔中逐次选取相容点。长正合列保证每个固定阶最终稳定。以下只在明确得到这些估计后才通过极限。
+
+\topic{普遍交换的充要条件}
+记 $\cd(\I)\le d$ 表示对每个阿贝尔系数图 $M$ 和每个 $j>d$ 都有 $H^j(\I;M)=0$。这里 $d\ge0$，并允许不存在有限上界。
+
+\focus{\textbf{定理 5（精确阶差）}\quad 固定 $n\ge1$、$0\le m\le n$。则
+\[
+ \bigl(\text{对所有 }X,\ c_{m,n}(X)\text{ 是等价}\bigr)
+                 \quad\Longleftrightarrow\quad \cd(\I)\le n-m. \tag{4}
+\]}
+
+\key{必要性} 若 $j>n-m$，取 $X=K(M,m+j)$。逐项截到 $n$ 阶就是终对象。由式 (2)，$\pi_m\G X=H^j(\I;M)$，其中 $m=0$ 时看分支。故式 (1) 为等价迫使这些群全为零。\done
+
+\key{充分性} 设 $\cd(\I)\le d=n-m$。在 $r\ge n+1$ 时，引理 4 的障碍消失。每个提升空间至少 $(r-d-1)$-连通，因为
+\[
+                r-i>d\quad(0\le i\le r-d-1).
+\]
+特别地它们都 $m$-连通。固定 $s\in\G X_n$，考虑各高阶截面空间到 $\G X_n$ 在 $s$ 处的同伦纤维塔。其首项为点，其后逐层纤维有上述连通度，故有限阶段的复合纤维都是 $m$-连通的。由式 (3) 和连通度趋于无穷，极限纤维仍 $m$-连通。若目标为空，源也为空。由此得到式 (4)。\done
+
+\key{只检查给定的图} 证明只用到每个 $r>n$ 及每个相应截面 $s$ 的障碍消失，并需式 (2) 中的低阶群消失且可控的阶数趋于无穷。例如，只要所有实际出现的 $M_s$ 都在 $n-m$ 以上无上同调即可，不必对所有系数作此假设。
+
+\key{维数读法} 若 $B$ 是 $d$ 维 CW 复形，$\I=\Pi_\infty B$，则 $M$ 是通常的局部系数系统，$H^j(\I;M)=H^j(B;M)$。可在连通分量上用泛覆盖的胞腔链复形与 $\pi_1B$-模 $M$ 计算：提升到泛覆盖后系数恒定，取等变上链即得局部系数上链。这一般不同于只算 $\pi_1 B$ 的群上同调。故要保留 $m$ 型，截到 $m+d$ 阶足够。若 $m=d=0$，则直接按点取积。一般小范畴也可用第 2 节的非退化链最大长度作界。
+
+\key{另一种充分条件} 对 $d$ 维 CW 底，若沿每个 $X_n$ 的截面拉回后，$X\to X_n$ 的逐点纤维都 $(m+d)$-连通，也可直接逐胞腔提升。非空性只用到维数 $d$。要把提升的 $i$ 维球族填成圆盘，相对胞腔的维数至多为 $d+i+1$；$i\le m$ 时障碍群全为零，故提升空间 $m$-连通。
+
+\topic{少留一阶：区分两个纤维}
+取 $\cd(\I)\le d$，$d\ge1$，设
+\[
+             n=m+d-1\ge1,\qquad r=n+1=m+d .
+\]
+对 $s\in Y=\G X_n$，记 $A_s=H^d(\I;M_s)$，其中 $M_s$ 用第 $r$ 层定义。分别记截断前后的同伦纤维为
+\[
+ L_s=\fib_s(\G X\to Y),\qquad
+ F_s=\fib_{\bar s}(\tr m\G X\to\tr m Y).
+\]
+$\bar s$ 是 $s$ 的像。两者之间有自然比较 $\tr m L_s\to F_s$，但截断一般不保持这个拉回。
+
+\focus{\textbf{定理 6（临界纤维）}\quad 若 $m\ge1$，选定提升后有
+\[
+ \tr m L_s\simeq K(A_s,m),\qquad
+ F_s\simeq K(\coker\partial_s,m),
+\]
+其中 $\partial_s:\pi_{m+1}(Y,s)\to A_s$ 是截断前的连接映射。自然比较在 $\pi_m$ 上给出商映射。若 $m=0$，则 $\pi_0L_s$ 是 $A_s$ 的主齐性集，$F_s$ 是该集合按 $\pi_1(Y,s)$ 搬运所得的轨道集。}
+
+\key{证明} 第 $r$ 层障碍消失，引理 4 给出其提升空间的 $m$ 型：$i<m$ 时 $r-i>d$，$i=m$ 时恰为 $d$。此后各层的提升纤维至少 $m$-连通且连通度趋于无穷。依据式 (3)，从 $L_s$ 投到第 $r$ 层提升空间诱导 $m$ 型等价。因此 $\partial_s$ 也可以只用第一个略去的 Postnikov 层计算。
+
+当 $m\ge1$，截断前的长正合列含有
+\[
+ \pi_{m+1}(Y,s)\xrightarrow{\partial_s} A_s
+       \longrightarrow\pi_m(\G X)\longrightarrow\pi_m Y\longrightarrow 0.
+\]
+此处省略已选基点，$m=1$ 时两个基本群可非交换。比较映射在 $m$ 以下同构，在 $m$ 次满射。截断后，目标的 $\pi_{m+1}$ 被消去，故 $F_s$ 只有第 $m$ 群可能非零，恰为上式的余核。$m=0$ 时，两次提升在总空间中可连通当且仅当其分支可由底上的环路搬运到一起。\done
+
+\key{计算 $\partial_s$} 当 $m\ge1$ 时，用 $(D^{m+1},S^m)\to(Y,s)$ 表示一个类。将第 $r$ 层截面映射作纤维化替代，从边界上一个指定基点的提升出发，延拓到整个圆盘。限制到边界得到第 $r$ 层提升空间中的一个 $m$ 维球。由式 (2) 读出其类即 $\partial_s$，符号取决于边界的定向约定。$m=0$ 时用环路搬运取代群的商，一般不能假定搬运就是平移。
+
+\key{一个端点} 若 $d=1$，则 $n=m$，$Y$ 已是 $m$ 型，$\partial_s=0$。当 $d\ge2$ 时，下一页说明这个边界可以是任意阿贝尔群同态。
+
+\topic{用杯积指定临界连接映射}
+\key{例 7} 取 $B=S^d$，$d\ge2$，$m\ge0$。给定任意阿贝尔群同态 $b:P\to A$。记 $a\in H^d(S^d;\Z)$ 为定向类，$u\in H^{m+1}(K(P,m+1);P)$ 为恒等同态对应的泛类。取表示下列外杯积的映射
+\[
+ k:S^d\times K(P,m+1)\longrightarrow K(A,m+d+1),
+            \qquad [k]=a\smile b_*u .
+\]
+令 $X$ 是 $k$ 在零点的同伦纤维，再投到 $S^d$，必要时取纤维化替代。
+
+\key{截断前后} $X\to S^d\times K(P,m+1)$ 的同伦纤维为 $K(A,m+d)$。因 $n=m+d-1\ge m+1$，纤维逐点截断到 $n$ 恰好得到该乘积。取截面得到纤维序列
+\[
+ \G X\longrightarrow Y=\Map(S^d,K(P,m+1))
+   \xrightarrow{k_\#} \Map(S^d,K(A,m+d+1)),
+\]
+其中 $k_\#(s)(x)=k(x,s(x))$。目标的分支群为零，所以每个 $s$ 都能提升。
+
+\key{实际计算} $k_\#$ 在 $\pi_{m+1}$ 上诱导
+\[
+  H^0(S^d;P)=P\ \longrightarrow\ H^d(S^d;A)=A,
+       \qquad v\longmapsto a\smile b(v).                  \tag{5}
+\]
+确实，一个以 $s$ 为基点的 $(m+1)$ 维球族代表 $S^d\times S^{m+1}$ 上的类。减去从 $s$ 拉回的常值族后，剩余类是 $v$ 乘以第二因子的定向类。与 $a$ 作外积并沿第二因子取斜积，得到式 (5)。取此定向约定，连接映射就是 $b$。若换用相反的边界符号，则为 $-b$，不影响像。
+
+\focus{提升空间的首个群恒为 $A$，比较映射的纤维却是 $K(A/bP,m)$。$m=0$ 时环路按 $b(P)$ 作平移，取轨道正好得到离散集 $A/bP$。例如固定 $P=A=\Z$，让 $b$ 分别为零、乘 2 和恒等，得到 $\Z$、$\Z/2$ 和零群。}
+
+因此即使两族的逐点同伦型相同，比较映射一个可以失败，另一个可以是等价。只看 $H^d$ 是否非零不能判定给定的比较。逐点同伦型相同是因为 $a$ 限制到每个点为零。
+
+\topic{不留阶差时，什么底允许普遍交换？}
+\key{推论 8（空间作底）} 对 CW 复形 $B$ 和任意固定 $n\ge0$，$c_{n,n}$ 对所有纤维化是等价，当且仅当每个连通分量可缩。
+
+\key{证明} 必要性仍用定理 5 的测试，包括 $n=0$。逐个分量检验，得到所有局部系数的正次上同调为零。对连通分量，设 $G=\pi_1B$，对增广列
+\[
+            0\to J\to\Z[G]\to\Z\to0
+\]
+用 $H^1(B;J)=0$，得到 $\Z[G]^G\to\Z$ 满射。若 $G$ 无限，不变量因有限支承而为零；若 $G$ 有限，其像是 $|G|\Z$。故 $G$ 平凡。再取常系数 $\mathbb Q/\Z$，由泛系数定理及其为内射余生成元，得到正次整同调全为零。由 Hurewicz 和 Whitehead 定理，该分量可缩。反向只需注意各分量上的截面等价于一点的纤维，而空间的截断与任意乘积交换。\done
+
+\key{推论 9（普通小范畴作指标）} 对普通小范畴 $I$ 和任意固定 $n\ge0$，$c_{n,n}$ 普遍等价当且仅当每个连通分量的幂等完备化都有始对象。
+
+\key{证明} 逐分量考虑。必要性仍给出 $\cd(I)\le0$，故阿贝尔群图上的极限正合。对逐点满的增广
+\[
+            \bigoplus_{i\in I}\Z[\Hom(i,-)]\longrightarrow\underline\Z
+\]
+取极限，得相容的整数权重，总和为 1。每个直和分量的总权沿箭头不变，故可选一个 $i$，其权重和处处非零。于是 $i$ 有箭头通往每个对象。分别选 $i\to j$，在第 $j$ 个直和项上预合成，得到 $\Hom(i,-)$ 上总和为 1 的相容权重。
+
+令 $S\subseteq\End(i)$ 为在 $i$ 处的有限支集。任一自同态左乘都把 $S$ 满射到自身，故作用为置换。像是有限置换群 $H$，且作用自由：若 $us=vs$，则 $u,v$ 在 $sS=S$ 上相同。权重沿轨道不变，故 $|H|$ 整除 1。于是 $ue=e$ 对每个 $e\in S$ 和每个自同态 $u$ 成立。
+
+固定 $e\in S$，有 $e^2=e$。任意 $a,b:i\to j$ 的推前权重相同，取其支集中的元素 $as=bt$，右乘 $e$ 即得 $ae=be$。故 $(i,e)$ 到每个对象有唯一箭头，也到每个收缩对象有唯一箭头。反向用\htt{341}{幂等完备化的泛性质}将图延拓。常值图也延拓为常值图，故映自终图的空间不变。新极限由始对象的取值给出；逐点截断保留收缩，故得结论。\done
+
+\topic{零阶端点与真正的高阶指标}
+\key{命题 10} 对一般小 $\infty$-范畴 $\I$，$c_{0,0}$ 普遍等价当且仅当以下两项同时成立：
+\begin{enumerate}
+\item $\cd(\I)\le0$；
+\item 每个逐点非空连通的群胚值图都有非空连通的截面空间。
+\end{enumerate}
+必要性分别取 $K(M,j)$ 和连通群胚图。充分性先由定理 5 在 $m=0,n=1$ 时把问题降到群胚图。再沿 $\G X_0$ 的任一截面逐点取对应连通分支，第二项正好说明该截面上方有且仅有一个提升分支。
+
+\key{例 11（第二项不能删）} 取连通、约化整同调为零但基本群非平凡的空间 $K$。下方给出有限模型。构造两个对象的空间富集范畴，除恒等外只有从 0 到 1 的映射空间 $K$。取其同伦相干神经（映射空间用 Kan 模型）。一个图为两个空间 $U,V$ 和 $U\to\Map(K,V)$，且
+\[
+            \G X\simeq U\times^h_{\Map(K,V)}V,            \tag{6}
+\]
+其中右腿取常值。事实上，若 $h_i=\Map_{\I}(i,-)$，则终图是 $h_0\leftarrow K\times h_1\to h_1$ 的同伦推出，逐点计算即知。由 Yoneda 得式 (6)。
+
+对任意阿贝尔系数图，取 $V=K(M(1),j)$。常值映射 $V\to\Map(K,V)$ 是等价，因为 $K$ 连通且约化上同调对所有常系数为零。故对 $j>0$，$\G K(M,j)\simeq K(M(0),j)$ 连通，得到 $\cd(\I)\le0$。
+
+反之取 $U=*$，$V=B\pi_1K$，用分类映射 $K\to B\pi_1K$ 作为图的数据。它在基本群上为恒等，不可能同伦于常值，故式 (6) 为空，而逐点取分支后只有终图。
+
+\key{一个可核验的 $K$} 取单顶点、两条圈 $x,y$ 的表示复形，沿关系
+\[
+                x^2=y^3,\qquad y^3=(xy^{-1})^5
+\]
+附两个二维胞腔。边界矩阵的两列为 $(2,-3)$、$(-5,8)$，行列式为 1，故约化整同调为零。但 $x\mapsto(12)(34),\ y\mapsto(135)$ 给出非平凡置换表示，因为 $xy^{-1}$ 的像为五循环 $(15432)$（从右向左复合）。故 $\pi_1K\ne1$。此例的同伦范畴只是普通箭头范畴，却不能以它替代原指标求相容截面。
+\end{document}

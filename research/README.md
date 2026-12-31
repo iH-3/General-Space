@@ -4,7 +4,7 @@
 
 ## 收录范围
 
-以可单独回答的问题为单位。沿用 [v4 纲领](../reading/v4/RESEARCH.md) 的 42 项和题号，按篇补入已解决的核心问题、反例、后续讨论与原稿 15–41。旧版纲领作为历史记录保留。定义、例题中的引导问句和重复表述归到相应题目，逐节证明细节仍查 [审校记录](../reading/v4/AUDIT.md)。讨论中的建议用“讨论”标注，须与正文已经证明的结论区分。
+以可单独回答的问题为单位。沿用 [v4 纲领](../reading/v4/RESEARCH.md) 的 42 项和题号，按篇补入已解决的核心问题、反例、后续讨论与原稿 15–42。旧版纲领作为历史记录保留。定义、例题中的引导问句和重复表述归到相应题目，逐节证明细节仍查 [审校记录](../reading/v4/AUDIT.md)。讨论中的建议用“讨论”标注，须与正文已经证明的结论区分。
 
 | 原稿 | 主题与入口 |
 | --- | --- |
@@ -49,6 +49,7 @@
 | 39 | [高阶零点、表示等价与协同模](records.md#e02) |
 | 40 | [维数跳跃、可表性与射影参数方程](records.md#d01) |
 | 41 | [射影交数、去顶层化与无穷远贡献](records.md#d07) |
+| 42 | [截面与截断](records.md#e04)、[可变系数与连接映射](records.md#e07) |
 
 ## 随研究更新
 
@@ -65,6 +66,10 @@ python3 research/index.py --check
 校验覆盖 v4 题号保留、锚点、状态、关联目标、本地文件、源码行号范围和汇总一致性。移动源码段落后仍须人工复核链接指向的命题。
 
 ## 修订记录
+
+### 2026-12-31　原稿 42：截面上同调与截断的精确阶差
+
+[E04](records.md#e04)、[E07](records.md#e07) 从待研究改为已证。[命题 1](../raw/42-section-truncation/section-truncation.tex#L63)、[第 2 节](../raw/42-section-truncation/section-truncation.tex#L80) 和[引理 4](../raw/42-section-truncation/section-truncation.tex#L112) 计算截面群与系数列的自然连接映射。[定理 5](../raw/42-section-truncation/section-truncation.tex#L139) 给出普遍判据，[定理 6 与例 7](../raw/42-section-truncation/section-truncation.tex#L171) 计算临界纤维并实现任意阿贝尔群同态为临界边界。[推论 8–9](../raw/42-section-truncation/section-truncation.tex#L218) 和[命题 10、例 11](../raw/42-section-truncation/section-truncation.tex#L239) 区分空间、普通小范畴和一般高阶指标。讨论范围是空间值图的相容截面。共 160 项。
 
 ### 2026-12-31　原稿 41：射影完全交的长度与无穷远贡献
 
