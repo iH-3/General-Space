@@ -1764,21 +1764,21 @@ $JA/JD$ 到旧对象有普遍箭头，等价于 $D$ 在旧范畴有余等化子�
 
 ### J22　有限表示的仿射可表空间能否由张量对角恢复？
 
-**部分** · 专题 · [原稿 48 命题 5](../raw/48-affine-diagonal/affine-diagonal.tex#L254) · [有限表示与滤过余极限](../raw/48-affine-diagonal/affine-diagonal.tex#L276) · [原稿 47 命题 5](../raw/47-tensor-diagonal/tensor-diagonal.tex#L243)
+**部分** · 专题 · [原稿 48 定理 1](../raw/48-affine-diagonal/affine-diagonal.tex#L70) · [原稿 48 命题 5](../raw/48-affine-diagonal/affine-diagonal.tex#L254) · [原稿 50 引理 1](../raw/50-finite-presentation/finite-presentation.tex#L72) · [定理 1](../raw/50-finite-presentation/finite-presentation.tex#L98) · [定理 2](../raw/50-finite-presentation/finite-presentation.tex#L151) · [定理 3](../raw/50-finite-presentation/finite-presentation.tex#L174) · [定理 4](../raw/50-finite-presentation/finite-presentation.tex#L216)
 
-若两代数的 $R$-值点分别分离元素，或两者均有限 étale，则可以恢复。前一条件包括代数闭域上的有限生成约化代数。J17 的反例不是有限生成代数，J18 的反例未给出仿射表示。对一般有限表示代数，尚需证明恢复或构造同时满足这两项限制的反例。
+有限 étale 或底环值点分离元素时可恢复。若有截面，张量对角决定 $n!$ 重直积。若再假设底环为 Jacobson 环且所有极大理想的剩余域代数闭，可恢复整个有限型代数。代数闭域上无须另加截面假设。有限域上可恢复有限维代数。J17 的反例不满足有限生成，J18 的反例未给出仿射表示。一般底环上的有限表示问题仍未解决。
 
-关联　[A14](#a14) · [J17](#j17) · [J18](#j18) · [J21](#j21) · [J23](#j23)
+关联　[A09](#a09) · [J17](#j17) · [J18](#j18) · [J21](#j21) · [J23](#j23) · [J25](#j25) · [J26](#j26) · [J27](#j27)
 
 <a id="j23"></a>
 
 ### J23　代数闭域上的任意仿射可表空间能否由张量对角恢复？
 
-**部分** · 专题 · [原稿 48 式 (12)](../raw/48-affine-diagonal/affine-diagonal.tex#L254) · [代数闭域上的应用](../raw/48-affine-diagonal/affine-diagonal.tex#L278)
+**部分** · 专题 · [原稿 48 末节](../raw/48-affine-diagonal/affine-diagonal.tex#L278) · [原稿 50 定理 1](../raw/50-finite-presentation/finite-presentation.tex#L98) · [混合切方向](../raw/50-finite-presentation/finite-presentation.tex#L126) · [引理 2](../raw/50-finite-presentation/finite-presentation.tex#L136)
 
-对角同构决定坐标代数模去所有底域值点的共同核所得的商。有限生成时恢复约化商，特别能恢复有限生成约化代数。有限 étale 代数的滤过余极限也能恢复。任意坐标代数的恢复性仍待研究。
+对任意特征的代数闭域，有限型情形已证，包括含幂零元的坐标代数。用分别自然的多变量双射控制切映射，限制到对角后再由闭点与切空间判据得同构。有限 étale 代数的滤过余极限也能恢复。任意代数情形仍待研究。
 
-关联　[A09](#a09) · [J17](#j17) · [J21](#j21) · [J22](#j22) · [J24](#j24)
+关联　[A14](#a14) · [J17](#j17) · [J21](#j21) · [J22](#j22) · [J24](#j24) · [J25](#j25)
 
 <a id="j24"></a>
 
@@ -1789,6 +1789,36 @@ $JA/JD$ 到旧对象有普遍箭头，等价于 $D$ 在旧范畴有余等化子�
 固定 $n\ge 2$。若底环具有普遍恢复性，所有商环也具有该性质。因此有有限剩余域的环都不满足要求，包括任意非零有限生成 $\mathbb Z$-代数。尚未得到完整的底环分类。
 
 关联　[J17](#j17) · [J23](#j23)
+
+<a id="j25"></a>
+
+### J25　任意域上的有限维交换代数能否由张量对角恢复？
+
+**部分** · 专题 · [原稿 48 定理 1](../raw/48-affine-diagonal/affine-diagonal.tex#L70) · [原稿 50 定理 1](../raw/50-finite-presentation/finite-presentation.tex#L98) · [定理 3](../raw/50-finite-presentation/finite-presentation.tex#L174)
+
+有限 étale、代数闭域和有限域情形均可恢复。其余情形还要处理非平凡剩余域扩张及其幂零加厚。
+
+关联　[J21](#j21) · [J22](#j22) · [J23](#j23) · [J26](#j26)
+
+<a id="j26"></a>
+
+### J26　有限域上的正维有限型仿射空间能否由张量对角恢复？
+
+**部分** · 专题 · [原稿 50 定理 3](../raw/50-finite-presentation/finite-presentation.tex#L174) · [相容有限商](../raw/50-finite-presentation/finite-presentation.tex#L201) · [例 1](../raw/50-finite-presentation/finite-presentation.tex#L211)
+
+已恢复全部有限商的满同态数与有限商完备化。两条不同构的开曲线在所有有限测试代数上的点函子自然同构，说明仅靠有限测试还不够。例 1 没有给出张量对角反例。
+
+关联　[A01](#a01) · [J17](#j17) · [J22](#j22) · [J25](#j25)
+
+<a id="j27"></a>
+
+### J27　混合方向给出的微分模比较映射何时可逆，是否等于诱导同态的微分？
+
+**部分** · 专题 · [原稿 50 定理 4](../raw/50-finite-presentation/finite-presentation.tex#L216) · [有限维分解](../raw/50-finite-presentation/finite-presentation.tex#L257) · [对偶检测](../raw/50-finite-presentation/finite-presentation.tex#L268)
+
+一般底环上得到满射，张量任意底环剩余域后是同构。目标微分模有限投射时也可逆。尚需处理一般底环上的核及比较映射与通常微分的关系。
+
+关联　[J16](#j16) · [J22](#j22) · [J25](#j25)
 
 ## K　非交换广义空间
 

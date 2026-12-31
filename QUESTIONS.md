@@ -142,11 +142,16 @@ flowchart TD
   J21 --> J22["J22 有限表示"]
   J18 -.-> J22
   J22 -.-> J23["J23 代数闭域"]
+  J21 --> J25["J25 域上有限维"]
+  J22 -.-> J26["J26 有限域上正维"]
+  J22 -.-> J27["J27 微分模比较"]
 ```
 
 [原稿 47](raw/47-tensor-diagonal/tensor-diagonal.pdf) 区分了反映同构和恢复对象。[J16](research/records.md#j16) 的反例对所有非零交换底环成立。[J18](research/records.md#j18) 的连续映射构造适用于有有限剩余域的底环。
 
 [原稿 48](raw/48-affine-diagonal/affine-diagonal.pdf) 在任意底环上证明[有限 étale 恢复](research/records.md#j21)。在有限域上，放宽到有限 étale 代数的滤过余极限就出现[仿射可表反例](research/records.md#j17)，同时回答了[层条件问题](research/records.md#j20)。[有限表示](research/records.md#j22)、[代数闭域](research/records.md#j23)和[底环分类](research/records.md#j24)已有部分结果。
+
+[原稿 50](raw/50-finite-presentation/finite-presentation.pdf) 完成了 [J23 的有限型情形](research/records.md#j23)，允许非约化代数。另见[任意域上有限维](research/records.md#j25)、[有限域上正维](research/records.md#j26)及[微分模比较](research/records.md#j27)。
 
 **非交换测试与恢复**
 
@@ -255,7 +260,7 @@ flowchart TD
 
 ## 按状态查找
 
-共 **193** 项，其中 **34** 项仍有待完成的工作。
+共 **196** 项，其中 **37** 项仍有待完成的工作。
 
 | 主题 | 部分 | 待研究 | 已证 | 反例 | 合计 |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -268,11 +273,11 @@ flowchart TD
 | [G　纯净映射与闭浸入](research/records.md#g01) | 1 | 0 | 9 | 1 | 11 |
 | [H　纯净生成性与闭包](research/records.md#h01) | 0 | 2 | 6 | 2 | 10 |
 | [I　纯净参数空间与子模空间](research/records.md#i01) | 2 | 0 | 4 | 0 | 6 |
-| [J　参数化广义空间族](research/records.md#j01) | 5 | 4 | 9 | 6 | 24 |
+| [J　参数化广义空间族](research/records.md#j01) | 8 | 4 | 9 | 6 | 27 |
 | [K　非交换广义空间](research/records.md#k01) | 1 | 8 | 15 | 1 | 25 |
-| **合计** | 12 | 22 | 137 | 22 | 193 |
+| **合计** | 15 | 22 | 137 | 22 | 196 |
 
-### 部分（12）
+### 部分（15）
 
 - [A04](research/records.md#a04)　严格相容的有限检验
 - [A05](research/records.md#a05)　局部闭包的有效计算
@@ -285,6 +290,9 @@ flowchart TD
 - [J22](research/records.md#j22)　有限表示的仿射可表空间能否由张量对角恢复？
 - [J23](research/records.md#j23)　代数闭域上的任意仿射可表空间能否由张量对角恢复？
 - [J24](research/records.md#j24)　哪些交换幺环上的全部仿射可表空间都能由张量对角恢复？
+- [J25](research/records.md#j25)　任意域上的有限维交换代数能否由张量对角恢复？
+- [J26](research/records.md#j26)　有限域上的正维有限型仿射空间能否由张量对角恢复？
+- [J27](research/records.md#j27)　混合方向给出的微分模比较映射何时可逆，是否等于诱导同态的微分？
 - [K24](research/records.md#k24)　交换子理想的全部逐阶商在什么条件下能恢复原算符化？
 
 ### 待研究（22）

@@ -84,6 +84,7 @@
 | 47 | 张量对角函子及其恢复问题 | [PDF](raw/47-tensor-diagonal/tensor-diagonal.pdf) · [TeX](raw/47-tensor-diagonal/tensor-diagonal.tex) |
 | 48 | 仿射可表广义空间的张量对角恢复 | [PDF](raw/48-affine-diagonal/affine-diagonal.pdf) · [TeX](raw/48-affine-diagonal/affine-diagonal.tex) |
 | 49 | 超下降与截断塔的收敛界限 | [PDF](raw/49-postnikov-descent/postnikov-descent.pdf) · [TeX](raw/49-postnikov-descent/postnikov-descent.tex) |
+| 50 | 有限表示仿射可表广义空间的张量对角恢复 | [PDF](raw/50-finite-presentation/finite-presentation.pdf) · [TeX](raw/50-finite-presentation/finite-presentation.tex) |
 
 第 01 篇第 1–3 节讨论广义点、仿射化与态射，第 4–5 节讨论零点闭包和理想系统，第 6–7 节讨论基变换与下降，第 8–11 节讨论朴素射影化、齐次理想与射影态射。
 
@@ -183,6 +184,8 @@
 
 第 49 篇解决 [E05](research/records.md#e05)。在仿射概形的小 Zariski 站点上分别给出普通下降不保证超下降、超下降不保证 Postnikov 塔收敛的反例。对一列有限偏序集加一个尾部极限点，收敛的精确判据是各块的阿贝尔系数上同调维数一致有界。
 
+第 50 篇证明[代数闭域上的有限型恢复](research/records.md#j23)，允许幂零元，并推广到一类有截面的 Jacobson 底环。[有限域上的有限商](research/records.md#j26)决定有限维代数。第 8–10 节在任意底环上构造[微分模比较映射](research/records.md#j27)。
+
 ## 编译
 
 各篇均使用 XeLaTeX，需安装 Noto Serif CJK SC 和 Noto Sans CJK SC 字体。在仓库根目录运行
@@ -242,4 +245,5 @@
 (cd raw/47-tensor-diagonal && latexmk -xelatex tensor-diagonal.tex)
 (cd raw/48-affine-diagonal && latexmk -xelatex affine-diagonal.tex)
 (cd raw/49-postnikov-descent && latexmk -xelatex postnikov-descent.tex)
+(cd raw/50-finite-presentation && latexmk -xelatex finite-presentation.tex)
 ```

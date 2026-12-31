@@ -4,7 +4,7 @@
 
 ## 收录范围
 
-以可单独回答的问题为单位。沿用 [v4 纲领](../reading/v4/RESEARCH.md) 的 42 项和题号，按篇补入已解决的核心问题、反例、后续讨论与原稿 15–49。旧版纲领作为历史记录保留。定义、例题中的引导问句和重复表述归到相应题目，跨篇复核见 [v5 总审计](../reading/v5/AUDIT.md) 和各卷证据表，v4 逐节证明细节见[原审校记录](../reading/v4/AUDIT.md)。讨论中的建议用“讨论”标注，须与正文已经证明的结论区分。
+以可单独回答的问题为单位。沿用 [v4 纲领](../reading/v4/RESEARCH.md) 的 42 项和题号，按篇补入已解决的核心问题、反例、后续讨论与原稿 15–50。旧版纲领作为历史记录保留。定义、例题中的引导问句和重复表述归到相应题目，跨篇复核见 [v5 总审计](../reading/v5/AUDIT.md) 和各卷证据表，v4 逐节证明细节见[原审校记录](../reading/v4/AUDIT.md)。讨论中的建议用“讨论”标注，须与正文已经证明的结论区分。
 
 | 原稿 | 主题与入口 |
 | --- | --- |
@@ -57,6 +57,7 @@
 | 47 | [张量对角反例与带标记恢复](records.md#j16)、[仿射可表性](records.md#j17)、[滤过余极限](records.md#j18)、[置换相容性](records.md#j19)、[强下降条件](records.md#j20) |
 | 48 | [仿射可表反例](records.md#j17)、[层条件](records.md#j20)、[有限 étale 恢复](records.md#j21)、[有限表示](records.md#j22)、[代数闭域](records.md#j23)、[底环分类](records.md#j24) |
 | 49 | [普通下降、超下降与截断塔的收敛界限](records.md#e05) |
+| 50 | [有限表示](records.md#j22)、[代数闭域](records.md#j23)、[域上有限维](records.md#j25)、[有限商](records.md#j26)、[微分模](records.md#j27) |
 
 ## 随研究更新
 
@@ -73,6 +74,14 @@ python3 research/index.py --check
 校验覆盖 v4 题号保留、锚点、状态、关联目标、本地文件、源码行号范围和汇总一致性。移动源码段落后仍须人工复核链接指向的命题。
 
 ## 修订记录
+
+### 2027-01-01　原稿 50 · 有限表示仿射可表广义空间的张量对角恢复
+
+[J22](records.md#j22)、[J23](records.md#j23) 的一般情形仍为部分。分列 [J25](records.md#j25)、[J26](records.md#j26)、[J27](records.md#j27)，总计 196 项。
+
+- [引理 1](../raw/50-finite-presentation/finite-presentation.tex#L72) 以删去变量的投影提取置换坐标。[定理 1](../raw/50-finite-presentation/finite-presentation.tex#L98) 通过两个双数方向比较切映射，取不动子空间无需除以阶乘。[定理 2](../raw/50-finite-presentation/finite-presentation.tex#L151) 核对了全局构造在闭纤维上的相容性。
+- [定理 3](../raw/50-finite-presentation/finite-presentation.tex#L174) 先处理空点集，再比较点数对数多项式的系数。补证[有限商同构的相容选择](../raw/50-finite-presentation/finite-presentation.tex#L201)，用[开曲线例子](../raw/50-finite-presentation/finite-presentation.tex#L211)标明有限测试的边界。
+- [定理 4](../raw/50-finite-presentation/finite-presentation.tex#L216) 中的自然性限于各张量因子。用直和投影构造比较映射后，专在[剩余域有限维模](../raw/50-finite-presentation/finite-presentation.tex#L257)上证明预复合公式，再作[对偶检测](../raw/50-finite-presentation/finite-presentation.tex#L268)。
 
 ### 2027-01-01　原稿 49 · 超下降与截断塔的收敛界限
 

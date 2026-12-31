@@ -1,0 +1,287 @@
+% !TeX program = xelatex
+% UTF-8. Run XeLaTeX twice. Fonts: Noto Serif CJK SC and Noto Sans CJK SC.
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec,mathrsfs,amsmath,amssymb,booktabs,xcolor,fancyhdr,lastpage}
+\usepackage[left=25mm,right=25mm,top=25.5mm,bottom=24mm,headheight=26pt,headsep=8mm,footskip=12mm]{geometry}
+\definecolor{ink}{HTML}{193749}
+\definecolor{accent}{HTML}{006966}
+\definecolor{muted}{HTML}{506477}
+\definecolor{wash}{HTML}{EEF6F5}
+\usepackage[unicode,colorlinks,urlcolor=accent,linkcolor=accent,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={有限表示仿射可表广义空间的张量对角恢复},pdfsubject={广义空间研究问题 J22、J23}}
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1.4pt
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}广义空间\quad{\color{accent} / }\quad 有限表示与张量对角}
+\fancyhead[R]{\small\sffamily\color{accent}原始笔记\quad 50\enspace / \enspace J22、J23}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}有限表示仿射可表广义空间的张量对角恢复}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage\enspace{\color{muted}/\enspace\pageref*{LastPage}}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\linespread{1.27}\raggedbottom\emergencystretch=3em
+\newcommand{\topic}[1]{\clearpage\section[#1]{\color{ink}\sffamily #1}}
+\newcommand{\key}[1]{\par\smallskip{\sffamily\bfseries\color{accent}#1}\quad}
+\newcommand{\focus}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}%
+\noindent\colorbox{wash}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Map}{Map}
+\DeclareMathOperator{\LC}{LC}
+\DeclareMathOperator{\Sur}{Sur}
+\newcommand{\D}{\mathscr D}
+\newcommand{\A}{\mathcal A_R}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\fr}{\mathrm{Fr}}
+\newcommand{\fm}{\mathfrak m}
+\newcommand{\fp}{\mathfrak p}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\stacks}[2]{\href{https://stacks.math.columbia.edu/tag/#1}{#2}}
+\newcommand{\old}[2]{\href{https://github.com/iH-3/General-Space/blob/47f53338340f90948a98b5ac250b4d2c22f1f23f/raw/48-affine-diagonal/affine-diagonal.tex\#L#1}{#2}}
+\DeclareMathOperator{\Der}{Der}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Om}{\Omega}
+\newcommand{\ot}{\otimes}
+\newcommand{\Z}{\mathbb Z}
+\begin{document}
+{\sffamily\bfseries\color{ink}\LARGE 有限表示仿射可表广义空间的张量对角恢复\par}
+{\sffamily\color{accent}广义空间原始笔记 50\quad 2027 年 1 月 1 日\quad J22、J23}
+\section[有限表示条件下的恢复]{\sffamily\color{ink}有限表示条件下的恢复}
+固定交换幺环 $R$ 和整数 $n\ge2$。在含幺交换 $R$-代数范畴上考虑两个仿射可表广义空间 $X=h_B,\ Y=h_C$。本文 $\Hom_R(B,A)$ 表示保幺 $R$-代数同态集，模同态另加标记。设
+\[
+ P_n(A)=A^{\ot_R n},\qquad (\D_n X)(A)=X(P_n(A))=\Hom_R(B,P_n(A)).
+\]
+\key{问题 J22} 若 $B,C$ 有限表示，存在自然同构
+\[
+ \Theta:\D_n X\xrightarrow{\sim}\D_n Y,\tag{1}
+\]
+能否推出 $B\simeq_R C$？这里只要求对每个换环 $a$ 与 $a^{\ot n}$ 相容。反向由预复合立即成立。下文始终假设式 (1)。
+
+\old{70}{原稿 48 定理 1}证明有限 étale 情形。该稿\old{224}{仿射反例}用到无限多个独立幂等元，坐标代数在有限域上不可能有限生成。有限表示能排除这种构造，还需处理幂零元与非平凡的剩余域扩张。
+
+\focus{代数闭域上，有限型仿射概形连同其幂零结构都可以恢复。有限域上，有限型代数的全部有限商及其逆极限可以恢复，特别包括有限维代数本身。}
+
+\key{证明路线} 第 2–4 节先用直积把不同测试变量分开，再用两个独立无穷小方向证明切映射与置换相容。第 5 节处理有截面的 Jacobson 底环。第 6–7 节用有限测试代数计数，并说明这种测试的局限。第 8–10 节在任意底环上构造微分模之间的比较映射。
+
+\key{范围} 本文只需 $B,C$ 为有限型，即作为代数有限生成。所证情形因而也适用于有限表示代数。J22 的一般底环情形与 J23 的任意代数情形均保留。记 $s_A:A\to P_n(A)$ 为第一因子同态，$\mu_A:P_n(A)\to A$ 为乘法同态。允许零环。
+
+\topic{从直积中分离全部变量}
+\key{引理 1} 设 $x_0\in X(R)$，令 $y_0=\Theta_R(x_0)$。记 $d=n!$，$T=A_1\ot_R\cdots\ot_R A_n$。有关于各个 $A_i$ 分别自然的双射
+\[
+ \Psi_{A_1,\ldots,A_n}:\prod_{w\in S_n} X(T)\xrightarrow{\sim}\prod_{w\in S_n}Y(T).\tag{2}
+\]
+重新编号变量时，同步重排张量因子和坐标标号，双射与这些重排相容。
+
+\key{证明} 取 $D=\prod_i A_i$，把 $[n]=\{1,\ldots,n\}$ 中字母组成的长度 $n$ 的字记为 $w$。张量积对有限直积分配，点函子保持直积，故
+\[
+ X(P_n(D))\simeq
+ \prod_{w\in[n]^n}X(A_{w_1}\ot_R\cdots\ot_R A_{w_n}).\tag{3}
+\]
+沿删去 $A_j$ 的投影，右端恰保留遗漏字母 $j$ 的所有坐标。令每个投影的像都等于 $x_0$ 的常值延拓。由 $R\to\prod_{i\ne j}A_i$ 的自然性，$\Theta$ 与逆在两边分别保持以 $x_0,y_0$ 指定的这些条件。
+
+自由的字必须恰好用遍全部字母，因而是置换。按变量标签把每一项重排为 $T$，即得式 (2)。分量同态的直积给出分别自然性。重排直积因子时字的标签由 $w$ 变为 $\sigma w$，这给出所述相容性。\done
+
+\key{只变动一个变量} 在第 $i$ 个位置放 $A$，其余放 $R$，得到概形同构 $H_i:X^d\to Y^d$。于是 $B^{\ot_R d}\simeq C^{\ot_R d}$。置换标号上的左正则作用记为 $\rho$，有
+\[
+ H_{\sigma(i)}=\rho_Y(\sigma)H_i\rho_X(\sigma)^{-1}.\tag{4}
+\]
+令 $H=H_1$。在 $R$-值点上各 $H_i$ 相同，故 $H_R$ 与 $\rho$ 交换，其不动点集恰为对角。设 $e$ 为恒等置换，定义
+\[
+ f=\operatorname{pr}_eH\Delta_X,\qquad g=\operatorname{pr}_eH^{-1}\Delta_Y.\tag{5}
+\]
+于是 $f_R,g_R$ 互逆。式 (4) 尚不保证 $H$ 作为概形态射与 $\rho$ 交换。
+
+\topic{两个无穷小方向与置换对称性}
+\key{定理 1} 若 $R=k$ 为任意特征的代数闭域，$B,C$ 有限型，则
+\[
+ \boxed{\D_n h_B\simeq\D_n h_C\ \Longrightarrow\ B\simeq_k C.}\tag{6}
+\]
+若 $X(k)$ 为空，则 $Y(k)$ 亦空，\stacks{00FV}{零点定理}给出 $B=C=0$。否则任选引理 1 的基点。以下证明式 (5) 中的 $f,g$ 都是同构。
+
+\key{切映射} 固定任意 $x\in X(k)$，令 $y=f(x)$。记 $V=T_xX$，$W=T_yY$，并用 $x^d$ 表示对角元组。由上一节，所有 $H_i$ 都把 $x^d$ 送至 $y^d$。令
+\[
+ M_i=d(H_i)_{x^d}:V^d\xrightarrow{\sim}W^d.
+\]
+我们将证明各 $M_i$ 相同。这一步只用 $k$ 无限。
+
+\key{标量检验} 取 $i\ne j$，在式 (2) 的第 $i$ 位放 $k[\eps]/(\eps^2)$，第 $j$ 位放任意 $k$-代数 $S$，其余放 $k$。模 $\eps$ 固定为常值点 $x^d$。自然性给出
+\[
+ x^d+\eps z\longmapsto y^d+\eps L_S(z),
+ \qquad L_S:V^d\ot_k S\longrightarrow W^d\ot_k S .
+\]
+确实，提升由在 $x$ 处取值于 $S$ 的导子给出。余切空间 $\Om_{B/k}\ot_{B,x} k$ 有限维，故其到 $S$ 的线性映射空间是 $V\ot_k S$，对 $Y$ 同理。
+
+在第 $i$ 位使用平方零代数 $k\oplus k^2$，分别投影到两方向再用求和映射，得到 $L_S$ 保加。用 $\eps\mapsto a\eps$ 得 $k$-线性。第 $j$ 位给出关于 $S$ 的自然性，且 $L_k=M_i$。
+
+对 $v\in V^d$，向量多项式 $L_{k[t]}(v\ot t)$ 在每个 $a\in k$ 处取值 $aM_i(v)$。因 $k$ 无限，它必为 $M_i(v)\ot t$。代入任意 $t\mapsto s\in S$，再由加性得
+\[
+ L_S=M_i\ot_k\id_S.\tag{7}
+\]
+这里先证明的是 $k$-线性。若一开始就假设 $S$-线性，便遗漏了需要证明的关键一步。
+
+\topic{从切映射到坐标代数同构}
+\key{混合方向} 在上一节取 $S=k[\eta]/(\eta^2)$。对同一输入 $x^d+\eps\eta v$，先把 $\eps$ 看成切方向，或先把 $\eta$ 看成切方向。由式 (7)，输出分别写成
+\[
+ y^d+\eps\eta M_i(v)=y^d+\eps\eta M_j(v).
+\]
+比较 $\eps\eta$ 系数得 $M_i=M_j$。微分式 (4) 知 $M_1$ 及其逆均与置换作用交换。不动子空间就是对角子空间，限制到它们便得
+\[
+ df_x: T_xX\xrightarrow{\sim}T_yY,\qquad dg_y=(df_x)^{-1}.\tag{8}
+\]
+没有除以 $n!$，故特征整除 $n!$ 时仍然成立。
+
+\key{引理 2} 设 $D$ 为代数闭域 $k$ 上有限型代数。若 $u:D\to D$ 是 $k$-代数自同态，对应的态射固定全部闭点并在其切空间上为恒等，则 $u$ 是自同构。
+
+\key{证明} 由\stacks{00FV}{零点定理}，$u(a)-a$ 对每个 $a\in D$ 都幂零，故 $a$ 满足首一方程 $(Z-u(a))^r=0$。有限个代数生成元均整，故经 $u$ 作用的 $D$-模 $u_*D$ 有限生成。
+
+任取极大理想 $\fm$。切空间条件对偶后给出 $u(a)-a\in\fm^2$（$a\in\fm$）。在 $D_\fm$ 中对 $\fm D_\fm/u(\fm)D_\fm$ 用\stacks{00DV}{Nakayama 引理}，得
+\[
+ u(\fm)D_\fm=\fm D_\fm.
+\]
+又因 $u(a)-a$ 幂零，有 $\sqrt{u(\fm)D}=\fm$。商环 $D/u(\fm)D$ 只有一个极大理想，局部化不改变它，故它等于 $k$。
+
+所以 $1$ 在 $u_*D$ 的各闭纤维上生成。对 $u_*D/u(D)$ 在各极大理想处再用 Nakayama 引理，得到 $u$ 满。$D$ 为 Noether 环，取 $\ker u^r=\ker u^{r+1}$。若 $u(a)=0$，由满性写 $a=u^r(b)$，则 $b\in\ker u^{r+1}=\ker u^r$，故 $a=0$。\done
+
+\key{定理 1 的结尾} 式 (5)、(8) 使 $gf,fg$ 均满足引理 2，故两个复合可逆，$f,g$ 各自可逆。这并未断言两个复合在幂零元上恒等。\done
+
+\topic{具有截面的 Jacobson 底环情形}
+\key{定理 2} 设 $R$ 是 Jacobson 环，每个极大理想的剩余域都代数闭。若 $B,C$ 为有限型 $R$-代数且 $X(R)\ne\varnothing$，则式 (1) 推出 $B\simeq_R C$。
+
+\key{统一构造} 选定一个截面 $x_0$，在 $R$ 上作式 (5)。对极大理想 $\fm\subset R$ 置 $k=R/\fm$。对任意 $k$-代数 $A$，因 $R\to k$ 满，有 $A^{\ot_R n}=A^{\ot_k n}$ 的典范识别，故 $\Theta$ 限制为剩余域上的对角同构。
+
+还要确认全局的 $f,g$ 在闭纤维上就是定理 1 所构造的映射。式 (2) 中
+\[
+ (A,R,\ldots,R)\longrightarrow(A,k,\ldots,k)
+\]
+在每个自由坐标上诱导 $A\to A$ 的恒等，固定的坐标由 $x_0,y_0$ 约化得到。由分别自然性，两个构造一致。于是每条闭纤维上 $f_k,g_k$ 都可逆，且两复合固定全部闭点。
+
+\key{全局满性} 记 $a:B\to B$ 为 $gf$ 的坐标同态。由\stacks{00FZ}{Jacobson 环的有限型定理，命题 10.35.19}，$B$ 也是 Jacobson 环，其极大理想收缩到极大理想且剩余域扩张有限。这里扩张平凡。因此 $a(b)-b$ 落在所有极大理想中，从而幂零。如引理 2，$a_*B$ 有限生成。
+
+每条闭纤维上的满性给出 $B=a(B)+\fm B$。对 $a_*B/a(B)$ 在 $B$ 的每个极大理想处局部化，取其收缩 $\fm$，用 Nakayama 引理得商为零，故 $a$ 满。
+
+\key{去掉 Noether 假设} 写 $B=R[b_1,\ldots,b_s]$。为每个 $b_i$ 选一个原像。给定 $z\in\ker a$，把 $z$、所有 $a(b_i)$ 及所选原像的多项式表达式中的系数加入 $R$ 的素子环，得有限生成的 $\Z$-代数 $R_0$。于是
+\[
+ B_0=R_0[b_1,\ldots,b_s]\subseteq B
+\]
+为 Noether 环，$a$ 限制为其满自同态。由引理 2 末尾的核升链论证，$z=0$。同理处理 $fg$，即得结论。\done
+
+例如 $R$ 可以是代数闭域上的任意有限型代数。截面用于选取全局的式 (5)，逐条纤维给出同构本身并不保证这些同构能拼合。
+
+\topic{有限域上由点数恢复全部有限商}
+\key{定理 3} 设 $k=\F_q$，$B,C$ 为有限型 $k$-代数。则式 (1) 推出对每个有限 $k$-代数 $A$ 有
+\[
+ \begin{aligned}
+ |\Hom_k(B,A)|&=|\Hom_k(C,A)|,\\
+ |\Sur_k(B,A)|&=|\Sur_k(C,A)|.
+ \end{aligned}\tag{9}
+\]
+两代数关于全部有限商的完备化同构。若其中一个在 $k$ 上有限维，则 $B\simeq_k C$。这里 $\Sur$ 表示满同态。
+
+\key{局部情形} 记 $N_X(A)=|X(A)|$。先设 $A$ 有限局部，剩余域 $L=\F_{q^r}$。有 $k$-代数截面 $L\to A$。事实上，令 $Q=q^r$，对 $\bar z\in L$ 任选提升 $z$，取 $z^{Q^a}$，其中 $Q^a$ 不小于极大理想的幂零指数。由 Frobenius 加性，结果与提升无关，且给出所需截面。
+
+$A\xrightarrow{s_A} P_n(A)\xrightarrow{\mu_A}A$ 的复合为恒等，故 $X(A),Y(A)$ 同时为空或同时非空。非空时 $X(L),Y(L)$ 也非空。把 $A$ 与 $s$ 份 $L$ 作直积，按出现 $A$ 的次数分类，由式 (3) 得
+\[
+ N_X(P_n(A\times L^s))=
+ \prod_{j=0}^n N_X(A^{\ot j}\ot_k L^{\ot(n-j)})^{\binom nj s^{n-j}}.\tag{10}
+\]
+张量幂均在 $k$ 上，零次幂为 $k$。每项均为正，且因有限生成而有限。对 $Y$ 同样展开。由式 (1)，两式取对数后在一切正整数 $s$ 上相等。比较 $s^{n-1}$ 的系数，得两边在 $A\ot_k L^{\ot(n-1)}$ 上点数相等。
+
+$L/k$ 可分且正规，故 $L\ot_k L\simeq L^r$。沿截面换底，得 $A\ot_k L^{\ot(n-1)}\simeq A^{r^{n-1}}$。取整数根得 $N_X(A)=N_Y(A)$。
+
+\key{一般有限代数} 由\stacks{00J4}{Artin 环的直积分解}得式 (9) 第一行，零环也显然成立。把同态按其像分类，
+\[
+ |\Hom_k(B,A)|=\sum_{D\subseteq A}|\Sur_k(B,D)|,
+\]
+求和遍历含幺 $k$-子代数。按 $|A|$ 递增扣除真子代数的贡献，得式 (9) 第二行。
+
+\topic{相容的有限商与有限测试的界限}
+\key{同时选取同构} 令 $I_m(B)$ 为所有基数至多 $m$ 的商的核之交，$B_m=B/I_m(B)$，类似定义 $C_m$。有限集上代数结构的选择有限，且同态只需指定有限个生成元的像，故这些交均为有限交，$B_m,C_m$ 有限。
+
+由式 (9)，有满射 $C\to B_m$。与 $B_m$ 到定义它的各小商的投影复合后都消去 $I_m(C)$。各投影的核之交为零，故得到满射 $C_m\to B_m$。对称地有反向满射，故 $B_m\simeq C_m$。
+
+当 $r\le m$，$B_m\to B_r$ 的核由 $B_m$ 的全部基数至多 $r$ 的商内在确定，所以每层同构均诱导所有低层同构。每层同构集有限非空。在任意高层取得的同构中，逐层选取有任意高延伸的限制，得相容族，因而有拓扑代数同构
+\[
+ \boxed{\varprojlim_m B_m\simeq\varprojlim_m C_m.}\tag{11}
+\]
+\key{有限维结论} 若 $B$ 有限，$C$ 的有限商大小都不超过 $|B|$。对 $0\ne c\in C$，选含其零化理想的极大理想 $\fm$，则 $c/1\ne0$。由\stacks{00IP}{Krull 交定理}，某个 $C/\fm^a$ 检出 $c$。此商有限，因为剩余域有限且各次商有限维。故若有 $|B|+1$ 个不同元素，取有限多个这样的商分离各对，再取直积中的像即矛盾。于是 $C$ 亦有限，双向满射给出同构。\done
+
+\key{例 1} 在 $k=\F_7$ 上令 $B_a=k[t,1/(t(t-1)(t-a))]$，取 $a=2,3$。在有限局部代数上，把 $h_{B_2}$ 的点 $z$ 在剩余类为 $3$ 时送到 $z-1$，其余不动。逆在剩余类为 $2$ 时加一。有限局部环间的保幺映射保持极大理想并诱导剩余域嵌入。一般有限环到局部因子的映射恰经一个源因子，故上述双射按因子延拓后自然。
+
+但两曲线不同构。若同构，则函数域同构给出一次分式变换（互逆有理函数的次数相乘为一），须把删去的四点集 $\{\infty,0,1,2\}$ 送至 $\{\infty,0,1,3\}$。由 $z\mapsto1-z,1/z$ 生成的交比轨道分别为 $\{2,4,6\}$ 与 $\{3,5\}$，互不相交。此例只说明有限测试的局限，未验证式 (1)。
+
+\topic{无截面时的混合平方零方向}
+\key{定理 4} 设 $R$ 任意，$B,C$ 为有限型。记
+\[
+ T=P_n(B),\qquad q=\Theta_B(s_B):C\to T,\qquad u=\mu_B q:C\to B.
+\]
+则存在 $B$-模满射
+\[
+ \boxed{\Phi_u:B\ot_{C,u}\Om_{C/R}\longrightarrow\Om_{B/R}}\tag{12}
+\]
+对每个 $\fp\in\Spec R$，张量 $\kappa(\fp)$ 后为同构。对 $\Theta^{-1}$ 对称地有 $\Phi_v$，其中 $v=\mu_C\Theta_C^{-1}(s_C)$。这里未认定 $\Phi_u$ 等于通常的 $du$。
+
+\key{构造纤维} 取 $B$-模 $M_i$，令 $A_i=B\oplus M_i$ 为平方零扩张，$D=\prod_i A_i$，$\delta:B\to D$ 为各标准包含组成的同态。用
+\[
+ P_n(\delta)s_B,\qquad P_n(\delta)q
+\]
+作对应基点，二者由 $\Theta_D$ 相连。对每个 $j$ 要求把 $M_j$ 置零后点都退回相应基点。由自然性，$\Theta_D$ 在这两个约束集间给出双射。
+
+式 (3) 中遗漏 $j$ 的字在该投影下不变，故其坐标已固定。对置换字 $w$，按变量标签重排后，$\bigotimes_i(B\oplus M_i)$ 作为模直和分解，分量由选取 $M_i$ 的位置子集标号。所有置零映射的核之交恰为
+\[
+ N=M_1\ot_R\cdots\ot_R M_n.
+\]
+这是平方零理想，其上的作用经 $T$ 分解。故该坐标的变化恰为取值于 $N$ 的导子，且任意这样的导子加回基点都给出一个提升。
+
+\key{基点的顺序} 记 $\iota_i:B\to T$ 为第 $i$ 个包含，$\rho_w$ 把原第 $i$ 个张量因子移到第 $w(i)$ 位。式 (3) 的置换坐标上，两基点在 $T$ 中分别是 $\iota_{w(1)}$ 和 $\rho_w q$。这些公式只用 $\delta$ 的自然性，不要求 $\Theta$ 与张量置换相容。
+
+\topic{从分解张量上的自然性构造比较映射}
+记 $[U,V]_T=\Hom_{T\text{-}\mathrm{Mod}}(U,V)$。由\stacks{00RM}{微分模的泛性质}，上一节给出关于各 $M_i$ 分别自然的双射
+\[
+ \begin{gathered}
+ \beta_M:[P,N]_T\xrightarrow{\sim}[Q,N]_T,\\
+ P=\bigoplus_{w\in S_n}P_w,\qquad P_w=T\ot_{B,\iota_{w(1)}}\Om_{B/R},\\
+ Q=\bigoplus_{w\in S_n}T\ot_{C,\rho_w q}\Om_{C/R}.
+ \end{gathered}\tag{13}
+\]
+在任一位放两个模的直和，用投影和求和得保加性。该位的乘标量映射给出对 $\iota_i(B)$ 的线性，故 $\beta_M$ 为 $T$-线性。
+
+\key{比较映射} 取元组 $U^w$，在 $i=w(1)$ 位放 $\Om_{B/R}$，其余位放 $B$，其张量积为 $P_w$。将投影 $p_w:P\to P_w$ 代入，定义
+\[
+ \alpha_w=\beta_{U^w}(p_w):Q\to P_w,\qquad \alpha=(\alpha_w)_w:Q\to P.
+\]
+重新编号变量同时把 $U^w,p_w$ 送至 $U^{\sigma w},p_{\sigma w}$，基点由同一个 $\delta$ 给出。因此 $\alpha$ 与 $P,Q$ 上结合因子重排和标号左乘的半线性作用交换。
+
+\key{需要的分解} 式 (13) 只知对逐因子模映射自然，不能直接在全部 $T$-模上使用 Yoneda 引理。固定 $k=\kappa(\fp)$，假设各 $M_j$ 均为有限维 $k$-空间且为 $B\ot_R k$-模。此时 $N=\bigotimes_k M_j$，因为 $k\ot_R k\simeq k$。我们断言
+\[
+ \beta_M(h)=h\alpha\qquad(h:P\to N).\tag{14}
+\]
+只须处理 $h=h_w p_w$。按延拓标量的伴随，$h_w$ 对应于从 $\Om_{B/R}$ 到 $N$ 的 $B$-线性映射，$B$ 在第 $i=w(1)$ 位作用。对其他各 $M_j$ 选 $k$-基。按它们的纯张量积基展开，该映射是有限个
+\[
+ z\longmapsto m_1\ot\cdots\ot a_i(z)\ot\cdots\ot m_n
+\]
+之和，$a_i$ 为 $B$-线性。每项由 $U^w\to M$ 的逐位映射诱导，余位用 $b\mapsto bm_j$。分别自然性和加性正好给出式 (14)。
+
+\topic{从有限维对偶回到剩余域纤维}
+\key{对偶检测} 令 $B_k=B\ot_R k$。取任意有限维代数商 $B_k\twoheadrightarrow E$，把 $M_i$ 都取成 $E^\vee=\Hom_{k\text{-}\mathrm{Mod}}(E,k)$，其中 $E$ 以乘法的对偶作用。记 $F=E^{\ot_k n}$，则
+\[
+ N\simeq F^\vee,\qquad [P,F^\vee]_T\simeq(P\ot_T F)^\vee .
+\]
+第二式把映射 $h$ 送到 $(p\ot z\mapsto h(p)(z))$，对 $Q$ 同理。由式 (13)、(14)，$\alpha\ot_T F$ 的线性对偶可逆，故它本身可逆。再沿乘法 $F\to E$ 拉回，得到 $\alpha\ot_T E$ 可逆。
+
+\key{取对角} 沿 $\mu_B:T\to B$ 拉回 $\alpha$，得
+\[
+ (B\ot_{C,u}\Om_{C/R})^d\longrightarrow(\Om_{B/R})^d.
+\]
+由于 $\mu_B\rho_w=\mu_B$，现在两侧的作用只置换直和分量。限制到不动子模即得式 (12)。这些子模就是对角，故取它们与任意换底相容。上一段所得同构的逆也与置换交换，于是 $\Phi_u\ot_B E$ 为同构。
+
+\key{从商到模} 记 $\Phi_u\ot_R k$ 为 $\varphi:L\to L'$。对 $B_k$ 的每个极大理想 $\fm$ 和 $a\ge1$，$E=B_k/\fm^a$ 在 $k$ 上有限维。取 $a=1$ 由 Nakayama 引理得 $\varphi$ 满。若 $z\in\ker\varphi$，由各阶商上的单性，有
+\[
+ z/1\in\bigcap_{a\ge1}\fm^a L_\fm=0
+\]
+（\stacks{00IP}{Krull 交定理}）。故 $\varphi$ 为同构。最后，在 $B$ 的任一极大理想处取它在 $R$ 中的收缩 $\fp$。余核有限生成且模 $\fp$ 后在此处消失，故由 Nakayama 引理得 $\Phi_u$ 满。交换两边同理。\done
+
+\key{推论} 若 $R$ 为域，则式 (12) 是同构。若 $\Om_{B/R}$ 有限投射，满射分裂，核是有限生成直和因子，逐纤维为零，故也得同构。一般底环上未推出核消失。即使已知微分模同构，仍需构造可逆的坐标同态才能解决 J22。
+\end{document}
