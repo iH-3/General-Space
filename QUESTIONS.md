@@ -156,6 +156,21 @@ flowchart TD
   C29["C29 交换测试的轨道层化"] -.-> K16["K16 单侧轨道的层化"]
 ```
 
+**交换空间的算符化**
+
+```mermaid
+flowchart TD
+  K17["K17 交换限制的左右伴随"] --> K19["K19 子空间提升的区间"]
+  K17 -.-> K25["K25 延拓与层化"]
+  K18["K18 仿射与方程提升"] --> K21["K21 射影闭提升的判据"]
+  K19 -.-> K21
+  K21 -.-> K15["K15 改用中心缩放"]
+  K18 -.-> K22["K22 保标记同构分类"]
+  K22 -.-> K24["K24 逐阶商的恢复"]
+  K18 -.-> K20["K20 保持复合的障碍"]
+  K20 -.-> K23["K23 限制可提升的态射"]
+```
+
 **商的存在与关系的恢复**
 
 ```mermaid
@@ -214,12 +229,14 @@ flowchart TD
 | 非交换轨道的线性提升 | [K08](research/records.md#k08) 给出有限生成源模的判据。[K11](research/records.md#k11) 刻画何时所有保零态射都能提升，[K12](research/records.md#k12) 在域上从轨道同构恢复任意模 | [K13](research/records.md#k13) 追问给定一次项后的歧义，[K16](research/records.md#k16) 考察轨道的集合层化。 |
 | 矩阵环上的射影几何 | [K09](research/records.md#k09) 用行空间描述每个秩层，最高秩对应幺模行 | [K14](research/records.md#k14) 追问保持秩和包含关系的双射何时能延拓到所有测试代数。 |
 | 矩阵表示能恢复什么 | [K05](research/records.md#k05) 给出全部有限阶矩阵测试都无法区分的代数 | [K06](research/records.md#k06) 计算有限维模遗忘函子的自然自同态环，区分分离元素与恢复代数。 |
+| 交换空间的算符化 | [K17](research/records.md#k17) 给出典范延拓，[K18](research/records.md#k18) 刻画仿射提升。[K19](research/records.md#k19) 允许任意子函子，[K21](research/records.md#k21) 要求在指定射影空间内可表闭 | [K22](research/records.md#k22) 按标记分类，[K24](research/records.md#k24) 考察逐阶商，[K25](research/records.md#k25) 考察层化。 |
+| 多项式的相容提升 | [K20](research/records.md#k20) 在三次截断中排除全部保原点多项式的相容提升，并判定二次情形 | [原稿 46 定理 6](raw/46-operatorization/operatorization.tex#L257) 处理线性映射，[K23](research/records.md#k23) 追问可加入哪些非线性态射。 |
 
 <!-- index -->
 
 ## 按状态查找
 
-共 **176** 项，其中 **30** 项仍有待完成的工作。
+共 **185** 项，其中 **34** 项仍有待完成的工作。
 
 | 主题 | 部分 | 待研究 | 已证 | 反例 | 合计 |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -233,8 +250,8 @@ flowchart TD
 | [H　纯净生成性与闭包](research/records.md#h01) | 0 | 2 | 6 | 2 | 10 |
 | [I　纯净参数空间与子模空间](research/records.md#i01) | 2 | 0 | 4 | 0 | 6 |
 | [J　参数化广义空间族](research/records.md#j01) | 2 | 4 | 8 | 2 | 16 |
-| [K　非交换广义空间](research/records.md#k01) | 0 | 5 | 10 | 1 | 16 |
-| **合计** | 7 | 23 | 128 | 18 | 176 |
+| [K　非交换广义空间](research/records.md#k01) | 0 | 9 | 15 | 1 | 25 |
+| **合计** | 7 | 27 | 133 | 18 | 185 |
 
 ### 部分（7）
 
@@ -246,7 +263,7 @@ flowchart TD
 - [J05](research/records.md#j05)　参数族问题 A · 有效参数何时可表？
 - [J09](research/records.md#j09)　参数族问题 E · 多少阶无穷小测试足以判定常值？
 
-### 待研究（23）
+### 待研究（27）
 
 - [A04](research/records.md#a04)　严格相容的有限检验
 - [A05](research/records.md#a05)　局部闭包的有效计算
@@ -271,8 +288,12 @@ flowchart TD
 - [K14](research/records.md#k14)　矩阵点上保持秩与包含关系的双射族何时可延拓为轨道自同构？
 - [K15](research/records.md#k15)　只按指定中心子环的单位缩放时，能否从射影零点函子恢复高次方程？
 - [K16](research/records.md#k16)　单侧单位轨道的集合层化何时由局部循环子模描述？
+- [K22](research/records.md#k22)　固定交换化后，如何分类有限表示的仿射算符化？
+- [K23](research/records.md#k23)　哪些包含线性映射的多项式子范畴允许相容的自由算符化？
+- [K24](research/records.md#k24)　交换子理想的全部逐阶商在什么条件下能恢复原算符化？
+- [K25](research/records.md#k25)　交换限制和两种典范算符化何时与层化相容？
 
-### 已证（128）
+### 已证（133）
 
 - [A01](research/records.md#a01)　足够的测试族
 - [A02](research/records.md#a02)　全局理想恢复
@@ -402,6 +423,11 @@ flowchart TD
 - [K10](research/records.md#k10)　全部左单位作用下，有限生成模的射影可表闭子空间由哪些方程定义？
 - [K11](research/records.md#k11)　哪类底代数上任意模之间的保零轨道态射都能线性提升？
 - [K12](research/records.md#k12)　全部结合代数测试下，未标记零截面的轨道同构能否恢复任意左模？
+- [K17](research/records.md#k17)　交换限制有哪些典范延拓？算符化范畴有始对象和终对象吗？
+- [K18](research/records.md#k18)　仿射可表算符化与固定坐标下的方程提升分别由什么数据刻画？
+- [K19](research/records.md#k19)　固定环境的算符化后，一个交换子空间有哪些子函子提升？
+- [K20](research/records.md#k20)　自由坐标下，同时保持多项式复合的障碍最早在哪一阶出现？
+- [K21](research/records.md#k21)　交换射影零点函子何时有标准左单位轨道内的可表闭算符化？
 
 ### 反例（18）
 

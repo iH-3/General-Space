@@ -66,6 +66,7 @@
 | 43 | 固定零阶空间的逐阶提升 | [PDF](raw/43-postnikov-lifts/postnikov-lifts.pdf) · [TeX](raw/43-postnikov-lifts/postnikov-lifts.tex) |
 | 44 | 非交换广义 R-空间及其基本性质 | [PDF](raw/44-noncommutative/noncommutative.pdf) · [TeX](raw/44-noncommutative/noncommutative.tex) |
 | 45 | 非交换朴素射影空间 | [PDF](raw/45-nc-projective/nc-projective.pdf) · [TeX](raw/45-nc-projective/nc-projective.tex) |
+| 46 | 交换空间的非交换化（算符化） | [PDF](raw/46-operatorization/operatorization.pdf) · [TeX](raw/46-operatorization/operatorization.tex) |
 
 第 01 篇第 1–3 节讨论广义点、仿射化与态射，第 4–5 节讨论零点闭包和理想系统，第 6–7 节讨论基变换与下降，第 8–11 节讨论朴素射影化、齐次理想与射影态射。
 
@@ -157,6 +158,8 @@
 
 第 45 篇从左单位轨道出发，描述[矩阵环上的射影点](research/records.md#k09)和[可表闭子空间](research/records.md#k10)，给出有限生成源模的[线性提升判据](research/records.md#k08)。在域上使用全部结合代数测试时，所有保零态射都能线性提升等价于底代数[直接有限](research/records.md#k11)。[从同构恢复任意模](research/records.md#k12)则无需直接有限性，也无需预先标记零截面。
 
+第 46 篇用指定的交换限制定义算符化，构造[左右伴随](research/records.md#k17)，刻画[仿射方程的提升](research/records.md#k18)和[固定环境中的子函子提升](research/records.md#k19)。第 6–7 节证明[自由坐标的复合障碍](research/records.md#k20)，并确定二次截断的精确界限。第 9–11 节在任意交换底环上给出[射影可表闭提升](research/records.md#k21)的存在与唯一性判据。
+
 ## 编译
 
 各篇均使用 XeLaTeX，需安装 Noto Serif CJK SC 和 Noto Sans CJK SC 字体。在仓库根目录运行
@@ -211,4 +214,5 @@
 (cd raw/43-postnikov-lifts && latexmk -xelatex postnikov-lifts.tex)
 (cd raw/44-noncommutative && latexmk -xelatex noncommutative.tex)
 (cd raw/45-nc-projective && latexmk -xelatex nc-projective.tex)
+(cd raw/46-operatorization && latexmk -xelatex operatorization.tex)
 ```

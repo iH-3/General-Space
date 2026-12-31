@@ -1,0 +1,359 @@
+% !TeX program = xelatex
+% UTF-8. Run XeLaTeX twice. Fonts: Noto Serif CJK SC and Noto Sans CJK SC.
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec,amsmath,amssymb,booktabs,xcolor,fancyhdr,lastpage}
+\usepackage[left=25mm,right=25mm,top=25.5mm,bottom=24mm,headheight=26pt,headsep=8mm,footskip=12mm]{geometry}
+\definecolor{ink}{HTML}{193749}
+\definecolor{accent}{HTML}{006966}
+\definecolor{muted}{HTML}{506477}
+\definecolor{wash}{HTML}{EEF6F5}
+\usepackage[unicode,colorlinks,urlcolor=accent,linkcolor=accent,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={交换空间的非交换化（算符化）},pdfsubject={广义空间研究问题 K17–K25}}
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1.4pt
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}广义空间\quad{\color{accent} / }\quad 交换空间的非交换化（算符化）}
+\fancyhead[R]{\small\sffamily\color{accent}原始笔记\quad 46\enspace / \enspace K17–K25}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}交换空间的非交换化（算符化）}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage\enspace{\color{muted}/\enspace\pageref*{LastPage}}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\linespread{1.26}\raggedbottom\emergencystretch=3em
+\newcommand{\topic}[1]{\clearpage\section[#1]{\color{ink}\sffamily #1}}
+\newcommand{\key}[1]{\par\smallskip{\sffamily\bfseries\color{accent}#1}\quad}
+\newcommand{\focus}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}%
+\noindent\colorbox{wash}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Nat}{Nat}
+\DeclareMathOperator{\Aut}{Aut}
+\newcommand{\Alg}{\mathbf{Alg}}
+\newcommand{\Set}{\mathbf{Set}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\V}{\mathbb V}
+\newcommand{\W}{\mathbb W}
+\newcommand{\U}{\mathbb U}
+\newcommand{\Aff}{\mathbb A}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\src}[2]{\href{https://github.com/iH-3/General-Space/blob/c207d0f80ecbe2e0b6ca1992e5c36c802c91a644/raw/#1}{#2}}
+\DeclareMathOperator{\Cl}{Cl}
+\DeclareMathOperator{\Op}{Op}
+\DeclareMathOperator{\Fun}{Fun}
+\DeclareMathOperator{\Gr}{Gr}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\diag}{diag}
+\newcommand{\C}{\mathcal C}
+\newcommand{\csp}{\mathbf{Sp}_R}
+\newcommand{\nsp}{\mathbf{NSp}_{R/k}}
+\newcommand{\nc}{\mathrm{nc}}
+\newcommand{\ab}{\mathrm{ab}}
+\newcommand{\eps}{\epsilon}
+\newcommand{\Free}{\mathbb F}
+\newcommand{\Zer}{\mathcal Z}
+\newcommand{\wh}{\widehat}
+\newcommand{\old}[2]{\src{44-noncommutative/noncommutative.tex\#L#1}{#2}}
+\newcommand{\proj}[2]{\src{45-nc-projective/nc-projective.tex\#L#1}{#2}}
+\begin{document}
+{\sffamily\bfseries\color{ink}\LARGE 交换空间的非交换化（算符化）\par}
+{\sffamily\color{accent}广义空间原始笔记 46\quad 2027 年 1 月 1 日\quad K17–K25}
+
+\section[交换限制与算符化]{\sffamily\color{ink}交换限制与算符化}
+给定一个交换空间，能否让坐标取任意矩阵，同时保留原有的方程和态射？以乘法为例，$XY$ 与 $YX$ 都能恢复 $xy$，但它们在同一对矩阵上可以不同。若还要求所有代入关系相容，就会出现新的限制。
+
+\focus{每个交换广义空间都有算符化（定理 1）。要求自由坐标时，全部多项式态射的复合在三次截断中已经遇到障碍（定理 5）。对标准左单位轨道，可表闭提升存在且唯一的判据是定义理想由零次与一次式生成（定理 7）。}
+
+\key{测试范畴} 固定交换幺环 $k$ 和交换幺 $k$-代数 $R$。沿用\old{64}{原稿 44} 的约定，允许零环，所有同态保幺。记
+\[
+ \C_R=\mathbf{CAlg}_R,\qquad
+ \A_{R/k}=(R\downarrow\Alg_k),\qquad
+ \iota:\C_R\hookrightarrow\A_{R/k}.
+\]
+$\Alg_k$ 中的代数结合、有幺且 $k$ 在中心作用。指定的 $\rho:R\to A$ 的像不要求包含在 $A$ 的中心中。$\iota$ 全忠实。两类广义空间分别是 $\csp=\Fun(\C_R,\Set)$ 和 $\nsp=\Fun(\A_{R/k},\Set)$，对象为协变函子，态射为自然变换。按需扩大取值宇宙。
+
+\key{定义 1、2} 交换限制为 $\Cl(\mathbb X)=\mathbb X\circ\iota$。$\V\in\csp$ 的一个\textbf{算符化}是带指定自然同构的一对数据
+\[
+ \boxed{\wh\V\in\nsp,\qquad \eps_{\V}:\Cl(\wh\V)\xrightarrow{\sim}\V.}
+ \tag{1}
+\]
+标记 $\eps_{\V}$ 同时识别所有交换代数上的点及其换环映射。对 $C\in\C_R$，取标量矩阵给出的结构，称 $\wh\V(M_d(C))$ 为 $d$ 阶矩阵点集，$d=1$ 时得 $\V(C)$。
+
+\key{定义 3} 固定 $\V$，以所有算符化为对象，以满足 $\eps_2\Cl(F)=\eps_1$ 的自然变换 $F:\wh\V_1\to\wh\V_2$ 为箭头，记所得范畴为 $\Op_{R/k}(\V)$。下文常经标记把交换限制直接写成原空间。
+
+\topic{两种典范延拓及其泛性质}\label{sec:adj}
+记 $[A,A]_{\mathrm{bi}}$ 为所有交换子 $ab-ba$ 生成的双边理想，$\pi_A:A\to A_{\ab}=A/[A,A]_{\mathrm{bi}}$ 为商映射。它与指定的 $R$ 结构相容，每个从 $A$ 到交换测试代数的箭头都唯一经过 $\pi_A$。
+
+\key{定理 1（K17）} 交换限制有左右伴随 $L=\Op_!$ 和 $U=\Op_*$。具体地，
+\[
+ \boxed{\displaystyle L\V(A)=
+  \mathop{\mathrm{colim}}_{(B,\varphi)\in(\iota\downarrow A)}\V(B),
+  \qquad U\V(A)=\V(A_{\ab}).} \tag{2}
+\]
+它们分别是沿 $\iota$ 的左、右 Kan 延拓。两者限制到交换代数后典范地恢复 $\V$。在 $\Op_{R/k}(\V)$ 中，$L\V$ 是始对象，$U\V$ 是终对象。
+
+\key{证明} 左式中，$\varphi:\iota B\to A$，$B$ 交换。代表 $(B,\varphi,x)$ 按 $(B,\varphi,x)\sim(B',\varphi',u_*x)$ 生成的等价关系识别，其中 $\varphi=\varphi'\iota(u)$。沿 $A\to A'$ 后合成即可换环。给定 $\alpha:\V\to\Cl\mathbb X$，公式
+\[
+ [(B,\varphi,x)]\longmapsto \mathbb X(\varphi)(\alpha_B(x))
+\]
+定义自然变换 $L\V\to\mathbb X$。取 $(B,\id,x)$ 的值给出逆构造，因为每个代表都是某个 $(B,\id,x)$ 沿 $\varphi$ 的像。若 $A$ 交换，$(A,\id)$ 是指标范畴的终对象，故 $\Cl L\V\simeq\V$。
+
+右式沿诱导的 $A_{\ab}\to A'_{\ab}$ 换环。给定 $\beta:\Cl\mathbb X\to\V$，对任意 $A$ 取
+\[
+ \mathbb X(A)\xrightarrow{\mathbb X(\pi_A)}\mathbb X(A_{\ab})
+                 \xrightarrow{\beta_{A_{\ab}}}\V(A_{\ab}).
+\]
+在交换对象上这就是 $\beta$。反过来，沿 $\pi_A$ 的自然性强制任何提升取此形式。故 $L\dashv\Cl\dashv U$，且 $\Cl U\V\simeq\V$。将两组对应分别用于标记的逆与标记本身便得始、终性。\done
+
+\key{比较映射} 每个算符化均有唯一的保标记箭头
+\[
+ L\V\longrightarrow\wh\V\longrightarrow U\V.
+\]
+其复合把 $[(B,\varphi,x)]$ 送到 $(\pi_A\varphi)_*x$。始、终性给出的是映射的唯一性。下一节给出左箭头不单射和右箭头不满射的例子。
+
+\topic{仿射可表空间与自由坐标}\label{sec:aff}
+用 $h_B^{\mathrm c}$ 和 $h_H^{\nc}$ 分别记两种测试范畴中由 $B$ 和 $H$ 表示的协变函子，按同态集取值。
+
+\key{定理 2（K18）} 在 $h_H^{\nc}$ 上指定 $h_B^{\mathrm c}$ 的算符化标记，等价于指定一个 $R$-代数同构 $H_{\ab}\simeq B$。仿射可表算符化的范畴与带这种同构的 $H$ 所成范畴反等价，后者的箭头要求与同构相容。
+
+\key{证明} 在交换 $C$ 上有 $\Hom_{\A_{R/k}}(H,C)\simeq\Hom_{\C_R}(H_{\ab},C)$。由 Yoneda 引理，标记等价于同构 $B\to H_{\ab}$，取逆即得所写形式。两标记间的自然变换对应反向代数同态，交换限制对应其交换化。\done
+
+\key{三种仿射空间} 写 $\Aff_R^n=h_{R[x_1,\ldots,x_n]}^{\mathrm c}$。由左伴随和 Yoneda 引理，$Lh_B^{\mathrm c}\simeq h_{\iota B}^{\nc}$。另由\old{89}{自由积的泛性质}，允许任意算符坐标的空间为
+\[
+ \Free_R^n(A)=A^n,\qquad
+ \Free_R^n=h_{P_R(n)}^{\nc},\qquad P_R(n)=R*_k k\langle X_1,\ldots,X_n\rangle .
+\]
+这里 $*_k$ 表示结合 $k$-代数的自由积。对任意测试代数有
+\[
+ \underbrace{\{a\in A^n:[a_i,a_j]=[a_i,\rho(r)]=0\ \ \forall i,j,r\}}_{L\Aff_R^n(A)}
+ \lhook\joinrel\longrightarrow
+ \underbrace{A^n}_{\Free_R^n(A)}
+ \longrightarrow
+ \underbrace{(A_{\ab})^n}_{U\Aff_R^n(A)} .
+ \tag{3}
+\]
+左箭头忘去坐标的交换要求，右箭头逐坐标取商。由 Yoneda 引理，\[\Nat(\Free_R^n,\Free_R^m)\simeq P_R(n)^m.\]复合对应自由多项式的代入。例如 $R=k$ 时，$XY$ 和 $YX$ 都提升交换乘法 $xy$。第 \ref{sec:nogo} 节检验能否同时选择所有提升并保持复合。
+
+\key{矩阵检验} 设 $R=k$ 为域，$A=M_d(k)$，$d\ge2$。因 $[E_{11},E_{12}]=E_{12}$，左右乘矩阵单位得到全部 $E_{ij}$，故 $A_{\ab}=0$。式 (3) 的三项依次为两两交换的矩阵组、所有矩阵组和单点集。
+
+一般的比较映射不必具有式 (3) 的单满性。取 $\wh\V=U\Aff_k^1$，左箭头在 $A$ 上把全部矩阵送到一点。取 $\V=h_{k(t)}^{\mathrm c}$ 和 $\wh\V=L\V$，右箭头在 $A$ 上从空集映到单点集。事实上从 $k(t)$ 到 $A$ 的保幺同态必单射，这与 $k$-维数矛盾。
+
+\topic{方程的提升与乘法次序}\label{sec:ideals}
+恢复一般的交换 $k$-代数 $R$，记 $P=P_R(n)$，$S=R[x_1,\ldots,x_n]$。自然满射 $q:P\to S$ 在 $R$ 上为恒等，送 $X_i$ 到 $x_i$。这是 $P$ 的交换化，因为二者对交换目标都允许任意指定各变量的像。
+
+\key{定义 4} 给定 $I\trianglelefteq S$，若 $J\trianglelefteq P$ 满足 $q(J)=I$，则称 $J$ 为 $I$ 的算符化。本文中结合代数的定义理想一律是双边理想。记
+\[
+ \Zer_J(A)=\{a\in A^n:p(a)=0\ \text{对每个 }p\in J\}
+           =h_{P/J}^{\nc}(A).
+\]
+其中 $p(a)$ 由 $X_i\mapsto a_i$ 和 $r\mapsto\rho(r)$ 代入得到。交换情形的零点函子记为 $\Zer_I$。
+
+\key{定理 3（K18）} 固定环境坐标，$\Zer_J\subseteq\Free_R^n$ 的交换限制等于 $\Zer_I\subseteq\Aff_R^n$ 当且仅当
+\[
+ \boxed{q(J)=I.} \tag{4}
+\]
+\key{证明} 由 $(P/J)_{\ab}=P/(J+\ker q)\simeq S/q(J)$，交换限制就是 $\Zer_{q(J)}$。若它与 $\Zer_I$ 相等，在 $S/I$ 中代入坐标的剩余类，得 $q(J)\subseteq I$。在 $S/q(J)$ 中同理得逆包含。这里使用了商环本身作为测试，因而能恢复整个理想，包括非根理想。\done
+
+任取 $I$ 的一组生成元，逐个选取自由多项式原像，由它们生成的双边理想满足式 (4)。另一个选择是 $q^{-1}I$，它还强制坐标彼此交换并与 $R$ 的像交换。
+
+\key{例，乘法次序与标记} 取 $R=k$ 为域，$I=(xy)$。四种关系
+\[
+ XY=0,\qquad YX=0,\qquad XY=YX=0,\qquad XY+YX=0
+\]
+都给出提升，最后一种要求 $2\in k^\times$。在 $M_2(k)$ 中取 $X=E_{12},Y=E_{11}$，则 $XY=0$ 而 $YX=E_{12}$。
+
+前两者交换变量后抽象同构，却没有保持交换标记的同构。否则从 $k\langle X,Y\rangle/(XY)$ 到 $k\langle X,Y\rangle/(YX)$ 的相应同构在交换化后为恒等。两个像分别是 $X,Y$ 加上至少二次的项，因为交换化在零次和一次上单射。乘积的二次项为 $XY$，在目标中非零，矛盾。
+
+\topic{固定环境中的全部子空间提升}\label{sec:lattice}
+给定 $\W\subseteq\V$ 和 $\V$ 的算符化 $\wh\V$。要求 $\wh\W\subseteq\wh\V$ 的交换限制经指定标记恰好是 $\W$。这里先不要求子空间可表闭。
+
+\key{定理 4（K19）} 所有这样的子函子按包含关系构成完备格。它们恰为以下最小与最大子函子之间的全部子函子。
+\[
+ \begin{aligned}
+ \wh\W_{\min}(A)
+   &=\bigcup_{\substack{B\in\C_R\\ \varphi:\iota B\to A}}
+       \wh\V(\varphi)\bigl(\W(B)\bigr),\\
+ \wh\W_{\max}(A)
+   &=\{a\in\wh\V(A):\wh\V(\pi_A)(a)\in\W(A_{\ab})\}.
+ \end{aligned}\tag{5}
+\]
+在这些公式中，交换对象上的点已通过标记识别。
+
+\key{证明} 左式由后合成保持，右式由 $\pi_A$ 的自然性保持，故均为子函子。在交换对象上，左式用恒等箭头及 $\W$ 的函子性，右式用 $\pi_A$ 的可逆性，均得到 $\W$。任意提升沿 $\varphi$ 换环必须包含左式，沿 $\pi_A$ 换环又必须包含于右式。夹在两者之间的子函子在交换测试上必等于 $\W$。
+
+非空族的交与并逐点计算，仍在此区间中。空族的交取最大元，空族的并取最小元。由此得完备性。\done
+
+最小元也就是 $L\W\to\wh\V$ 的像。最大元由 $\wh\V\to U\V$ 拉回 $U\W$ 得到。这个区间描述使用了给定的环境嵌入。
+
+\key{闭性的区别} 称 $\mathbb Y\subseteq\mathbb X$ 可表闭，若沿每个点 $h_A^{\nc}\to\mathbb X$ 的拉回形如 $h_{A/J}^{\nc}\subseteq h_A^{\nc}$。即在任意换环 $A\to B$ 后，成员条件等价于杀掉固定的双边理想 $J$。见\old{166}{原稿 44 的闭性定义}。
+
+取 $R=k$ 为域，$\wh\V=\Free_k^1$，$\W$ 为零截面。式 (5) 给出
+\[
+ \wh\W_{\min}(A)=\{0\},\qquad \wh\W_{\max}(A)=[A,A]_{\mathrm{bi}}.
+\]
+最大元不可表闭。在点 $1\in k$ 处，箭头 $k\hookrightarrow M_2(k)$ 使它成为成员。该箭头单射，若成员条件由商环表示，只能取 $J=0$，这又会使 $1$ 在 $k$ 上已经是成员。
+
+\topic{自由算符化的函子性障碍}\label{sec:nogo}\key{定义 5} 给定两个算符化，称 $F:\wh\V\to\wh\W$ 为 $f:\V\to\W$ 的提升或算符化，若 $\eps_{\W}\Cl(F)=f\eps_{\V}$。
+\key{定理 5（K20）} 设 $R=k\ne0$ 为任意交换幺环。不存在把 $\Aff_k^n$ 送到 $\Free_k^n$、把每个多项式态射送到其提升且保持恒等与复合的函子。即使只取 $n=1,2,3$ 和保持原点的全部多项式态射，也不存在这样的函子。允许每个对象有任意指定的交换标记，未假设提升保持坐标投影或积。
+
+\key{证明第一步，移到原点} 反设有这样的函子 $F$。由表示性和 Yoneda 引理，$F(f)$ 是自由多项式元组，复合即代入。标记 $e_n:\Cl\Free_k^n\to\Aff_k^n$ 是交换多项式自同构，逆也是多项式。以 $n$ 简记源范畴中 $n$ 维仿射空间。对保原点的 $f:n\to m$ 有
+\[
+ e_m\circ\Cl(F(f))=f\circ e_n .
+\]
+置 $c_n=e_n^{-1}(0)\in k^n$，$\tau_c$ 表示平移。因为 $F(f)_k(c_n)=c_m$，可改用
+\[
+ T(f)=\tau_{-c_m}\circ F(f)\circ\tau_{c_n},\qquad
+ E_n=e_n\circ\tau_{c_n}.
+\]
+于是 $T$ 保持复合，每个 $T(f)$ 无常数项，$E_n$ 与其逆也保持原点。此步在截断之前完成，因为非零平移一般不保持次数截断。
+
+\key{第二步，三次截断} 在 $k\langle X_1,\ldots,X_n\rangle$ 中模掉长度至少为四的全部字。只代入无常数项元组时，长度不会降低，所以截断后仍有结合的代入与恒等元。对 $n$ 个变量的 $n$ 元组，若一次部分可逆，则它在此处有代入逆。确实，其代入同态在按字长过滤的各次商上分别由一次变换的张量幂给出，均可逆。由有限过滤逐层得到同态双射，逆映射仍保持增广，故也来自无常数项的元组。
+
+\key{第三步，恢复坐标投影} 以下等式均在三次截断中理解。设 $\pi_{ni}$ 是第 $i$ 个投影。把一元多项式 $E_1$ 视为自由一元式，置
+\[
+ H_n=(E_1\circ T(\pi_{ni}))_{i=1}^n,\qquad
+ G(f)=H_m\circ T(f)\circ H_n^{-1}.\tag{6}
+\]
+平移后的相容式为 $E_m\circ\Cl(T(f))=f\circ E_n$。应用于各个投影，知 $H_n$ 的交换化正是 $E_n$ 的截断。因交换化不改变一次项，$H_n$ 的一次部分可逆。又 $H_1=E_1$，故 \[G(\pi_{ni})=E_1\circ T(\pi_{ni})\circ H_n^{-1}=\pi_{ni}.\] 式 (6) 保持复合，$G(f)$ 的交换化是 $f$ 的截断。这里只使用截断代数中的逆。
+
+\topic{乘法的三次矛盾与二次界限}\label{sec:cubic}
+\key{第四步，强制交换律与结合律} 对任意元组 $f=(f_1,\ldots,f_m)$，由 $\pi_{mi}f=f_i$ 和式 (6) 得 $G(f)=(G(f_i))_i$。特别地，交换变量的映射提升为交换变量本身。记 $\mu(x,y)=xy$，$P=G(\mu)$。将 $G$ 用于 $\mu$ 与换位的复合，以及 $\mu(\mu(x,y),z)=\mu(x,\mu(y,z))$ 两边，得到
+\[
+ P(X,Y)=P(Y,X),\qquad P(P(X,Y),Z)=P(X,P(Y,Z)).
+\]
+由于交换化为 $xy$，常数项与一次项均为零，二次项只能是
+\[
+ P_2(X,Y)=aXY+bYX,\qquad a+b=1,\quad a=b.\tag{7}
+\]
+$X^2,Y^2$ 的系数由交换化直接确定。结合律中，内层三次项进入外层二次项时总次数至少为四。外层三次字若含内层变量，代入后也至少为四。纯立方字 $X^3,Y^3$ 的系数由交换化知为零。故三次部分为
+\[
+ \begin{aligned}
+ P_2(P_2(X,Y),Z)&=a^2XYZ+abYXZ+abZXY+b^2ZYX,\\
+ P_2(X,P_2(Y,Z))&=a^2XYZ+abXZY+abYZX+b^2ZYX.
+ \end{aligned}
+\]
+不同的字是自由 $k$-模的基向量，比较 $YXZ$ 得 $ab=0$。式 (7) 给出 $1=(a+b)^2=4ab=0$，与假设矛盾。全程无需除以 $2$，也不要求 $k$ 是整环。\done
+
+\key{推论，障碍最早出现在哪一阶} 在交换与自由两侧都只保留无常数项的二次截断元组，要求逐箭头的交换化等于原元组。此时存在保持复合的提升，当且仅当 $2\in k^\times$。必要性由同样的投影归一化与式 (7) 得到。
+
+若 $2$ 可逆，保留一次部分，并逐分量线性延拓
+\[
+ x_i x_j\longmapsto (X_iX_j+X_jX_i)/2 .
+\]
+一次截断只含线性映射，显然可提升。对二次截断，记 $f=f_1+f_2,\ g=g_1+g_2$ 为齐次分解。复合至二次只含 $g_1 f_1$、$g_1 f_2$ 与 $g_2(f_1)$。上述对称化与输出的线性组合相容，也与输入的线性代入相容。具体地，对线性式 $l,h$，展开 $lh$ 再对称化恰得 $(l h+h l)/2$，右边在自由代数中计算。因此保持恒等与复合。这给出精确的二次界限。
+
+\topic{模、单侧轨道与矩阵点}\label{sec:linear}
+恢复一般的交换 $k$-代数 $R$。对 $R$-模 $M$，交换空间 $\V_M(C)=C\otimes_R M$ 有两个自然的算符化
+\[
+ \wh\V_M^\ell(A)=A\otimes_R M,\qquad
+ \wh\V_M^r(A)=M\otimes_R A .
+\]
+在左式中 $A$ 通过 $a\cdot r=a\rho(r)$ 作右 $R$-模，在右式中通过 $r\cdot a=\rho(r)a$ 作左 $R$-模。交换测试上的标记分别用恒等与张量翻转。
+
+\key{定理 6} $M\mapsto\wh\V_M^\ell$、$f\mapsto1\otimes f$ 给出函子。若目标的态射取每个 $A$ 上均为左 $A$-线性的自然变换，则此函子全忠实。右侧有相应结论。
+
+\key{证明} 张量积保持恒等与复合。设 $F:\wh\V_M^\ell\to\wh\V_N^\ell$ 逐点线性。在 $R$ 处取 $f=F_R:M\to N$。由 $\rho:R\to A$ 的自然性，$F_A(1\otimes m)=1\otimes f(m)$，再用左 $A$-线性便得到 $F_A(a\otimes m)=a\otimes f(m)$。纯张量生成整个模。右侧将乘法移至右边即可。参见\old{241}{原稿 44}。\done
+
+\key{朴素射影化} 保留零轨道，逐点取单位群的商，得到
+\[
+ Q_M^\ell(A)=A^\times\backslash(A\otimes_R M),\qquad
+ Q_M^r(A)=(M\otimes_R A)/A^\times .
+\]
+换环保持单位，线性提升与单位作用相容。因此两种取商都给出交换朴素射影空间 $\PP_{0,M}(C)=(C\otimes_R M)/C^\times$ 的算符化，并且对模同态保持复合。此处不作层化。
+
+\key{矩阵上的几何} 设 $R=k$ 为域，$M=k^n$。将 $n$ 个 $d$ 阶矩阵横拼，得到一个 $d\times nd$ 矩阵。左乘单位给出可逆行变换。两个矩阵同轨道恰好是行空间相同，因为对同一个行空间都能化到一组固定基后接零行。故有
+\[
+ Q_{k^n}^\ell(M_d(k))\simeq
+ \coprod_{r=0}^{d}\Gr_k(r,nd).\tag{8}
+\]
+$r=0$ 给出零轨道。最高秩部分对应横拼矩阵有右逆。除环及任意模的版本见\proj{85}{原稿 45 定理 2（K09）}。
+
+\topic{射影可表闭提升的判据}\label{sec:proj}
+令 $S=R[x_1,\ldots,x_n]$，$P=P_R(n)$，$n\ge1$。仍允许 $\rho(R)$ 不在测试代数的中心。给 $R$ 次数零、每个变量次数一，$P$ 和 $S$ 都按总次数分次，$q$ 保持分次。记 $I\subsetneq S$ 为齐次理想，$I_d$ 为其中次数为 $d$ 的齐次部分。设
+\[
+ \W_I(C)=\{[a]\in\PP_{0,R^n}(C):f(a)=0\ \text{对所有 }f\in I\}.
+\]
+齐次分量分别属于 $I$，每个 $d$ 次式在交换单位缩放下乘以单位的 $d$ 次幂，故成员条件与代表无关。以下固定环境 $Q^\ell_{R^n}$ 及其标准交换标记。
+
+\key{定理 7（K21）} 对任意交换幺环 $k$ 和交换幺 $k$-代数 $R$，$\W_I$ 在 $Q^\ell_{R^n}$ 内存在可表闭子空间算符化，当且仅当
+\[
+ \boxed{I=(I_0,I_1).} \tag{9}
+\]
+若存在，它作为给定环境的子函子唯一。令 $D=I_0$，$V=R^n$，$N=\{v\in V:\sum_i x_i v_i\in I_1\}$。沿左轨道投影拉回后的定义理想为
+\[
+ J_{\mathrm{lin}}=\langle D,L_v\ (v\in N)\rangle_{\mathrm{bi}}\subseteq P,
+ \qquad L_v=\sum_i X_i v_i .\tag{10}
+\]
+当 $R=k$ 为域时真理想的 $I_0=0$，恰得一次式生成判据。下面直接证明一般情形，亦可对照\proj{104}{原稿 45 定理 3} 的域上证明。
+
+\key{第一步，拉回与下降} 沿 $p:\Free_R^n\to Q^\ell_{R^n}$ 取逆像，轨道空间的子函子与仿射空间的左单位不变子函子一一对应，因为每个 $p_A$ 都是轨道商。可表闭性可拉回。反之，沿任一点 $[a]\in Q^\ell_{R^n}(A)$ 取代表 $a$，换环后的成员条件就是其在不变逆像中的成员条件，因而由同一个商环表示。更换代表不改变这个条件。
+
+由于 $\Free_R^n=h_P^{\nc}$，可表闭逆像沿万有点取出的商 $P/J$ 已经表示整个逆像。反过来，$P/J$ 给出的子空间沿任意 $P\to A$ 拉回由 $J$ 的像生成的双边理想定义。若交换限制为 $\W_I$，其逆像限制为 $\Zer_I$，故定理 3 给出
+\[
+ q(J)=I.\tag{11}
+\]
+这里保留了零轨道，拉回得到整个仿射锥，无须对无关理想作饱和。 即使 $I$ 的零次部分非零，这一步也成立，因为在 $S/I$ 中常数条件已由结构同态自动满足。
+
+\topic{循环置换矩阵排除高次关系}\label{sec:cycle}
+\key{第二步，次数分解} 设 $J$ 定义的零点子函子在所有测试上左单位不变。令 $B=P/J$，以 $\bar X$ 表示万有元组。对 $p=\sum_e p_e\in J$，在中心 Laurent 变量的扩张 $B[t,t^{-1}]$ 上以单位 $t$ 左乘 $\bar X$，得到
+\[
+ 0=p(t\bar X)=\sum_e t^e p_e(\bar X).
+\]
+比较系数知 $p_e\in J$，故 $J$ 齐次。置 $J_{\le1}=\langle J_0,J_1\rangle_{\mathrm{bi}}$，$H=P/J_{\le1}$，记 $z_i$ 为 $X_i$ 在 $H$ 中的像。
+
+\key{第三步，逐次检测} 取 $d\ge2$ 和 $p\in J_d$，在测试代数
+\[
+ T=H[t_1,\ldots,t_d]/(t_1^2,\ldots,t_d^2),\qquad A=M_d(T)
+\]
+中工作。变量均中心，$H\to A$ 取常对角嵌入，$R$ 结构由此给定。令 $D_t=\diag(t_1,\ldots,t_d)$，$a_i=D_t(z_i\,1_d)$。因 $D_t$ 与常对角像交换且 $D_t^2=0$，代入 $a$ 后每个含至少两个变量因子的字都为零。$J_0,J_1$ 也消失，因为它们已在 $H$ 上消失。因此 $a\in\Zer_J(A)$。
+
+取循环置换矩阵 $U$，令 $Ue_j=e_{j+1}$，下标按模 $d$ 循环。由单位不变性，$Ua\in\Zer_J(A)$。矩阵 $W=UD_t$ 的作用是 $e_j\mapsto t_je_{j+1}$，从而
+\[
+ W^d=t_1\cdots t_d\,1_d,\qquad
+ 0=p(Ua)=W^d\bigl(p(z)\,1_d\bigr).\tag{12}
+\]
+此处 $W$ 与 $H$ 的常对角像交换，故可从每个字中提出 $d$ 个 $W$，无需交换 $z_i$ 与系数。作为左 $H$-模，$T$ 以无平方因子的单项式为基。取 $t_1\cdots t_d$ 的系数得到 $p(z)=0$，故 $p\in J_{\le1}$。
+
+\focus{于是 $J=\langle J_0,J_1\rangle_{\mathrm{bi}}$。每一条循环路径恰好通过每个方向一次，式 (12) 中没有阶乘因子。这个结论对任意特征成立，也未用到底环上的平坦性。}
+
+由式 (11) 和 $q$ 的分次满性，$q(J_e)=I_e$。取像便得到式 (9) 的必要性。\par\key{二次检验} 取 $d=2$，有 $D_t^2=0$，而 \[W=\begin{pmatrix}0&t_2\\ t_1&0\end{pmatrix},\qquad W^2=t_1t_2\,1_2.\] 对角元组看不见的二次关系，在同一轨道的这个代表上能逐系数读出。
+
+\topic{右侧系数与闭提升的唯一性}\label{sec:unique}
+\key{第四步，构造} 若 $I=(I_0,I_1)$，式 (10) 满足 $q(J_{\mathrm{lin}})=I$。对任意单位 $u$，$L_v(ua)=uL_v(a)$，常数条件不变，因而 $\Zer_{J_{\mathrm{lin}}}$ 按第一步下降为所需可表闭子空间。
+
+\key{第五步，一次关系的两侧系数} 还需证明每个可能的 $J$ 都等于式 (10)。由式 (11) 得 $J_0=D$。对于一次关系，要排除系数放在变量左侧可能带来的歧义。取 $p=\sum_j r_j L_{v_j}\in J_1$，其中 $r_j\in R$，$v_j\in V$。每个一次字均可这样写。仍令 $B=P/J$，记商像为上横线。
+
+在外侧乘法双模 $M=B\otimes_k B$ 上取平凡平方零扩张 $B\ltimes M$，乘法为 $(a,m)(b,n)=(ab,an+mb)$。令 $\tau=1\otimes1$。以单位 $(1,\tau)$ 左乘万有元组 $(\bar X_i,0)$，将结果代入 $p$，取第二分量得
+\[
+ \boxed{\sum_j\bar r_j\otimes\overline{L_{v_j}}=0\quad\text{于 }B\otimes_k B.}\tag{13}
+\]
+这里 $R$ 结构经零截面给出，$(1,-\tau)$ 是该单位的逆。 具体地，每个一次字 $rX_i s$ 的第二分量为 $\bar r\otimes\bar X_i\bar s$。
+
+先用 $k$-线性映射 $b\otimes c\mapsto cb$ 收缩式 (13)。得到 $\sum_j\overline{L_{v_j}}\bar r_j=0$。因 $R$ 交换，$v_j$ 的各个系数都与 $r_j$ 交换，故 $L_{\sum_j r_jv_j}\in J_1$。而 $q(p)$ 的系数向量就是 $\sum_j r_jv_j$。由于 $q(J_1)=I_1$，每个 $v\in N$ 均可如此取得，故 $J_{\mathrm{lin}}\subseteq J$。
+
+反过来，$B\to S/I$ 由式 (11) 诱导。把式 (13) 两因子映到 $S/I$ 后分别投影到零次与一次，得到
+\[
+ \sum_j(r_j+D)\otimes(v_j+N)=0
+ \quad\text{于 }(R/D)\otimes_k(V/N).
+\]
+从 $R\otimes_k V$ 到这个张量积的核恰为 $D\otimes_k V$ 与 $R\otimes_k N$ 的像之和。此式由张量积的泛性质得到，未要求两个映射单射。经 $r\otimes v\mapsto rL_v$，两项都落在 $J_{\mathrm{lin}}$ 中，故 $p\in J_{\mathrm{lin}}$。由第三步，$J=J_{\mathrm{lin}}$，再沿轨道投影下降即得唯一性。\done\par\key{为何系数必须放在右边} 设 $k$ 为域，$R=k[t]$，令 $A=M_2(k)$，$\rho(t)=E_{11}$。取 $a=E_{21}$、$u=E_{12}+E_{21}$。则 $\rho(t)a=0$，而 $\rho(t)ua=E_{11}$，所以 $tX=0$ 不在轨道上良定义。相同的交换方程可用 $Xt=0$ 提升，因为 $(ua)\rho(t)=u(a\rho(t))$。
+
+\topic{判据的边界与后续问题}\label{sec:questions}
+\key{非线性与幂零结构} 取 $R=k$ 为域。齐次理想 $(xz-y^2)$ 与 $(x^2)$ 的一次部分都为零。由定理 7，两者均无标准左轨道内的可表闭提升。后者与 $(x)$ 在每个域上给出相同的零点，但在 $k[t]/(t^2)$ 上，$[t]$ 满足平方为零而不等于零轨道。只检验域值点就会漏掉这一差异。两者仍有定理 4 给出的一般子空间提升。
+
+\key{中心缩放的另一种选择} 继续设 $R=k$ 为域。若给测试代数 $A$ 指定中心 $k$-子代数 $C$，只取将指定子代数映入指定子代数的箭头，则可以用 $C^\times\backslash A^n$，在交换测试 $B$ 上取 $(B,B)$。任一齐次理想的齐次生成元都可以逐项按相同次数选取自由提升。每个 $d$ 次提升满足 $p(ua)=u^dp(a)$，$u\in C^\times$，故其零点定义了这个新轨道空间的子函子，并在交换测试上恢复原零点。此构造改变了允许的缩放。忘掉嵌入后能否从抽象零点函子恢复定义理想仍属\proj{334}{K15}。
+
+\key{待研究（讨论）} 定理 3 处理固定坐标，定理 5 处理全部保原点多项式态射，定理 7 固定了环境和单位作用。以下分别追问改变这些数据或限制测试时能得到哪些结论。
+
+\textbf{K22}\quad 给定有限表示的交换代数 $B$，如何分类有限表示且带标记 $H_{\ab}\simeq B$ 的结合代数？即使固定生成元，式 (4) 只判定能否提升，尚需辨认不同关系给出的保标记同构。
+
+\textbf{K23}\quad 在保原点的多项式态射中，哪些包含线性映射的子范畴允许取自由坐标并相容地提升复合？定理 5 使用了乘法与其两种三元复合，限制态射后需要重新检验哪些恒等式仍然成立。
+
+\textbf{K24}\quad 令 $C_H=[H,H]_{\mathrm{bi}}$。在何种有限性与分离条件下，全部带标记的相容商 $H/C_H^m$ 能决定 $H$？须区分恢复原代数与恢复其完备化。
+
+\textbf{K25}\quad 给定交换与非交换测试范畴对偶上的两种拓扑，何时限制与层化相容？若相容，何时式 (2) 中的左右延拓可直接作用于层并保留标记？
+\end{document}

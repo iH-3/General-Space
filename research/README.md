@@ -4,7 +4,7 @@
 
 ## 收录范围
 
-以可单独回答的问题为单位。沿用 [v4 纲领](../reading/v4/RESEARCH.md) 的 42 项和题号，按篇补入已解决的核心问题、反例、后续讨论与原稿 15–45。旧版纲领作为历史记录保留。定义、例题中的引导问句和重复表述归到相应题目，逐节证明细节仍查 [审校记录](../reading/v4/AUDIT.md)。讨论中的建议用“讨论”标注，须与正文已经证明的结论区分。
+以可单独回答的问题为单位。沿用 [v4 纲领](../reading/v4/RESEARCH.md) 的 42 项和题号，按篇补入已解决的核心问题、反例、后续讨论与原稿 15–46。旧版纲领作为历史记录保留。定义、例题中的引导问句和重复表述归到相应题目，逐节证明细节仍查 [审校记录](../reading/v4/AUDIT.md)。讨论中的建议用“讨论”标注，须与正文已经证明的结论区分。
 
 | 原稿 | 主题与入口 |
 | --- | --- |
@@ -53,6 +53,7 @@
 | 43 | [固定零阶空间、首层实现与相对提升](records.md#e03) |
 | 44 | [非交换换底](records.md#k01)、[可表闭子空间](records.md#k02)、[双边理想运算](records.md#k03)、[单位轨道](records.md#k04)、[矩阵测试](records.md#k05)、[有限维表示](records.md#k06)、[零元检测](records.md#k07)、[线性提升](records.md#k08) |
 | 45 | [线性提升](records.md#k08)、[矩阵点](records.md#k09)、[闭子空间](records.md#k10)、[直接有限性](records.md#k11)、[任意模恢复](records.md#k12)、[固定一次项](records.md#k13)、[矩阵关联](records.md#k14)、[中心缩放](records.md#k15)、[轨道层化](records.md#k16) |
+| 46 | [交换限制](records.md#k17)、[仿射提升](records.md#k18)、[子函子提升](records.md#k19)、[函子性障碍](records.md#k20)、[射影闭提升](records.md#k21)、[同构分类](records.md#k22)、[相容代入](records.md#k23)、[逐阶恢复](records.md#k24)、[层化相容性](records.md#k25) |
 
 ## 随研究更新
 
@@ -69,6 +70,12 @@ python3 research/index.py --check
 校验覆盖 v4 题号保留、锚点、状态、关联目标、本地文件、源码行号范围和汇总一致性。移动源码段落后仍须人工复核链接指向的命题。
 
 ## 修订记录
+
+### 2027-01-01　原稿 46：交换空间的非交换化（算符化）
+
+新增 K17–K25，共 185 项。[定理 1](../raw/46-operatorization/operatorization.tex#L91) 解决 [K17](records.md#k17)，[定理 2](../raw/46-operatorization/operatorization.tex#L121) 和[定理 3](../raw/46-operatorization/operatorization.tex#L155) 解决 [K18](records.md#k18)，[定理 4](../raw/46-operatorization/operatorization.tex#L174) 解决 [K19](records.md#k19)。[定理 6](../raw/46-operatorization/operatorization.tex#L257) 说明线性映射的提升与复合相容。
+
+[定理 5](../raw/46-operatorization/operatorization.tex#L201) 解决 [K20](records.md#k20)。核验了任意交换标记下的平移、[投影归一化](../raw/46-operatorization/operatorization.tex#L216)和[三次系数比较](../raw/46-operatorization/operatorization.tex#L224)，补入[二次截断判据](../raw/46-operatorization/operatorization.tex#L241)。[定理 7](../raw/46-operatorization/operatorization.tex#L282) 解决 [K21](records.md#k21)。由[轨道拉回](../raw/46-operatorization/operatorization.tex#L293)、[循环置换矩阵](../raw/46-operatorization/operatorization.tex#L308)及[平方零扩张](../raw/46-operatorization/operatorization.tex#L328)证明任意交换底环上固定嵌入的可表闭提升判据与唯一性。[K10](records.md#k10) 仍涵盖域上非交换底代数及有限生成模。[中心缩放](../raw/46-operatorization/operatorization.tex#L348)下的抽象恢复沿用 [K15](records.md#k15)，与新增的 [K22–K25](records.md#k22) 均待研究。
 
 ### 2027-01-01　原稿 45：非交换朴素射影空间
 
