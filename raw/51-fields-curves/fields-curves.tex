@@ -1,0 +1,326 @@
+% !TeX program = xelatex
+% UTF-8. Run XeLaTeX twice. Fonts: Noto Serif CJK SC and Noto Sans CJK SC.
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec,mathrsfs,amsmath,amssymb,booktabs,xcolor,fancyhdr,lastpage}
+\usepackage[left=25mm,right=25mm,top=25.5mm,bottom=24mm,headheight=26pt,headsep=8mm,footskip=12mm]{geometry}
+\definecolor{ink}{HTML}{193749}
+\definecolor{accent}{HTML}{006966}
+\definecolor{muted}{HTML}{506477}
+\definecolor{wash}{HTML}{EEF6F5}
+\usepackage[unicode,colorlinks,urlcolor=accent,linkcolor=accent,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={张量对角下的局部代数与仿射曲线},pdfsubject={广义空间研究问题 J25–J27}}
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1.4pt
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}广义空间\quad{\color{accent} / }\quad 局部代数与曲线}
+\fancyhead[R]{\small\sffamily\color{accent}原始笔记\quad 51\enspace / \enspace J25–J27}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}张量对角下的局部代数与仿射曲线}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage\enspace{\color{muted}/\enspace\pageref*{LastPage}}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\linespread{1.27}\raggedbottom\emergencystretch=3em
+\newcommand{\topic}[1]{\clearpage\section[#1]{\color{ink}\sffamily #1}}
+\newcommand{\key}[1]{\par\smallskip{\sffamily\bfseries\color{accent}#1}\quad}
+\newcommand{\focus}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}%
+\noindent\colorbox{wash}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Map}{Map}
+\DeclareMathOperator{\LC}{LC}
+\DeclareMathOperator{\Sur}{Sur}
+\newcommand{\D}{\mathscr D}
+\newcommand{\A}{\mathcal A_R}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\fr}{\mathrm{Fr}}
+\newcommand{\fm}{\mathfrak m}
+\newcommand{\fp}{\mathfrak p}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\stacks}[2]{\href{https://stacks.math.columbia.edu/tag/#1}{#2}}
+\newcommand{\old}[2]{\href{https://github.com/iH-3/General-Space/blob/47f53338340f90948a98b5ac250b4d2c22f1f23f/raw/48-affine-diagonal/affine-diagonal.tex\#L#1}{#2}}
+\DeclareMathOperator{\Der}{Der}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Om}{\Omega}
+\newcommand{\ot}{\otimes}
+\newcommand{\Z}{\mathbb Z}
+
+\newcommand{\prev}[2]{\href{https://github.com/iH-3/General-Space/blob/d7ca7cd3ddfde6649cbe617d571003d7cc70ac73/raw/50-finite-presentation/finite-presentation.tex\#L#1}{#2}}
+\newcommand{\kk}{\overline k}
+\newcommand{\Ga}{\mathrm{Gal}}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cT}{\mathcal T}
+\begin{document}
+{\sffamily\bfseries\color{ink}\LARGE 张量对角下的局部代数与仿射曲线\par}
+{\sffamily\color{accent}广义空间原始笔记 51\quad 2027 年 1 月 1 日\quad J25–J27}
+\section[两类恢复问题]{\sffamily\color{ink}两类恢复问题}
+设 $k$ 为域，$X=\Spec B,\ Y=\Spec C$ 是有限型仿射 $k$-概形，同时用 $X,Y$ 表示它们的点函子。例如 $X(A)=\Hom_{k\text{-alg}}(B,A)$。固定 $n\ge2$，记
+\[
+ P(A)=A^{\ot_k n},\qquad \D_n X=X\circ P .
+\]
+假设给定关于全部交换幺 $k$-代数及其同态的自然同构
+\[
+ \Theta:\D_n X\xrightarrow{\sim}\D_n Y.\tag{1}
+\]
+不要求它保持张量因子置换或乘法同态。要由此恢复 $X$ 的同构类。
+
+\focus{若 $k$ 是完美域，只要一边是有限概形，或一边是光滑几何整仿射曲线，就有 $X\simeq_k Y$。前一结论允许任意幂零加厚，后一结论允许曲线没有 $k$-值点。}
+
+\key{定理 1（J25）} 对任意域 $k$，若 $B$ 有限维且所有剩余域在 $k$ 上可分，则 $B\simeq_k C$。若 $B$ 本身是有限扩域，则可分条件也可去掉（定理 6）。不预设 $C$ 有限维。两边均有限维时，还可以单独配对所有剩余域可分的局部因子。
+
+\key{定理 2（J26 的曲线情形）} 设 $k$ 完美。若 $X$ 为光滑几何整仿射曲线，则 $X\simeq_k Y$。这特别包含有限域。证明用到全部测试代数，\prev{211}{原稿 50 例 1} 的两条开曲线因而可由张量对角区分。
+
+\key{路线} 第 2–5 节分离有限可分扩域的乘法分量，恢复带剩余域标记的局部代数。第 6–9 节证明曲线定理。第 10 节给出点数与微分的两个检验。第 11–12 节用多项式族处理不可分扩域。
+
+\key{换底提醒} 对扩域 $K/k$，通常 $A^{\ot_k n}$ 与 $A^{\ot_K n}$ 不同。下文始终从式 (1) 的 $k$-张量幂出发。只有在已经构造出概形同构后，才对该同构作通常的标量扩张。
+
+\topic{用扩域上的点固定其余坐标}
+取有限可分扩域 $K/k$，记 $T=K^{\ot_k n}$，$\iota_i:K\to T$ 为第 $i$ 个包含。乘法 $\mu:T\to K$ 对应一个直积分量。写成
+\[
+ T=K\times T',\qquad e_\mu=(1,0).
+ \tag{2}
+\]
+确实，有限可分扩域用一个元素生成，其最小多项式换底到任何扩域后仍无重因子。反复用中国剩余定理即得有限个域的直积。若 $K/k$ 为 Galois 扩张，则各域因子都同构于 $K$，共 $[K:k]^{n-1}$ 个。这里 $T$ 可经任一 $\iota_i$ 看成 $K$-代数，$\mu\iota_i=\id$。
+
+\key{引理 1} 给定 $p\in X(T)$ 和 $q=\Theta_K(p)$。令 $A_1,\ldots,A_n$ 为 $K$-代数，$T_A=A_1\ot_k\cdots\ot_k A_n$，$d=n!$。有分别自然的双射
+\[
+ \Psi_A:X(T_A)^d\xrightarrow{\sim}Y(T_A)^d,
+ \qquad (\rho_w p)_w\longmapsto(\rho_w q)_w.\tag{3}
+\]
+坐标以 $w\in S_n$ 标号。$\rho_w$ 将 $T$ 的第 $j$ 个因子移到第 $w(j)$ 位，公式中省略了 $T\to T_A$。同时重新编号变量和坐标时，$\Psi$ 与该重排相容。
+
+\key{证明} 令 $D=\prod A_i$，用各结构同态组成 $\delta:K\to D$。展开
+\[
+ X(P(D))=\prod_{w\in [n]^n}X(A_{w_1}\ot_k\cdots\ot_k A_{w_n}).
+\]
+每删去一个直积因子，都要求投影与基点 $P(\delta)p$ 的投影相同。自然性使这一条件对应于 $P(\delta)q$ 的相同条件。自由的坐标恰为用遍所有字母的置换字。按标签重排即得式 (3)。重排来自 $D$ 的因子重排。\done
+
+\key{推论} 若 $K/k$ 有限 Galois 且 $X(K)$ 非空，用第一因子同态提升一个点为 $p$。只变动 $A_1$，其余均取 $K$，则 $T_A=A_1\ot_{K,\iota_1}T$。由 Yoneda 引理，
+\[
+ \boxed{X_K^N\simeq_K Y_K^N,\qquad N=n!\,[K:k]^{n-1}.}\tag{4}
+\]
+此处没有从直积同构直接约去指数。
+
+\topic{从切映射中分出乘法分量}
+设 $k$ 无限。仍固定 $p,q$，记 $x=\mu p\in X(K)$，$y=\mu q\in Y(K)$。令
+\[
+ V=\bigoplus_{w\in S_n}\Der_k(B,T;\rho_w p),\qquad
+ W=\bigoplus_{w\in S_n}\Der_k(C,T;\rho_w q).
+\]
+分号后指明目标模的作用。各项为 $T$-模。将式 (3) 的第 $i$ 个变量改成 $K[\eps]/(\eps^2)$，其他取 $K$。在所标的两点处得到双射
+\[
+ M_i:V\longrightarrow W.
+\]
+\key{引理 2} 各 $M_i$ 都等于同一个 $T$-线性同构 $M$。它与同时重排张量因子及置换标号的半线性作用交换。因此在乘法分量的对角子空间上有同构
+\[
+ T_x(X_K)\xrightarrow{\sim}T_y(Y_K).\tag{5}
+\]
+
+\key{证明} 用平方零模 $K^2$ 的投影及求和得加性。由 $\eps\mapsto a\eps$（$a\in K$）得 $M_i$ 对 $\iota_i(K)$ 线性。为比较 $i\ne j$，再把第 $j$ 位改为 $K\ot_k S$，其中 $S$ 是任意 $k$-代数。模 $\eps$ 固定式 (3) 的基点，得到关于 $S$ 自然的 $k$-线性映射
+\[
+ L_S:V\ot_k S\longrightarrow W\ot_k S,\qquad L_k=M_i.
+\]
+切方向的识别来自导子在有限个生成元和关系上的线性方程。张量 $S$ 在域 $k$ 上正合，故解空间也按此换底。
+
+对 $v\in V$，$L_{k[t]}(v\ot t)$ 在 $t=a\in k$ 的值为 $aM_i(v)$，故等于 $M_i(v)\ot t$。任意代入得 $L_S=M_i\ot\id_S$。取 $S=k[\eta]/(\eta^2)$，对 $\eps\eta v$ 交换两方向计算，得 $M_i(v)=M_j(v)$。
+
+共同映射对所有 $\iota_i(K)$ 线性，故对 $T$ 线性。由引理 1 的重排性质，置换 $\sigma$ 把 $M_i$ 共轭到 $M_{\sigma(i)}$，所以 $M$ 等变。$e_\mu$ 被所有置换固定，在其分量上各基点恰为 $x^d,y^d$。取正则置换的不动子空间即得式 (5)。逆映射同理，不需除以 $d$。\done
+
+\topic{配对每一个有标记的局部代数}
+\key{命题 3} 设 $k$ 无限，$K/k$ 有限可分。在引理 2 的记号下，有完备局部 $K$-代数同构
+\[
+ \boxed{\widehat{\cO}_{X_K,x}\simeq_K\widehat{\cO}_{Y_K,y}.}\tag{6}
+\]
+本命题允许正维概形。
+
+\key{构造实际态射} 令 $A_1=A$，其余为 $K$。由式 (2)，
+\[
+ T_A=A\times (A\ot_{K,\iota_1}T').
+\]
+对 $z\in X_K(A)=X(A)$，在式 (3) 每个坐标的第一分量放 $z$，其余分量放 $\rho_w p$ 的常值延拓。应用 $\Psi_A$，再取恒等置换坐标的第一分量。这个过程对 $A$ 自然，给出 $F:X_K\to Y_K$，且 $F(x)=y$。
+
+用 $\Psi_A^{-1}$ 和 $\rho_w q$ 构造 $G:Y_K\to X_K$。微分时，输入只在 $e_\mu$ 分量沿对角变化。引理 2 保证输出也在同一分量的对角内，故 $dF_x$ 正是式 (5)，$dG_y$ 为其逆。特别地，取出一个坐标的步骤未损失这些方向。
+
+\key{完备局部环} 两个复合在相应完备局部环上诱导连续 $K$-代数自同态。它们在剩余域 $K$ 及 $\fm/\fm^2$ 上为恒等，故在由一次部分生成的伴随分次环上恒等。按次数归纳，它们在每个模 $\fm^a$ 的商上可逆。各阶逆自动相容，取逆极限得两复合均可逆，故得式 (6)。\done
+
+\key{零维时保留的标记} 若 $B,C$ 有限维，局部环已经完备。对 $x\in X(K)$，用
+\[
+ \tau_K(x)=[\cO_{X_K,x}]_{K\text{-alg}}
+\]
+表示局部 $K$-代数的同构类。式 (6) 说明 $\Theta_K$ 把每个 $p$ 送到满足 $\tau_K(\mu p)=\tau_K(\mu q)$ 的 $q$。要从这里恢复每种标记出现的次数，还须消去 $T'$ 上的其他坐标。下一节用有限集合计数完成这一步。
+
+\topic{按剩余域次数恢复局部因子的重数}
+\key{消去其余坐标} 先设 $k$ 无限，$B,C$ 有限维。对每个有限可分 $K/k$，$X(K)$ 和 $Y(K)$ 都有限，因为到域的同态由一个局部因子和一个剩余域嵌入确定。取含 $K$ 的有限 Galois 扩张 $L/k$。对所有中间域 $E$ 按 $[E:k]$ 递减归纳，证明 $|X(E)|=|Y(E)|$。
+
+$E^{\ot_k n}$ 的每个域因子都是若干共轭域的合成，可经第一个包含嵌入 $L$。确实，先将该因子嵌入代数闭包并在第一份 $E$ 上取给定嵌入，再用 $L/k$ 正规。与 $E$ 同次数的因子恰为 $E$ 的副本，至少有乘法分量。故
+\[
+ |X(P(E))|=|X(E)|^a\prod_j|X(E_j)|,\qquad
+ a\ge1,\quad [E_j:k]>[E:k].
+\]
+若 $X(E)$ 空，第一因子与乘法同态及式 (1) 给出 $Y(E)$ 空。否则其他项均正，由归纳可约去。取整数根即得断言，含起始项 $E=L$。
+
+故 $|X(T')|=|Y(T')|$。若 $X(K)$ 非空，该数为正（空积取一）。每种标记在 $X(T)$ 中的出现次数就是在 $X(K)$ 中的次数乘以此数。由命题 3 得
+\[
+ \{\!\{\tau_K(x):x\in X(K)\}\!\}=\{\!\{\tau_K(y):y\in Y(K)\}\!\}.\tag{7}
+\]
+\key{逐层扣除} 按 $[K:k]$ 递增。已配对的较低次局部因子在换底后贡献相同，逐项扣除。不可分的剩余域不能嵌入 $K$。剩下的每个点来自剩余域同构于 $K$ 的局部因子 $D$ 及一个嵌入。此时对应的局部 $K$-代数忘掉 $K$ 后恰为 $D$。
+
+确实，$D\ot_k K$ 模去 $\operatorname{rad}(D)\ot_k K$ 后为 $\kappa(D)\ot_k K$，对应域分量在 $\kappa(D)$ 上次数一。在 $\operatorname{rad}(D)$ 各次商上投影到该分量，$a\mapsto a\ot1$ 逐层都是同构，故在整个有限滤过上也是同构。每个 $D$ 出现 $|\operatorname{Aut}_kK|$ 次，忘掉标记再除以此数即恢复重数。
+
+\topic{有限代数结论与曲线的几何性质}
+\key{定理 1 的结尾} 有限域的情形由\prev{174}{原稿 50 定理 3}得到。设 $k$ 无限。上一节证明了两边均有限维时，所有可分剩余域的局部因子按 $k$-代数同构类配对。现只假设 $B$ 有限维且全部剩余域可分。
+
+若 $B=0$，则 $X(C)$ 由式 (1) 与第一因子、乘法同态知非空，故 $C=0$。否则选取包含一个剩余域的有限 Galois 扩张 $L/k$。式 (4) 给出
+\[
+ (B\ot_k L)^{\ot_L N}\simeq (C\ot_k L)^{\ot_L N}.
+\]
+第一因子同态有乘法作为左逆，故右边有限维迫使 $C$ 有限维。比较维数的 $N$ 次幂，得 $\dim_k B=\dim_k C$。已配对因子用尽 $B$ 的全部维数，故 $C$ 也没有剩余因子。按\stacks{00J4}{Artin 环的直积分解}得 $B\simeq_k C$。\done
+
+\focus{例如实数域上，实剩余域与复剩余域可以同时出现。先在实数域上配对实点的局部代数，再在复数域上扣去它们的贡献。每个复剩余域因子给出两个带标记的点，忘掉复结构后它们给出同一个实代数。}
+
+\key{转向定理 2} 设 $k$ 完美，$X$ 是光滑几何整仿射曲线。取一个闭点，其剩余域有限可分，故可选有限 Galois 扩张 $L/k$ 使 $X(L)\ne\varnothing$。由式 (4) 在代数闭包 $\kk$ 上有
+\[
+ (X_{\kk})^N\simeq(Y_{\kk})^N.
+\]
+$Y_{\kk}$ 的坐标代数经第一因子嵌入整环，故也是整环。域上有限型概形的直积维数相加，得 $\dim Y_{\kk}=1$。任一闭点 $y$ 的对角元组处的切空间维数为 $N\dim T_yY_{\kk}$，而左边处处光滑、维数 $N$。故 $Y_{\kk}$ 处处非奇异，$Y$ 也是光滑几何整仿射曲线。
+
+以下先在代数闭包上考察从曲线乘积到仿射曲线的态射，再利用式 (1) 中对全部 $k$-代数的自然性构造定义在 $k$ 上的逆。
+
+\topic{曲线乘积到仿射曲线的态射}
+本节在代数闭域 $l$ 上工作。令 $U,V$ 为光滑整仿射曲线，$\bar U,\bar V$ 为光滑射影补全。记 $D=\bar V\setminus V$ 为约化边界除子，$r=\deg D\ge1$，$g=g(\bar V)$。补全及延拓见\stacks{0BXX}{曲线与函数域}。
+
+\key{引理 4} 若 $2g-2+r>0$，则每个非常值态射 $U^n\to V$ 都只依赖一个坐标。
+
+\key{延拓族} 取一个使切片非常值的变量。这样的变量存在，否则逐个替换坐标值会使所有闭点都有相同的像。记其余变量的空间为 $S=U^{n-1}$。在 $S$ 的泛点上得到非常值态射，延拓为光滑射影曲线间的态射。缩小到非空开集 $S_0\subset S$，得到
+\[
+ h:\bar U\times S_0\longrightarrow\bar V .
+\]
+事实上，有理映射在泛纤维处处有定义，可将有限多个仿射表达式及相容等式清除分母后延拓。也可利用 $\bar U$ 的固有性去掉未定义处的投影。用两个固定点取值不等的开条件，再缩小使各切片都非常值。
+
+\key{边界重数} $h^*D$ 支持在 $(\bar U\setminus U)\times S_0$。积光滑整，每个余维一分量只能是某个 $\{a\}\times S_0$。因此作为 Cartier 除子，
+\[
+ h^*D=\sum_a m_a(\{a\}\times S_0).
+\]
+取 $s\in S_0(l)$，记 $h_s=b$。上式限制为 $b^*D$，保留每个重数 $m_a$。
+
+\key{逐阶不变} 在 $s$ 处，设 $h$ 与常族 $b$ 已模 $\fm_s^j$ 相等，$j\ge1$。模 $\fm_s^{j+1}$ 的差是导子，给出 $b^*\cT_{\bar V}$ 取值的截面，系数在 $\fm_s^j/\fm_s^{j+1}$。边界的局部参数由两个映射拉回后都含局部因子 $t_a^{m_a}$，故差的每个系数也被其整除。于是截面落在
+\[
+ H^0(\bar U,b^*(\cT_{\bar V}(-D)))\ot_l\fm_s^j/\fm_s^{j+1}.
+\]
+由\stacks{0BY6}{典范丛次数公式}，该线丛次数为 $(\deg b)(2-2g-r)<0$，故此空间为零。
+
+\topic{由单坐标分解得到逆映射}
+\key{引理 4 的结尾} 从 $j=1$ 归纳，两族在 $s$ 的所有无穷小邻域上一致。对每个 $x\in U(l)$，把 $V$ 的仿射坐标拉回到 $\{x\}\times S_0$，与常值之差在局部环中属于所有 $\fm_s^j$。由\stacks{00IP}{Krull 交定理}差为零。$S_0$ 整，故在整个 $S_0$ 上为零。闭点稠密与分离性给出在整个 $U^n$ 上的分解。\done
+
+\focus{只记住边界的支集会丢掉所需的消失阶数。这里保留了拉回除子的全部重数，也没有假设切片可分。因而在正特征下，即使一次微分为零，论证仍能逐阶进行。}
+
+\key{回到底域} 若 $Y_{\kk}$ 满足引理 4 的不等式，对 $k$ 上任一态射 $F:X^n\to Y$，在 $\kk$ 上都有 $F=(F\Delta_X)\operatorname{pr}_i$，常值情形任选 $i$。这里 $\Delta_X:X\to X^n$。等式两边均在 $k$ 上定义，张量 $\kk$ 忠实，故等式在 $k$ 上成立。
+
+\key{从自然性得到截面} 用 $s_{i,A}:A\to P(A)$ 表示第 $i$ 个因子同态。取 $F$ 为 $\Theta_B(s_{1,B}):C\to P(B)$ 对应的态射。上述分解写成
+\[
+ \Theta_B(s_{1,B})=s_{i,B}u,\qquad u:C\to B.
+\]
+在 $\Theta_C^{-1}$ 中必须使用同一个 $i$。令 $v=\mu_C\Theta_C^{-1}(s_{i,C}):B\to C$。对 $u:C\to B$ 用逆变换的自然性，得
+\[
+ \begin{aligned}
+ s_{1,B}
+ &=\Theta_B^{-1}\big(P(u)s_{i,C}\big)
+   =P(u)\Theta_C^{-1}(s_{i,C}),\\
+ \id_B&=uv .
+ \end{aligned}\tag{8}
+\]
+故 $u$ 满。$B,C$ 都是一维有限型整代数，$C$ 的非零素理想均极大，故 $\ker u=0$。于是 $B\simeq C$。若只有 $X_{\kk}$ 满足不等式，交换双方即可。
+
+剩下的两条曲线在代数闭包上都是亏格零曲线，且各删去一个或两个点。下面直接处理它们的底域形式。
+
+\topic{亏格零曲线的一点与两点边界}
+在完美域上取光滑射影补全。由\stacks{0C6L}{亏格零曲线的分类}，有有理点的光滑射影亏格零曲线同构于射影直线。一个几何边界点必为有理点，故原曲线为仿射直线。两个边界点若都在 $k$ 上有理，原曲线为 $\mathbb G_m$。
+
+\key{共轭边界} 若两点共轭，令 $L/k$ 为其二次可分分裂域，$\sigma$ 为非平凡自同构。补全在 $L$ 上有点，取坐标 $z$ 使两个边界点为零与无穷。于是坐标代数为 $L[z,z^{-1}]$，半线性作用满足
+\[
+ \sigma(z)=a/z,\qquad a\in k^\times .
+\]
+这里 $\sigma^2=1$ 迫使 $a$ 不变。$k$-点对应 $N_{L/k}(z)=a$ 的解。
+
+\key{有限域} 设 $k=\F_q$。二次扩域的范数满，核大小为 $q+1$，由乘法群循环性即得。三类曲线的有理点数分别为 $q,q-1,q+1$。式 (1) 在 $k$ 上给出点数相等。共轭型的分裂域唯一，比例 $b/a$ 是范数，以相应常数缩放坐标即可给出同构。
+
+\key{无限域} 若有 $k$-点，两条补全都是射影直线，有理点在各开曲线上稠密。由\old{254}{原稿 48 命题 5} 即得同构。否则双方都是共轭型。由式 (1) 有态射 $X\to Y$，取坐标同态 $\mu_B\Theta_B(s_{1,B})$。它不能是几何常值，否则该常值为 Galois 不动点，给出 $Y(k)$ 中的点。
+
+在共同分裂域上，这个态射拉回目标坐标为 $w\mapsto c z^m$，$m\ne0$。Galois 群在两侧模去常数的单位群 $\Z$ 上按边界置换的符号作用。非零整数乘法与该作用相容，故两符号相同，二次分裂域相同。记 $\sigma(w)=b/w$。等变性给出
+\[
+ b=N_{L/k}(c)a^m .
+\]
+若 $m$ 偶，则 $b$ 为范数，矛盾。故 $m$ 奇，取 $c'=c a^{(m-1)/2}$，有 $b=N(c')a$。于是 $w\mapsto c'z$ 为等变同构，取不动代数便得 $k$ 上的同构。定理 2 得证。\done
+
+\topic{曲线的点数与微分的标量}
+\key{例 1\quad 用一个无限测试代数区分曲线} 取 $k=\F_7$，令 $U_a$ 为射影直线删去 $\infty,0,1,a$，$B_2$ 为 $U_2$ 的坐标环。则
+\[
+ |U_3(P(B_2))|=4,\qquad |U_2(P(B_2))|=\infty .
+\]
+第一项计数 $U_2^n\to U_3$。由引理 4 和下降，只需排除非常值 $U_2\to U_3$。在代数闭包上把相应有理函数写成可分函数的 $7^s$ 次幂。目标四点都被 Frobenius 固定，故可分部分仍把这四点的全部原像限制在源的四个删去点中。若可分次数为 $m$，四条纤维贡献的分歧指数减一之和为 $4m-4$，由\stacks{0C1B}{Riemann--Hurwitz 公式}不超过 $2m-2$，故 $m=1$。但两组交比轨道不交。因此只剩四个常值。第二项包含第一坐标的所有 $7^s$ 次幂，彼此不同。
+\key{命题 5（J27）} \prev{216}{原稿 50 定理 4} 的混合微分模比较映射 $\Phi_u$ 即使在仿射直线上也可以与 $du$ 不同。更精确地，在任意有单位 $\lambda\ne1$ 的交换幺环 $R$ 上，可使 $u=\id$ 且 $\Phi_u=\lambda\id$。
+
+\key{证明} 令 $B=C=R[t]$，把 $X(P(A))$ 识别为 $P(A)=A^{\ot_R n}$ 的底集，写 $E_A=s_{1,A}\mu_A$。由于 $E_A^2=E_A$，
+\[
+ \Theta_A=E_A+\lambda(1-E_A)
+\]
+是关于 $A$ 自然的双射，逆由 $\lambda^{-1}$ 给出。它逐点固定第一因子的像，故 $u=\mu_B\Theta_B(s_{1,B})=\id_B$，通常的微分固定 $dt$。
+
+在\prev{238}{原稿 50 的混合平方零构造}中，$D=\prod_i(B\oplus M_i)$。混合变化量 $z\in P(D)$ 只在置换字上有分量。乘法 $\mu_D$ 在每个直积因子上只读取常数字 $(i,\ldots,i)$。由于 $n\ge2$，这些字都不是置换，故 $\mu_D(z)=0$。从而
+\[
+ \Theta_D(b+z)-\Theta_D(b)=\lambda z
+\]
+对任意基点 $b$ 成立。在\prev{257}{比较映射的构造}中，每一个投影都被送到自身的 $\lambda$ 倍。沿乘法换底再取对角，正得到 $\Phi_u(dt)=\lambda\,dt$。\done
+
+\focus{例如在 $\mathbb Q$ 上取 $\lambda=2$。同一坐标同态 $u=\id$ 可以来自恒等对角变换，也可以来自上面的 $\Theta$。两者分别给出 $dt$ 与 $2dt$，所以 $\Phi_u$ 还依赖所给的对角同构。}
+
+\topic{不完美域上先分离一个域因子}
+\key{定理 6} 设 $k$ 为任意域，$B=F$ 为有限扩域，允许不可分，$C$ 是有限型 $k$-代数。若式 (1) 成立，则 $C\simeq_k F$。
+
+\key{第一步\quad 分离直积因子} 取
+\[
+ u=\mu_F\Theta_F(s_{1,F}):C\to F,\qquad
+ v=\mu_C\Theta_C^{-1}(s_{1,C}):F\to C .
+\]
+$uv$ 是有限扩域的保幺自同态，故可逆。把 $v$ 换成 $v(uv)^{-1}$，使 $uv=\id_F$。记 $I=\ker u$。由\prev{216}{原稿 50 定理 4} 在域上的结论，
+\[
+ \dim_F(F\ot_{C,u}\Om_{C/k})=\dim_F\Om_{F/k}.
+\]
+此处通常微分 $du$ 因有截面而满，故也可逆。相对微分正合列给出 $F\ot_C\Om_{C/F}=0$，其中 $C$ 经修正后的 $v$ 成为 $F$-代数。由增广分解 $C=F\oplus I$，该模同构于 $I/I^2$，逆由 $c\mapsto c-vu(c)\bmod I^2$ 诱导。
+
+于是 $I=I^2$。$C$ 为 Noether 环，$I$ 有限生成。由\stacks{00DV}{Nakayama 引理的行列式形式}，有 $e\in I$ 使 $(1-e)I=0$，故 $e^2=e$ 且 $I=eC$。得到
+\[
+ C\simeq F\times D,\qquad D=eC.\tag{9}
+\]
+\key{第二步\quad 选取测试域} 只需处理特征 $p>0$。若 $D\ne0$，取它的一个闭点，剩余域 $M/k$ 有限。选 $Q=p^r$ 使 $F^Q,M^Q$ 中的元素均在 $k$ 上可分，再取有限 Galois 扩张 $E/k$ 容纳这些幂的所有共轭。可统一选择 $r$，因为只需对有限多个生成元用\stacks{09HD}{可分与纯不可分分解}。
+
+在代数闭包中 $E^{1/Q}=E k^{1/Q}$。事实上 $E$ 与纯不可分扩域线性无交，故等式两侧在 $k^{1/Q}$ 上次数都为 $[E:k]$。取 $k$ 的一组\stacks{07P2}{绝对 $p$-基}，可选有限多个基元 $b_1,\ldots,b_s$，使
+\[
+ L=E(b_1^{1/Q},\ldots,b_s^{1/Q})
+\]
+包含 $F,M$ 的所有共轭像。这里只须覆盖有限多个元素的表达式。
+
+\topic{多项式族排除多余分量}
+\key{第三步\quad 张量幂的分解} 迭代 $p$-基的定义，指数小于 $Q$ 的有限支撑单项式构成 $k$ 在 $k^Q$ 上的一组基。因此所选 $s$ 个根在 $k$ 上生成次数 $Q^s$ 的扩域，与 $E$ 线性无交。于是
+\[
+ L=E[Z_1,\ldots,Z_s]/(Z_j^Q-b_j)_{1\le j\le s}.
+\]
+用第一份 $L$ 作系数环，其他各份中的 $E$ 给出 $[E:k]$ 个分量，各根减去第一份中的同名根后成为 $Q$ 次幂为零的变量。故
+\[
+ T=P(L)\simeq U^a,\quad a=[E:k]^{n-1},\quad
+ U=L[z_1,\ldots,z_{s(n-1)}]/(z_j^Q)_j.\tag{10}
+\]
+\key{第四步\quad 计数} 在 $X(T)$ 上用多项式族的两端生成等价关系，即对每个 $b\in X(T[t])$ 令 $b(0)\sim b(1)$。$\Theta_L$ 保持这一关系。确实，将 $t$ 送到第一个变量，把族送入
+\[
+ X(P(L[t]))=X(T[t_1,\ldots,t_n]).
+\]
+应用 $\Theta_{L[t]}$，再代入 $t_i=t$。由 $L[t]\to L$ 在 $0,1$ 处求值的自然性，得到连接两像的族。逆同理。
+
+设 $m=|\Hom_{k\text{-alg}}(F,L)|\ge1$。在每份 $U$ 上，把 $z_j$ 同时换成 $tz_j$，可将每个点连到它的剩余域值。反之 $F\to L[t]$ 的像落在 $L$，因为非恒定多项式在 $k$ 上超越。故 $X(T)$ 的等价类恰有 $m^a$ 个。
+
+若式 (9) 中 $D\ne0$，每个分量可选 $m$ 个域嵌入之一，或选 $D\to M\to L$，再用 $L\to U$。这些选择在 $Y(T)$ 中给出至少 $(m+1)^a$ 个不同的类。约化到 $L[t]$ 后幂等元不能变化，选择域因子时嵌入也不能变化。矛盾，故 $D=0$。\done
+
+\focus{J25 尚含不可分剩余域的非平凡加厚及多因子问题。J26 尚含奇异、非几何整及高维情形。命题 5 否定了 J27 中的普遍相等性，一般底环上比较满射的核是否为零仍待研究。}
+\end{document}

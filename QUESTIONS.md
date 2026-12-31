@@ -145,6 +145,10 @@ flowchart TD
   J21 --> J25["J25 域上有限维"]
   J22 -.-> J26["J26 有限域上正维"]
   J22 -.-> J27["J27 微分模比较"]
+  J25 -.-> J28["J28 可分剩余域"]
+  J26 -.-> J29["J29 光滑几何整曲线"]
+  J27 --> J30["J30 任意有限扩域"]
+  J27 -.-> J31["J31 微分相等性反例"]
 ```
 
 [原稿 47](raw/47-tensor-diagonal/tensor-diagonal.pdf) 区分了反映同构和恢复对象。[J16](research/records.md#j16) 的反例对所有非零交换底环成立。[J18](research/records.md#j18) 的连续映射构造适用于有有限剩余域的底环。
@@ -152,6 +156,8 @@ flowchart TD
 [原稿 48](raw/48-affine-diagonal/affine-diagonal.pdf) 在任意底环上证明[有限 étale 恢复](research/records.md#j21)。在有限域上，放宽到有限 étale 代数的滤过余极限就出现[仿射可表反例](research/records.md#j17)，同时回答了[层条件问题](research/records.md#j20)。[有限表示](research/records.md#j22)、[代数闭域](research/records.md#j23)和[底环分类](research/records.md#j24)已有部分结果。
 
 [原稿 50](raw/50-finite-presentation/finite-presentation.pdf) 完成了 [J23 的有限型情形](research/records.md#j23)，允许非约化代数。另见[任意域上有限维](research/records.md#j25)、[有限域上正维](research/records.md#j26)及[微分模比较](research/records.md#j27)。
+
+[原稿 51](raw/51-fields-curves/fields-curves.pdf) 证明完美域上[有限维代数](research/records.md#j28)与[光滑几何整仿射曲线](research/records.md#j29)均可恢复。另见[不可分扩域](research/records.md#j30)与[微分比较的反例](research/records.md#j31)。
 
 **非交换测试与恢复**
 
@@ -260,7 +266,7 @@ flowchart TD
 
 ## 按状态查找
 
-共 **196** 项，其中 **37** 项仍有待完成的工作。
+共 **200** 项，其中 **37** 项仍有待完成的工作。
 
 | 主题 | 部分 | 待研究 | 已证 | 反例 | 合计 |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -273,9 +279,9 @@ flowchart TD
 | [G　纯净映射与闭浸入](research/records.md#g01) | 1 | 0 | 9 | 1 | 11 |
 | [H　纯净生成性与闭包](research/records.md#h01) | 0 | 2 | 6 | 2 | 10 |
 | [I　纯净参数空间与子模空间](research/records.md#i01) | 2 | 0 | 4 | 0 | 6 |
-| [J　参数化广义空间族](research/records.md#j01) | 8 | 4 | 9 | 6 | 27 |
+| [J　参数化广义空间族](research/records.md#j01) | 8 | 4 | 12 | 7 | 31 |
 | [K　非交换广义空间](research/records.md#k01) | 1 | 8 | 15 | 1 | 25 |
-| **合计** | 15 | 22 | 137 | 22 | 196 |
+| **合计** | 15 | 22 | 140 | 23 | 200 |
 
 ### 部分（15）
 
@@ -320,7 +326,7 @@ flowchart TD
 - [K23](research/records.md#k23)　哪些包含线性映射的多项式子范畴允许相容的自由算符化？
 - [K25](research/records.md#k25)　交换限制和两种典范算符化何时与层化相容？
 
-### 已证（137）
+### 已证（140）
 
 - [A01](research/records.md#a01)　足够的测试族
 - [A02](research/records.md#a02)　全局理想恢复
@@ -444,6 +450,9 @@ flowchart TD
 - [J14](research/records.md#j14)　哪些升阶空间之间的态射来自普通态射？
 - [J15](research/records.md#j15)　如何分类固定二阶空间上的平衡结构？
 - [J21](research/records.md#j21)　任意交换底环上的有限 étale 代数能否由张量对角恢复？
+- [J28](research/records.md#j28)　剩余域均可分的有限维代数能否由张量对角恢复？
+- [J29](research/records.md#j29)　完美域上的光滑几何整仿射曲线能否由张量对角恢复？
+- [J30](research/records.md#j30)　单个有限扩域允许不可分时能否由张量对角恢复？
 - [K01](research/records.md#k01)　怎样把非交换底代数解释为参数空间，并恢复由自由积升阶的空间？
 - [K02](research/records.md#k02)　双边定义理想如何恢复？哪些系统分类可表闭子空间？
 - [K03](research/records.md#k03)　域上任意底代数的自然双边理想运算有哪些？
@@ -460,7 +469,7 @@ flowchart TD
 - [K20](research/records.md#k20)　自由坐标下，同时保持多项式复合的障碍最早在哪一阶出现？
 - [K21](research/records.md#k21)　交换射影零点函子何时有标准左单位轨道内的可表闭算符化？
 
-### 反例（22）
+### 反例（23）
 
 - [A06](research/records.md#a06)　零元检测与理想下降
 - [A10](research/records.md#a10)　忠实平坦换环总与取全局函数交换吗？
@@ -483,4 +492,5 @@ flowchart TD
 - [J17](research/records.md#j17)　张量对角能否恢复仿射可表空间？
 - [J18](research/records.md#j18)　保持滤过余极限能否保证张量对角恢复？
 - [J20](research/records.md#j20)　étale、fppf 或 fpqc 层能否由张量对角恢复？
+- [J31](research/records.md#j31)　混合方向比较映射是否总是通常的微分？
 - [K05](research/records.md#k05)　所有有限阶矩阵值点及其直和、共轭和交织映射能恢复任意结合代数吗？

@@ -1766,7 +1766,7 @@ $JA/JD$ 到旧对象有普遍箭头，等价于 $D$ 在旧范畴有余等化子�
 
 **部分** · 专题 · [原稿 48 定理 1](../raw/48-affine-diagonal/affine-diagonal.tex#L70) · [原稿 48 命题 5](../raw/48-affine-diagonal/affine-diagonal.tex#L254) · [原稿 50 引理 1](../raw/50-finite-presentation/finite-presentation.tex#L72) · [定理 1](../raw/50-finite-presentation/finite-presentation.tex#L98) · [定理 2](../raw/50-finite-presentation/finite-presentation.tex#L151) · [定理 3](../raw/50-finite-presentation/finite-presentation.tex#L174) · [定理 4](../raw/50-finite-presentation/finite-presentation.tex#L216)
 
-有限 étale 或底环值点分离元素时可恢复。若有截面，张量对角决定 $n!$ 重直积。若再假设底环为 Jacobson 环且所有极大理想的剩余域代数闭，可恢复整个有限型代数。代数闭域上无须另加截面假设。有限域上可恢复有限维代数。J17 的反例不满足有限生成，J18 的反例未给出仿射表示。一般底环上的有限表示问题仍未解决。
+有限 étale 或底环值点分离元素时可恢复。若有截面，张量对角决定 $n!$ 重直积。若再假设底环为 Jacobson 环且所有极大理想的剩余域代数闭，可恢复整个有限型代数。代数闭域上无须另加截面假设。完美域上有限维代数和光滑几何整仿射曲线均可恢复，见 [J28](#j28)、[J29](#j29)。J17 的反例不满足有限生成，J18 的反例未给出仿射表示。一般底环上的有限表示问题仍未解决。
 
 关联　[A09](#a09) · [J17](#j17) · [J18](#j18) · [J21](#j21) · [J23](#j23) · [J25](#j25) · [J26](#j26) · [J27](#j27)
 
@@ -1794,31 +1794,71 @@ $JA/JD$ 到旧对象有普遍箭头，等价于 $D$ 在旧范畴有余等化子�
 
 ### J25　任意域上的有限维交换代数能否由张量对角恢复？
 
-**部分** · 专题 · [原稿 48 定理 1](../raw/48-affine-diagonal/affine-diagonal.tex#L70) · [原稿 50 定理 1](../raw/50-finite-presentation/finite-presentation.tex#L98) · [定理 3](../raw/50-finite-presentation/finite-presentation.tex#L174)
+**部分** · 专题 · [原稿 50 定理 3](../raw/50-finite-presentation/finite-presentation.tex#L174) · [原稿 51 定理 1](../raw/51-fields-curves/fields-curves.tex#L71) · [命题 3](../raw/51-fields-curves/fields-curves.tex#L132) · [定理 6](../raw/51-fields-curves/fields-curves.tex#L280)
 
-有限 étale、代数闭域和有限域情形均可恢复。其余情形还要处理非平凡剩余域扩张及其幂零加厚。
+完美域上已证。一般域上可逐个配对剩余域可分的局部因子。单个有限扩域即使不可分也可恢复。还要处理不可分剩余域的非平凡幂零加厚及多个因子并存的情形。
 
-关联　[J21](#j21) · [J22](#j22) · [J23](#j23) · [J26](#j26)
+关联　[J21](#j21) · [J22](#j22) · [J23](#j23) · [J26](#j26) · [J28](#j28) · [J30](#j30)
 
 <a id="j26"></a>
 
 ### J26　有限域上的正维有限型仿射空间能否由张量对角恢复？
 
-**部分** · 专题 · [原稿 50 定理 3](../raw/50-finite-presentation/finite-presentation.tex#L174) · [相容有限商](../raw/50-finite-presentation/finite-presentation.tex#L201) · [例 1](../raw/50-finite-presentation/finite-presentation.tex#L211)
+**部分** · 专题 · [原稿 50 定理 3](../raw/50-finite-presentation/finite-presentation.tex#L174) · [相容有限商](../raw/50-finite-presentation/finite-presentation.tex#L201) · [有限测试的局限](../raw/50-finite-presentation/finite-presentation.tex#L211) · [原稿 51 定理 2](../raw/51-fields-curves/fields-curves.tex#L73) · [例 1](../raw/51-fields-curves/fields-curves.tex#L258)
 
-已恢复全部有限商的满同态数与有限商完备化。两条不同构的开曲线在所有有限测试代数上的点函子自然同构，说明仅靠有限测试还不够。例 1 没有给出张量对角反例。
+已恢复有限商完备化。光滑几何整仿射曲线可完全恢复。原稿 50 的两条开曲线在全部有限代数上有自然同构的点函子，但以第一条曲线的坐标环测试张量对角时，两边分别有无穷多个点和 4 个点。一般奇异、非几何整及更高维情形仍待研究。
 
-关联　[A01](#a01) · [J17](#j17) · [J22](#j22) · [J25](#j25)
+关联　[A01](#a01) · [J17](#j17) · [J22](#j22) · [J25](#j25) · [J29](#j29)
 
 <a id="j27"></a>
 
 ### J27　混合方向给出的微分模比较映射何时可逆，是否等于诱导同态的微分？
 
-**部分** · 专题 · [原稿 50 定理 4](../raw/50-finite-presentation/finite-presentation.tex#L216) · [有限维分解](../raw/50-finite-presentation/finite-presentation.tex#L257) · [对偶检测](../raw/50-finite-presentation/finite-presentation.tex#L268)
+**部分** · 专题 · [原稿 50 定理 4](../raw/50-finite-presentation/finite-presentation.tex#L216) · [有限维分解](../raw/50-finite-presentation/finite-presentation.tex#L257) · [对偶检测](../raw/50-finite-presentation/finite-presentation.tex#L268) · [原稿 51 命题 5](../raw/51-fields-curves/fields-curves.tex#L263)
 
-一般底环上得到满射，张量任意底环剩余域后是同构。目标微分模有限投射时也可逆。尚需处理一般底环上的核及比较映射与通常微分的关系。
+一般底环上得到满射，张量任意底环剩余域后是同构。目标微分模有限投射时也可逆。比较映射可以不同于通常微分，见 J31。一般底环上核是否消失仍待研究。
 
-关联　[J16](#j16) · [J22](#j22) · [J25](#j25)
+关联　[J16](#j16) · [J22](#j22) · [J25](#j25) · [J30](#j30) · [J31](#j31)
+
+<a id="j28"></a>
+
+### J28　剩余域均可分的有限维代数能否由张量对角恢复？
+
+**已证** · 专题 · [原稿 51 定理 1](../raw/51-fields-curves/fields-curves.tex#L71) · [乘法分量](../raw/51-fields-curves/fields-curves.tex#L116) · [完备局部环](../raw/51-fields-curves/fields-curves.tex#L132) · [重数](../raw/51-fields-curves/fields-curves.tex#L168) · [维数比较](../raw/51-fields-curves/fields-curves.tex#L173)
+
+任意域上，若一边为有限维代数且所有剩余域可分，另一边只要求有限型。无限域上先恢复各有限可分扩域点的局部代数标记，再按剩余域次数扣除已配对的因子。有限域情形用原稿 50 定理 3。允许非约化代数。
+
+关联　[J21](#j21) · [J22](#j22) · [J25](#j25) · [J30](#j30)
+
+<a id="j29"></a>
+
+### J29　完美域上的光滑几何整仿射曲线能否由张量对角恢复？
+
+**已证** · 专题 · [原稿 51 定理 2](../raw/51-fields-curves/fields-curves.tex#L73) · [几何性质](../raw/51-fields-curves/fields-curves.tex#L183) · [引理 4](../raw/51-fields-curves/fields-curves.tex#L194) · [式 (8)](../raw/51-fields-curves/fields-curves.tex#L221) · [亏格零的例外](../raw/51-fields-curves/fields-curves.tex#L238)
+
+另一边只要求有限型仿射可表。先由有限 Galois 扩域上的直积同构传递光滑性、几何整性及维数。对补全亏格 $g$ 与几何边界点数 $r$ 满足 $2g-2+r>0$ 的曲线，证明乘积上的态射只依赖一个坐标。其余情形用点数、点的稠密性和二次扩域范数处理。
+
+关联　[J22](#j22) · [J26](#j26) · [J28](#j28)
+
+<a id="j30"></a>
+
+### J30　单个有限扩域允许不可分时能否由张量对角恢复？
+
+**已证** · 专题 · [原稿 51 定理 6](../raw/51-fields-curves/fields-curves.tex#L280) · [分离域因子](../raw/51-fields-curves/fields-curves.tex#L282) · [测试域的张量幂](../raw/51-fields-curves/fields-curves.tex#L306) · [多项式族计数](../raw/51-fields-curves/fields-curves.tex#L315)
+
+另一边为有限型代数即可。先由互为截面的同态和微分模维数比较分离该域因子，再选含足够多纯不可分根的有限扩域，以多项式族两端所生成的等价类数排除其余因子。
+
+关联　[J25](#j25) · [J27](#j27) · [J28](#j28)
+
+<a id="j31"></a>
+
+### J31　混合方向比较映射是否总是通常的微分？
+
+**反例** · 专题 · [原稿 51 命题 5](../raw/51-fields-curves/fields-curves.tex#L263) · [原稿 50 的比较映射](../raw/50-finite-presentation/finite-presentation.tex#L216)
+
+在有理数域的仿射直线上，以第一因子和乘法的复合为投影，在其核上乘以 2。压缩后的坐标同态为恒等，混合比较却把 $dt$ 送到 $2dt$。这不否定比较映射的可逆性。
+
+关联　[J22](#j22) · [J27](#j27)
 
 ## K　非交换广义空间
 

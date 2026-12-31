@@ -4,7 +4,7 @@
 
 ## 收录范围
 
-以可单独回答的问题为单位。沿用 [v4 纲领](../reading/v4/RESEARCH.md) 的 42 项和题号，按篇补入已解决的核心问题、反例、后续讨论与原稿 15–50。旧版纲领作为历史记录保留。定义、例题中的引导问句和重复表述归到相应题目，跨篇复核见 [v5 总审计](../reading/v5/AUDIT.md) 和各卷证据表，v4 逐节证明细节见[原审校记录](../reading/v4/AUDIT.md)。讨论中的建议用“讨论”标注，须与正文已经证明的结论区分。
+以可单独回答的问题为单位。沿用 [v4 纲领](../reading/v4/RESEARCH.md) 的 42 项和题号，按篇补入已解决的核心问题、反例、后续讨论与原稿 15–51。旧版纲领作为历史记录保留。定义、例题中的引导问句和重复表述归到相应题目，跨篇复核见 [v5 总审计](../reading/v5/AUDIT.md) 和各卷证据表，v4 逐节证明细节见[原审校记录](../reading/v4/AUDIT.md)。讨论中的建议用“讨论”标注，须与正文已经证明的结论区分。
 
 | 原稿 | 主题与入口 |
 | --- | --- |
@@ -58,6 +58,7 @@
 | 48 | [仿射可表反例](records.md#j17)、[层条件](records.md#j20)、[有限 étale 恢复](records.md#j21)、[有限表示](records.md#j22)、[代数闭域](records.md#j23)、[底环分类](records.md#j24) |
 | 49 | [普通下降、超下降与截断塔的收敛界限](records.md#e05) |
 | 50 | [有限表示](records.md#j22)、[代数闭域](records.md#j23)、[域上有限维](records.md#j25)、[有限商](records.md#j26)、[微分模](records.md#j27) |
+| 51 | [可分剩余域](records.md#j28)、[光滑几何整曲线](records.md#j29)、[不可分扩域](records.md#j30)、[微分比较反例](records.md#j31) |
 
 ## 随研究更新
 
@@ -74,6 +75,14 @@ python3 research/index.py --check
 校验覆盖 v4 题号保留、锚点、状态、关联目标、本地文件、源码行号范围和汇总一致性。移动源码段落后仍须人工复核链接指向的命题。
 
 ## 修订记录
+
+### 2027-01-01　原稿 51 · 张量对角下的局部代数与仿射曲线
+
+[J22](records.md#j22)、[J25](records.md#j25)–[J27](records.md#j27) 保留一般情形。分列 J28–J31，前三项已证，末项为反例。总计 200 项。
+
+- [定理 1](../raw/51-fields-curves/fields-curves.tex#L71) 解决 [J28](records.md#j28)。核验了[各因子标量作用](../raw/51-fields-curves/fields-curves.tex#L121)、[乘法分量上的实际态射](../raw/51-fields-curves/fields-curves.tex#L138)、[点数递减归纳与局部因子递增归纳](../raw/51-fields-curves/fields-curves.tex#L155)。
+- [定理 2](../raw/51-fields-curves/fields-curves.tex#L73) 解决 [J29](records.md#j29)。保留[边界拉回重数](../raw/51-fields-curves/fields-curves.tex#L202)并逐阶消除变化，核对[逆变换的坐标](../raw/51-fields-curves/fields-curves.tex#L221)和[共轭边界的范数](../raw/51-fields-curves/fields-curves.tex#L241)。[例 1](../raw/51-fields-curves/fields-curves.tex#L258) 用单个无限代数区分原稿 50 的两条曲线。
+- [定理 6](../raw/51-fields-curves/fields-curves.tex#L280) 解决 [J30](records.md#j30)。先分离域因子，再由[多项式族等价类](../raw/51-fields-curves/fields-curves.tex#L315)排除额外直积因子。[命题 5](../raw/51-fields-curves/fields-curves.tex#L263) 否定 [J31](records.md#j31)，没有推出比较映射存在非零核。
 
 ### 2027-01-01　原稿 50 · 有限表示仿射可表广义空间的张量对角恢复
 
