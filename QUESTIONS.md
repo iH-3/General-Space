@@ -67,6 +67,8 @@ flowchart TD
   A15 --> A16["A16 子模下降"]
   A16 -.-> A19["A19 无限覆盖的逆向反例"]
   A15 -.-> E12["E12 无界导出模有效下降"]
+  A15 --> A20["A20 仿射可表性"]
+  A20 --> A21["A21 不变仿射开判据"]
   A06["A06 检测不足以下降"] -.-> G07
   G06 --> H02["H02 闭子空间上的遗传性"]
   G09["G09 局部循环模"] --> G10["G10 相对纯净算子"]
@@ -127,7 +129,7 @@ flowchart TD
 | 轨道态射的分类 | [C01](research/records.md#c01) 从缩放中选出分片齐次代表，[C22](research/records.md#c22) 处理一般有限生成源模 | [C23](research/records.md#c23) 判定能否全局提升。[C24](research/records.md#c24) 对任意有次数界的态射给出截断检测，与 [C14](research/records.md#c14) 对同构的一阶检测分开。 |
 | 由轨道恢复模 | [C14](research/records.md#c14) 将同构化为矩阵相容的一阶数据，[C02](research/records.md#c02) 给出提升判据，[C15](research/records.md#c15) 处理作用群胚 | [C16](research/records.md#c16) 区分给定同构可提升与模同构类唯一。[C17](research/records.md#c17) 对保持轨道的函子要求两个变量上的自然性。 |
 | 同一轨道函子的模实现 | [C18](research/records.md#c18) 算出 [C13](research/records.md#c13) 反例的全部实现，[C19](research/records.md#c19) 由重数构造任意子群 | [C20](research/records.md#c20) 允许生成元数变化。[C21](research/records.md#c21) 追问恰需 $\aleph_1$ 个生成元时能否有中间值。 |
-| 纯净拓扑 | [A15](research/records.md#a15) 刻画有限覆盖，[A16](research/records.md#a16) 下降子模，[A06](research/records.md#a06) 汇总严格包含；[A19](research/records.md#a19) 否定无限理想下降覆盖的模有效性，[E12](research/records.md#e12) 证明纯净同态的无界导出模下降 | [A21](research/records.md#a21)、[C29](research/records.md#c29) 分别考察一般概形与轨道集合层化。 |
+| 纯净拓扑 | [A15](research/records.md#a15) 刻画有限覆盖，[A16](research/records.md#a16) 下降子模，[A06](research/records.md#a06) 汇总严格包含；[A19](research/records.md#a19) 否定无限理想下降覆盖的模有效性，[E12](research/records.md#e12) 证明纯净同态的无界导出模下降 | [A21](research/records.md#a21) 给出概形下降的精确判据；[C29](research/records.md#c29) 仍考察轨道集合层化。 |
 | 射影化与下降 | [C03](research/records.md#c03) 和 [C25](research/records.md#c25) 区分局部轨道、线丛截面和实际元组。[C26](research/records.md#c26) 分类商栈态射 | [C27](research/records.md#c27) 比较标记的作用，[C28](research/records.md#c28) 检验旧态射的实现，[D05](research/records.md#d05) 检验相交是否保留。 |
 | 理想测试与局部主理想 | [B18](research/records.md#b18) 由齐次态射生成理想运算。[B19](research/records.md#b19) 给出有界时的最优规模，[B20](research/records.md#b20) 处理无界情形 | [I01](research/records.md#i01) 的参数空间是一维轨道层。[I02](research/records.md#i02) 计算乘法纤维，[I03](research/records.md#i03) 检验可表性，[I04](research/records.md#i04) 区分截面与除子。 |
 | 轨道、关联与交点 | [C10](research/records.md#c10) 给出域上提升，[C11](research/records.md#c11) 保留辅助对象 | [C05](research/records.md#c05) 研究遗忘后能否恢复见证，[D03](research/records.md#d03) 区分指定交点与存在交点，[D04](research/records.md#d04) 追问有限阶信息。 |
@@ -143,12 +145,12 @@ flowchart TD
 
 ## 按状态查找
 
-共 **154** 项，其中 **41** 项仍有待完成的工作。
+共 **154** 项，其中 **39** 项仍有待完成的工作。
 
 | 主题 | 部分 | 待研究 | 已证 | 反例 | 合计 |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| [A　测试代数、消失理想与局部化](research/records.md#a01) | 1 | 6 | 9 | 5 | 21 |
-| [B　理想运算、代数值与截面](research/records.md#b01) | 1 | 3 | 16 | 0 | 20 |
+| [A　测试代数、消失理想与局部化](research/records.md#a01) | 1 | 5 | 10 | 5 | 21 |
+| [B　理想运算、代数值与截面](research/records.md#b01) | 1 | 2 | 17 | 0 | 20 |
 | [C　朴素射影化与关联几何](research/records.md#c01) | 0 | 6 | 21 | 2 | 29 |
 | [D　相交、退化与取值变化](research/records.md#d01) | 0 | 5 | 5 | 1 | 11 |
 | [E　高阶截面与导出零点](research/records.md#e01) | 0 | 7 | 4 | 1 | 12 |
@@ -157,7 +159,7 @@ flowchart TD
 | [H　纯净生成性与闭包](research/records.md#h01) | 0 | 2 | 6 | 2 | 10 |
 | [I　纯净参数空间与子模空间](research/records.md#i01) | 2 | 0 | 4 | 0 | 6 |
 | [J　参数化广义空间族](research/records.md#j01) | 2 | 3 | 4 | 1 | 10 |
-| **合计** | 7 | 34 | 97 | 16 | 154 |
+| **合计** | 7 | 32 | 99 | 16 | 154 |
 
 ### 部分（7）
 
@@ -169,16 +171,14 @@ flowchart TD
 - [J05](research/records.md#j05)　参数族问题 A · 有效参数何时可表？
 - [J09](research/records.md#j09)　参数族问题 E · 多少阶无穷小测试足以判定常值？
 
-### 待研究（34）
+### 待研究（32）
 
 - [A01](research/records.md#a01)　足够的测试族
 - [A02](research/records.md#a02)　全局理想恢复
 - [A03](research/records.md#a03)　换环与仿射化
 - [A04](research/records.md#a04)　严格相容的有限检验
 - [A05](research/records.md#a05)　局部闭包的有效计算
-- [A21](research/records.md#a21)　一般概形的下降数据何时对纯净覆盖有效？
 - [B04](research/records.md#b04)　理想空间的高阶邻域
-- [B05](research/records.md#b05)　自然标量的分类
 - [B06](research/records.md#b06)　代数值函子的迭代
 - [C04](research/records.md#c04)　极值构型的轨道
 - [C05](research/records.md#c05)　从关联像恢复见证
@@ -206,7 +206,7 @@ flowchart TD
 - [J07](research/records.md#j07)　参数族问题 C · 哪些分类空间的保关联自同构由环境诱导？
 - [J08](research/records.md#j08)　参数族问题 D · 能否由万有族的关联恢复内蕴交比？
 
-### 已证（97）
+### 已证（99）
 
 - [A08](research/records.md#a08)　广义点如何恢复空间与态射？
 - [A09](research/records.md#a09)　在全部仿射测试上能恢复定义理想吗？
@@ -217,9 +217,11 @@ flowchart TD
 - [A15](research/records.md#a15)　有限覆盖下怎样刻画纯净拓扑？
 - [A16](research/records.md#a16)　非平坦覆盖下怎样下降理想与子模？
 - [A20](research/records.md#a20)　仿射可表性是否纯净局部？
+- [A21](research/records.md#a21)　一般概形的下降数据何时对纯净覆盖有效？
 - [B01](research/records.md#b01)　正特征自然理想运算
 - [B02](research/records.md#b02)　一般底环的系数理想
 - [B03](research/records.md#b03)　小测试与全部生成族
+- [B05](research/records.md#b05)　自然标量的分类
 - [B08](research/records.md#b08)　理想空间的开子空间和概形值态射由什么决定？
 - [B09](research/records.md#b09)　特征零域上的有限元自然理想运算如何分类？
 - [B10](research/records.md#b10)　平方零扩张中的理想提升保留哪些数据？

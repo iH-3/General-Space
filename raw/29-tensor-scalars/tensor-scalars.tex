@@ -1,0 +1,119 @@
+% !TeX program = xelatex
+% UTF-8. Run XeLaTeX twice. Fonts: Noto Serif CJK SC and Noto Sans CJK SC.
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec,amsmath,amssymb,booktabs,xcolor,fancyhdr,lastpage}
+\usepackage[left=25mm,right=25mm,top=25.5mm,bottom=24mm,headheight=26pt,headsep=8mm,footskip=12mm]{geometry}
+\definecolor{ink}{HTML}{193749}
+\definecolor{accent}{HTML}{006966}
+\definecolor{muted}{HTML}{506477}
+\definecolor{wash}{HTML}{EEF6F5}
+\usepackage[unicode,colorlinks,urlcolor=accent,linkcolor=accent,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={张量幂的自然标量},pdfsubject={广义空间研究问题 B05}}
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1.4pt
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}广义空间\quad{\color{accent} / }\quad 张量幂的自然标量}
+\fancyhead[R]{\small\sffamily\color{accent}原始笔记\quad 29\enspace / \enspace B05}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}张量幂的自然标量}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage\enspace{\color{muted}/\enspace\pageref*{LastPage}}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\linespread{1.23}\raggedbottom\emergencystretch=3em
+\newcommand{\topic}[1]{\clearpage\section[#1]{\color{ink}\sffamily #1}}
+\newcommand{\key}[1]{\par\smallskip{\sffamily\bfseries\color{accent}#1}\quad}
+\newcommand{\focus}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}%
+\noindent\colorbox{wash}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+
+\newcommand{\A}{\mathcal A}
+\newcommand{\Jp}{J_{\mathrm{pur}}}
+\newcommand{\Jf}{J_{\mathrm{fpqc}}}
+\newcommand{\Ji}{J_{\mathrm{Id}}}
+\newcommand{\Jd}{J_{\mathrm{det}}}
+\newcommand{\Id}{\mathbb I\mathrm d_R}
+\newcommand{\Mod}{\operatorname{Mod}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Eq}{\operatorname{Eq}}
+\newcommand{\Nat}{\operatorname{Nat}}
+\newcommand{\U}{\mathbb U}
+\newcommand{\V}{\mathbb V}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\src}[2]{\href{https://github.com/iH-3/General-Space/blob/f66caebb5c279e18b2c5293ca66319e3f42407c4/raw/#1}{#2}}
+\newcommand{\T}{\mathbb T}
+\newcommand{\id}{\operatorname{id}}
+\begin{document}
+{\sffamily\bfseries\color{ink}\fontsize{22}{31}\selectfont 张量幂的自然标量}\par
+{\sffamily\color{accent}广义空间原始笔记 29\quad 2026 年 12 月 31 日\quad B05}
+\section{问题与泛元素}
+沿用 \src{08-algebra-valued/algebra.tex}{原稿 08} 的取值系统，固定交换幺环 $R$，记 $\A_R$ 为交换含幺 $R$-代数范畴（允许零环）。对整数 $n\ge1$ 令 $\T_n(A)=A^{\otimes_R n}$，各同态逐因子作用。记 $\iota_{i,A}:A\to\T_n(A)$ 为第 $i$ 个因子的插入，其余因子为 1。自然标量是 $\A_R$ 值自然变换 $\eta:\id_{\A_R}\to\T_n$，要求各分量均为保幺 $R$-代数同态。
+
+\key{定理 1（B05：分类）} 所有自然标量唯一写成
+\[
+ \eta_A(a)=\sum_{i=1}^{n}\sum_{m\ge1} e_{i,m}\,\iota_{i,A}(a)^m ,
+ \tag{1}
+\]
+其中系数 $e_{i,m}\in R$ 只有有限多个非零，彼此正交幂等且总和为 1。若 $e=e_{i,m}\ne0$ 且 $m>1$，则 $m=p^s$ 为素数幂（$s\ge1$），$eR$ 的特征为 $p$，并且
+\[
+ b^{p^s}=b\qquad (b\in eR).
+\]
+$m=1$ 不需额外条件。反之，所有满足这些条件的系数都给出自然标量。
+
+\focus{每个非零幂等分量只选择一个张量槽位和一个允许的恒等或 Frobenius 幂。允许不同开闭分量选择不同槽、不同幂，但在同一个分量内不能混合槽位。}
+
+\key{证明：泛元还原} 令 $P(t_1,\ldots,t_n)=\eta_{R[t]}(t)$，其中
+\[
+ \T_n(R[t])=R[t_1,\ldots,t_n],\qquad t_i=\iota_{i,R[t]}(t).
+\]
+自然性对任意 $a\in A$ 都给出 $\eta_A(a)=P(\iota_{1,A}(a),\ldots,\iota_{n,A}(a))$。在自由代数 $R[x,y]$ 上检验加法、乘法，在 $R$ 上检验常数，等价于
+\[
+ P(x+y)=P(x)+P(y),\quad P(xy)=P(x)P(y),\quad
+ P(r,\ldots,r)=r\ (r\in R),
+\]
+其中前两式对 $n$ 个坐标逐分量相加、相乘，$x_i,y_i$ 为独立变量。反向代入任意 $R$-代数即可检验环同态及自然性。
+
+\topic{分类定理的证明}
+写 $P(t)=\sum_\alpha c_\alpha t^\alpha$，$\alpha\in\mathbb N^n$，有限和。由 $P(0)=0$ 去掉常数项。在独立变量中比较 $P(xy)=P(x)P(y)$ 的 $x^\alpha y^\beta$ 系数，得到
+\[
+ c_\alpha^2=c_\alpha,\qquad c_\alpha c_\beta=0\ (\alpha\ne\beta),
+ \qquad \sum_\alpha c_\alpha=P(1,\ldots,1)=1.
+\]
+故 $R$ 分解为各非零 $c_\alpha R$ 的有限直积。在一个这样的分量上，$P=t^\alpha$，系数为分量的单位。若有至少两个非零 $\alpha_i$，在 $\prod_i(x_i+y_i)^{\alpha_i}$ 的展开中，选一个非空真子集的非零槽全部取 $x$，余下槽全部取 $y$，则所选混合单项式系数为 1。它不会出现在 $x^\alpha+y^\alpha$ 中，矛盾。故 $\alpha$ 仅有一个非零坐标，第一部分得到式 (1)。
+
+固定分量 $S=e_{i,m}R\ne0$。在该分量内加法恒等式化成 $(x+y)^m=x^m+y^m$。若 $m=1$，无额外约束。若 $m>1$，所有中间二项式系数在 $S$ 中消失，特别是 $m\cdot1=0$。取 $S$ 的一个剩余域，特征是素数 $p\mid m$；写 $m=p^s d$，$p\nmid d$。在该域中
+\[
+ (1+z)^m=(1+z^{p^s})^d=1+z^m .
+\]
+若 $d>1$，左边展开中 $z^{p^s}$ 的系数是非零的 $d$，矛盾。因此 $m=p^s$。整数二项式系数
+\[
+ \binom{p^s}{p^{s-1}}=p\binom{p^s-1}{p^{s-1}-1}
+\]
+的后一个因子不被 $p$ 整除（用模 $p$ 展开 $(1+z^{p^s})/(1+z)$）。既有 $p^s=0$ 于 $S$，又有该二项式系数为零，整数 Bézout 恒等式给出 $p=0$ 于 $S$。故 $S$ 的特征为 $p$。保 $R$-标量的条件恰给出 $b^{p^s}=b$ 对所有 $b\in S$ 成立。
+反之，对每个这样的系数分量，$a\mapsto\iota_i(a)$ 或相应的 Frobenius 幂为保持基环标量的自然同态，有限正交幂等分量拼合后仍保持环运算和单位。泛元多项式唯一决定全部系数。\done
+
+\key{例}若 $R$ 非零且连通，唯一非零幂等系数为 1，故恰选择一个槽位及一个允许的幂。无限域上只能选恒等；有限域 $\mathbb F_q$ 上可选 $q^r$ 次幂（$r\ge0$），由原稿 08 第 5 节或有限域乘法群直接得出。若 $R=\mathbb Q\times\mathbb F_p$，可在第一分量选择槽 1 恒等，在第二分量选择槽 2 的 $p$ 次幂（当 $n\ge2$）。它并非固定某一个槽位。
+零环上只有唯一自然标量（空的非零系数族）。
+
+\topic{置换轨道与扩张标量相容性}
+\key{定理 2（置换轨道）}把第 $i$ 槽的系数记成多项式
+\[
+ P_i(t)=\sum_{m\ge1}e_{i,m}t^m .
+\]
+对称群 $\mathfrak S_n$ 置换张量因子，其作用就是置换有序元组 $(P_1,\ldots,P_n)$。故无序多重集 $\{P_1,\ldots,P_n\}$（保留重数）是轨道的完整不变量。若有 $k$ 个非零槽，则稳定子仅置换另外 $n-k$ 个零槽，轨道大小为 $n!/(n-k)!$。
+
+\key{证明} 置换作用在泛元中就是重标 $t_i$，所以分类定理给出轨道的不变量及完备性。若两个不同槽的非零多项式相等，其某个非零系数必须同时出现在两槽，但正交性与幂等性使此系数平方既等于自身又为零，矛盾。故非零槽各不相同，稳定子只能任意置换零槽。\done
+
+连通非零环上 $k=1$，允许的幂恰参数化轨道，每个轨道恰含 $n$ 种槽位选择。对于任意非零 $R$、$n\ge2$，不存在在全因子置换下不变的自然标量：至少一个槽非零，置换不变会迫使所有槽的多项式相同，违反上述结论。
+
+\key{定理 3（扩张标量）} 对非零 $R$，能使每个 $\varphi:A\to C$ 的扩张标量比较
+\[
+ \theta_\varphi:C\otimes_{A,\eta_A}\T_n(A)\longrightarrow\T_n(C),\qquad
+ c\otimes x\longmapsto\eta_C(c)\T_n(\varphi)(x)
+\]
+均为同构的自然标量，$n=1$ 时恰为恒等，$n\ge2$ 时不存在。零环的唯一系统平凡地满足条件。
+
+\key{证明} 取 $\varphi:R\to R[t]$，此时 $\T_n(R)=R$，自然标量在 $R$ 处为恒等，故 $\theta_\varphi$ 正是 $\eta_{R[t]}:R[t]\to R[t_1,\ldots,t_n]$。在一个非零分量 $S=e_{i,m}R$ 上，此映射为 $t\mapsto t_i^m$，像为 $S[t_i^m]$。若 $n\ge2$，另一变量 $t_j$ 不在像中；若 $n=1$ 且 $m>1$，$t_1$ 不在像中（多项式环的单项式为自由基，论证不要求 $S$ 整环）。故所有比较均为同构的唯一可能是 $n=1$ 且所有分量都选恒等；此时 $\T_1=\id$，$C\otimes_A A\simeq C$，条件成立。\done
+
+\focus{原稿 08 关于两因子插入映射的反例已推广到任意自然标量而不只是标准插入。定理 3 否定的是所有基箭头上的相容性，而不是说每个单独的比较箭头均失败。}
+\end{document}

@@ -214,9 +214,9 @@
 
 ### A21　一般概形的下降数据何时对纯净覆盖有效？
 
-**待研究** · 专题 · [原稿 26 §8](../raw/26-pure-topology/pure-topology.tex#L240)
+**已证** · 专题 · [原稿 28 定理 3](../raw/28-scheme-descent/scheme-descent.tex#L93) · [例 4](../raw/28-scheme-descent/scheme-descent.tex#L102)
 
-超出仿射情形后，寻找保证局部仿射表示能够拼合的条件，或给出失效的下降数据。
+沿有限纯净仿射覆盖，一般概形下降数据有效当且仅当具有不变仿射开覆盖。[引理 1](../raw/28-scheme-descent/scheme-descent.tex#L59) 直接证明普遍商拓扑，命题 2 下降已有概形之间的态射。二次 Galois 扩张的双原点直线给出经典非有效数据（Stacks Tag 03FN），说明普通仿射开覆盖不足。此结论不涉及任意无限理想下降覆盖。
 
 关联　[A20](#a20) · [A19](#a19)
 
@@ -272,9 +272,9 @@
 
 ### B05　自然标量的分类
 
-**待研究** · 延伸 · [08](../raw/08-algebra-valued/algebra.tex) §4–5
+**已证** · 延伸 · [原稿 29 定理 1](../raw/29-tensor-scalars/tensor-scalars.tex#L52) · [定理 2](../raw/29-tensor-scalars/tensor-scalars.tex#L99) · [定理 3](../raw/29-tensor-scalars/tensor-scalars.tex#L109)
 
-恒等函子的自态射已有分类。对 $A\mapsto A^{\otimes_R n}$ 分类自然标量及其在置换作用下的轨道，判定哪些给出扩张标量相容的系统。
+对 $A\mapsto A^{\otimes_R n}$，任意自然标量由有限正交幂等分量分别选择一个槽位和允许的恒等/Frobenius 幂唯一决定。置换轨道由槽多项式的无序多重集分类；若 $k$ 个非空槽，轨道大小为 $n!/(n-k)!$。非零底环上所有扩张标量比较均为同构仅在 $n=1$ 且标量为恒等时成立。
 
 关联　[B11](#b11) · [B06](#b06)
 

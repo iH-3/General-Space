@@ -1,0 +1,117 @@
+% !TeX program = xelatex
+% UTF-8. Run XeLaTeX twice. Fonts: Noto Serif CJK SC and Noto Sans CJK SC.
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec,amsmath,amssymb,booktabs,xcolor,fancyhdr,lastpage}
+\usepackage[left=25mm,right=25mm,top=25.5mm,bottom=24mm,headheight=26pt,headsep=8mm,footskip=12mm]{geometry}
+\definecolor{ink}{HTML}{193749}
+\definecolor{accent}{HTML}{006966}
+\definecolor{muted}{HTML}{506477}
+\definecolor{wash}{HTML}{EEF6F5}
+\usepackage[unicode,colorlinks,urlcolor=accent,linkcolor=accent,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={纯净覆盖上的概形下降},pdfsubject={广义空间研究问题 A21}}
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1.4pt
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}广义空间\quad{\color{accent} / }\quad 纯净覆盖上的概形下降}
+\fancyhead[R]{\small\sffamily\color{accent}原始笔记\quad 28\enspace / \enspace A21}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}纯净覆盖上的概形下降}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage\enspace{\color{muted}/\enspace\pageref*{LastPage}}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\linespread{1.23}\raggedbottom\emergencystretch=3em
+\newcommand{\topic}[1]{\clearpage\section[#1]{\color{ink}\sffamily #1}}
+\newcommand{\key}[1]{\par\smallskip{\sffamily\bfseries\color{accent}#1}\quad}
+\newcommand{\focus}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}%
+\noindent\colorbox{wash}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+
+\newcommand{\A}{\mathcal A}
+\newcommand{\Jp}{J_{\mathrm{pur}}}
+\newcommand{\Jf}{J_{\mathrm{fpqc}}}
+\newcommand{\Ji}{J_{\mathrm{Id}}}
+\newcommand{\Jd}{J_{\mathrm{det}}}
+\newcommand{\Id}{\mathbb I\mathrm d_R}
+\newcommand{\Mod}{\operatorname{Mod}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Eq}{\operatorname{Eq}}
+\newcommand{\Nat}{\operatorname{Nat}}
+\newcommand{\U}{\mathbb U}
+\newcommand{\V}{\mathbb V}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\src}[2]{\href{https://github.com/iH-3/General-Space/blob/f66caebb5c279e18b2c5293ca66319e3f42407c4/raw/#1}{#2}}
+\begin{document}
+{\sffamily\bfseries\color{ink}\fontsize{22}{31}\selectfont 纯净覆盖上的概形下降}\par
+{\sffamily\color{accent}广义空间原始笔记 28\quad 2026 年 12 月 31 日\quad A21}
+\section{一般概形对象的局部粘合}
+沿用 \src{26-pure-topology/pure-topology.tex}{原稿 26} 的纯净覆盖，即交换幺环的有限同态族 $(A\to B_i)$，合并各支后 $A\to\prod_i B_i$ 纯净。本文先考虑单支 $A\to B$，记 $S=\Spec A$、$S'=\Spec B$，$S''=S'\times_S S'$。设 $X'$ 是 $S'$-概形，其下降数据为
+\[
+ \theta:p_1^*X'\xrightarrow{\sim}p_2^*X'
+ \quad\text{在 }S''\text{ 上},
+\]
+且在三重交上满足余循环条件。称开子概形 $V'\subseteq X'$ 为\textbf{不变开}，若 $\theta(p_1^*V')=p_2^*V'$。此定义含整个开子概形，而不仅是某一支上的点的集合。
+
+\focus{\textbf{A21 的答案。} 下降数据有效（来自某个 $S$-概形），当且仅当 $X'$ 有一族不变的仿射开子概形覆盖。一般下降数据不一定有效，即使基覆盖是二次 Galois 域扩张，亦有反例。}
+相对于原稿 27 已解决的两个模问题，此处障碍是任意仿射开未必具有不变性。证明先处理底空间的商拓扑，再检验概形之间的态射，最后拼合仿射开。
+
+\topic{纯净仿射覆盖的商拓扑}
+\key{引理 1}若 $A\to B$ 纯净，则 $\Spec B\to\Spec A$ 普遍满射且普遍为商映射（submersive）。更精确地，任意素理想包含链 $\mathfrak p\subseteq\mathfrak q$ 都可提升为 $B$ 中的包含链，且上述性质对任意换环保持。
+
+\key{证明}纯净性在换环下保持，对剩余域作换环得到非零纤维环，故谱映射普遍满射。为提升链，换环到局部整环
+\[
+ D=(A/\mathfrak p)_{\mathfrak q/\mathfrak p},
+ \qquad E=D\otimes_A B,\qquad \mathfrak m=\mathfrak qD.
+\]
+写 $T=\{x\in E:\exists\,0\ne s\in D,\ sx=0\}$ 为 $D$-挠理想，$E/T$ 无 $D$-挠。若 $1\in\mathfrak m(E/T)$，取有限表示 $1-\sum_i a_i x_i\in T$（$a_i\in\mathfrak m$）。取 $0\ne s\in D$ 消去这一挠元，得到
+\[
+ s\in s\mathfrak m E\cap D=s\mathfrak m.
+\]
+末式来自纯净性在普通模 $D/(s\mathfrak m)$ 上的单射。整环中消去 $s$ 得 $1\in\mathfrak m$，矛盾。
+因此可取 $E/T$ 中含 $\mathfrak m(E/T)$ 的素理想 $\mathfrak r$，其收缩为 $\mathfrak m$。局部环 $(E/T)_{\mathfrak r}$ 非零且仍无 $D$-挠：若非零 $d\in D$ 消去某个局部化元素，清分母后由无挠性得该元素为零。把 $D$ 的所有非零元素再倒置，所得环仍非零，取其素理想并拉回，得到 $\mathfrak r$ 下方收缩为零的素理想。拉回到 $B$，给出所求链。
+
+若 $\Spec B$ 中的闭集 $Z$ 饱和（即由完整纤维组成），则其像在构造拓扑中闭：仿射谱的构造拓扑紧 Hausdorff，谱映射在构造拓扑中连续，$Z$ 在其中闭。由链提升和饱和性，像也在特化下稳定：给定像中的 $\mathfrak p$ 及其特化 $\mathfrak q$，所提升链的首点仍属于 $Z$，因 $Z$ 闭，末点也在 $Z$。构造闭且特化稳定的集合在谱拓扑中闭，见 \href{https://stacks.math.columbia.edu/tag/0903}{Stacks Project, Tag 0903}。满射及上述闭集判据给出商拓扑。对任意仿射换环重复论证；对一般概形换环在目标的各仿射开上检验即可。\done
+
+\key{说明}引理 1 不声称谱映射逐点提升任意预先选定的泛点。只需提升一条给定的链；饱和性保证所选首点仍在闭集合中。
+
+\topic{态射、不变开与粘合判据}
+\key{命题 2（态射下降）}沿纯净仿射覆盖 $S'\to S$，任意两个 $S$-概形 $X,Y$ 间的态射满足等化子条件：
+\[
+ \operatorname{Hom}_S(X,Y)\simeq
+ \Eq\bigl(\operatorname{Hom}_{S'}(X_{S'},Y_{S'})
+ \rightrightarrows\operatorname{Hom}_{S''}(X_{S''},Y_{S''})\bigr).
+\]
+\key{证明}给定右边相容态射，先将 $X_{S'}\to Y_{S'}$ 复合到 $Y$。它在 $X_{S'}\times_X X_{S'}$ 的两个投影上相同。任意同纤维两点都有位于两点上方的点在该纤维积中：对应剩余域在共同底域上的张量积非零，取一素理想即可。故其在点上经 $X$ 唯一分解；由引理 1，$X_{S'}\to X$ 为商映射，所以所得点映射连续。
+
+取 $Y$ 的仿射开 $V$；将其逆像用 $X$ 的仿射开 $W=\Spec C$ 覆盖。$W_{S'}=\Spec(C\otimes_A B)$，相容态射给出 $\mathcal O_Y(V)\to C\otimes_A B$。它的像在两支映射下相同，由原稿 26 命题 3（对普通模 $C$）的等化子
+\[
+ C\longrightarrow C\otimes_A B
+ \rightrightarrows C\otimes_A B\otimes_A B
+\]
+唯一因子分解到 $C$，且保持环运算、单位和 $A$-标量。这样得到 $W\to V$；各支在交上相同，因为它们经满射纯净换环相同，且可在公用仿射目标及交中的仿射开使用上述单射检验。故这些态射粘合，唯一性同理。\done
+
+\key{定理 3（A21）}对纯净仿射覆盖 $S'\to S$，概形下降数据 $(X',\theta)$ 有效当且仅当存在不变仿射开覆盖。
+
+\key{必要性}若 $X'\simeq X_{S'}$ 带典范下降数据，将 $X$ 的仿射开拉回；由于 $S'\to S$ 仿射，拉回仍仿射，且显然不变。
+
+\key{充分性}设 $(V_i')$ 是不变仿射开覆盖。由原稿 26 的仿射下降（A20），每个 $V_i'$ 连同其限制下降数据来自 $S$ 上仿射概形 $V_i$。交 $W_{ij}'=V_i'\cap V_j'$ 不变。在 $V_i'\simeq (V_i)_{S'}$ 中，其点集合对 $V_i'\to V_i$ 饱和：两个同纤维点可共同提升到自纤维积，那里不变性保证两点同时属于或不属于交。由引理 1，存在唯一开 $W_{ij}\subseteq V_i$，其拉回为 $W_{ij}'$。同理在 $V_j$ 中有开 $W_{ji}$。右边两份拉回由同一个 $W_{ij}'$ 给出带下降数据的同构；命题 2 下降该同构及其逆，唯一性保证三重交相容。因此沿 $W_{ij}\simeq W_{ji}$ 粘合各 $V_i$，所得 $S$-概形拉回后正好恢复给定下降数据。\done
+
+对有限纯净族，取各支的不交并并合到 $S'=\Spec(\prod_i B_i)$；有限不交并的仿射局部化与张量交叠逐分量一致，同样得到判据。空覆盖只涉及零环。
+
+\topic{二次 Galois 反例及覆盖范围}
+\key{例 4（双原点直线）}不可无条件去掉不变性。取二次 Galois 域扩张 $L/K$，非平凡自同构为 $\sigma$。把两份 $\mathbb A_L^1$ 沿去掉原点的开集用恒等映射粘合，得双原点直线 $X'$。令 $\sigma$ 半线性作用在 $X'$ 上，同时交换两份仿射直线并保持坐标 $t$。它在重叠处一致，平方为恒等。由 $L\otimes_K L\simeq L\times L$，这正给出相对于 $\Spec L\to\Spec K$ 的下降数据。
+
+若数据来自某 $K$-概形 $X$，两个原点位于同一个 Galois 轨道，故在 $X$ 的像相同。该点有仿射开邻域，拉回为包含两个原点的仿射开 $V'$。然而在任意包含两个原点的开集上，每个正则函数在两支对应同一个 $L(t)$ 中的有理函数，因为两支在稠密开上相交。该函数在 $t=0$ 两种取值相同，故两个原点的求值核相同。这在仿射开上不可能，因为不同的点对应不同素理想。矛盾。
+
+换言之，任何包含一个原点的不变开必包含另一个，而任何包含两个原点的开都不是仿射，故定理 3 的判据失败。该例是经典反例，见 \href{https://stacks.math.columbia.edu/tag/03FN}{Stacks Project, Tag 03FN}。它已发生在有限 étale（故忠实平坦且纯净）覆盖上。
+
+对任意非零底环 $R$，先取其一个剩余域 $k$，置 $K=k(s)$，取
+\[
+ L=K[z]/(z^2-z-s).
+\]
+若有根 $z\in k(s)$，在无穷远点 $z^2-z=s$ 迫使 $z$ 有极点；左端极点阶为偶数，右端为 1，矛盾。该二次多项式可分（特征二时导数为 $-1$；其他特征下重根要求 $s$ 为常数），故为二次 Galois 扩张，反例适用于每个非零基环。
+
+\key{相关文献}Saskia Kern，\href{https://arxiv.org/abs/2603.25272}{The crisp topology, a refinement of the fpqc topology}（2026），仿射纯净判据、普遍 subtrusive 性及次典范性见第 2--3 节；在仿射测试上其有限仿射细化与原稿 26 的纯净覆盖一致。Y. André、L. Fiorot，\href{https://arxiv.org/abs/1912.04957}{On the canonical, fpqc, and finite topologies on affine schemes}，Example 5.5 已使用特征不为二时的二次锥面自然双覆盖排除 fpqc 细化；原稿 26 定理 7 给出直接理想商证明，并处理特征二。这里补充文献对照，不作优先权主张。
+
+\focus{A21 的结论针对普通概形对象沿有限纯净仿射覆盖的有效下降。已有概形间的态射能够下降，不意味着任意对象可下降；也不将该判据推广到 A19 的所有无限理想下降覆盖或 C29 的集合层化。}
+\end{document}

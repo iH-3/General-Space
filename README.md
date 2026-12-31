@@ -48,6 +48,8 @@
 | 25 | 射影化的下降、模恢复与理想测试 | [PDF](raw/25-projective-descent/projective-descent.pdf) · [TeX](raw/25-projective-descent/projective-descent.tex) |
 | 26 | 纯净拓扑、局部几何与下降理论 | [PDF](raw/26-pure-topology/pure-topology.pdf) · [TeX](raw/26-pure-topology/pure-topology.tex) |
 | 27 | 无限覆盖与导出模下降 | [PDF](raw/27-module-descent/module-descent.pdf) · [TeX](raw/27-module-descent/module-descent.tex) |
+| 28 | 纯净覆盖上的概形下降 | [PDF](raw/28-scheme-descent/scheme-descent.pdf) · [TeX](raw/28-scheme-descent/scheme-descent.tex) |
+| 29 | 张量幂的自然标量 | [PDF](raw/29-tensor-scalars/tensor-scalars.pdf) · [TeX](raw/29-tensor-scalars/tensor-scalars.tex) |
 
 第 01 篇第 1–3 节讨论广义点、仿射化与态射，第 4–5 节讨论零点闭包和理想系统，第 6–7 节讨论基变换与下降，第 8–11 节讨论朴素射影化、齐次理想与射影态射。
 
@@ -103,6 +105,10 @@
 
 第 27 篇否定 [A19](research/records.md#a19)：原稿 26 的可数点集覆盖能普遍粘合理想，却不能有效下降任意模。解决 [E12](research/records.md#e12)：任意普通交换环的纯净同态均有效下降无界导出模，证明以同调像反映及分裂塔的有限阶段稳定为关键。
 
+第 28 篇给出 [A21](research/records.md#a21) 的充要条件：沿有限纯净仿射覆盖，概形下降数据有效恰当且仅当具有不变仿射开覆盖。双原点直线的经典反例已发生在有限 étale 覆盖上。
+
+第 29 篇解决 [B05](research/records.md#b05)，对张量幂的自然标量作一般底环分类，给出槽多项式的置换轨道，并判定扩张标量比较何时处处为同构。
+
 ## 编译
 
 各篇均使用 XeLaTeX，需安装 Noto Serif CJK SC 和 Noto Sans CJK SC 字体。在仓库根目录运行
@@ -139,4 +145,6 @@
 (cd raw/25-projective-descent && latexmk -xelatex projective-descent.tex)
 (cd raw/26-pure-topology && latexmk -xelatex pure-topology.tex)
 (cd raw/27-module-descent && latexmk -xelatex module-descent.tex)
+(cd raw/28-scheme-descent && latexmk -xelatex scheme-descent.tex)
+(cd raw/29-tensor-scalars && latexmk -xelatex tensor-scalars.tex)
 ```
