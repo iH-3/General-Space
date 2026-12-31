@@ -1,0 +1,256 @@
+% !TeX program = xelatex
+% UTF-8. Run XeLaTeX twice. Fonts: Noto Serif CJK SC and Noto Sans CJK SC.
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec,amsmath,amssymb,booktabs,xcolor,fancyhdr,lastpage}
+\usepackage[left=25mm,right=25mm,top=25.5mm,bottom=24mm,headheight=26pt,headsep=8mm,footskip=12mm]{geometry}
+\definecolor{ink}{HTML}{193749}
+\definecolor{accent}{HTML}{006966}
+\definecolor{muted}{HTML}{506477}
+\definecolor{wash}{HTML}{EEF6F5}
+\usepackage[unicode,colorlinks,urlcolor=accent,linkcolor=accent,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={高阶零点能恢复哪些方程关系？},pdfsubject={广义空间研究问题 E02}}
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1.4pt
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}广义空间\quad{\color{accent} / }\quad 高阶零点与方程关系}
+\fancyhead[R]{\small\sffamily\color{accent}原始笔记\quad 39\enspace / \enspace E02}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}高阶零点与方程关系}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage\enspace{\color{muted}/\enspace\pageref*{LastPage}}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\linespread{1.23}\raggedbottom\emergencystretch=3em
+\newcommand{\topic}[1]{\clearpage\section[#1]{\color{ink}\sffamily #1}}
+\newcommand{\key}[1]{\par\smallskip{\sffamily\bfseries\color{accent}#1}\quad}
+\newcommand{\focus}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}%
+\noindent\colorbox{wash}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Map}{Map}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Path}{Path}
+\DeclareMathOperator{\fib}{fib}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\Ann}{Ann}
+\DeclareMathOperator{\GL}{GL}
+\newcommand{\V}{\mathbb V}
+\newcommand{\W}{\mathbb W}
+\newcommand{\Sps}{\mathcal S}
+\newcommand{\Mod}{\mathrm{Mod}}
+\newcommand{\Alg}{\mathrm{Alg}}
+\newcommand{\LL}{\mathbf L}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\st}[2]{\href{https://stacks.math.columbia.edu/tag/#1}{#2}}
+\newcommand{\ha}[2]{\href{https://www.math.ias.edu/~lurie/papers/HA.pdf\#page=#1}{#2}}
+\newcommand{\src}[2]{\href{https://github.com/iH-3/General-Space/blob/d3d7d6528d15f44d200809c6529bd80989413194/raw/#1}{#2}}
+\begin{document}
+{\sffamily\bfseries\color{ink}\LARGE 高阶零点能恢复哪些方程关系？\par}
+{\sffamily\color{accent}广义空间原始笔记 39\quad 2026 年 12 月 31 日\quad E02}
+
+\section[先固定环境，再比较提升空间]{\sffamily\color{ink}先固定环境，再比较提升空间}
+按\src{10-higher-spaces/higher.tex\#L169}{原稿 10 第 6 节}，设 $\V,\W:\mathcal B\to\Sps$ 为同伦类型值函子，$f:\V\to\W$ 为方程，$0:*\to\W$ 为零点。已知的数据是
+\[
+ Z_f=\V\times^h_{\W}*\longrightarrow\V .
+\]
+也就是说，知道每个 $x\in\V(b)$ 上从 $f_b(x)$ 到 $0_b$ 的路径空间，以及沿测试变换和点之间的路径的全部相容性。本文称两个表示等价，是指在固定的 $\V$ 上这两支箭头等价。不要求指定方程的编号、基或零同伦。
+
+\focus{一般情形恢复的是零同伦的族。若固定仿射环境并取投射模给出的标量方程组，只用一阶截断的导出代数作测试就足以判定表示等价。要比较的是到余法模的满射，不能只比较理想与方程数。}
+
+\key{命题 1（一般空间值情形）} 令 $\W_0$ 为逐点取零点所在连通分支，$G=\Omega_0\W$，$P=\V\times_{\W}^h\W_0$。则 $Z_f\to\V$ 的同伦像为 $P$，而 $Z_f\to P$ 是 $G$-主丛。无标记数据恰好恢复 $P$ 和这个主丛忘掉作用后的空间族。若同时保留相容的 $G$-作用并固定带点目标，则可恢复 $f|_P:P\to\W_0$。
+
+\key{证明} 纤维非空恰好描述 $P$。在非空纤维内，路径末端接环路给出作用；任取一条路径作原点，就把该纤维等同于 $G$ 自身。由路径族的拉回描述，
+\[
+        (Z_f)_{hG}\simeq P,\qquad
+        (Z_f)_{hG}\longrightarrow *_{hG}=BG\simeq\W_0
+\]
+给出的正是 $f|_P$。这些构造逐点自然，无须同时选原点。不带作用时，由切片的直化，等价条件正是支集相同且支集上两族纤维相容等价。\done
+
+\key{不能恢复原箭头} 取常值的 $\V=\W=K(\mathbb Z,n)$，$n\ge1$。恒等与取负诱导不同的 $\pi_n$ 映射，但后复合取负使两族路径等价。另取离散带点目标 $\{0,1,2\}$，常值 $1,2$ 的零点族均空，也无法区分。
+
+\key{关系的含义} 在一般空间值情形，没有预设的加法和模，所谓比较与更高相容性就是路径之间的同伦及其迭代。下面增加代数结构，分别考察内在的同伦模和一份方程表示中的协同模。
+
+\topic{标量方程组与两种导出测试}
+固定普通交换环 $A$。用投射 $A$-模 $F$ 和线性映射 $f:F\to A$ 给出一组方程。$F=A^r$ 时就是 $f_i=f(e_i)$。记 $I=\im f$，$C=A/I$。在以下两种约定中分别工作，不把它们互相等同：
+\begin{itemize}
+\item 单纯交换 $A$-代数（将弱等价可逆化）；自由代数 $P_F$ 是普通 $\Sym_A F$（投射性保证无须再分解）。
+\item \src{10-higher-spaces/higher.tex\#L143}{原稿 10 第 5 节}的连通交换代数谱。在 $HA$ 上用模谱 $HF$ 的自由 $E_\infty$ 代数 $P_F$，一般不能换成 $H(\Sym_A F)$。
+\end{itemize}
+谱记号中省略 $H$。两种情形均有 $\pi_0P_F=\Sym_A F$。设 $A_f,A_0$ 是由 $f,0$ 求值的两份 $A$。下式的张量为代数同伦推出：
+\[
+       D_f=A_f\otimes^{\LL}_{P_F} A_0,\qquad
+       Z_f(T)=\Map_{\Alg_A}(D_f,T)
+       \simeq\Path_{\Map_{\Mod_A}(F,T)}(f_T,0).          \tag{1}
+\]
+这里 $T$ 是带有指定环境点 $A\to T$ 的测试代数，$f_T$ 为复合。最后一个等价由自由性和推出给出。对自由模，右边就是各方程零同伦的乘积。
+
+\key{命题 2（截断比较）} 全部测试由 Yoneda 恢复 $D_f$ 及 $A$-代数结构。若只用 $\pi_iT=0$（$i>n$）的测试，则恰好恢复 $\tau_{\le n}D_f$，因为
+\[
+ \Map_{\Alg_A}(\tau_{\le n}D_f,T)\simeq\Map_{\Alg_A}(D_f,T).
+\]
+特别地 $\pi_0D_f=C$，普通测试只恢复 $I$。这里限制测试对象，不是对每个取值空间取截断。所谓一阶指 $\pi_iT=0$ 对 $i>1$ 成立，不是要求普通测试环的极大理想平方为零。
+
+\key{一阶为何特殊} 因 $F$ 是自由模的直和项，故
+$\pi_i\Map_{\Mod_A}(F,T)=\Hom_A(F,\pi_iT)$（在零点取群）。从 $T$ 到 $\tau_{\le1}T$ 因而不改变式 (1) 的路径分支。取 $T=D_g$ 得
+\[
+ \pi_0\Map_{\Alg_A}(D_f,D_g)
+ \ \simeq\ \pi_0\Map_{\Alg_A}(\tau_{\le1}D_f,\tau_{\le1}D_g). \tag{2}
+\]
+故一阶截断在这些对象的同伦范畴上全忠实，特别地反映等价。它不保留全部高阶映射空间。
+
+\topic{从第一层取出一支模箭头}
+对任意 $T$，在底层 $A$-模的稳定范畴中取同伦纤维，记
+\[
+ L_T=\pi_0\fib(A\to T),\qquad
+ 0\to\pi_1T\to L_T\xrightarrow{d_T}A\to\pi_0T .
+\]
+该正合列来自 $A$ 离散。$L_T$ 的一个元是 $a\in A$ 及其在 $T$ 中一条到零的路径的同伦类。下文把 $L_{D_f}$ 简记为 $L_f$，$d_{D_f}$ 简记为 $d_f$。它不是余切复形。
+
+\focus{\textbf{引理 3（准理想）}\quad 记 $B_f$ 为 $f(u)v-f(v)u$（$u,v\in F$）生成的子模。两种导出约定中都有
+\[
+       (L_f\xrightarrow{d_f}A)\simeq(F/B_f\xrightarrow{\ f\ } A).
+                                                        \tag{3}
+\]
+商映射 $F\to L_f$ 对应 $D_f$ 上的万有零同伦。}
+
+\key{证明} 在 $P_F$-模中令 $J=\fib(P_F\to A_0)$。增广有单位截面，故 $J$ 连通，且 $\pi_0J$ 是 $\Sym_A F$ 的增广理想。代数推出的底层模是相对导出张量积：单纯情形可取逐层多项式的自由分解，其归一化给出平坦分解；谱情形在 $P_F$-模的对称幺半范畴中取交换代数的余积。故在 $A$-模中有
+\[
+ \fib(A\to D_f)\simeq A_f\otimes^{\LL}_{P_F}J,\qquad
+ L_f=A_f\otimes_{\Sym_A F}\pi_0J .
+\]
+第二式用连通模的零次张量公式。增广理想有表示（$S=\Sym_A F$）
+\[
+ S\otimes_A\bigwedge^2F\longrightarrow S\otimes_A F
+       \longrightarrow\pi_0J\to0,
+ \qquad u\wedge v\longmapsto u\otimes v-v\otimes u .
+\]
+对自由模，这是多项式变量的 Koszul 正合性；无限基取有限子集的滤过余极限。投射模情形是自由模情形的收缩。沿 $f$ 张量即得式 (3)。变量 $u$ 在增广下有典范零化，沿推出方块送到 $f(u)$ 的万有零同伦，故上述商映射的解释也成立。\done
+
+\key{推论 4（同伦类也能恢复）} 在模范畴的切片中有自然双射
+\[
+ \pi_0\Map_{\Alg_A}(D_f,T)\ \simeq\ \Hom_{A\text{-}\Mod/A}(L_f,L_T).
+                                                        \tag{4}
+\]
+确实，$\Map_{\Mod_A}(F,A)$ 是离散的。将 $\Map_{\Mod_A}(F,-)$ 作用于 $\fib(A\to T)$，式 (1) 就是所得空间在该离散集的 $f$ 上的纤维。由 $F$ 投射，取分支得到所有满足 $d_T h=f$ 的映射 $h:F\to L_T$。每个这样的 $h$ 来自一个代数映射，故由万有零同伦的自然性经过 $L_f$ 分解；分解因满射而唯一。特别地，取 $T=D_g$ 时复合就是模箭头的复合。
+
+等价地，$D_f\to D_g$ 的同伦类由 $h:F\to G$、$gh=f$ 给出，两个这样的 $h$ 等价当且仅当差的像落在 $B_g$。这是因为 $F$ 投射，故 $F\to G/B_g$ 总能提升。
+
+\topic{表示等价的完整判据}
+模去 $I$ 后，$B_f\subset IF$，故 $L_f/IL_f=F/IF$。连同 $d_f$ 的像 $I$，得到不依赖基的满射
+\[
+       q_f:F/IF\longrightarrow I/I^2,\qquad
+                  \bar u\longmapsto f(u)\bmod I^2 .     \tag{5}
+\]
+
+\focus{\textbf{定理 5}\quad 对投射模上的方程 $f:F\to A$ 和 $g:G\to A$，下列条件等价，在两种约定中均不限特征。
+\begin{enumerate}
+\item 两个零点函子在固定环境上等价。
+\item 限制到一阶截断的测试代数之后等价。
+\item $(L_f,d_f)$ 与 $(L_g,d_g)$ 在 $A$-模到 $A$ 的切片中同构。
+\item 两个像理想相同，且存在 $C$-模同构
+$\rho:F/IF\to G/IG$ 满足 $q_g\rho=q_f$。
+\item 两个像理想相同，且有 $h:F\to G$ 满足 $gh=f$，模 $I$ 后 $h$ 为同构。
+\end{enumerate}}
+
+\key{证明} 前两项的等价由式 (2) 及 Yoneda 给出。第一项推出第三项，第三项取像并模去 $I$ 得第四项。由投射性，把 $\rho$ 提升为 $h_0:F\to G$。差 $f-gh_0$ 落在 $I^2$，而 $g:IG\to I^2$ 满射，故可将差提升为 $h_1:F\to IG$。取 $h=h_0+h_1$ 即得第五项。
+
+最后用 $h$ 预合成零同伦，得到 $Z_g(T)\to Z_f(T)$。若 $I$ 在 $\pi_0T$ 中像非零，两边均空。否则两端路径空间均非空；此时每个 $\pi_iT$ 都是 $C$-模，因而
+\[
+     \Hom_A(G,\pi_iT)\longrightarrow\Hom_A(F,\pi_iT)
+\]
+为同构。由第 2 节的同伦群计算，预合成给出底层映射空间的等价，进而给出指定端点的路径空间的等价。构造自然，故回到第一项。\done
+
+\key{矩阵读法} 设 $F=A^r,G=A^s$，将方程值写成列向量。第五项即 $f=P g$，其中 $P$ 是 $h$ 的矩阵的转置，模 $I$ 后可逆。当 $C\ne0$ 时，有限自由表示必有 $r=s$。若 $I=A$，则所有表示都只在零代数上有点，方程数无从恢复。
+
+\key{局部对照} 在局部环 $(A,\mathfrak m)$ 上，若 $I$ 真且 $r=s<\infty$，则生成同一理想已经足够。两组都可选出在 $I/\mathfrak m I$ 中成基的子列，移到最前。由 Nakayama 引理，其余各项能用行变换消为零，而两个极小生成系之间的系数矩阵模 $\mathfrak m$ 可逆，故在 $A$ 上可逆。
+
+\topic{哪些关系是内在的？}
+\key{第一关系模} 令 $S_f=\ker(f:F\to A)$。由式 (3) 和同伦正合列，
+\[
+ \pi_1D_f=S_f/B_f,\qquad
+ \pi_1D_f\longrightarrow F/IF\xrightarrow{q_f}I/I^2\to0 .
+                                                        \tag{6}
+\]
+这里 $B_f$ 是 Koszul 关系。式 (6) 中间项的正合性也可直接看出：若 $f(u)\in I^2$，可减去某个 $v\in IF$ 使 $f(u-v)=0$。第一箭头的核为 $(S_f\cap IF)/B_f$，不必为零。例如 $A=k[x]/(x^3)$，单方程 $x^2$ 有 $B_f=0$、$S_f=(x)$，而到 $A/(x^2)$ 的映射杀掉 $(x^2)$。只取 $q_f$ 的核不能代替 $\pi_1D_f$。
+
+\key{高阶关系} 在单纯交换代数中，$D_f$ 的底层导出模由 Koszul 复形 $K(f)=(\bigwedge^\bullet F,\iota_f)$ 计算：以变量的 Koszul 复形分解增广，再沿 $f$ 张量。因此
+\[
+ \pi_iD_f=H_i K(f)=
+ \frac{\ker(\bigwedge^i F\to\bigwedge^{i-1}F)}
+      {\im(\bigwedge^{i+1}F\to\bigwedge^i F)}
+                  \quad(i\ge1).
+\]
+由变量的 Koszul 代数分解可知乘法由外积诱导。这些同调、乘法以及表示代数的 Postnikov 连接数据均可恢复。并非说一张同伦群列表就能恢复这些连接。
+
+\key{自由分解中的协同模不同} 方程给出的 $F\to I$ 是一份投射表示。对同一理想的两份投射表示有
+\[
+                 S_f\oplus G\simeq F\times_I G\simeq S_g\oplus F.
+\]
+两侧分别由向 $G,F$ 的满射分裂得到，这就是\st{00O3}{Schanuel 引理}。因而可谈稳定同构类，不能一般地消去直和项，下一页给出例子。若继续取投射分解，同样逐次得到更高协同模的稳定类：先给已稳定同构的两边补上相应投射模的恒等表示，再应用此引理。
+
+具体的高阶分解却不能恢复。即使不改 $F\to A$，也可在更高的相邻两项加入 $P\xrightarrow{1}P$，改变其中一个协同模而不改变分解对象。例如从单个非零因子的两项分解出发，在第 3、2 项加入这对，就使第 2 项的核由零变成 $P$。这与给方程组添加一个零方程完全不同。
+
+\key{不必在表示中选基} 由式 (5)，对每个 $C$-模 $M$ 都得到
+$\Hom_C(I/I^2,M)\to\Hom_C(F/IF,M)$。其像恰是所有通过满射 $F\to I$ 分解的映射 $F\to M$，因为 $IM=0$。若只在第 7 节那类经 $C$ 分解的分裂平方零测试上比较取值以及由 $M$ 的线性映射诱导的变换，则只看到右端表示的函子，看不到满射的指定方式。第 6 节例 6 说明这种损失会改变分类。
+
+\topic{两个方向相反的仿射例子}
+\key{例 6（局部等价，整体不等价）} 对域 $k$，令
+\[
+      A=k[x,z,y]/(y(xz-1)),\qquad f=(y),\qquad g=(xy).
+\]
+两者生成同一理想 $I=(y)$，因为 $zxy=y$。在 $D(x)$ 上可乘单位 $x$ 互换；在 $D(xz-1)$ 上 $y=0$，两者相等。这两个开集覆盖整个环境。
+
+但 $C=k[x,z]$，且 $I/I^2\simeq C/(xz-1)$，因为 $\Ann_A(y)=(xz-1)$。在此识别下，$q_f(1)=1$，$q_g(1)=x$。若表示等价，定理 5 要求 $C$ 的某个单位在 $C/(xz-1)=k[x,x^{-1}]$ 中变为 $x$。这不可能，因为 $C^\times=k^\times$。两者甚至有相同的原始关系模：$\Ann_A(xy)=\Ann_A(y)$，由 $y=zxy$ 即得。
+
+\focus{局部可换基、方程数相同、定义理想相同、关系模相同，这些数据加起来仍可能遗漏式 (5) 中满射的整体同构类。}
+
+\key{例 7（整体等价，原始关系模不同）} 取
+\[
+ A=\mathbb R[x,y,z]/(x^2+y^2+z^2-1),\quad h=1-z,\quad
+ f=(h,0,0)^{\mathsf t},\quad g=h(x,y,z)^{\mathsf t}.
+\]
+球面方程的最高次型秩为 3，不可能为两个线性型的乘积。故该环为整域，$h$ 是非零非单位。由球面方程，两组方程生成同一理想 $(h)$。又
+\[
+             g=\begin{pmatrix}x&1&0\\y&0&1\\z&0&0\end{pmatrix} f,
+      \qquad \det=z\equiv 1\pmod h .
+\]
+故二者在固定环境上等价。但是 $S_f=A^2$，而
+\[
+          S_g=\{(a,b,c)\in A^3: xa+yb+zc=0\}
+\]
+不是自由模。确实，行 $(x,y,z)$ 由同名列分裂，故 $S_g$ 在每个实点的纤维就是单位球面的切平面。若有自由基，则一个基向量处处非零，归一化为单位切向量场 $v$。于是
+\[
+      (p,t)\longmapsto \cos(\pi t)p+\sin(\pi t)v(p)
+\]
+把球面恒等映射同伦到对径映射，但两者的度分别是 $1,-1$。矛盾。因此定理 5 中模 $I$ 可逆的矩阵，不能一般地加强为在 $A$ 上可逆。
+
+\topic{冗余方程、截断与特征}
+\key{加一个零方程} 一般的附加零方程取值于带点函子 $\mathbb U$，于是
+\[
+             Z_{(f,0)}\simeq Z_f\times\Omega_0\mathbb U
+                              \qquad\text{在 }\V\text{ 上}.
+\]
+若附加的方程 $g$ 有指定表达式 $g=\sum a_if_i$，先作可逆行变换即可化到零方程。普通测试看不到差别。对有限标量组 $F=A^r$，在 $C$-模 $M$ 给出的平方零测试 $T=C\oplus M[1]$ 上，环境点取 $A\to C\to T$，则
+\[
+ Z_f(T)\simeq M^r,\qquad Z_{(f,0)}(T)\simeq M^{r+1}
+\]
+都是离散空间，遗忘新增路径就是投影。若 $C\ne0$，自然地对所有 $M$ 比较即可区分二者：两函子分别由 $C^r,C^{r+1}$ 在模范畴中表示。只比较某个无限集合的基数不够。若允许无限组，给可数无限列零方程再加一项，重排即得等价。
+
+\key{为何式 (2) 不能提升为映射空间等价} 取一个零方程、$A\ne0$ 及 $T=A\oplus M[2]$，$M\ne0$。式 (1) 的值为 $K(M,1)$，而换成 $\tau_{\le1}T=A$ 后只剩一点。即使限制到式 (2) 中的对象也有差别：在单纯交换代数里取 $T=D_{(0,0)}$，则 $\pi_2T=A$。从 $D_{(0)}$ 到 $T$ 的映射空间在常值路径处有 $\pi_1=A$，两边截断到一阶后这个群消失。
+
+\key{两种约定在高阶确有差别} 取 $A=\mathbb F_2$ 和一个零方程。单纯交换代数中 $\pi_2D_0=0$。在交换代数谱中，由自由函子保持推出，$D_0$ 是 $HA[1]$ 上的自由交换 $HA$-代数。其权二直和项为
+\[
+          (HA[1]\otimes_{HA}HA[1])_{h\Sigma_2}.
+\]
+交换在二次同伦上按符号作用，模 2 后平凡。该项从第 2 次起才有同伦，取同伦轨道后第 2 次为余不变量 $\mathbb F_2$。故谱情形 $\pi_2D_0\ne0$。不能把第 5 节的全部 Koszul 同调公式直接移到谱上。
+
+\key{连通底代数的有限标量组} 若底代数本身为连通的 $A'$，取有限个 $\Omega^\infty A'$ 中的元素为方程，等价条件仍只需在 $A=\pi_0A'$ 上检验定理 5 的矩阵条件。必要性只需把测试限制到经 $A$ 的代数。反之将矩阵各项提到 $A'$ 的点，等式 $f=Pg$ 在 $\pi_0$ 成立即可选定一条连接路径。沿这条路径平移后，第 4 节末的同伦群论证不变。这里没有把离散底环的式 (3) 直接用于 $A'$。
+
+{\small\color{muted}\sffamily
+文献与约定\quad
+\href{https://www.math.ias.edu/~lurie/papers/HTT.pdf\#page=574}{Lurie，HTT，推论 6.1.3.20}（群胚对象）；
+Higher Algebra，\ha{346}{例 3.1.3.14}、\ha{371}{命题 3.2.4.7}、\ha{1218}{命题 7.1.3.15}、\ha{1237}{推论 7.2.1.23}（自由代数、推出、截断、连通张量）；
+\href{https://link.springer.com/article/10.1007/s00029-025-01060-7}{Khan 与 Rydh，Virtual Cartier divisors and blow-ups}（导出零点）；
+\href{https://arxiv.org/pdf/2104.07090\#page=6}{Drinfeld，On a notion of ring groupoid，§3.3}（准理想）。式 (3) 满足准理想恒等式 $d_f(u)v=d_f(v)u$。}
+\end{document}

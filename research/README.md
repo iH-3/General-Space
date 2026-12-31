@@ -4,7 +4,7 @@
 
 ## 收录范围
 
-以可单独回答的问题为单位。沿用 [v4 纲领](../reading/v4/RESEARCH.md) 的 42 项和题号，按篇补入已解决的核心问题、反例、后续讨论与原稿 15–38。旧版纲领作为历史记录保留。定义、例题中的引导问句和重复表述归到相应题目，逐节证明细节仍查 [审校记录](../reading/v4/AUDIT.md)。讨论中的建议用“讨论”标注，须与正文已经证明的结论区分。
+以可单独回答的问题为单位。沿用 [v4 纲领](../reading/v4/RESEARCH.md) 的 42 项和题号，按篇补入已解决的核心问题、反例、后续讨论与原稿 15–39。旧版纲领作为历史记录保留。定义、例题中的引导问句和重复表述归到相应题目，逐节证明细节仍查 [审校记录](../reading/v4/AUDIT.md)。讨论中的建议用“讨论”标注，须与正文已经证明的结论区分。
 
 | 原稿 | 主题与入口 |
 | --- | --- |
@@ -46,6 +46,7 @@
 | 36 | [理想恢复与饱和](records.md#a02)、[仿射化的换环](records.md#a03) |
 | 37 | [有限局部测试、最小指数与次数界](records.md#a01) |
 | 38 | [过剩相交、整体分裂与分裂参数](records.md#d06) |
+| 39 | [高阶零点、表示等价与协同模](records.md#e02) |
 
 ## 随研究更新
 
@@ -62,6 +63,10 @@ python3 research/index.py --check
 校验覆盖 v4 题号保留、锚点、状态、关联目标、本地文件、源码行号范围和汇总一致性。移动源码段落后仍须人工复核链接指向的命题。
 
 ## 修订记录
+
+### 2026-12-31　原稿 39：高阶零点能恢复哪些方程关系？
+
+[E02](records.md#e02) 从待研究改为已证。[命题 1](../raw/39-derived-equations/derived-equations.tex#L61) 说明一般空间值情形的恢复边界。[命题 2](../raw/39-derived-equations/derived-equations.tex#L88)、[引理 3 和推论 4](../raw/39-derived-equations/derived-equations.tex#L110) 计算仿射方程的截断与态射同伦类，[定理 5](../raw/39-derived-equations/derived-equations.tex#L146) 判定表示等价。[第 5 节](../raw/39-derived-equations/derived-equations.tex#L168) 和[例 6–7](../raw/39-derived-equations/derived-equations.tex#L198) 区分内在关系与原始表示。[第 7 节](../raw/39-derived-equations/derived-equations.tex#L228) 单列冗余方程、特征 2 的差别及连通底代数的有限标量组。共 160 项。
 
 ### 2026-12-31　原稿 38：过剩相交的外幂公式与整体分裂
 

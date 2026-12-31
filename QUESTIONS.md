@@ -97,6 +97,7 @@ flowchart TD
   J02 --> D02["D02 包含与重合子函子"]
   D10["D10 相切与正次 Tor"] -.-> D06["D06 外幂公式与整体分裂"]
   D06 -.-> E02["E02 高阶零点恢复关系"]
+  E11["E11 指定零同伦"] --> E02
   J02 -.-> D06
   J02 --> J10["J10 成员交比下降"]
   J10 -.-> J08["J08 内蕴交比"]
@@ -158,7 +159,7 @@ flowchart TD
 | 射影化与下降 | [C03](research/records.md#c03) 和 [C25](research/records.md#c25) 区分局部轨道、线丛截面和实际元组。[C26](research/records.md#c26) 分类商栈态射 | [C27](research/records.md#c27) 比较标记的作用，[C28](research/records.md#c28) 检验旧态射的实现，[D05](research/records.md#d05) 检验相交是否保留。 |
 | 理想测试与局部主理想 | [B18](research/records.md#b18) 由齐次态射生成理想运算。[B19](research/records.md#b19) 给出有界时的最优规模，[B20](research/records.md#b20) 处理无界情形 | [I01](research/records.md#i01) 的参数空间是一维轨道层。[I02](research/records.md#i02) 计算乘法纤维，[I03](research/records.md#i03) 检验可表性，[I04](research/records.md#i04) 区分截面与除子。 |
 | 轨道、关联与交点 | [C10](research/records.md#c10) 给出域上提升，[C11](research/records.md#c11) 保留辅助对象 | [C05](research/records.md#c05) 研究遗忘后能否恢复见证，[D03](research/records.md#d03) 给出标记交点的退化方程并区分几何像与概形像，[D04](research/records.md#d04) 给出孤立完全交恢复重数的最优逐阶界和指定阶集判据。 |
-| 从普通相交到同伦信息 | [D10](research/records.md#d10) 否定相切必有正次 Tor，[D06](research/records.md#d06) 区分分次同调与整体分裂，[E11](research/records.md#e11) 保留零同伦 | [原稿 38 检验二](raw/38-excess-intersection/excess-intersection.tex#L249) 给出逐几何纤维分裂而整体不分裂的例子；[E02](research/records.md#e02) 另问如何恢复方程表示。 |
+| 从普通相交到同伦信息 | [D10](research/records.md#d10) 否定相切必有正次 Tor，[D06](research/records.md#d06) 区分分次同调与整体分裂，[E11](research/records.md#e11) 保留零同伦 | [原稿 38 检验二](raw/38-excess-intersection/excess-intersection.tex#L249) 给出逐几何纤维分裂而整体不分裂的例子；[E02](research/records.md#e02) 给出一阶导出测试的等价判据，[原稿 39 例 7](raw/39-derived-equations/derived-equations.tex#L208) 则说明等价表示的原始关系模可以不同。 |
 | 截面与高阶提升 | [B13](research/records.md#b13) 建立截面语言，[E08](research/records.md#e08) 给出截断反例 | [B07](research/records.md#b07) 改变基箭头，[E03](research/records.md#e03) 固定零阶数据作提升，[E05](research/records.md#e05) 检验下降与收敛。 |
 | 商能否恢复原关系 | [F01](research/records.md#f01) 分解正则性条件，[F02](research/records.md#f02) 判定关系有效性 | [F04](research/records.md#f04) 在完备化中保留指定子集商的两端。[F17](research/records.md#f17) 进一步保留同一指标上不同标记的身份。 |
 | 商是否存在 | [F03](research/records.md#f03) 构造商并给出失败例。[F15](research/records.md#f15) 证明即使总范畴正则，基与纤维都正合，商仍可能不存在 | [F14](research/records.md#f14) 用不交且稳定的余积保证路径合成。[F16](research/records.md#f16) 对带标记的有限族给出充要条件。[F18](research/records.md#f18) 给出适用于一般索引系统的充分条件。 |
@@ -170,7 +171,7 @@ flowchart TD
 
 ## 按状态查找
 
-共 **160** 项，其中 **31** 项仍有待完成的工作。
+共 **160** 项，其中 **30** 项仍有待完成的工作。
 
 | 主题 | 部分 | 待研究 | 已证 | 反例 | 合计 |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -178,13 +179,13 @@ flowchart TD
 | [B　理想运算、代数值与截面](research/records.md#b01) | 1 | 0 | 19 | 0 | 20 |
 | [C　朴素射影化与关联几何](research/records.md#c01) | 0 | 5 | 22 | 2 | 29 |
 | [D　相交、退化与取值变化](research/records.md#d01) | 0 | 2 | 8 | 1 | 11 |
-| [E　高阶截面与导出零点](research/records.md#e01) | 0 | 7 | 4 | 1 | 12 |
+| [E　高阶截面与导出零点](research/records.md#e01) | 0 | 6 | 5 | 1 | 12 |
 | [F　索引系统、正则性与正合性](research/records.md#f01) | 0 | 2 | 19 | 3 | 24 |
 | [G　纯净映射与闭浸入](research/records.md#g01) | 1 | 0 | 9 | 1 | 11 |
 | [H　纯净生成性与闭包](research/records.md#h01) | 0 | 2 | 6 | 2 | 10 |
 | [I　纯净参数空间与子模空间](research/records.md#i01) | 2 | 0 | 4 | 0 | 6 |
 | [J　参数化广义空间族](research/records.md#j01) | 2 | 4 | 8 | 2 | 16 |
-| **合计** | 7 | 24 | 112 | 17 | 160 |
+| **合计** | 7 | 23 | 113 | 17 | 160 |
 
 ### 部分（7）
 
@@ -196,7 +197,7 @@ flowchart TD
 - [J05](research/records.md#j05)　参数族问题 A · 有效参数何时可表？
 - [J09](research/records.md#j09)　参数族问题 E · 多少阶无穷小测试足以判定常值？
 
-### 待研究（24）
+### 待研究（23）
 
 - [A04](research/records.md#a04)　严格相容的有限检验
 - [A05](research/records.md#a05)　局部闭包的有效计算
@@ -208,7 +209,6 @@ flowchart TD
 - [D01](research/records.md#d01)　维数跳跃轨迹
 - [D07](research/records.md#d07)　从局部重数到交数
 - [E01](research/records.md#e01)　导出射影化的重构
-- [E02](research/records.md#e02)　高阶零点恢复关系
 - [E03](research/records.md#e03)　固定零阶空间的提升
 - [E04](research/records.md#e04)　截断与截面交换
 - [E05](research/records.md#e05)　高阶下降与收敛
@@ -223,7 +223,7 @@ flowchart TD
 - [J08](research/records.md#j08)　参数族问题 D · 能否由万有族的关联恢复内蕴交比？
 - [J16](research/records.md#j16)　仅凭张量升阶的对角能否恢复普通空间的同构类？
 
-### 已证（112）
+### 已证（113）
 
 - [A01](research/records.md#a01)　足够的测试族
 - [A02](research/records.md#a02)　全局理想恢复
@@ -287,6 +287,7 @@ flowchart TD
 - [D08](research/records.md#d08)　相交如何改变定义理想与局部闭包？
 - [D09](research/records.md#d09)　移动直线与幂曲线如何显示重数和退化？
 - [D11](research/records.md#d11)　射影相交如何处理公共锥顶？
+- [E02](research/records.md#e02)　高阶零点恢复关系
 - [E09](research/records.md#e09)　高阶射影商在零轨道上能读出什么？
 - [E10](research/records.md#e10)　怎样从基对象与映射空间描述高阶截面？
 - [E11](research/records.md#e11)　高阶零点中的零同伦有何作用？

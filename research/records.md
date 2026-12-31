@@ -880,9 +880,11 @@
 
 ### E02　高阶零点恢复关系
 
-**待研究** · 原题 · [10](../raw/10-higher-spaces/higher.tex) §6
+**已证** · 原题 · [原稿 10 §6](../raw/10-higher-spaces/higher.tex#L169) · [原稿 39 命题 1](../raw/39-derived-equations/derived-equations.tex#L61) · [推论 4](../raw/39-derived-equations/derived-equations.tex#L130) · [定理 5](../raw/39-derived-equations/derived-equations.tex#L146) · [关系模](../raw/39-derived-equations/derived-equations.tex#L168) · [例 6–7](../raw/39-derived-equations/derived-equations.tex#L198) · [冗余方程与截断](../raw/39-derived-equations/derived-equations.tex#L228)
 
 保留所有测试对象上的提升空间及其到环境的映射，确定能恢复哪些方程、关系模与高阶协同关系。比较添加冗余零方程前后的同伦纤维，明确允许的表示等价。
+
+**结论**　固定环境，一般空间值测试恢复支集与相容的零同伦族；保留目标环路作用可恢复支集上的方程。对普通环 $A$ 上投射模给出的方程 $f:F\to A$，令 $I=\operatorname{im} f$。表示等价当且仅当理想相同且到 $I/I^2$ 的满射 $F/IF\to I/I^2$ 在固定余法模上同构。一阶截断的导出测试已足以判等价，有限标量组在非空零点概形上添加零方程可被检出。第一同伦模是原始关系模除以 Koszul 关系；原始关系模本身一般不能恢复。判据在单纯交换代数与连通交换代数谱中均成立，两种约定的高阶同伦模可不同。
 
 关联　[E11](#e11) · [D06](#d06)
 
