@@ -97,6 +97,8 @@ flowchart TD
   J02 --> D02["D02 包含与重合子函子"]
   D09["D09 重数与退化"] -.-> D01["D01 维数跳跃与参数方程"]
   D02 -.-> D01
+  D01 -->|零维纤维检验| D07["D07 总交数与无穷远贡献"]
+  D11["D11 射影交与锥顶"] -.-> D07
   D10["D10 相切与正次 Tor"] -.-> D06["D06 外幂公式与整体分裂"]
   D06 -.-> E02["E02 高阶零点恢复关系"]
   E11["E11 指定零同伦"] --> E02
@@ -169,26 +171,27 @@ flowchart TD
 | 纯净性的两个推广 | [G10](research/records.md#g10) 的秩一分类 | [I01](research/records.md#i01) 研究参数空间，[I05](research/records.md#i05) 改变输入与输出的模，分别涉及 [I04](research/records.md#i04) 的线丛数据与 [I06](research/records.md#i06) 的实现问题。 |
 | 参数化广义空间族 | [D02](research/records.md#d02) 构造重合轨迹，[J03](research/records.md#j03) 与 [J04](research/records.md#j04) 区分闭性条件 | 问题 A–E 依次为 [可表性](research/records.md#j05)、[纤维恢复](research/records.md#j06)、[关联自同构](research/records.md#j07)、[内蕴交比](research/records.md#j08)、[高阶刚性](research/records.md#j09)。 |
 | 纤维维数 | [D01](research/records.md#d01) 区分适当族的闭支集与逐点维数条件，给出射影方程的次数界 | [原稿 40 例 7](raw/40-dimension-jumps/dimension-jumps.tex#L166) 在同一族上比较切片、包含关系和分次片秩条件。 |
+| 射影交数 | [D07](research/records.md#d07) 证明长度守恒，给出无穷远全长与阈值判据 | [原稿 41 例 4](raw/41-projective-length/projective-length.tex#L111) 区分实际轨道与层化点；[例 9](raw/41-projective-length/projective-length.tex#L192) 区分超平面截长与整块重数。 |
 
 <!-- index -->
 
 ## 按状态查找
 
-共 **160** 项，其中 **29** 项仍有待完成的工作。
+共 **160** 项，其中 **28** 项仍有待完成的工作。
 
 | 主题 | 部分 | 待研究 | 已证 | 反例 | 合计 |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | [A　测试代数、消失理想与局部化](research/records.md#a01) | 1 | 2 | 13 | 5 | 21 |
 | [B　理想运算、代数值与截面](research/records.md#b01) | 1 | 0 | 19 | 0 | 20 |
 | [C　朴素射影化与关联几何](research/records.md#c01) | 0 | 5 | 22 | 2 | 29 |
-| [D　相交、退化与取值变化](research/records.md#d01) | 0 | 1 | 9 | 1 | 11 |
+| [D　相交、退化与取值变化](research/records.md#d01) | 0 | 0 | 10 | 1 | 11 |
 | [E　高阶截面与导出零点](research/records.md#e01) | 0 | 6 | 5 | 1 | 12 |
 | [F　索引系统、正则性与正合性](research/records.md#f01) | 0 | 2 | 19 | 3 | 24 |
 | [G　纯净映射与闭浸入](research/records.md#g01) | 1 | 0 | 9 | 1 | 11 |
 | [H　纯净生成性与闭包](research/records.md#h01) | 0 | 2 | 6 | 2 | 10 |
 | [I　纯净参数空间与子模空间](research/records.md#i01) | 2 | 0 | 4 | 0 | 6 |
 | [J　参数化广义空间族](research/records.md#j01) | 2 | 4 | 8 | 2 | 16 |
-| **合计** | 7 | 22 | 114 | 17 | 160 |
+| **合计** | 7 | 21 | 115 | 17 | 160 |
 
 ### 部分（7）
 
@@ -200,7 +203,7 @@ flowchart TD
 - [J05](research/records.md#j05)　参数族问题 A · 有效参数何时可表？
 - [J09](research/records.md#j09)　参数族问题 E · 多少阶无穷小测试足以判定常值？
 
-### 待研究（22）
+### 待研究（21）
 
 - [A04](research/records.md#a04)　严格相容的有限检验
 - [A05](research/records.md#a05)　局部闭包的有效计算
@@ -209,7 +212,6 @@ flowchart TD
 - [C06](research/records.md#c06)　线性作图的最少辅助对象
 - [C07](research/records.md#c07)　有限域上的检测层次
 - [C21](research/records.md#c21)　固定生成元数为 $\aleph_1$ 时，能否出现中间的实现数？
-- [D07](research/records.md#d07)　从局部重数到交数
 - [E01](research/records.md#e01)　导出射影化的重构
 - [E03](research/records.md#e03)　固定零阶空间的提升
 - [E04](research/records.md#e04)　截断与截面交换
@@ -225,7 +227,7 @@ flowchart TD
 - [J08](research/records.md#j08)　参数族问题 D · 能否由万有族的关联恢复内蕴交比？
 - [J16](research/records.md#j16)　仅凭张量升阶的对角能否恢复普通空间的同构类？
 
-### 已证（114）
+### 已证（115）
 
 - [A01](research/records.md#a01)　足够的测试族
 - [A02](research/records.md#a02)　全局理想恢复
@@ -287,6 +289,7 @@ flowchart TD
 - [D04](research/records.md#d04)　有限阶喷射恢复重数
 - [D05](research/records.md#d05)　保持相交的取值变换
 - [D06](research/records.md#d06)　非横截与高阶同调
+- [D07](research/records.md#d07)　从局部重数到交数
 - [D08](research/records.md#d08)　相交如何改变定义理想与局部闭包？
 - [D09](research/records.md#d09)　移动直线与幂曲线如何显示重数和退化？
 - [D11](research/records.md#d11)　射影相交如何处理公共锥顶？

@@ -61,6 +61,7 @@
 | 38 | 过剩相交的外幂公式与整体分裂 | [PDF](raw/38-excess-intersection/excess-intersection.pdf) · [TeX](raw/38-excess-intersection/excess-intersection.tex) |
 | 39 | 高阶零点能恢复哪些方程关系？ | [PDF](raw/39-derived-equations/derived-equations.pdf) · [TeX](raw/39-derived-equations/derived-equations.tex) |
 | 40 | 纤维维数跳跃的闭性与参数方程 | [PDF](raw/40-dimension-jumps/dimension-jumps.pdf) · [TeX](raw/40-dimension-jumps/dimension-jumps.tex) |
+| 41 | 射影完全交的长度与无穷远贡献 | [PDF](raw/41-projective-length/projective-length.pdf) · [TeX](raw/41-projective-length/projective-length.tex) |
 
 第 01 篇第 1–3 节讨论广义点、仿射化与态射，第 4–5 节讨论零点闭包和理想系统，第 6–7 节讨论基变换与下降，第 8–11 节讨论朴素射影化、齐次理想与射影态射。
 
@@ -142,6 +143,8 @@
 
 第 40 篇解决 [D01](research/records.md#d01)。第 1–3 节区分维数跳跃的闭支集、逐点条件与无穷小邻域。第 4–5 节给出通用切片的最优次数和单个分次片的精确判别阈值。第 6 节比较同一射影族的不同参数方程。
 
+第 41 篇解决 [D07](research/records.md#d07)。第 1–3 节证明任意换基下的长度守恒，区分锥顶、去顶轨道和层化。第 4–5 节计算无穷远处的完整重数，给出最优幂次与仿射部分有限的判据。第 6–7 节计算移动多重点在不同特征下的参数方程。
+
 ## 编译
 
 各篇均使用 XeLaTeX，需安装 Noto Serif CJK SC 和 Noto Sans CJK SC 字体。在仓库根目录运行
@@ -191,4 +194,5 @@
 (cd raw/38-excess-intersection && latexmk -xelatex excess-intersection.tex)
 (cd raw/39-derived-equations && latexmk -xelatex derived-equations.tex)
 (cd raw/40-dimension-jumps && latexmk -xelatex dimension-jumps.tex)
+(cd raw/41-projective-length && latexmk -xelatex projective-length.tex)
 ```

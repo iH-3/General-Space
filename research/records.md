@@ -820,11 +820,13 @@
 
 ### D07　从局部重数到交数
 
-**待研究** · 延伸 · [09](../raw/09-intersection-geometry/intersection.tex) §8–10
+**已证** · 延伸 · [原稿 09 §8–10](../raw/09-intersection-geometry/intersection.tex#L194) · [原稿 41 定理 1](../raw/41-projective-length/projective-length.tex#L58) · [命题 3 与例 4](../raw/41-projective-length/projective-length.tex#L107) · [定理 5](../raw/41-projective-length/projective-length.tex#L139) · [推论 6 与定理 7](../raw/41-projective-length/projective-length.tex#L157) · [命题 10](../raw/41-projective-length/projective-length.tex#L221)
 
 对参数化的射影完全交，给出长度总和在基变换下不变的条件。分别计算保留锥顶、去掉锥顶与层化后的结果，追踪无穷远处的贡献。
 
-关联　[D11](#d11) · [D04](#d04)
+**结论**　在 $\mathbb P^N$ 中由 $N$ 个固定正次数方程定义、几何纤维均为非空零维的交族有限局部自由，任意换基保持秩 $D=\prod d_i$。锥顶轨道不增加射影交数，幺模向量的单位轨道层化后才给出全部射影点。无穷远处的完整算术长度等于纤维上乘 $h^D$ 的余核维数；仅判定是否至少为 $q$ 时用 $h^q$ 即可，两种指数均最优。仿射部分有限当且仅当无穷远贡献局部常值。移动多重点的各个 Fitting 理想见第 7 节。
+
+关联　[D11](#d11) · [D04](#d04) · [D01](#d01)
 
 <a id="d08"></a>
 

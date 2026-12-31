@@ -1,0 +1,240 @@
+% !TeX program = xelatex
+% UTF-8. Run XeLaTeX twice. Fonts: Noto Serif CJK SC and Noto Sans CJK SC.
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec,amsmath,amssymb,booktabs,xcolor,fancyhdr,lastpage}
+\usepackage[left=25mm,right=25mm,top=25.5mm,bottom=24mm,headheight=26pt,headsep=8mm,footskip=12mm]{geometry}
+\definecolor{ink}{HTML}{193749}
+\definecolor{accent}{HTML}{006966}
+\definecolor{muted}{HTML}{506477}
+\definecolor{wash}{HTML}{EEF6F5}
+\usepackage[unicode,colorlinks,urlcolor=accent,linkcolor=accent,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={射影完全交的长度与无穷远贡献},pdfsubject={广义空间研究问题 D07}}
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1.4pt
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}广义空间\quad{\color{accent} / }\quad 射影交数与无穷远}
+\fancyhead[R]{\small\sffamily\color{accent}原始笔记\quad 41\enspace / \enspace D07}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}射影交数与无穷远}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage\enspace{\color{muted}/\enspace\pageref*{LastPage}}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\linespread{1.23}\raggedbottom\emergencystretch=3em
+\newcommand{\topic}[1]{\clearpage\section[#1]{\color{ink}\sffamily #1}}
+\newcommand{\key}[1]{\par\smallskip{\sffamily\bfseries\color{accent}#1}\quad}
+\newcommand{\focus}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}%
+\noindent\colorbox{wash}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Proj}{Proj}
+\DeclareMathOperator{\Fit}{Fitt}
+\DeclareMathOperator{\coker}{coker}
+\DeclareMathOperator{\rk}{rank}
+\DeclareMathOperator{\len}{length}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\st}[2]{\href{https://stacks.math.columbia.edu/tag/#1}{#2}}
+\newcommand{\src}[2]{\href{https://github.com/iH-3/General-Space/blob/33b1db81bc82010ecfb2f31be6e1ddd82307ae04/raw/#1}{#2}}
+\begin{document}
+{\sffamily\bfseries\color{ink}\LARGE 射影完全交的长度与无穷远贡献\par}
+{\sffamily\color{accent}广义空间原始笔记 41\quad 2026 年 12 月 31 日\quad D07}
+
+\section[从纤维完全交到任意换基]{\sffamily\color{ink}从纤维完全交到任意换基}
+延续\src{09-intersection-geometry/intersection.tex\#L194}{原稿 09 第 8–10 节}。设 $R$ 是任意交换环，$S=\Spec R$，取
+\[
+ B=R[x_0,\ldots,x_N]/(F_1,\ldots,F_N),\qquad
+ X=\Proj B\xrightarrow{\ p\ } S ,
+\]
+其中 $F_i$ 齐次，指定次数 $d_i\ge1$。记
+\[
+               D=\prod_i d_i,\qquad \rho=\sum_i(d_i-1).
+\]
+
+\focus{\textbf{定理 1（长度守恒）}\quad 若每个几何纤维都是非空零维概形，则 $p$ 有限局部自由，秩为 $D$。对任意 $j\ge\rho$，自然映射 $B_j\to\Gamma(X,\OO_X(j))$ 为同构。两项结论与任意换基相容，不要求纤维既约或底环诺特。}
+
+\key{第一步：在域上计算} 在任一剩余域上，齐次锥维数为一。局部化到齐次极大理想，$N$ 个方程使维数从 $N+1$ 降到 1，故由\st{02JN}{Cohen--Macaulay 环的参数判据}构成正则序列。相应 Koszul 复形在正次正合。这里齐次模的非零齐次元不会在该局部化中消失，故可从局部化回到分次模。于是
+\[
+ \sum_{j\ge0}\dim_{\kappa(s)}(B_j\otimes_R\kappa(s))\,T^j
+ =\frac{\prod_i(1-T^{d_i})}{(1-T)^{N+1}}
+ =\frac{\prod_i(1+\cdots+T^{d_i-1})}{1-T}.                \tag{1}
+\]
+右端从 $j=\rho$ 起系数恒为 $D$，其中 $d_i=1$ 的因子取 1。
+
+\key{第二步：回到参数环} 对每个 $j$ 取相对 Koszul 复形的齐次 $j$ 次片。它是有界有限自由 $R$-模复形，零次同调为 $B_j$。在任一点的剩余域上，最高非零正次项的微分是单射。对应的满列子式在一个邻域可逆，故能分裂掉一对恒等映射。对剩余复形逐次重复，最后只留下零次的一项自由模。这同时证明每个 $B_j$ 局部自由，秩由式 (1) 给出，而且上述正合性在任意换环后仍成立。
+
+\key{检查假设} $N$ 个正次数方程在 $\PP^N$ 的几何纤维不可能切出空集，否则在多项式环中根理想为高 $N+1$ 的无关理想，违反高度定理。故只需排除维数至少为 1 的纤维。若 $N\ge1$，令 $d_{\max}=\max d_i$，可直接用\src{40-dimension-jumps/dimension-jumps.tex\#L121}{原稿 40 定理 5} 中次数 $N(d_{\max}-1)+1$ 的切片方程，取其零点集的补集。
+
+\topic{哪一个数在守恒？}
+\key{定理 1 的证明续} $B=\bigoplus B_j$ 在 $R$ 上平坦，每张标准图的代数 $(B_{x_i})_0$ 是平坦模 $B_{x_i}$ 的直和项，故 $p$ 平坦。它射影且纤维有限，因而\st{02LS}{有限}。再由有限表示与平坦性，$p$ \st{02KB}{有限局部自由}。在有限态射下，线丛的直像也是有限局部自由模：在仿射图上，它是有限投射 $B'$-模沿有限投射代数 $B'/R$ 限制标量。该直像与任意换基相容。
+
+还须核对 $B_j$ 与截面模之间的自然映射。先在代数闭域上取不经过任何交点的超平面 $\ell=0$。把 $\ell$ 加在 $N$ 个方程后得到齐次参数系，故 $\ell$ 在纤维的齐次环上为非零因子。乘 $\ell$ 从第 $\rho$ 次起是等维空间间的单射，因而为同构。整条纤维就在 $D_+(\ell)$ 中，故对 $j\ge\rho$ 有
+\[
+ \Gamma(X_s,\OO_{X_s}(j))=(B(s)_\ell)_j
+        =\varinjlim_{a\ge0} B(s)_{j+a}\simeq B(s)_j ,
+\]
+其中 $s$ 在此表示几何点，$B(s)$ 是相应的换基。因 $X_s$ 是有限个局部 Artin 概形的不交并，其上线丛的截面维数等于结构代数维数。由此既得秩 $D$，又得两个局部自由模间的自然映射逐纤维同构，故整体同构。\done
+
+\key{推论 2（算术与几何）} 对任意域值参数 $\Spec k\to S$，以 $X_k$ 记纤维，则
+\[
+ \sum_{x\in X_k}\len(\OO_{X_k,x})[\kappa(x):k]
+       =D=\sum_{\bar x\in X_{\bar k}}\len(\OO_{X_{\bar k},\bar x}). \tag{2}
+\]
+左端由每个局部代数的合成列得到，右端由向量空间扩域得到。完全交处的局部长度正是局部交重数。实数域上 $X_0^2+X_1^2=0$ 在射影直线上没有实点，却有一个剩余次数为 2 的闭点；扩到复数后有两个单点。
+
+\key{饱和与换基} 这类齐次理想在任意换基后均对无关理想饱和。事实上，对每个 $j\ge0$，
+\[
+         B_j\longrightarrow B_{j+1}^{\,N+1},
+          \qquad b\longmapsto(x_0b,\ldots,x_Nb)
+\]
+在几何纤维上单射，因为上面的 $\ell$ 是非零因子。源、靶均局部自由，故局部存在左逆。反复应用可知没有非零元被无关理想的某个幂杀掉。这并不意味着锥顶从仿射锥中消失，而是说没有仅支承在锥顶的无关挠元。
+
+\key{适用边界} 结论是换基后仍局部自由且秩不变，不是把非域底环上总空间的环长说成 $D$。若底环是局部 Artin 环 $A$，则纤维族的截面代数作为 $A$-模的长度是 $D\len(A)$。若允许维数跳跃，例如 $tX_0=0$ 在 $t=0$ 的纤维是整条射影直线，便不能再用有限长度计数。参见\src{40-dimension-jumps/dimension-jumps.tex\#L166}{原稿 40 例 7}。
+
+\topic{锥顶、实际轨道与层化}
+令 $C=\Spec B$，$C^\circ$ 为去掉零截面的开子概形。对测试环 $A$，$C^\circ(A)$ 要求坐标生成单位理想，不能仅要求元组非零。后者会在取商时失效。
+
+\key{保留锥顶} 在域 $k$ 上有集合分解
+\[
+                  C(k)/k^\times=\{[0]\}\amalg X(k).
+\]
+零轨道并不贡献一个单位的射影重数：纤维锥在顶点的局部环维数为 1，长度无穷。若取商栈，零截面的稳定子为 $\GG_m$，顶点对应的闭子栈为 $B\GG_m$。若所有 $d_i\ge2$，在 $k[\epsilon]/(\epsilon^2)$ 上，所有 $\epsilon v$ 都满足方程，其中 $0\ne v\in k^{N+1}$ 给出的轨道还组成一份 $\PP^N(k)$，都不属于去顶开集。
+
+\key{命题 3（去顶）} $C^\circ\to X$ 是 $\GG_m$-主丛，故 $C^\circ(A)/A^\times$ 嵌入 $X(A)$，像为所对应的直线子丛能在 $\Spec A$ 上整体平凡化的点。该轨道预层的 Zariski 层化就是 $X$，用 fpqc 层化也一样。
+
+\key{证明} 在标准图 $x_i$ 可逆处，除以 $x_i$ 就得到唯一的归一化代表，原来的可逆坐标给出 $\GG_m$ 因子。交叠上的比例是直线丛的过渡函数。因此提升就是给直线子丛选一个基；任意两基相差唯一单位。局部基总存在，且概形的点函子为 fpqc 层，故得结论。参见\st{01ND}{射影空间的函子描述}。\done
+
+\key{例 4（两个层化点，没有实际去顶轨道）} 取
+\[
+ R=\mathbb R[c,s]/(c^2+s^2-1),\qquad
+ P=\tfrac12\begin{pmatrix}1+c&s\\ s&1-c\end{pmatrix}.
+\]
+$P^2=P$，像与核均为秩一直属项。取二次方程
+\[
+                 2\det(v,Pv)=s(U^2-V^2)-2cUV=0,
+                 \qquad v=(U,V)^{\mathsf t}.
+\]
+在像、核的局部标架中，方程是单位乘以两坐标之积。因此射影族 $X$ 是像线和核线给出的两份底的不交并。圆的坐标环为整域，故底连通，恰有两个截面。但沿实圆 $(c,s)=(\cos\theta,\sin\theta)$，像线由 $(\cos(\theta/2),\sin(\theta/2))$ 张成，核线与之正交。两标架走一圈都反号，非零连续倍数无法粘成全局基。故两点均没有全局幺模向量代表。
+
+\topic{无穷远超平面会漏掉多少重数？}
+现在只设 $p:X\to S$ 有限局部自由，秩为 $D\ge1$。给定线丛 $\LL$ 与截面 $h$，称 $V(h)$ 为无穷远处，记 $U=X\setminus V(h)$。对域值参数 $s$ 定义
+\[
+ \lambda(s)=\sum_{\substack{x\in X_s\\h(x)=0}}
+       \len(\OO_{X_s,x})[\kappa(x):\kappa(s)] .
+\]
+这里计入的是支承在无穷远处的整个局部因子，不只是再模去 $h$ 后的长度。仿射部分 $U_s$ 的算术长度是 $D-\lambda(s)$。
+
+取 $e\ge1$，定义两个秩 $D$ 的局部自由模间的映射及余核
+\[
+ p_*\LL^{-e}\xrightarrow{\ \cdot h^e\ }p_*\OO_X
+                   \longrightarrow M_e\longrightarrow0,\qquad
+ b_e(s)=\dim_{\kappa(s)}(M_e\otimes\kappa(s)).
+\]
+令 $b_0=0$。这些表示与任意换基相容。
+
+\focus{\textbf{定理 5（全长与阈值）}\quad 对每个 $1\le q\le D$，
+\[
+ b_D(s)=\lambda(s),\qquad
+ \lambda(s)\ge q\quad\Longleftrightarrow\quad b_q(s)\ge q. \tag{3}
+\]
+因此求全部损失量用 $h^D$ 足够，只判定是否损失至少 $q$ 则用 $h^q$ 足够。对这两种余核检验，统一指数分别不能小于 $D$ 和 $q$。}
+
+\key{证明} 在域纤维的每个局部因子 $A$ 上平凡化线丛。有限处 $h$ 为单位，余核为零。无穷远处 $h$ 属于极大理想，故 $h^D=0$。更精确地，若该因子的算术长度为 $a$，则
+\[
+        \min(e,a)\le\dim_{\kappa(s)} A/(h^e)\le a .
+\]
+因为幂链一旦相邻两项相等就由 Nakayama 引理降为零，否则每一步至少损失一维。取和得 $\min(e,\lambda)\le b_e\le\lambda$。一个长度 $D$ 的局部因子 $k[u]/u^D$ 配 $h=u$ 就使 $b_e=\min(e,D)$，给出两个最优性断言。\done
+
+\key{更多信息} 在代数闭域上，乘 $h$ 在无穷远部分为幂零算子。每个大小为 $r$ 的 Jordan 块贡献 $\min(e,r)$，故 $b_e-b_{e-1}$ 就是大小至少为 $e$ 的块数。平凡化相差单位，不改变各次幂的秩。块数一般不是不同交点的个数。
+
+\key{不只是一张超平面} 若要删去的闭集由有限型理想层 $\mathcal I$ 定义，改取 $M_e=p_*(\OO_X/\mathcal I^e)$，上述全长与阈值公式照旧。只需将局部因子的主理想换成 $\mathcal I$ 的像，幂链论证不变。该商的直像仍有限表示且随换基相容。
+
+\topic{参数方程与仿射部分的有限性}
+\key{推论 6（可换基的参数方程）} 对 $1\le q\le D$、$e\ge q$，理想
+\[
+                 J_{q,e}=\Fit_{q-1}(M_e)                 \tag{4}
+\]
+由 $D-q+1$ 阶子式给出。它与任意换基相容，闭支集恰为 $\lambda\ge q$。在定理 1 的表示中，若 $h$ 由线性型给出，还可直接用乘法矩阵
+\[
+                    B_\rho\xrightarrow{\ h^e\ }B_{\rho+e}.
+\]
+确实，对余核层先在 $X$ 上张量 $\OO_X(\rho+e)$ 即得后一表示。该扭转不改变直像的 Fitting 理想：在底的局部环上有限代数是半局部的，线丛在其上平凡（用中国剩余定理同时提升各闭点处的基，再用 Nakayama 引理）。故两种表示的理想在每个茎上一致。其余断言由式 (3) 和\st{07Z6}{Fitting 理想的换基公式}得到。
+
+\focus{\textbf{定理 7（何时能把两部分分开）}\quad 以下条件等价：
+\begin{enumerate}
+\item $\lambda$ 在 $S$ 上局部常值；
+\item $U$ 在 $X$ 中既开又闭；
+\item $U\to S$ 有限。
+\end{enumerate}
+此时有唯一的开闭分解 $X=U\amalg X_\infty$，任意换基保持该分解。两部分的秩分别为 $D-\lambda$ 和 $\lambda$。}
+
+\key{证明} 若 $U$ 开闭，其代数是有限局部自由代数的直和项，故有限局部自由，纤维秩局部常值。若 $U$ 有限于 $S$，则 $U\to X$ 适当，因为其图闭且 $X/S$ 分离，故 $U$ 闭。
+
+反过来，设 $\lambda$ 局部恒为 $q$。可在底上局部平凡化 $X$ 上的 $\LL$：先在半局部代数上选基，再缩小底使它仍为基。此时写乘 $h$ 的特征多项式为 $\chi(T)$。在每个域纤维上，零根重数恰为 $q$，因为无穷远部分幂零，另一部分可逆。因此在既约底上
+\[
+                   \chi(T)=T^q Q(T),\qquad Q(0)\text{ 可逆}.
+\]
+由 Cayley--Hamilton，$h^qQ(h)=0$。于是 $V(h)$ 的底层集合正是开集 $D(Q(h))$。回到原底，模去幂零根不改变拓扑，故 $U$ 开闭。唯一性与换基相容性由开闭子概形的唯一性得到。\done
+
+\topic{同一损失量，不同的参数厚度}
+\key{命题 8（固定数值层上的含义）} 在参数测试 $T\to S$ 上若 $\lambda$ 恒为 $q\ge1$，则对每个 $e\ge q$，
+\[
+ J_{q,e}\OO_T=0
+ \quad\Longleftrightarrow\quad
+             h^e|_{(X_T)_\infty}=0 .                       \tag{5}
+\]
+确实，在定理 7 的分解上，有限部分的乘法可逆，无穷远部分的矩阵大小为 $q$。前一块消去后，式 (4) 只是后一块的全部矩阵项。此矩阵为零恰好等价于截面为零。逐纤维幂零本身不保证式 (5)。
+
+\key{例 9（移动的多重点）} 在 $\PP^1_{k[t]}$ 中取
+\[
+          (Z-tX_0)^D=0,\qquad h=Z.
+\]
+族全在 $X_0\ne0$ 的图中，代数为 $k[t,u]/((u-t)^D)$，$u=Z/X_0$。当 $t\ne0$ 时，仿射图 $Z\ne0$ 内的交长度为 $D$；在 $t=0$ 时 $\lambda=D$，但与无穷远超平面作普通交只得到长度 1。
+
+以 $(u-t)^i$ 为基，乘 $u$ 的矩阵是对角元为 $t$ 的三角矩阵，故
+\[
+                    J_{1,e}=(t^{De}),\qquad
+                    J_{1,D}=(t^{D^2}).                   \tag{6}
+\]
+如果只测试 $\lambda\ge q$ 并取最小指数 $e=q$，还可算出所有阈值的方程：
+\[
+ J_{q,q}=(t^{D-j_*}),\qquad
+ j_*=\max\{0\le j<q:\tbinom Dj\ne0\text{ 于 }k\}.           \tag{7}
+\]
+事实上，$M_q=k[t,u]/(u^q,(u-t)^D)$ 也可在秩 $q$ 的模 $k[t,u]/u^q$ 上用乘 $(u-t)^D$ 表示。相应的 $\Fit_{q-1}$ 由所有矩阵项生成，也就是该多项式的前 $q$ 个系数。由二项式展开即得。
+
+\key{特征的影响} 取 $D=3,q=2$。特征零时式 (7) 为 $(t^2)$，特征 3 时为 $(t^3)$。取 $t=\epsilon$ 于 $k[\epsilon]/(\epsilon^3)$，两种判据的结果不同，但在两种特征下几何纤维的损失量都为 3。
+
+\focus{总交数是有限局部自由族的秩。无穷远损失量由纤维上完整的局部因子计算。不同指数的参数方程能保留不同厚度，不能将其等同于只看逐点数值的条件，参见\src{40-dimension-jumps/dimension-jumps.tex\#L68}{原稿 40 定理 2}。}
+\topic{移动多重点的全部子式理想}
+在例 9 中，固定阈值 $1\le q\le D$，用任意指数 $e\ge q$，都能判定相同的域值条件。下面算出式 (4) 实际给出的闭子概形。置 $r=e-q+1$。对 $\{0,\ldots,e-1\}$ 的两个 $r$ 元子集 $I,J$，按升序排定行列，记
+\[
+ c_{I,J}=\det\left[\binom D{i-j}\right]_{i\in I,j\in J},
+ \qquad w_{I,J}=rD-\sum_{i\in I}i+\sum_{j\in J}j.
+\]
+当 $i-j$ 不在 $0,\ldots,D$ 中时，约定二项式系数为零。
+
+\focus{\textbf{命题 10}\quad 在任意特征下，
+\[
+ J_{q,e}=(t^\nu),\qquad
+ \nu=\min\{w_{I,J}:c_{I,J}\ne0\text{ 于 }k\}.
+\]
+特别地，特征零时有
+\[
+                 \nu=(D-q+1)(e-q+1).                    \tag{8}
+\]}
+
+\key{证明} 在 $k[t,u]/u^e$ 上以 $1,u,\ldots,u^{e-1}$ 为基。乘 $(u-t)^D$ 的余核就是 $M_e$。矩阵第 $(i,j)$ 项是
+$\binom D{i-j}(-t)^{D-i+j}$，超界项直接置零。其 $r$ 阶子式的每个非零展开项都带相同的幂，故子式正是 $c_{I,J}(-t)^{w_{I,J}}$。取 $I=J$ 时 $c_{I,J}=1$，所以最小值存在。
+
+要使 $w$ 尽量小，只能取末 $r$ 行、首 $r$ 列，得 $r(D-q+1)$。说明对应整数行列式为正即可。用从 $(0,j)$ 到 $(D,i)$ 的格路解释二项式系数，每步是 $(1,0)$ 或 $(1,1)$。在行列式展开中，对有公共顶点的路族，按横坐标、纵坐标取第一个公共顶点，把该处起点编号最小的两条路的尾段交换。此对合变号，故只剩顶点互不相交的路族。
+
+不相交就必须维持上下顺序，故剩余项符号为正。令每条路的前 $q-1$ 步均上升，余下水平，得到一组所需的不相交路：每个起点的高度恰增加 $q-1$。所以整数行列式非零，特征零时得式 (8)。\done
+
+所用消去法参见 \href{https://doi.org/10.1016/0001-8708(85)90121-5}{Gessel 与 Viennot，Binomial determinants, paths, and hook length formulae}。正特征下须保留行列式在底域中非零这一条件；$e=q$ 时正好还原式 (7)。
+
+\end{document}

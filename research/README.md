@@ -4,7 +4,7 @@
 
 ## 收录范围
 
-以可单独回答的问题为单位。沿用 [v4 纲领](../reading/v4/RESEARCH.md) 的 42 项和题号，按篇补入已解决的核心问题、反例、后续讨论与原稿 15–40。旧版纲领作为历史记录保留。定义、例题中的引导问句和重复表述归到相应题目，逐节证明细节仍查 [审校记录](../reading/v4/AUDIT.md)。讨论中的建议用“讨论”标注，须与正文已经证明的结论区分。
+以可单独回答的问题为单位。沿用 [v4 纲领](../reading/v4/RESEARCH.md) 的 42 项和题号，按篇补入已解决的核心问题、反例、后续讨论与原稿 15–41。旧版纲领作为历史记录保留。定义、例题中的引导问句和重复表述归到相应题目，逐节证明细节仍查 [审校记录](../reading/v4/AUDIT.md)。讨论中的建议用“讨论”标注，须与正文已经证明的结论区分。
 
 | 原稿 | 主题与入口 |
 | --- | --- |
@@ -48,6 +48,7 @@
 | 38 | [过剩相交、整体分裂与分裂参数](records.md#d06) |
 | 39 | [高阶零点、表示等价与协同模](records.md#e02) |
 | 40 | [维数跳跃、可表性与射影参数方程](records.md#d01) |
+| 41 | [射影交数、去顶层化与无穷远贡献](records.md#d07) |
 
 ## 随研究更新
 
@@ -64,6 +65,10 @@ python3 research/index.py --check
 校验覆盖 v4 题号保留、锚点、状态、关联目标、本地文件、源码行号范围和汇总一致性。移动源码段落后仍须人工复核链接指向的命题。
 
 ## 修订记录
+
+### 2026-12-31　原稿 41：射影完全交的长度与无穷远贡献
+
+[D07](records.md#d07) 从待研究改为已证。[定理 1](../raw/41-projective-length/projective-length.tex#L58) 和[推论 2](../raw/41-projective-length/projective-length.tex#L82) 给出长度守恒及换基相容性，[命题 3 和例 4](../raw/41-projective-length/projective-length.tex#L107) 比较去顶与层化。[定理 5](../raw/41-projective-length/projective-length.tex#L139) 给出无穷远全长与阈值检验的最优指数，[定理 7](../raw/41-projective-length/projective-length.tex#L167) 刻画开闭分解。[命题 8、例 9](../raw/41-projective-length/projective-length.tex#L184) 与[命题 10](../raw/41-projective-length/projective-length.tex#L221) 计算参数厚度。共 160 项。
 
 ### 2026-12-31　原稿 40：纤维维数跳跃的闭性与参数方程
 
