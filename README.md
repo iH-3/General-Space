@@ -87,6 +87,7 @@
 | 50 | 有限表示仿射可表广义空间的张量对角恢复 | [PDF](raw/50-finite-presentation/finite-presentation.pdf) · [TeX](raw/50-finite-presentation/finite-presentation.tex) |
 | 51 | 张量对角下的局部代数与仿射曲线 | [PDF](raw/51-fields-curves/fields-curves.pdf) · [TeX](raw/51-fields-curves/fields-curves.tex) |
 | 52 | 任意域上有限维代数的张量对角恢复 | [PDF](raw/52-artin-diagonal/artin-diagonal.pdf) · [TeX](raw/52-artin-diagonal/artin-diagonal.tex) |
+| 53 | 有限剩余域 Artin 局部环上的张量对角恢复 | [PDF](raw/53-finite-residue/finite-residue.pdf) · [TeX](raw/53-finite-residue/finite-residue.tex) |
 
 第 01 篇第 1–3 节讨论广义点、仿射化与态射，第 4–5 节讨论零点闭包和理想系统，第 6–7 节讨论基变换与下降，第 8–11 节讨论朴素射影化、齐次理想与射影态射。
 
@@ -192,6 +193,8 @@
 
 第 52 篇解决 [J25](research/records.md#j25)。任意域上，一边有限维、另一边有限型就可恢复，允许多个不可分剩余域及幂零加厚。第 14–18 节给出 [J22](research/records.md#j22) 在绝对平坦底环、Artin 环及优秀 Hensel 局部环上的适用条件。
 
+第 53 篇解决 [J35](research/records.md#j35)。由此，任意 Artin 环和[优秀 Hensel 局部环](research/records.md#j36)上，只需一边模有限即可恢复。对[一般 Noether 环](research/records.md#j37)，另一边也必模有限，并在每个素点的完备局部环上得到同构。[整体恢复](research/records.md#j38)仍待研究。
+
 ## 编译
 
 各篇均使用 XeLaTeX，需安装 Noto Serif CJK SC 和 Noto Sans CJK SC 字体。在仓库根目录运行
@@ -254,4 +257,5 @@
 (cd raw/50-finite-presentation && latexmk -xelatex finite-presentation.tex)
 (cd raw/51-fields-curves && latexmk -xelatex fields-curves.tex)
 (cd raw/52-artin-diagonal && latexmk -xelatex artin-diagonal.tex)
+(cd raw/53-finite-residue && latexmk -xelatex finite-residue.tex)
 ```

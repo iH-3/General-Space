@@ -4,7 +4,7 @@
 
 ## 收录范围
 
-以可单独回答的问题为单位。沿用 [v4 纲领](../reading/v4/RESEARCH.md) 的 42 项和题号，按篇补入已解决的核心问题、反例、后续讨论与原稿 15–52。旧版纲领作为历史记录保留。定义、例题中的引导问句和重复表述归到相应题目，跨篇复核见 [v5 总审计](../reading/v5/AUDIT.md) 和各卷证据表，v4 逐节证明细节见[原审校记录](../reading/v4/AUDIT.md)。讨论中的建议用“讨论”标注，须与正文已经证明的结论区分。
+以可单独回答的问题为单位。沿用 [v4 纲领](../reading/v4/RESEARCH.md) 的 42 项和题号，按篇补入已解决的核心问题、反例、后续讨论与原稿 15–53。旧版纲领作为历史记录保留。定义、例题中的引导问句和重复表述归到相应题目，跨篇复核见 [v5 总审计](../reading/v5/AUDIT.md) 和各卷证据表，v4 逐节证明细节见[原审校记录](../reading/v4/AUDIT.md)。讨论中的建议用“讨论”标注，须与正文已经证明的结论区分。
 
 | 原稿 | 主题与入口 |
 | --- | --- |
@@ -60,6 +60,7 @@
 | 50 | [有限表示](records.md#j22)、[代数闭域](records.md#j23)、[域上有限维](records.md#j25)、[有限商](records.md#j26)、[微分模](records.md#j27) |
 | 51 | [可分剩余域](records.md#j28)、[光滑几何整曲线](records.md#j29)、[不可分扩域](records.md#j30)、[微分比较反例](records.md#j31) |
 | 52 | [任意域上有限维](records.md#j25)、[绝对平坦底环](records.md#j32)、[Artin 底环](records.md#j33)、[优秀 Hensel 局部环](records.md#j34)、[有限剩余域](records.md#j35) |
+| 53 | [有限剩余域的 Artin 局部环](records.md#j35)、[优秀 Hensel 局部环](records.md#j36)、[Noether 环上的完备局部恢复](records.md#j37)与[整体问题](records.md#j38) |
 
 ## 随研究更新
 
@@ -76,6 +77,14 @@ python3 research/index.py --check
 校验覆盖 v4 题号保留、锚点、状态、关联目标、本地文件、源码行号范围和汇总一致性。移动源码段落后仍须人工复核链接指向的命题。
 
 ## 修订记录
+
+### 2027-01-01　原稿 53 · 有限剩余域 Artin 局部环上的张量对角恢复
+
+[J35](records.md#j35) 由待研究改为已证。新增 J36、J37 已证，J38 待研究。[J22](records.md#j22) 仍为部分。补充 J25、J33、J34 的适用范围。共 207 项。
+
+- [引理 2](../raw/53-finite-residue/finite-residue.tex#L79) 在任意交换底环上传递有限表示性。[定理 1](../raw/53-finite-residue/finite-residue.tex#L64) 只要求一边模有限。复核了[引理 3 的多项式展开](../raw/53-finite-residue/finite-residue.tex#L147)、[互逆与混合无穷小比较](../raw/53-finite-residue/finite-residue.tex#L162)及[引理 5 的两端投影](../raw/53-finite-residue/finite-residue.tex#L184)，未把有限域上的函数相等当作多项式相等。
+- [命题 6](../raw/53-finite-residue/finite-residue.tex#L205) 先在有限 étale 扩张上构造态射，[下降](../raw/53-finite-residue/finite-residue.tex#L224)只用固定元。[式 (9)](../raw/53-finite-residue/finite-residue.tex#L228) 在不动子空间上取一个坐标。[引理 7](../raw/53-finite-residue/finite-residue.tex#L267) 计数可提升点，[命题 8](../raw/53-finite-residue/finite-residue.tex#L292) 在反向重选提升后比较同一对局部环。[引理 9](../raw/53-finite-residue/finite-residue.tex#L313) 与[逐次配对](../raw/53-finite-residue/finite-residue.tex#L335)消去参数并保留重数。
+- [推论 10](../raw/53-finite-residue/finite-residue.tex#L344) 覆盖任意交换 Artin 环。[定理 11](../raw/53-finite-residue/finite-residue.tex#L348) 分开检验各阶商与所有纤维。[定理 12](../raw/53-finite-residue/finite-residue.tex#L388) 没有假设张量对角同构可直接换底到完备化。
 
 ### 2027-01-01　原稿 52 · 任意域上有限维代数的张量对角恢复
 

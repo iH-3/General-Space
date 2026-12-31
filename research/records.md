@@ -1764,11 +1764,11 @@ $JA/JD$ 到旧对象有普遍箭头，等价于 $D$ 在旧范畴有余等化子�
 
 ### J22　有限表示的仿射可表空间能否由张量对角恢复？
 
-**部分** · 专题 · [原稿 48 定理 1](../raw/48-affine-diagonal/affine-diagonal.tex#L70) · [原稿 48 命题 5](../raw/48-affine-diagonal/affine-diagonal.tex#L254) · [原稿 50 引理 1](../raw/50-finite-presentation/finite-presentation.tex#L72) · [定理 1](../raw/50-finite-presentation/finite-presentation.tex#L98) · [定理 2](../raw/50-finite-presentation/finite-presentation.tex#L151) · [定理 3](../raw/50-finite-presentation/finite-presentation.tex#L174) · [定理 4](../raw/50-finite-presentation/finite-presentation.tex#L216) · [原稿 52 定理 1](../raw/52-artin-diagonal/artin-diagonal.tex#L68) · [推论 11](../raw/52-artin-diagonal/artin-diagonal.tex#L364) · [定理 12](../raw/52-artin-diagonal/artin-diagonal.tex#L385) · [定理 13](../raw/52-artin-diagonal/artin-diagonal.tex#L416)
+**部分** · 专题 · [原稿 48 定理 1](../raw/48-affine-diagonal/affine-diagonal.tex#L70) · [原稿 48 命题 5](../raw/48-affine-diagonal/affine-diagonal.tex#L254) · [原稿 50 引理 1](../raw/50-finite-presentation/finite-presentation.tex#L72) · [定理 1](../raw/50-finite-presentation/finite-presentation.tex#L98) · [定理 2](../raw/50-finite-presentation/finite-presentation.tex#L151) · [定理 3](../raw/50-finite-presentation/finite-presentation.tex#L174) · [定理 4](../raw/50-finite-presentation/finite-presentation.tex#L216) · [原稿 52 定理 1](../raw/52-artin-diagonal/artin-diagonal.tex#L68) · [推论 11](../raw/52-artin-diagonal/artin-diagonal.tex#L364) · [定理 12](../raw/52-artin-diagonal/artin-diagonal.tex#L385) · [定理 13](../raw/52-artin-diagonal/artin-diagonal.tex#L416) · [原稿 53 引理 2](../raw/53-finite-residue/finite-residue.tex#L79) · [推论 10](../raw/53-finite-residue/finite-residue.tex#L344) · [定理 11](../raw/53-finite-residue/finite-residue.tex#L348) · [定理 12](../raw/53-finite-residue/finite-residue.tex#L388)
 
-有限 étale 或底环值点分离元素时可恢复。若有截面，张量对角决定 $n!$ 重直积。若再假设底环为 Jacobson 环且所有极大理想的剩余域代数闭，可恢复整个有限型代数。代数闭域上无须另加截面假设。任意域上有限维代数可恢复，完美域上光滑几何整仿射曲线可恢复。绝对平坦底环上有限纤维的情形及无限剩余域下两类局部底环的有限代数情形见 J32–J34。J17 的反例不满足有限生成，J18 的反例未给出仿射表示。一般底环上的有限表示问题仍未解决。
+有限 étale 或底环值点分离元素时可恢复。若有截面，张量对角决定 $n!$ 重直积。若再假设底环为 Jacobson 环且所有极大理想的剩余域代数闭，可恢复整个有限型代数。代数闭域上无须另加截面假设。任意域上有限维代数可恢复，完美域上光滑几何整仿射曲线可恢复。任意底环上，有限表示性本身由张量对角决定。绝对平坦底环上有限纤维的情形见 J32。任意 Artin 环、优秀 Hensel 局部环上只需一边模有限即可恢复。一般 Noether 环上有限代数的完备局部恢复与整体问题见 J37、J38。J17 的反例不满足有限生成，J18 的反例未给出仿射表示。一般底环上的有限表示问题仍未解决。
 
-关联　[A09](#a09) · [J17](#j17) · [J18](#j18) · [J21](#j21) · [J23](#j23) · [J25](#j25) · [J26](#j26) · [J27](#j27) · [J29](#j29) · [J32](#j32) · [J33](#j33) · [J34](#j34) · [J35](#j35)
+关联　[A09](#a09) · [J17](#j17) · [J18](#j18) · [J21](#j21) · [J23](#j23) · [J25](#j25) · [J26](#j26) · [J27](#j27) · [J29](#j29) · [J32](#j32) · [J33](#j33) · [J34](#j34) · [J35](#j35) · [J36](#j36) · [J37](#j37) · [J38](#j38)
 
 <a id="j23"></a>
 
@@ -1794,11 +1794,11 @@ $JA/JD$ 到旧对象有普遍箭头，等价于 $D$ 在旧范畴有余等化子�
 
 ### J25　任意域上的有限维交换代数能否由张量对角恢复？
 
-**已证** · 专题 · [原稿 50 定理 3](../raw/50-finite-presentation/finite-presentation.tex#L174) · [原稿 51 定理 1](../raw/51-fields-curves/fields-curves.tex#L71) · [原稿 52 定理 1](../raw/52-artin-diagonal/artin-diagonal.tex#L68) · [命题 3](../raw/52-artin-diagonal/artin-diagonal.tex#L128) · [命题 6](../raw/52-artin-diagonal/artin-diagonal.tex#L218) · [引理 8](../raw/52-artin-diagonal/artin-diagonal.tex#L263) · [恢复重数](../raw/52-artin-diagonal/artin-diagonal.tex#L344)
+**已证** · 专题 · [原稿 50 定理 3](../raw/50-finite-presentation/finite-presentation.tex#L174) · [原稿 51 定理 1](../raw/51-fields-curves/fields-curves.tex#L71) · [原稿 52 定理 1](../raw/52-artin-diagonal/artin-diagonal.tex#L68) · [命题 3](../raw/52-artin-diagonal/artin-diagonal.tex#L128) · [命题 6](../raw/52-artin-diagonal/artin-diagonal.tex#L218) · [引理 8](../raw/52-artin-diagonal/artin-diagonal.tex#L263) · [恢复重数](../raw/52-artin-diagonal/artin-diagonal.tex#L344) · [原稿 53 引理 2](../raw/53-finite-residue/finite-residue.tex#L79)
 
-任意域上，固定 $n\ge 2$，一边的坐标代数有限维、另一边有限型，则张量对角自然同构推出原代数同构。允许不可分剩余域、非平凡幂零加厚及有限多个局部因子。保留乘法所在的整个局部分量，通过可提升点恢复带局部参数的环标记，再调整截面，按最小收缩对象的偏序恢复每种局部因子的重数。
+任意域上，固定 $n\ge 2$，只需一边的坐标代数有限维（另一边由原稿 53 引理 2 自动有限表示），则张量对角自然同构推出原代数同构。允许不可分剩余域、非平凡幂零加厚及有限多个局部因子。保留乘法所在的整个局部分量，通过可提升点恢复带局部参数的环标记，再调整截面，按最小收缩对象的偏序恢复每种局部因子的重数。
 
-关联　[J21](#j21) · [J22](#j22) · [J23](#j23) · [J26](#j26) · [J28](#j28) · [J30](#j30) · [J32](#j32) · [J33](#j33) · [J34](#j34)
+关联　[J21](#j21) · [J22](#j22) · [J23](#j23) · [J26](#j26) · [J28](#j28) · [J30](#j30) · [J32](#j32) · [J33](#j33) · [J34](#j34) · [J35](#j35) · [J37](#j37)
 
 <a id="j26"></a>
 
@@ -1874,31 +1874,61 @@ $JA/JD$ 到旧对象有普遍箭头，等价于 $D$ 在旧范畴有余等化子�
 
 ### J33　剩余域都无限的交换 Artin 底环上，有限代数能否恢复？
 
-**已证** · 专题 · [原稿 52 定理 12](../raw/52-artin-diagonal/artin-diagonal.tex#L385) · [有限 étale 提升与矩阵调整](../raw/52-artin-diagonal/artin-diagonal.tex#L399)
+**已证** · 专题 · [原稿 52 定理 12](../raw/52-artin-diagonal/artin-diagonal.tex#L385) · [有限 étale 提升与矩阵调整](../raw/52-artin-diagonal/artin-diagonal.tex#L399) · [原稿 53 推论 10](../raw/53-finite-residue/finite-residue.tex#L344)
 
-一边模有限、另一边有限型时可恢复，允许混合特征。切映射在闭纤维上比较，局部环标记则保留完整参数环。可分子域及其自同构以有限 étale 代数和同态提升，不要求底环含有剩余域的副本。
+一边模有限时可恢复，允许混合特征。结合 J35 和原稿 53 引理 2，任意交换 Artin 环上均成立，另一边可为任意交换幺代数。切映射在闭纤维上比较，局部环标记则保留完整参数环。可分子域及其自同构以有限 étale 代数和同态提升，不要求底环含有剩余域的副本。
 
-关联　[J22](#j22) · [J25](#j25) · [J34](#j34) · [J35](#j35)
+关联　[J22](#j22) · [J25](#j25) · [J34](#j34) · [J35](#j35) · [J36](#j36)
 
 <a id="j34"></a>
 
 ### J34　剩余域无限的优秀 Hensel 局部环上，有限代数能否恢复？
 
-**已证** · 专题 · [原稿 52 定理 13](../raw/52-artin-diagonal/artin-diagonal.tex#L416) · [有限方程组](../raw/52-artin-diagonal/artin-diagonal.tex#L431) · [强逼近](../raw/52-artin-diagonal/artin-diagonal.tex#L441) · [Rond 定理 3.16 与注 3.17](https://www.journalofsing.org/volume17/rond.pdf#page=39)
+**已证** · 专题 · [原稿 52 定理 13](../raw/52-artin-diagonal/artin-diagonal.tex#L416) · [有限方程组](../raw/52-artin-diagonal/artin-diagonal.tex#L431) · [强逼近](../raw/52-artin-diagonal/artin-diagonal.tex#L441) · [Rond 定理 3.16 与注 3.17](https://www.journalofsing.org/volume17/rond.pdf#page=39) · [原稿 53 定理 11](../raw/53-finite-residue/finite-residue.tex#L348)
 
-一边模有限、另一边有限型即可。先分离拟有限代数的有限部分，用 J33 得到各阶商上的同构。把有限模的代数同构写成有限组多项式方程，强 Artin 逼近给出实际同构。最后用逐纤维维数排除闭纤维外的额外分量。
+原稿 52 处理一边模有限、另一边有限型的情形。J36 已去掉剩余域限制及另一边的有限型假设。先分离拟有限代数的有限部分，用 J33 得到各阶商上的同构。把有限模的代数同构写成有限组多项式方程，强 Artin 逼近给出实际同构。最后用逐纤维维数排除闭纤维外的额外分量。
 
-关联　[J22](#j22) · [J25](#j25) · [J33](#j33) · [J35](#j35)
+关联　[J22](#j22) · [J25](#j25) · [J33](#j33) · [J35](#j35) · [J36](#j36)
 
 <a id="j35"></a>
 
 ### J35　剩余域有限的非域 Artin 局部环上，有限代数能否恢复？
 
-**待研究** · 专题 · [原稿 52 适用边界](../raw/52-artin-diagonal/artin-diagonal.tex#L459) · [无限性用在何处](../raw/52-artin-diagonal/artin-diagonal.tex#L115) · [原稿 50 有限域计数](../raw/50-finite-presentation/finite-presentation.tex#L174)
+**已证** · 专题 · [原稿 53 定理 1](../raw/53-finite-residue/finite-residue.tex#L64) · [引理 3–5](../raw/53-finite-residue/finite-residue.tex#L147) · [乘法分量上的投影](../raw/53-finite-residue/finite-residue.tex#L184) · [命题 6](../raw/53-finite-residue/finite-residue.tex#L205) · [式 (9)](../raw/53-finite-residue/finite-residue.tex#L228) · [命题 8](../raw/53-finite-residue/finite-residue.tex#L292) · [局部因子配对](../raw/53-finite-residue/finite-residue.tex#L335) · [推论 10](../raw/53-finite-residue/finite-residue.tex#L344)
 
-固定一个有非零极大理想的交换 Artin 局部环，比较两有限代数。有限域情形的系数域截面未必保持底环结构。原稿 52 比较独立无穷小方向时使用无限剩余域的多项式恒等式。需要在保留底环幂零作用的条件下处理这一步。
+任一固定 $n\ge 2$ 均可恢复。只需一边模有限，另一边可为任意交换幺代数。在各变量的多项式环上提取共同的可逆一次项。选足够大的有限测试域，在输入和输出两端取乘法分量，消去所有非零指标的 Frobenius 项。由有限 étale 下降回到参数环，再按可提升点恢复带参数的局部环及因子重数。与 J33 合并即得所有交换 Artin 环的结论。
 
-关联　[J21](#j21) · [J22](#j22) · [J33](#j33) · [J34](#j34)
+关联　[J21](#j21) · [J22](#j22) · [J25](#j25) · [J33](#j33) · [J34](#j34) · [J36](#j36) · [J37](#j37)
+
+<a id="j36"></a>
+
+### J36　任意优秀 Hensel 局部环上，只假设一边模有限能否恢复？
+
+**已证** · 专题 · [原稿 53 定理 11](../raw/53-finite-residue/finite-residue.tex#L348) · [共同的逼近步骤](../raw/53-finite-residue/finite-residue.tex#L354) · [各阶同构与逼近](../raw/53-finite-residue/finite-residue.tex#L371) · [Rond 定理 3.16 与注 3.17](https://www.journalofsing.org/volume17/rond.pdf#page=39)
+
+可以，完备 Noether 局部环也适用。由引理 2 先传递有限表示性，在各阶 Artin 商上恢复后对有限部分的同构方程使用强逼近。完备且剩余域有限时也可直接选取相容的同构列。逐纤维比较维数排除闭纤维外的额外分量。
+
+关联　[J22](#j22) · [J33](#j33) · [J34](#j34) · [J35](#j35) · [J37](#j37) · [J38](#j38)
+
+<a id="j37"></a>
+
+### J37　Noether 环上一边模有限时，能否恢复模有限性与各点的完备局部代数？
+
+**已证** · 专题 · [原稿 53 定理 12](../raw/53-finite-residue/finite-residue.tex#L388) · [式 (14) 的适用条件](../raw/53-finite-residue/finite-residue.tex#L354) · [局部完备化忠实平坦](https://stacks.math.columbia.edu/tag/00MC)
+
+若 $B$ 模有限且两张量对角自然同构，则 $C$ 模有限，并且对每个素理想 $\mathfrak p$，两代数在 $\widehat{R_{\mathfrak p}}$ 上的标量扩张同构。只沿局部化和商限制张量对角。对完备局部环上的纤维，用相应收缩点处已得到的代数同构作域扩张。
+
+关联　[J22](#j22) · [J25](#j25) · [J35](#j35) · [J36](#j36) · [J38](#j38)
+
+<a id="j38"></a>
+
+### J38　一般 Noether 环上的有限代数能否由张量对角整体恢复？
+
+**待研究** · 专题 · [原稿 53 定理 12](../raw/53-finite-residue/finite-residue.tex#L388) · [整体恢复的缺口](../raw/53-finite-residue/finite-residue.tex#L401)
+
+在原有张量对角自然同构的假设下，能否从 J37 进一步得到 $B\simeq_R C$？各点的完备局部同构尚未给出整体同构。若构造反例，仍须验证对所有测试代数及同时换环的自然性。
+
+关联　[J22](#j22) · [J36](#j36) · [J37](#j37)
 
 ## K　非交换广义空间
 

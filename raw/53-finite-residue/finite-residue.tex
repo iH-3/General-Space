@@ -1,0 +1,402 @@
+% !TeX program = xelatex
+% UTF-8. Run XeLaTeX twice. Fonts: Noto Serif CJK SC and Noto Sans CJK SC.
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec,mathrsfs,amsmath,amssymb,booktabs,xcolor,fancyhdr,lastpage}
+\usepackage[left=25mm,right=25mm,top=25.5mm,bottom=24mm,headheight=26pt,headsep=8mm,footskip=12mm]{geometry}
+\definecolor{ink}{HTML}{193749}
+\definecolor{accent}{HTML}{006966}
+\definecolor{muted}{HTML}{506477}
+\definecolor{wash}{HTML}{EEF6F5}
+\usepackage[unicode,colorlinks,urlcolor=accent,linkcolor=accent,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={有限剩余域 Artin 局部环上的张量对角恢复},pdfsubject={广义空间研究问题 J22、J35–J38}}
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1.4pt
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}广义空间\quad{\color{accent} / }\quad 有限剩余域与恢复}
+\fancyhead[R]{\small\sffamily\color{accent}原始笔记\quad 53\enspace / \enspace J22、J35–J38}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}有限剩余域 Artin 局部环上的张量对角恢复}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage\enspace{\color{muted}/\enspace\pageref*{LastPage}}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\linespread{1.27}\raggedbottom\emergencystretch=3em
+\newcommand{\topic}[1]{\clearpage\section[#1]{\color{ink}\sffamily #1}}
+\newcommand{\key}[1]{\par\smallskip{\sffamily\bfseries\color{accent}#1}\quad}
+\newcommand{\focus}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}%
+\noindent\colorbox{wash}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Map}{Map}
+\DeclareMathOperator{\LC}{LC}
+\DeclareMathOperator{\Sur}{Sur}
+\newcommand{\D}{\mathscr D}
+\newcommand{\A}{\mathcal A_R}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\fr}{\mathrm{Fr}}
+\newcommand{\fm}{\mathfrak m}
+\newcommand{\fp}{\mathfrak p}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\stacks}[2]{\href{https://stacks.math.columbia.edu/tag/#1}{#2}}
+\newcommand{\prev}[2]{\href{https://github.com/iH-3/General-Space/blob/ff58c86fa174f9e66e1252512a1bbe14a12c2a8a/raw/52-artin-diagonal/artin-diagonal.tex\#L#1}{#2}}
+\newcommand{\cM}{\mathcal M}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\Der}{Der}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Om}{\Omega}
+\newcommand{\ot}{\otimes}
+\newcommand{\Z}{\mathbb Z}
+\begin{document}
+{\sffamily\bfseries\color{ink}\LARGE 有限剩余域 Artin 局部环上的张量对角恢复\par}
+{\sffamily\color{accent}广义空间原始笔记 53\quad 2027 年 1 月 1 日\quad J22、J35–J38}
+
+\section[恢复定理]{\color{ink}\sffamily 恢复定理}
+固定 $n\ge2$。所有代数均为交换幺代数，同态保幺，允许零环。对交换幺环 $R$，记 $X=\Spec B$，$Y=\Spec C$，也用 $X,Y$ 表示点函子。写
+\[
+ P_R(A)=A^{\ot_R n},\qquad
+ (\D_n^R X)(A)=\Hom_{R\text{-alg}}(B,P_R(A)).
+\]
+换环 $u$ 作用为与 $u^{\ot n}$ 后复合。下文的有限代数指模有限的代数。
+
+\key{定理 1（J35）} 设 $(R,\fm,k)$ 是剩余域有限的 Artin 局部环，$B$ 是有限 $R$-代数，$C$ 是任意 $R$-代数。则
+\[
+ \boxed{\D_n^R X\simeq\D_n^R Y\quad\Longleftrightarrow\quad B\simeq_R C.}\tag{1}
+\]
+无需在 $R$ 中选系数域。特别地，$R=\Z/p^a\Z$ 与 $R=\F_q[u,v]/(u,v)^a$ 均适用，$a\ge2$。反向由预复合给出。
+
+\focus{给定固定阶数 $n$ 的集合值函子同构 $\Theta$，只要求它对同时换环自然。结论是恢复代数的同构类，不要求给定的 $\Theta$ 本身由代数同构诱导。}
+
+\key{有限剩余域带来的问题} \prev{113}{原稿 52 引理 2}在无限域上由缩放得到一次齐次性。若 $k=\F_q$，则 $t^q$ 与 $t$ 的缩放行为相同。把 $t$ 直接代成 $k$ 中的数还会丢失二者的区别。
+
+本文在各变量的多项式环上保留全部 Frobenius 项。第 3–6 节先证明共同的一次项可逆，再取足够大的有限测试域，用乘法分量的幂等元消去其余项。第 7–8 节把实际态射降回参数环。第 9–12 节恢复每个局部因子及其重数。
+
+第 13–15 节讨论任意 Artin 环、优秀 Hensel 局部环以及一般 Noether 环上的完备化。最后一类底环的整体同构问题仍保留。
+
+\topic{先传递有限表示性}
+\key{引理 2} 在任意交换底环上，若 $\D_n^R X\simeq\D_n^R Y$，则 $B$ 有限表示当且仅当 $C$ 有限表示。这里说的是代数的有限表示性。
+
+\key{证明} 记第 $i$ 个因子同态为 $s_{i,A}:A\to P_R(A)$，乘法为 $\mu_A:P_R(A)\to A$。有自然收缩
+\[
+ Y\xrightarrow{Y(s_1)}\D_n^R Y\xrightarrow{Y(\mu)}Y,\qquad
+ Y(\mu)Y(s_1)=1_Y .
+\]
+设 $B$ 有限表示。任一滤过系统中，有限个生成元的像及有限条关系都可在同一阶段实现，两组像的相等也可在同一阶段检验。因此 $X$ 保持滤过余极限。$P_R$ 也保持它们，因为有限个张量因子的指标可同时推到一个共同阶段。故 $\D_n^R Y\simeq\D_n^R X$ 保持滤过余极限。$Y$ 的比较映射是前者比较映射的收缩，因而可逆。
+
+写 $C$ 为有限表示代数的滤过余极限。具体地，在任一表示中取有限个变量和只涉及这些变量的有限条关系，按包含取滤过余极限。由 $Y$ 的上述性质，恒等可分解为
+\[
+ C\xrightarrow{j} E\xrightarrow{\pi} C,\qquad \pi j=1_C,
+ \qquad E\text{ 有限表示}.
+\]
+若 $u_1,\ldots,u_h$ 生成代数 $E$，则 $\ker\pi$ 恰由 $u_l-j\pi(u_l)$ 生成。事实上模去它们后每个 $z$ 等于 $j\pi(z)$。故 $C$ 有限表示。反向对称。\done
+
+\key{定理 1 的约化} \stacks{00J4}{Artin 环是 Noether 环}，故 $B$ 有限表示，$C$ 也有限表示。把 $\Theta$ 限制到 $k$-代数，此时张量自动在 $k$ 上计算。由\prev{68}{原稿 52 定理 1}，$B_k=B/\fm B$ 与 $C_k=C/\fm C$ 同构。提升 $C_k$ 的一组基，令 $N$ 为其生成的 $R$-子模。由 $C/N=\fm(C/N)$ 及 $\fm$ 幂零得 $C=N$。
+
+因此 $B,C$ 均为有限长度模，底集也有限。若一方为零，闭纤维和上述幂零性给出另一方也为零。以下设二者均非零。
+
+\key{相同闭纤维的例子} 取 $R=\Z/4\Z$，
+\[
+ B=R[t]/(t^2-2),\qquad C=R[z]/(z^2-2z-2).
+\]
+二者闭纤维都是双数代数，且都没有 $R$-值点。但若 $C\to B$ 把 $z$ 送到 $u+vt$，比较常数项得 $u^2+2v^2=2u+2$，故 $u$ 偶而 $v$ 奇。比较 $t$ 的系数却得 $2uv=2v$，矛盾。因此 $Y(B)$ 为空。由乘法 $Y(P_R(B))$ 也为空，$X(P_R(B))$ 则含 $s_{1,B}$。张量对角在 $B$ 这一个测试环上已经区分二者。
+
+\topic{将同时换环分解为独立变量}
+取有限局部 $R$-代数 $D$，记 $K=\kappa(D)$，$k=\F_q$。映射
+\[
+ P_R(D)\longrightarrow T=K^{\ot_k n}
+ \simeq\prod_{(g_2,\ldots,g_n)\in\Gal(K/k)^{n-1}}K
+\]
+的核由各因子的幂零极大理想生成，故幂零。右侧在指标 $g$ 处把纯张量送到 $x_1g_2(x_2)\cdots g_n(x_n)$，分解由有限域的可分性及正规性得到。
+
+记 $e_K$ 为全恒等指标的幂等元，$e_D$ 为其\stacks{00J9}{唯一提升}。乘法 $\mu_D$ 经 $e_DP_R(D)$ 分解，且置换张量因子固定 $e_D$。选
+\[
+ b\in X(D),\quad a\in X(P_R(D)),\quad e_D a=e_Ds_{1,D}b,
+ \qquad c=\Theta_D(a),\quad b'=\mu_D c .\tag{2}
+\]
+这里 $e_D a$ 表示投影到该因子，其他因子的取值任意。
+
+\key{分别自然的双射} 取一列 $D$-代数 $A_i$，令 $T_A=A_1\ot_R\cdots\ot_R A_n$，$d=n!$。以 $w\in S_n$ 编号，$\rho_w$ 把第 $j$ 位移到第 $w(j)$ 位。则有
+\[
+ \Psi_A:X(T_A)^d\xrightarrow{\sim}Y(T_A)^d,\qquad
+ (\rho_w a)_w\longmapsto(\rho_w c)_w .\tag{3}
+\]
+点先在 $P_R(D)$ 上重排，再沿各结构同态延拓。
+
+\key{构造} 令 $H=\prod_i A_i$，$\delta:D\to H$ 为结构同态。将 $P_R(H)$ 按长度 $n$ 的字 $(w_1,\ldots,w_n)$ 分解为各 $A_{w_1}\ot_R\cdots\ot_R A_{w_n}$ 的直积。对每个删去一项的直积投影，要求点与 $P_R(\delta)a$ 的像相同。这固定了所有遗漏某一字母的坐标。由自然性，$\Theta_H$ 与逆在两边传递此条件，右边用 $c$。
+
+剩下的自由坐标恰为置换字，按标签重排得到式 (3)。各变量同态可独立取直积。重编号 $\sigma$ 使 $w$ 变成 $\sigma w$，同时重排张量因子，$\Psi$ 与此操作相容。这里未假设 $\Theta$ 与张量置换相容。
+
+\key{给定的对角同构未必来自原代数} 取 $B=C=R[t]/(t^2)$。交换 $P_R(A)$ 的前两个因子诱导对角的自然自同构。若它由 $B$ 的某个自同构诱导，在 $A=B$ 处作用于 $s_{1,B}$ 再接 $\mu_B$，便知该自同构是恒等。但 $s_{1,B}$ 被送到 $s_{2,B}$，二者在 $t$ 上不同。
+
+\topic{分别可加的多项式}
+以下暂把各变量限制为经 $D\to K$ 取结构的 $K$-代数 $S_i$，令 $T_S=S_1\ot_k\cdots\ot_k S_n$。设 $a_0,c_0$ 是 $a,c$ 在 $T$ 上的像。记
+\[
+ V=\bigoplus_w\Der_k(B_k,T;\rho_w a_0),\qquad
+ W=\bigoplus_w\Der_k(C_k,T;\rho_w c_0).
+\]
+分号后给出定义导子的模结构。基点延拓到 $T_S$ 后，导子模分别为 $V_S=V\ot_T T_S$ 和 $W_S=W\ot_T T_S$。这可由有限表示的关系式线性化后取核得到，因为 $T$ 是域的直积，$T_S$ 平坦。
+
+\key{单个无穷小方向} 只把 $S_i$ 换成 $S_i[\eps]/(\eps^2)$，在式 (3) 中取还原到基点的纤维，得到自然双射
+\[
+ M_i(S): V_S\xrightarrow{\sim} W_S .\tag{4}
+\]
+它是 $S_i$-线性的。事实上，换成平方零理想由两个自由元生成的扩张，向两个坐标的投影使变换逐项作用。把两元都送到 $\eps$ 得加法相容性，用 $\eps\mapsto s\eps$ 得 $s\in S_i$ 的数乘相容性。
+
+\key{引理 3} 存在有限族可加映射 $F_{i,\alpha}:V\to W$，其中 $\alpha\in\mathbb N_0^n$ 且 $\alpha_i=0$，使对 $v\in V,z\in T_S$ 有
+\[
+ M_i(S)(v\ot z)=\sum_\alpha F_{i,\alpha}(v)\ot\sigma_{\alpha,S}(z),
+ \qquad
+ \sigma_{\alpha,S}=\bigotimes_{j=1}^n (s\mapsto s^{q^{\alpha_j}}).\tag{5}
+\]
+限制到 $T$ 的映射记为 $\sigma_\alpha$，则 $F_{i,\alpha}(tv)=\sigma_\alpha(t)F_{i,\alpha}(v)$ 对 $t\in T$ 成立。
+
+\key{证明} 取 $S_i=K$，其余 $S_j=K[t_j]$。求 $M_i(S)(v\prod_{j\ne i}t_j)$，所得为 $W$ 中系数的多项式。用同态 $t_j\mapsto u+u'$ 及式 (4) 的可加性可知它对每个变量分别可加。用 $t_j\mapsto\lambda t_j$ 及第 $i$ 位的 $k$-线性得到关于每个变量的 $k$-齐次性，$\lambda\in k$。
+
+\topic{提取共同的线性同构}
+设 $q=p^f$。分别可加排除每个变量的零次项，也迫使正指数是 $p$ 的幂。确实，若 $m=p^a h$，$p\nmid h$ 且 $h>1$，则 $(u+u')^m$ 中 $u^{p^a}(u')^{m-p^a}$ 的系数为 $h\ne0$，其他次数不可能抵消它。齐次性再给出 $\lambda^{p^a}=\lambda$ 对所有 $\lambda\in k$ 成立，故 $f\mid a$。
+
+于是结果唯一写成 $\sum_\alpha F_{i,\alpha}(v)\prod_{j\ne i}t_j^{q^{\alpha_j}}$。系数对 $v$ 可加，$V$ 为有限集，故可统一取有限个指标。将 $t_j$ 换成 $\lambda_j t_j$，$\lambda_j\in K$，并在第 $i$ 位用 $K$-线性，得到对纯张量的半线性公式，再按加法推广到 $T$。把各 $t_j$ 代入 $S_j$ 的任意元素，在第 $i$ 位乘以 $S_i$ 元素，便得到纯张量上的式 (5)。加法给出一般情形。\done
+
+\key{引理 4} 所有 $F_{i,0}$ 是同一个 $T$-线性同构 $M:V\to W$，它与第 3 节的重编号相容。
+
+\key{可逆性} 对 $\Psi^{-1}$ 同样展开，记系数为 $G_{i,\beta}$。由式 (5)，复合时每个变量的幂指数为 $q^{\alpha_j+\beta_j}$。比较单项式 $\prod_{j\ne i}t_j$ 得
+\[
+ G_{i,0}F_{i,0}=1_V,\qquad F_{i,0}G_{i,0}=1_W .
+\]
+零指标的半线性就是 $T$-线性。
+
+\key{一致性} 在 $i,j$ 两位分别放入平方零元 $\eps,\eta$，其余位置放入多项式变量。给基点加上
+\[
+ \eps\eta\,v\prod_{\ell\ne i,j}t_\ell .
+\]
+这是合法的点，因为 $(\eps\eta)^2=0$。按第 $i$ 位求像时，$\alpha_j>0$ 的项因 $\eta^q=0$ 消失。比较 $\eps\eta\prod_{\ell\ne i,j}t_\ell$ 的系数得到 $F_{i,0}(v)$。按第 $j$ 位计算同一点得到 $F_{j,0}(v)$。$n=2$ 时空积为一。重编号只改变所选位置及变量标号，故共同的一次项与重编号相容。\done
+
+\topic{在有限测试域上分离 Frobenius 项}
+选 $[K:k]$ 的正倍数 $r$，严格大于式 (5) 中所有出现的 $\alpha_j$，并取包含 $K$ 的 $L=\F_{q^r}$。记
+\[
+ T_L=L^{\ot_k n},\quad V_L=V\ot_T T_L,\quad W_L=W\ot_T T_L,
+ \qquad e=e_L .
+\]
+这里和第 3 节一样，$e$ 选出乘法对应的域因子，$eT_L\simeq L$。若同时将全部 $S_j$ 取为 $L$，式 (4)、(5) 中的算子简记作 $M_i(L)$、$\sigma_{\alpha,L}$。
+
+\key{引理 5} 对每个 $i$，有 $L$-线性同构
+\[
+ eV_L\longrightarrow eW_L,\qquad
+ h\longmapsto e M_i(L)(h)=(M\ot 1)(h).\tag{6}
+\]
+
+\key{证明} 若 $\alpha\ne0$，取 $\alpha_j>0$。对 $\lambda\in L$ 有
+\[
+ e\,s_{j,L}(\lambda)=e\,s_{i,L}(\lambda).
+\]
+作用 $\sigma_{\alpha,L}$，再投影到乘法因子。因 $\alpha_i=0$，得到
+\[
+ \mu_L(\sigma_{\alpha,L}(e))\big(\lambda^{q^{\alpha_j}}-\lambda\big)=0 .
+\]
+由 $0<\alpha_j<r$ 可选 $\lambda$ 使括号非零，故 $e\,\sigma_{\alpha,L}(e)=0$。对 $h\in eV_L$，把它写成若干 $v\ot ez$ 的和。在式 (5) 的输出上再乘 $e$，非零指标项便全部消失。剩下的 $M\ot 1$ 是 $T_L$-线性同构，限制到此因子仍为同构。\done
+
+\focus{输入与输出两端都要投影。这里没有断言 $M_i(L)$ 保持乘法分量，也没有把 $\Theta$ 当成以 $L$ 为底的张量对角同构。若把张量改为在 $L$ 上取，就失去了分离各个 Frobenius 项的不同因子。}
+
+例如 $n=2$，$K=k=\F_2$，第 2 位出现平方项。取 $L=\F_4$ 时，$L\ot_k L\simeq L\times L$。第 2 位的平方交换这两个因子，所以该项从第一个因子出发，再投影回第一个因子时为零。
+
+\topic{将构造降回原参数环}
+\key{命题 6} 在式 (2) 的条件下，设 $Z=\Spec D$，$x=\bar b\in X(K)$，$y=\bar b'\in Y(K)$。存在 $D$-态射
+\[
+ H:Z\times_R X\longrightarrow Z\times_R Y\tag{7}
+\]
+把 $b$ 的图送到 $b'$ 的图，且在 $x$ 处的相对 $D$ 的切映射为同构。
+
+\key{在参数扩张上构造} 取上节的 $L/K$。由\stacks{04GK}{有限 étale 提升}，取剩余域为 $L$ 的有限 étale 局部 $D$-代数 $D'$。它是有限自由的，$G=\Gal(L/K)$ 的作用唯一提升。$e_{D'}$ 在 $P_R(D')$ 中由 $e_L$ 唯一提升，故为同时作用的 $G$ 固定，且
+\[
+ e_{D'}\, P_R(D\to D')(e_D)=e_{D'} .
+\]
+后式先在剩余域张量幂中成立，再用幂等元提升的唯一性。
+
+给定 $D'$-代数 $A$，记 $e_{D'}$ 在 $P_R(A)$ 的像为 $u$。对 $z\in X(A)$，组成
+\[
+ z_w=u\,s_{w(1),A}z+(1-u)\rho_w a,\qquad
+ H'_A(z)=\mu_A\big(\Psi_{A,\ldots,A}((z_w)_w)_{\id}\big).\tag{8}
+\]
+加号按两个正交因子拼合环同态。式 (2) 及 $e_{D'}$ 的包含关系使 $z=b_A$ 时 $z_w=\rho_w a$。故 $H'$ 把指定的图送到目标图。
+
+\key{下降} 对任一 $D$-代数 $A$，令 $A'=A\ot_D D'$。有 $(A')^G=A$。事实上 $D'\ot_D D'\to\prod_{g\in G}D'$，$v\ot w\mapsto(vg(w))_g$ 在模去 $D$ 的极大理想后为同构，因两边有限自由而为同构。故固定条件等价于向 $A\ot_D D'\ot_D D'$ 的两次插入相等。在 $D'$ 中把 $1$ 扩为 $D$-基（先在 $L/K$ 中扩基再提升），逐项比较即得断言。
+
+对 $z\in X(A)$，$H'_{A'}(z_{A'})$ 为 $G$ 固定。虽 $G$ 的作用未必 $D'$-线性，但 $\Psi$ 对 $D$-同态自然，且 $u$ 固定。故像唯一来自 $Y(A)$，自然性给出式 (7)。当 $A$ 已为 $D'$-代数时，沿 $A'\to A$ 的乘法同态可知降下的映射仍为 $H'_A$。
+
+\topic{核验下降态射的切映射}
+\key{命题 6 的证明续} 令
+\[
+ U_x=\Der_k(B_k,K;x),\qquad U_y=\Der_k(C_k,K;y).
+\]
+这是式 (7) 在指定闭点的相对切空间。只需在 $L/K$ 扩张后证明可逆。乘法满足 $\mu_K\rho_w=\mu_K$，故各坐标在乘法分量上的基点都相同，得到
+\[
+ eV_L=(U_x\ot_K L)^d,\qquad eW_L=(U_y\ot_K L)^d.
+\]
+重编号在这两者上仅以左正则作用重排坐标。由引理 4，$M\ot 1$ 和逆都保持不动子空间，即所有坐标相等的对角子空间。
+
+\key{同时改变各位} 取 $A=L[\eps]/(\eps^2)$，$D'$ 的作用经 $L$ 给出。$P_R(A)$ 是 $T_L$ 上添加各自平方为零的 $\eps_1,\ldots,\eps_n$ 所得的环，式 (8) 的 $u$ 就是常数 $e$。取 $v\in U_x\ot_K L$，令 $z=x_L+\eps v$。输入中 $\eps_i$ 的系数 $h_i$ 在上述坐标下满足
+\[
+ (h_i)_w=\begin{cases}v,&w(1)=i,\\0,&w(1)\ne i.\end{cases}
+ \qquad\sum_i h_i=(v,\ldots,v).
+\]
+事实上变化只进入 $u$ 所在因子，$s_{w(1),A}$ 把 $\eps$ 放到第 $w(1)$ 位。
+
+将其他无穷小元置零，由分别自然性得输出中 $\eps_i$ 的系数正是 $M_i(L)(h_i)$。最后施行 $\mu_A$，所有混合项都变为零，且每个 $\eps_i$ 均变为 $\eps$。先投影至 $e$，再用 $eT_L=L$，式 (6) 给出
+\[
+ (dH)_L(v)
+ =\left(\sum_i eM_i(L)(h_i)\right)_{\id}
+ =\big((M\ot 1)(v,\ldots,v)\big)_{\id} .\tag{9}
+\]
+这是对角嵌入、两个不动子空间间的同构及取恒等坐标的复合，故为同构。由域扩张的忠实性得命题 6。\done
+
+\focus{每个坐标仅出现一次。式 (9) 没有把同一向量加 $n!$ 次，也不需要除以 $n!$ 或 $[L:K]$。}
+
+\topic{可提升点的数目}
+对有限 $R$-代数 $A$，定义
+\[
+ S_X(A)=\operatorname{im}\big(X(A)\to X(A_{\mathrm{red}})\big),\qquad
+ m_X(A)=|S_X(A)|.
+\]
+对 $Y$ 类似。这些数有限且对直积相乘，空直积取一。对局部 $D$，$S_X(D)$ 是可提升到 $D$ 的 $K$-值点。第 3 节给出 $P_R(D)_{\mathrm{red}}=P_k(K)$，故 $\Theta_D$ 和 $\Theta_K$ 诱导双射
+\[
+ S_X(P_R(D))\xrightarrow{\sim}S_Y(P_R(D)).\tag{10}
+\]
+
+\key{引理 7} 对所有有限局部 $R$-代数 $D$，有 $m_X(D)=m_Y(D)$。
+
+\key{证明} 由 $s_{1,D},\mu_D$ 及 $\Theta_D$，$X(D)$ 与 $Y(D)$ 同时为空。设二者非空。取 $K/k$ 的有限 étale 局部提升 $R_K/R$，记 $\Gamma=\Gal(K/k)$。固定剩余域识别，有唯一相容的 $R_K\to D$，由\stacks{00UP}{形式 étale 性}沿幂零理想提升。各 $g\in\Gamma$ 亦唯一提升，仍记 $g$。
+
+对含 $1$ 的 $W\subseteq\Gamma$，置
+\[
+ {}^gD=R_K\ot_{R_K,g}D,\qquad
+ D_W=\bigotimes_{g\in W} {}^gD .
+\]
+外层张量在 $R_K$ 上取。扭曲取关系 $1\ot\lambda z=g(\lambda)\ot z$，各项均沿左侧取 $R_K$-结构。各扭曲作为 $R$-代数与 $D$ 同构。模去各因子的极大理想所得为 $K$，核幂零，故 $D_W$ 局部且剩余域为 $K$。由 $D\to D_W$ 可知两边的计数均为正。
+
+按 $P_R(R_K)=\prod_{\Gamma^{n-1}}R_K$ 分解 $P_R(D_W)$。这是第 3 节的有限域分解的提升，具体投影由各 $g_j$ 的提升给出，模 $\fm$ 后为同构，故在有限自由模上也是同构。指标 $(g_2,\ldots,g_n)$ 处的因子为
+\[
+ D_W\ot_{R_K}{}^{g_2}D_W\ot_{R_K}\cdots\ot_{R_K}{}^{g_n}D_W .\tag{11}
+\]
+这是将每个位置沿相应的投影换标量得到的。
+
+\topic{恢复带参数的局部环多重集}
+式 (11) 的扭曲指标去重后为 $W'=W\cup g_2W\cup\cdots\cup g_nW$。保留每个指标的一份以及乘合重复各份，给出 $D_{W'}$ 与式 (11) 之间的双向同态，均在剩余域 $K$ 上诱导恒等。因此两者具有相同的可提升点集。由式 (10) 用于 $D_W$ 得
+\[
+ \prod_{(g_2,\ldots,g_n)}m_X(D_{W'})
+ =\prod_{(g_2,\ldots,g_n)}m_Y(D_{W'}).
+\]
+按 $|W|$ 递减归纳，约去所有严格较大子集的正数因子。$W'=W$ 至少在全恒等指标处出现一次，故两边剩余的同次正整数幂相等即给出底数相等。取 $W=\{1\}$ 得引理 7。\done
+
+\key{命题 8} 对 $x\in S_X(D)$，记
+\[
+ A_X(D,x)=(D\ot_R B)_{\ker(D\ot_R B\to K)},\qquad
+ d_0\ot z\longmapsto\bar d_0\,x(z).
+\]
+对 $Y$ 作同样定义。下式中取 $D$-代数同构类，每个可提升点计一次，即使它有多个提升。则
+\[
+ \cM_X(D)=\big[\,A_X(D,x):x\in S_X(D)\,\big]=\cM_Y(D).\tag{12}
+\]
+
+\key{证明} 写 $P_R(D)=T_0\times T'$，其中 $T_0=e_DP_R(D)$。因 $D\to T_0\to D$ 在剩余域上均为恒等，式 (10) 的源和靶分别为
+\[
+ S_X(D)\times S_X(T'),\qquad S_Y(D)\times S_Y(T').
+\]
+对一对对应项 $(x,x')\leftrightarrow(y,y')$，提升 $x$ 为 $b$，在 $T_0$ 上采用 $s_{1,D}b$ 的投影，在其余因子上任取 $x'$ 的提升，得到式 (2)。于是 $\bar b'=y$。命题 6 给出局部同态 $A_Y(D,y)\to A_X(D,x)$，剩余域映射为恒等，相对 $D$ 的切映射为同构。
+
+\key{满射判据} 对这里的局部同态 $P\to Q$，余切满给出 $\Om_{Q/P}\ot_Q K=0$。故 $Q/\fm_P Q$ 是剩余域为 $K$ 且余切空间为零的局部 $K$-代数，其极大理想由\stacks{00DV}{Nakayama 引理}为零。再对有限 $P$-模 $Q$ 应用该引理，$1$ 即生成 $Q$，故同态满。
+
+\topic{消去共同的参数}
+从 $(y,y')$ 重新选提升，对 $\Theta^{-1}$ 重做上述构造。由式 (10) 的可逆性，反向满射仍连接原来的两个标记。两者 $R$-长度有限，故同构。若 $S_X(D)$ 非空，则由 $D\to P_R(D)$ 及引理 7 逐因子应用，有 $m_X(T')=m_Y(T')>0$。式 (10) 中各标记都重复这一公因子次，约去即得式 (12)。空集情形由引理 7 直接得到。\done
+
+\key{引理 9（参数消去）} 令 $Z,U,V$ 为有限局部 $R$-概形。设 $i:Z\to U$，$j:Z\to V$ 分别有左逆 $r,s$。若 $Z\times_R U$ 和 $Z\times_R V$ 中包含相应图的局部分量有保图的 $Z$-同构，则 $U\simeq_R V$。
+
+\key{证明} 这是\prev{263}{原稿 52 引理 8}的相对形式。这里核验有限剩余域下的调整。因有左逆，有限剩余域可识别为同一 $K$。在相应 $K$-点取相对 $R$ 的切空间 $E,A,B'$，记 $I,J,R_0,S_0$ 为 $i,j,r,s$ 的微分。写同构及逆的第二坐标为 $F,G$。局部分量开闭，保图条件与链式法则给出
+\[
+ dF(z,x)=(J-NI)z+Nx,\qquad
+ dG(z,y)=(I-N^{-1}J)z+N^{-1}y ,
+\]
+其中 $N:A\to B'$ 可逆。对任意左逆 $ti=1$，令 $T=dt$，$h_t(x)=F(t(x),x)$。因 $U$ 只有一个拓扑点，复合落在指定分量。$dh_t$ 把 $I(E)$ 送到 $J(E)$，在 $\ker T$ 上为 $N$。故 $dh_t$ 可逆等价于 $TN^{-1}J$ 可逆。
+
+令 $P=R_0N^{-1}J$，$Q=S_0NI$。取 $t=r,s h_r$，二者都是左逆。前者给出 $P$，后者由 $d(s h_r)=R_0+S_0N(1-IR_0)$ 给出 $P+(1-QP)$。由\prev{306}{原稿 52 式 (16)}，任意三个左逆给出左逆
+\[
+ rG(t_1,F(t_2,i t_3)),\qquad sF(t_1,G(t_2,j t_3)).
+\]
+沿 $i$ 代入即验证复合有定义且为左逆。微分后右乘 $N^{-1}J$，得可实现矩阵 $H_3+D_0(H_1-H_2)$，其中 $H_l=(dt_l)N^{-1}J$，$D_0=1-P$ 或 $1-Q$。
+
+\topic{逐次配对局部因子}
+因此可把差 $1-QP$ 左乘 $1-P,1-Q$ 的任一非空字并加到任意可实现矩阵上。每步由新旧结果取差继续，交换次序可取负，重复相加实现 $\F_p$ 系数。\prev{240}{原稿 52 引理 7}恰给出无常数项的非交换多项式 $L_0$，使
+\[
+ P+L_0(1-P,1-Q)(1-QP)
+\]
+可逆。其假设仅为 $P,Q$ 同阶且 $K$ 特征为 $p>0$。故存在切映射可逆的 $h_t$。它在剩余域上为同构，第 10 节的满射判据对相对 $R$ 的余切空间同样适用。反过来用逆同构，比较长度得引理 9。\done
+
+\key{定理 1 的证明完结} 将 $B,C$ 分解为有限个局部因子。对每个局部因子 $A$，取 $R$-长度最小的收缩对象 $D_A$，即有 $D_A\to A\to D_A$ 且复合为恒等。它是局部环，两个剩余域映射互逆。
+
+$D_A$ 的每个自同态 $u$ 都可逆。事实上高次幂的稳定像上 $u$ 可逆，将 $u^m$ 后接它在稳定像上的逆即给出收缩，最小性迫使稳定像为整个 $D_A$。故这类对象之间若有双向同态，二者即同构。经 $A$ 比较可知最小者唯一到同构。按有同态 $D_1\to D_2$ 定义 $[D_1]\le[D_2]$，这给出偏序。
+
+按该偏序从小到大处理出现的类 $[D]$。局部目标 $D$ 上的点恰选取一个局部因子 $A$，相应标记也只取决于它。有贡献则 $D_A\to A\to D$，故 $[D_A]\le[D]$。由式 (12) 扣去已配对的严格较小类后，只剩 $D_A\simeq D$ 的因子。每个这样的因子都有贡献，且每个 $A\to D$ 都分裂，因为与固定的 $D\to A$ 复合为自同构。
+
+若两侧出现相同标记，取一侧的提升 $i:\Spec D\to\Spec A$，通过标记同构把它的图送到另一侧的图，定义 $j$。两图均有上述分裂，故引理 9 给出两因子同构。每次在两边删去这两个因子贡献的整份相同多重集，直至为空。这样保留全部重数，取直积得 $B\simeq_R C$。\done
+
+\topic{任意 Artin 底环与局部逼近}
+\key{推论 10} 若 $R$ 为任意交换 Artin 环，$B$ 有限，$C$ 任意，则 $\D_n^R X\simeq\D_n^R Y$ 推出 $B\simeq_R C$。
+
+\key{证明} 由引理 2，$C$ 有限表示。将底环分解为有限个局部环的直积，沿各个商映射限制。剩余域有限用定理 1，剩余域无限用\prev{385}{原稿 52 定理 12}。按底环的幂等元拼合即可。零底环情形显然。\done
+
+\key{定理 11（J36）} 若 $R$ 是优秀 Hensel 局部环或完备 Noether 局部环，$B$ 有限，$C$ 任意，则
+\[
+ \D_n^R X\simeq\D_n^R Y\quad\Longrightarrow\quad B\simeq_R C .\tag{13}
+\]
+例如 $R=\Z_p$ 或 $\Z_p[[t]]/(pt,t^3)$。对剩余域没有限制。
+
+\key{共同的逼近步骤} 先单独证明下述断言，便于在第 15 节使用。设 $(S,\mathfrak n)$ 为上述两类局部环之一，$E,F$ 为有限型 $S$-代数，$E$ 模有限。若
+\[
+ \begin{aligned}
+ E\ot_S\kappa(\fp)&\simeq F\ot_S\kappa(\fp) &&(\fp\in\Spec S),\\
+ E/\mathfrak n^aE&\simeq F/\mathfrak n^aF &&(a\ge1)
+ \end{aligned}\tag{14}
+\]
+均为相应底环上的同构，则 $E\simeq_S F$。
+
+由第一行，$F$ 拟有限。两类底环都为 Hensel 局部环，由\stacks{04GE}{Stacks，10.153.3 第 13 项}，
+\[
+ F=F_0\times F_1,\qquad F_0\text{ 模有限},\qquad F_1/\mathfrak n F_1=0 .
+\]
+因此所有 $a$ 均有 $F_1/\mathfrak n^a F_1=0$。式 (14) 第二行遂给出 $E,F_0$ 的各阶同构。此时还不能排除 $F_1$，例如在离散赋值环上使一致化元可逆即可得到非零而闭纤维为空的代数。
+
+\focus{式 (14) 不要求各阶同构彼此相容。下一节说明如何获得同一个实际同构，再用所有纤维排除 $F_1$。}
+
+\topic{从各阶同构得到实际同构}
+\key{有限剩余域且完备时} 第 $a$ 层所有 $E/\mathfrak n^a E$ 与 $F_0/\mathfrak n^a F_0$ 的同构构成非空有限集。从第 $a+1$ 层向第 $a$ 层约化给出有根树，在第 1 层前加公共根。每次都可选择有任意高层后代的子节点，因为分支有限。如此取到相容列，连同逆一起取极限即可。这里用了完备 Noether 局部环上的有限模完备。此情形不需要强逼近。
+
+\key{一般情形} 沿用\prev{431}{原稿 52 的有限方程组}。对 $E,F_0$ 固定有限模表示，关系矩阵分别为 $U,V$。在自由模中固定单位和乘法表的代表。取矩阵 $P,Q$ 表示双向同态，添加方程
+\[
+ PU=VH,\qquad QV=UJ,\qquad QP-1=UM,\qquad PQ-1=VN .
+\]
+所有辅助矩阵均为未知量。两个方向的单位误差与任意两生成元的乘法误差也各写成目标关系矩阵乘以新的未知列。由右正合性，同一组有限多项式方程在 $S$ 或各阶商上有解恰当且仅当相应的代数同构。无须假设两个代数作为模是自由的。
+
+对这组方程应用
+\href{https://www.journalofsing.org/volume17/rond.pdf\#page=39}{G. Rond，Artin Approximation，定理 3.16 与注 3.17}。完备情形用定理，优秀 Hensel 情形用注中的推广。取精度一，任意提升一个充分高阶的解即满足误差要求，故有实际解。于是 $E\simeq_S F_0$。
+
+由式 (14) 第一行比较每条纤维的有限维数，$F_1$ 的所有纤维为零。若 $F_1\ne0$，则其任一素理想的收缩给出非空纤维，矛盾。共同的逼近断言得证。\done
+
+\key{定理 11 的证明} 由引理 2，$C$ 有限表示。取 $S=R,E=B,F=C$。向剩余域限制只涉及局部化与商，故可用\prev{68}{原稿 52 定理 1}得到式 (14) 第一行。向各阶商限制用推论 10，得到第二行。共同的逼近断言给出式 (13)。\done
+
+\topic{一般 Noether 环能恢复到哪一步}
+\key{定理 12（J37）} 设 $R$ 为交换 Noether 环，$B$ 是有限 $R$-代数，$C$ 任意。若 $\D_n^R X\simeq\D_n^R Y$，则 $C$ 亦为有限 $R$-代数，且对每个 $\fp\in\Spec R$，令 $S=\widehat{R_\fp}$，有
+\[
+ \boxed{S\ot_R B\simeq_S S\ot_R C .}\tag{15}
+\]
+
+\key{证明} 由引理 2，$C$ 有限表示。要在 $S$ 上使用式 (14)，须分别核验两行。先对 $R$ 的任一素点 $\mathfrak q$，沿 $R\to R_{\mathfrak q}\to\kappa(\mathfrak q)$ 限制对角同构。局部化的分母在各张量因子中有相同的逆，故这些限制确实给出相应底环上的张量对角。由\prev{68}{原稿 52 定理 1}，两代数在 $\mathfrak q$ 处的纤维同构。
+
+对 $S$ 的任一素点，取其收缩为 $\mathfrak q$，将已经得到的纤维同构作剩余域扩张即得第一行。另一方面，$S$ 的各阶商就是 $R_\fp/(\fp R_\fp)^a$。沿局部化和商限制原同构，应用推论 10，得第二行。由第 13–14 节的断言得到式 (15)。
+
+由\stacks{00MC}{局部完备化忠实平坦}，$C_\fp$ 模有限。具体地，取有限多个生成 $S\ot_R C$ 的元素，把它们各自展开为有限个纯张量。用其 $C_\fp$ 中的分量生成子模 $N$，则 $(C_\fp/N)\ot_{R_\fp} S=0$，故 $C_\fp=N$。
+
+最后固定 $C$ 的有限组代数生成元。在每个 $R_\fp$ 上它们均整。清除各首一关系系数的分母，并进一步局部化使有限条等式成立，即在 $\fp$ 的某个主开邻域上得到模有限性。取有限子覆盖，各处生成单项式的并生成整个 $R$-模 $C$。定理得证。\done
+
+\focus{J38 的剩余问题是，在原张量对角自然同构的假设下，能否对一般 Noether 环上的有限代数得到整体同构。式 (15) 没有给出不同完备化之间的相容性。一般有限表示代数的 J22 还包括正维纤维的情形。}
+\end{document}
