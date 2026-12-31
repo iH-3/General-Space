@@ -65,6 +65,7 @@
 | 42 | 截面上同调与截断的精确阶差 | [PDF](raw/42-section-truncation/section-truncation.pdf) · [TeX](raw/42-section-truncation/section-truncation.tex) |
 | 43 | 固定零阶空间的逐阶提升 | [PDF](raw/43-postnikov-lifts/postnikov-lifts.pdf) · [TeX](raw/43-postnikov-lifts/postnikov-lifts.tex) |
 | 44 | 非交换广义 R-空间及其基本性质 | [PDF](raw/44-noncommutative/noncommutative.pdf) · [TeX](raw/44-noncommutative/noncommutative.tex) |
+| 45 | 非交换朴素射影空间 | [PDF](raw/45-nc-projective/nc-projective.pdf) · [TeX](raw/45-nc-projective/nc-projective.tex) |
 
 第 01 篇第 1–3 节讨论广义点、仿射化与态射，第 4–5 节讨论零点闭包和理想系统，第 6–7 节讨论基变换与下降，第 8–11 节讨论朴素射影化、齐次理想与射影态射。
 
@@ -154,6 +155,8 @@
 
 第 44 篇引入[非交换测试与换底](research/records.md#k01)，用[双边理想系统](research/records.md#k02)分类可表闭子空间。第 5–6 节分类域上任意底代数的[自然双边理想运算](research/records.md#k03)，第 8–9 节证明域上有限自由模的[单位轨道态射](research/records.md#k04)只有常值与线性诱导两类。第 10–11 节给出[矩阵测试反例](research/records.md#k05)，并计算[有限维表示的遗忘函子](research/records.md#k06)所恢复的代数。
 
+第 45 篇从左单位轨道出发，描述[矩阵环上的射影点](research/records.md#k09)和[可表闭子空间](research/records.md#k10)，给出有限生成源模的[线性提升判据](research/records.md#k08)。在域上使用全部结合代数测试时，所有保零态射都能线性提升等价于底代数[直接有限](research/records.md#k11)。[从同构恢复任意模](research/records.md#k12)则无需直接有限性，也无需预先标记零截面。
+
 ## 编译
 
 各篇均使用 XeLaTeX，需安装 Noto Serif CJK SC 和 Noto Sans CJK SC 字体。在仓库根目录运行
@@ -207,4 +210,5 @@
 (cd raw/42-section-truncation && latexmk -xelatex section-truncation.tex)
 (cd raw/43-postnikov-lifts && latexmk -xelatex postnikov-lifts.tex)
 (cd raw/44-noncommutative && latexmk -xelatex noncommutative.tex)
+(cd raw/45-nc-projective && latexmk -xelatex nc-projective.tex)
 ```

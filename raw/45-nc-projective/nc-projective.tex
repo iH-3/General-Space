@@ -1,0 +1,336 @@
+% !TeX program = xelatex
+% UTF-8. Run XeLaTeX twice. Fonts: Noto Serif CJK SC and Noto Sans CJK SC.
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec,amsmath,amssymb,booktabs,xcolor,fancyhdr,lastpage}
+\usepackage[left=25mm,right=25mm,top=25.5mm,bottom=24mm,headheight=26pt,headsep=8mm,footskip=12mm]{geometry}
+\definecolor{ink}{HTML}{193749}
+\definecolor{accent}{HTML}{006966}
+\definecolor{muted}{HTML}{506477}
+\definecolor{wash}{HTML}{EEF6F5}
+\usepackage[unicode,colorlinks,urlcolor=accent,linkcolor=accent,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={非交换朴素射影空间},pdfsubject={广义空间研究问题 K08–K16}}
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1.4pt
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}广义空间\quad{\color{accent} / }\quad 非交换朴素射影空间}
+\fancyhead[R]{\small\sffamily\color{accent}原始笔记\quad 45\enspace / \enspace K08–K16}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}非交换朴素射影空间}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage\enspace{\color{muted}/\enspace\pageref*{LastPage}}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\linespread{1.26}\raggedbottom\emergencystretch=3em
+\newcommand{\topic}[1]{\clearpage\section[#1]{\color{ink}\sffamily #1}}
+\newcommand{\key}[1]{\par\smallskip{\sffamily\bfseries\color{accent}#1}\quad}
+\newcommand{\focus}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}%
+\noindent\colorbox{wash}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Nat}{Nat}
+\DeclareMathOperator{\Aut}{Aut}
+\newcommand{\Alg}{\mathbf{Alg}}
+\newcommand{\Set}{\mathbf{Set}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\V}{\mathbb V}
+\newcommand{\W}{\mathbb W}
+\newcommand{\U}{\mathbb U}
+\newcommand{\Aff}{\mathbb A}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\src}[2]{\href{https://github.com/iH-3/General-Space/blob/b0d5b4e72acb9872883d6a412b0e59ee07e092fb/raw/#1}{#2}}
+\DeclareMathOperator{\Iso}{Iso}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Gr}{Gr}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Stab}{Stab}
+\newcommand{\eps}{\epsilon}
+\newcommand{\G}{\mathbb G}
+\newcommand{\old}[2]{\src{44-noncommutative/noncommutative.tex\#L#1}{#2}}
+\begin{document}
+{\sffamily\bfseries\color{ink}\LARGE 非交换朴素射影空间\par}
+{\sffamily\color{accent}广义空间原始笔记 45\quad 2027 年 1 月 1 日\quad K08–K16}
+
+\section[单位轨道与全局函数]{\sffamily\color{ink}单位轨道与全局函数}
+一个射影态射能否由线性映射诱导？一个射影同构能否恢复原模？这两个问题在非交换底代数上有不同的答案。以下沿用\old{64}{原稿 44} 的测试范畴，保留零轨道，逐点取商。
+
+\focus{当 $k$ 为域，定理 3 分类可表闭子空间。定理 7 证明全部保零态射都可线性提升恰好刻画直接有限环。定理 8 证明同构总可提升，且无需事先标记零点。一般交换系数环上的有限生成源模见定理 9。}
+
+\key{约定} 令 $k$ 为交换幺环，$R$ 为结合幺 $k$-代数。测试对象为所有 $A\in\Alg_k$ 及指定 $R\to A$，箭头是保持该结构的保幺 $k$-代数同态。允许零环。$k$ 在各代数中中心作用，$R$ 的像可以不在中心。广义空间是 $\A_R=(R\downarrow\Alg_k)$ 上的协变集合值函子，态射是自然变换。按需扩大宇宙。
+
+\key{左轨道} 对左 $R$-模 $X$，令 $\V_X(A)=A\otimes_R X$，$\G(A)=A^\times$，
+\[
+ Q_X(A)=\PP^\ell_{0,X}(A)=A^\times\backslash\V_X(A),\qquad
+ \varphi_*[z]=[(\varphi\otimes1)z].
+\]
+左模映射 $f:X\to Y$ 诱导 $Q_f([z])=[(1\otimes f)z]$。称保持零截面 $[0]$ 的态射为保零态射。非零向量能特化为零，删去零轨道可能破坏函子性。沿 $R\to S$ 限制测试得 $(Q_X)_S\simeq Q_{S\otimes_R X}$，由张量结合律即知。
+
+对任意带左作用的空间 $\V$，轨道投影 $\pi:\V\to Q(\V)$ 是 $\G\times\V\rightrightarrows\V$ 的作用与投影的余等化子，因为逐点常于轨道的映射唯一经商集分解，且分解与换环相容。故取轨道左伴随于赋予平凡作用，保持余极限。
+
+\key{定理 1} 有 $\OO_R(Q_X)=\Nat(Q_X,\Aff^1)\simeq R$，其中 $\Aff^1(A)=A$。
+\key{证明} 拉回所得函数 $f$ 满足 $f_A(uz)=f_A(z)$。以中心不定元 $t$ 为单位，在 $A[t,t^{-1}]$ 中有 $f(tx)=f(x)$。两边来自 $A[t]$，且局部化映射单射，令 $t=0$ 即知函数取值恒等于零截面上的值。该值沿 $R\to A$ 从 $f_R(0)$ 得到，反过来每个 $r\in R$ 都给出这样的函数。\done
+
+\topic{左右作用与矩阵环上的射影点}\label{sec:matrix}
+\key{其他作用} 对右模 $Y$，取 $(Y\otimes_R A)/A^\times$。用反环及 $a\otimes x\mapsto x\otimes a^{\op}$ 可将左轨道的全部结论转为右轨道结论。若 $M$ 是左右 $k$-作用一致的 $R$-双模，还可在 $A\otimes_R M\otimes_R A$ 上分别按 $z\mapsto uzv^{-1}$ 与 $z\mapsto uzu^{-1}$ 取双边轨道及共轭轨道。下文的分类专论单侧作用。
+
+\key{坐标与满射} 令 $X=R^n$，左单位轨道 $[a_1:\cdots:a_n]$ 确定左理想 $\sum_i Aa_i$。右理想 $\sum_i a_iA$ 随代表变为左单位倍，故它等于 $A$ 的条件也与代表无关。满足此条件的轨道组成子函子 $Q_{n,\mathrm{uni}}$，分类右模满射
+\[
+ A_A^n\twoheadrightarrow A_A,\quad (b_i)\longmapsto\sum_i a_i b_i
+\]
+模去目标自同构，因为右正则模的自同构就是左乘单位。
+
+\key{定理 2（K09）} 设 $D$ 为除环，指定 $R\to M_d(D)$ 的 $k$-代数结构，$d\ge1$。令 $W=D^{1\times d}\otimes_R X$，行向量的右 $R$-作用来自这个结构。则有双射
+\[
+ \boxed{Q_X(M_d(D))\simeq
+ \{\,U\subseteq W: U\text{ 为左 }D\text{-子空间},\ \dim_D U\le d\,\}.} \tag{1}
+\]
+\key{证明} 矩阵按行分解为右 $R$-模的直和，故向量是 $W$ 中的 $d$ 元组。左乘 $\GL_d(D)$ 保持这些行的左张成空间。给定张成空间的一组左基，每个生成元组都可用可逆行变换化为这组基后接零行。具体地，将元组看作从左 $D$-空间 $D^{1\times d}$ 到 $U$ 的满射，取各基向量的原像并添上核的一组基即可。此对应对 $X$ 的线性映射按取子空间的像传递。\done
+
+\key{最高秩} 对 $X=R^n$，横拼矩阵 $[a_1\ \cdots\ a_n]$ 给出 $d$ 行 $nd$ 列矩阵。$\sum a_i b_i=1$ 有解恰当且仅当横拼矩阵有右逆，亦即行秩为 $d$。写 $\Gr_D(r,nd)$ 为左 $r$ 维子空间的集合，则
+\[
+ Q_{R^n}(M_d(D))\simeq\coprod_{r=0}^d\Gr_D(r,nd),\qquad
+ Q_{n,\mathrm{uni}}(M_d(D))\simeq\Gr_D(d,nd).
+\]
+取 $d=1$ 得除环射影点外加零轨道。取 $D=R=k$ 为域，按标量矩阵给定结构且 $d=n=2$，三个部分依次是零轨道、$\PP^3(k)$ 和 $\Gr_k(2,4)$。
+
+\topic{射影闭子空间的线性化}\label{sec:closed}
+本节与下一节假设 $k$ 是域。称子空间可表闭，若沿每个点 $h_A\to\V$ 的拉回为商环给出的 $h_{A/J}\subseteq h_A$，其中 $h_A(B)=\Hom_{\A_R}(A,B)$，$J$ 为双边理想。
+
+\key{沿轨道投影下降} 子空间的逆像与取轨道给出商的子函子和原空间不变子函子间的保序双射。此双射限制为可表闭子空间之间的双射。确实，闭性可拉回。反之，对商上的点 $[x]$ 选代表 $x$，沿该点的成员条件为 $\varphi_*x$ 在给定不变子空间中。它由 $x$ 处的商环表示，更换代表不改变这一条件，因而也不改变商核。参见\old{154}{原稿 44 定理 2}。
+
+\key{定理 3（K10）} 令 $n\ge1$，$V=R_R^n$ 为右模，记
+\[
+ P=R*_k k\langle x_1,\ldots,x_n\rangle,\qquad
+ L_v=\sum_i x_i v_i\quad(v\in V).
+\]
+这里 $*_k$ 是结合 $k$-代数的自由积，$h_P=\V_{R^n}$。$Q_{R^n}$ 的可表闭子空间与下列数据反序一一对应，按两项分别包含给数据排序。
+\[
+ \boxed{D\trianglelefteq R,\qquad N\subseteq V\ \text{为右子模},\qquad VD\subseteq N.} \tag{2}
+\]
+在 $h_P$ 上，其定义双边理想恰为 $I(D,N)=\langle D,L_v:v\in N\rangle$。因此，即使最初的方程含有高次项，只要零点子函子不变，其定义理想就由常数和右系数线性式生成。
+
+\key{证明，次数与切分} 设不变闭子空间在 $h_P$ 上由 $I\trianglelefteq P$ 定义，记 $B=P/I$，上横线表示商像。万有点 $\bar x$ 在 $B[t,t^{-1}]$ 上可以乘以中心单位 $t$。若 $\sum f_d\in I$ 按变量次数分解，则 $\sum t^d\bar f_d=0$。比较系数，$I$ 齐次。
+
+把 $B\otimes_k B$ 视为外侧乘法的 $B$-双模。平凡平方零扩张 $B\ltimes M$ 的乘法是 $(a,m)(b,n)=(ab,an+mb)$。在 $M=B\otimes_k B$ 中取 $\tau=1\otimes1$。单位 $1+\tau$ 的逆是 $1-\tau$。以 $(1+\tau)\bar x$ 代入仍满足 $I$，故得到固定 $R$ 的同态 $B\to B\ltimes M$，投回 $B$ 为恒等。取第二分量得到导子
+\[
+ \delta:B\longrightarrow B\otimes_k B,\qquad
+ \delta(\bar r)=0,\quad \delta(\bar x_i)=1\otimes\bar x_i.
+\]
+这里 $\tau$ 一般不与 $B$ 交换，因而导子能分开单项式中各变量的位置。
+
+\topic{高次关系的核与有限生成模}\label{sec:kernel}
+作为分次 $R$-环，$P$ 是 $R\otimes_k V$ 上的张量代数，左右 $R$ 分别作用于首、末因子。两者的泛性质都是任意指定 $x_i$ 的像。因此
+\[
+ P_d\simeq R\otimes_k V^{\otimes_k d},\qquad
+ r\otimes v_1\otimes\cdots\otimes v_d\longmapsto rL_{v_1}\cdots L_{v_d}.
+\]
+\key{只对最左因子迭代} 写 $w_i=\overline{L_{v_i}}$。由 Leibniz 法则，
+\[
+ \delta(\bar r w_1\cdots w_d)
+ =\sum_{j=1}^d\bar r w_1\cdots w_{j-1}\otimes w_j\cdots w_d .
+\]
+令 $\delta^{[1]}=\delta$，$\delta^{[m+1]}=(\delta\otimes\id^{\otimes m})\delta^{[m]}$，张量均在 $k$ 上取。每切一次，最左因子的长度至少减一。若某一步减少两位以上，未到第 $d$ 步便只剩常数可切，该项为零。因此每一步都必须紧靠末变量的左侧切分。这一路径只出现一次，在任意特征下均有 \[\delta^{[d]}(\bar r w_1\cdots w_d)=\bar r\otimes w_1\otimes\cdots\otimes w_d.\]
+
+令 $D=\ker(R\to B)$，$N=\ker(V\to B,\ v\mapsto\overline{L_v})$，显然 $VD\subseteq N$。对 $d\ge1$，上式把 $I_d=I\cap P_d$ 送到零。域上 $(R/D)\otimes_k(V/N)^{\otimes_k d}$ 嵌入 $B^{\otimes_k(d+1)}$，故 $I_d$ 包含在分量商映射的核中，即包含在
+\[
+ D\otimes_k V^{\otimes d}
+ +\sum_{j=1}^d R\otimes_k V^{\otimes(j-1)}
+                  \otimes_k N\otimes_k V^{\otimes(d-j)} .
+\]
+这里的核公式可由分别选取 $D,N$ 的 $k$-线性补空间直接看出。这些项全部属于 $I(D,N)$，从而 $I=I(D,N)$。反向由 $L_v(ua)=uL_v(a)$ 得不变性。商的零次、一次部分分别为 $R/D$ 和 $(R/D)\otimes_k(V/N)$，因为一次关系正由 $D$ 的左右乘积及 $R\otimes_k N$ 给出。若 $D\ne R$，$v+N\mapsto\bar1\otimes(v+N)$ 单射。若 $D=R$，已有 $N=V$。这就恢复了原数据及包含关系。\done
+
+\key{推论（有限生成左模）} 若 $X$ 有限生成，$Q_X$ 的可表闭子空间由 $D\trianglelefteq R$ 与右子模 $N'\le\Hom_R(X,R/D)$ 唯一确定。要求 $D$ 在 $A$ 中为零且所有 $\lambda\in N'$ 的收缩 $a\otimes x\mapsto a\lambda(x)$ 在该点取零。
+
+取满射 $R^n\to X$，标准基的像记为 $e_i$。拉回后按式 (2) 取 $D,N$。若 $\sum c_i e_i=0$，则 $(\bar c_i)$ 在 $R/D$ 上与零元组映到同一点，故 $\sum c_iv_i\in D$ 对每个 $v\in N$ 成立。因此 $N$ 模 $VD$ 的像给出一族 $e_i\mapsto\bar v_i$ 的映射，组成右子模 $N'$。由 $VD\subseteq N$ 可从 $N'$ 取全逆像恢复 $N$。反之，给定 $D,N'$，在任一点先商掉 $D$ 的扩张，再商掉所有收缩值生成的双边理想，即表示该点的成员条件。拉回仍得原方程。由张量右正合，$Q_{R^n}\to Q_X$ 逐点满射，故拉回可检测相等。\done
+
+\topic{在万有元组上提取一次项}\label{sec:first}
+\key{域上自由模的特例} 当 $R=k$ 为域时，定理 3 给出所有 $Q_U\subseteq Q_{k^n}$，其中 $U\le k^n$ 是线性方程的公共核。事实上域上的正合列分裂，故过任意测试代数后仍是这些方程的核。另有 $D=k$ 对应的 $h_0$，仅在零环上有点。对 $U,W\le k^n$，
+\[
+ Q_U\cap Q_W=Q_{U\cap W},\qquad
+ \overline{Q_U\cup Q_W}^{\,\mathrm{cl}}=Q_{U+W},
+\]
+这里取最小可表闭包。第一式由合并方程得到，第二式由最小公共上界得到。
+
+\key{从有限元组出发} 从这里到本节末允许一般交换 $k$。记 $\Nat_*$ 为保持零截面的自然变换。给定 $F\in\Nat_*(Q_X,Q_Y)$，任取有限元组 $e=(e_i)_{i=1}^n$，在第 \ref{sec:closed} 节的 $P$ 上取
+\[
+ \xi_e=\sum_i x_i\otimes e_i,\qquad
+ [p]=F_P([\xi_e]),\qquad p\in P\otimes_RY .
+\]
+沿 $x_i\mapsto a_i$ 的特化给出 $F_A([\sum_i a_i\otimes e_i])$。若 $e$ 生成 $X$，这些特化覆盖所有点。令 $\eps:P\to R$ 送 $x_i$ 到零。保零性给出 $p_0=0$。按次数有
+\[
+ (P\otimes_RY)_1\simeq R\otimes_k Y^n,\qquad
+ r\otimes y\longleftrightarrow r L_y,\quad L_y=\sum_i x_i\otimes y_i .
+\]
+更一般地，$(P\otimes_R Y)_{d+1}\simeq P_d\otimes_k Y^n$，因为去掉最末变量后余下一个次数为 $d$ 的前缀。以上分解均来自直和，不要求 $Y$ 平坦。
+
+\key{定理 4（K08）} 对每个这样的代表，有左循环子模的等式
+\[
+ \boxed{Pp=Pp_1.} \tag{3}
+\]
+\key{证明} 中心单位 $t$ 给出 $p(tx)=v(t)p(x)$，其中 $v(t)\in P[t,t^{-1}]^\times$。比较一次项得 $p_1=v_1p$。反向取 $P\ltimes(P\otimes_k P)$ 中的 $1+\tau$，如第 \ref{sec:closed} 节定义切分导子 $\delta$，因它在 $R$ 上为零，可作用于 $P\otimes_R Y$。同轨道意味着存在单位 $(v_0,w)$ 把 $p$ 送到 $p((1+\tau)x)$。比较平方零分量得
+\[
+ \delta p=\sum_j a_j\otimes b_j p\ \in P\otimes_k(P\otimes_RY),
+ \qquad w=\sum_j a_j\otimes b_j . \tag{4}
+\]
+只保留右因子的一次项再相乘。左侧每个字只有在末变量前切开的项留下，乘回后就是该字。右侧因 $p_0=0$ 得 $p=(\sum_j a_j\eps(b_j))p_1$。\done
+
+\topic{分裂系数与线性提升}\label{sec:lift}
+第 \ref{sec:lift}–\ref{sec:inverse} 节设 $k$ 是域，$R$ 仍可非交换。若 $p\ne0$，式 (3) 给出 $p_1\ne0$。取最短分解
+\[
+ p_1=\sum_{j=1}^s r_j\otimes y_j\ \in R\otimes_k Y^n ,
+ \qquad y_j=(y_{ji})_i .
+\]
+两组因子在各自的 $k$-空间中都线性无关。更换代表 $p\mapsto up$ 时，$p_1\mapsto\eps(u)p_1$，其中 $\eps(u)$ 是单位，故张量秩不变。
+
+\key{分裂引理} 存在 $b_i\in R$ 使 $b_i r_j=\delta_{ij}1_R$。事实上，在式 (4) 中取左边次数零、右边次数一的分量。令 $w_{00}=(\eps\otimes\eps)w$，则
+\[
+ \sum_j r_j\otimes1\otimes y_j
+ =\sum_j(w_{00}r_j)\otimes y_j .
+\]
+右乘 $r_j$ 作用在 $w_{00}$ 的第二因子。独立性给出 $w_{00}r_j=r_j\otimes1$。选取 $k$-线性泛函 $\lambda_i:R\to k$ 使 $\lambda_i(r_j)=\delta_{ij}$，取 $b_i=(\lambda_i\otimes1)w_{00}$ 即可。因而 $(r_1,\ldots,r_s)$ 通过左乘给出右模分裂单射 $R^s\to R$。
+
+\key{定理 5（K08）} 设 $e$ 生成 $X$，$F\ne0$。则 $F$ 来自一个 $R$-线性映射当且仅当
+\[
+ \boxed{p_1=r\otimes y,\qquad r\in R^\times,\quad y\in Y^n.} \tag{5}
+\]
+\key{证明} 若 $F=Q_f$，则 $p=uL_{(f(e_i))}$，$u\in P^\times$。取一次项得必要性。反之，由式 (3) 写 $p=hp_1,\ p_1=gp$。映射 $a\mapsto ap_1$ 在 $P$ 上单射，因为在第 $d$ 次前缀分量上它就是 $a\mapsto ar\otimes y$，而 $r$ 可逆、$y\ne0$。故 $gh=1$，比较一次项又得 $\eps(h)=1$。于是 $1-hg$ 是常数项为零的幂等元。若其最低非零次数为 $m>0$，平方的该次分量为零，矛盾。故 $h$ 可逆，$[p]=[L_y]$。
+
+对任意关系 $\sum c_i e_i=0$，沿 $x_i\mapsto c_i\in R$ 特化。由保零性，$\sum c_i y_i=0$，从而 $e_i\mapsto y_i$ 定义 $R$-线性映射 $f$，特化即得 $Q_f=F$。\done
+
+\key{注意} 选定 $s=1$ 以后，两个非零纯张量分解只差 $k^\times$ 的反向缩放，故式 (5) 中左因子是否为单位与分解无关。若元组不生成 $X$，本判据适用于 $F$ 沿生成子模到 $X$ 的自然映射所作的复合。
+
+\topic{唯一性与直接有限环}\label{sec:finite}
+\key{定理 6（线性提升的唯一性）} 设 $k$ 为域。对任意左 $R$-模 $X,Y$，两个非零线性映射 $f,g:X\to Y$ 满足 $Q_f=Q_g$ 当且仅当 $g=cf$，其中 $c\in k^\times$。
+
+\key{证明} 取任意有限元组 $e$，在万有点上比较两代表的一次项，得
+\[
+ 1\otimes(g(e_i))_i=u_0\otimes(f(e_i))_i
+ \quad\text{于 }R\otimes_kY^n,\qquad u_0\in R^\times .
+\]
+固定 $e_*\in X$ 使 $f(e_*)\ne0$。对所有含 $e_*$ 的元组，非零纯张量相等给出 $u_0=c1_R$ 以及 $g(e_i)=cf(e_i)$，$c$ 由 $e_*$ 唯一确定。反向由 $k$ 的中心性即得。零态射只能由零映射诱导，在 $R$ 上检查即可。\done
+
+\key{拼合引理} 设对每个有限生成子模 $U\subseteq X$，复合 $Q_U\to Q_X\xrightarrow F Q_Y$ 都有线性提升，则 $F$ 也有提升。若全部复合为零，则每个张量只用有限多个元素，故 $F=0$。否则选一个复合非零的 $U_0$，固定其提升 $f_0$。对每个有限生成的 $U\supseteq U_0$，提升在 $U_0$ 上的限制由定理 6 唯一归一化为 $f_0$。对 $U\subseteq U'$，归一化后的两个提升在 $U$ 上相等，因为整体标量在 $U_0$ 上已被固定。
+
+任意两者都包含在有限生成的和中，故这些映射在并 $X$ 上拼成线性映射。对 $z=\sum a_i\otimes x_i$ 取含 $U_0$ 和各 $x_i$ 的有限生成子模即得所需等式。这里始终使用复合，无须假定 $A\otimes_R U\to A\otimes_R X$ 单射。
+
+\key{定理 7（K11）} 设 $k$ 为域。下列三条等价。
+\begin{enumerate}
+\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\item $R$ 直接有限，即 $ab=1$ 蕴含 $ba=1$。
+\item 任意左 $R$-模 $X,Y$ 之间的保零轨道态射都有线性提升。
+\item $Q_R$ 的每个保零自态射都有线性提升。
+\end{enumerate}
+\key{正向证明} 若 $R$ 直接有限，分裂引理中的每个 $r_i$ 都可逆。若有两个系数，$b_i r_j=0$（$i\ne j$）与 $b_i,r_j$ 皆可逆矛盾。故任一非零复合都满足式 (5)。定理 5 和拼合引理给出第二条，第三条是其特例。零环时只有零模，三条均成立。下一节证明逆向。
+
+\topic{单侧逆给出的射影态射}\label{sec:counter}
+\key{定理 7 的逆向证明} 若 $R$ 不直接有限，取 $s,r\in R$ 使 $sr=1,\ rs\ne1$。对每个测试代数，仍以 $r,s$ 表示其像。定义
+\[
+ F_A:Q_R(A)\longrightarrow Q_R(A),\qquad [x]\longmapsto[rx].
+\]
+对 $u\in A^\times$，令 $v=rus+1-rs$。因 $(1-rs)r=s(1-rs)=0$ 且 $1-rs$ 幂等，
+\[
+ v^{-1}=ru^{-1}s+1-rs,\qquad vr=ru.
+\]
+故 $[rux]=[rx]$，该族良定义，显然自然且保零。在 $R$ 上 $[1]$ 的像非零。万有代表 $rx$ 的一次项为 $r\otimes1$，$r$ 非单位，式 (5) 不成立。因此第三条推出第一条。\done
+
+\focus{对直接有限的 $R$，定理 6、7 给出
+$\Nat_*(Q_X,Q_Y)\simeq\Hom_R(X,Y)/k^\times$，右边保留零映射。交换环、除环和域上有限维代数都是例子。有限维时可对左正则表示使用有限维线性映射的单侧逆判据。}
+
+\key{例一，移位} 取 $R=\End_k(W)$，其中 $W$ 有基 $e_0,e_1,\ldots$。令 $re_i=e_{i+1}$，$se_0=0$，$se_{i+1}=e_i$，则 $sr=1$，$rs$ 是沿 $k e_0$ 到其余基向量张成空间的投影。这实现了上例。应注意左正则模的线性自映射按右乘给出，而上例的公式使用左乘。
+
+\key{例二，两个独立系数} 在同一 $R$ 中令 $r_1e_i=e_{2i}$，$r_2e_i=e_{2i+1}$，令 $s_j$ 在 $r_j$ 的像上取逆，在另一像上取零。则
+\[
+ s_i r_j=\delta_{ij}1,\qquad \sum_j r_js_j=1 .
+\]
+公式 $[x_1:x_2]\mapsto[r_1x_1+r_2x_2]$ 定义 $Q_{R^2}\to Q_R$。事实上，
+\[
+ v=\sum_j r_jus_j,\qquad v^{-1}=\sum_j r_ju^{-1}s_j,\qquad vr_i=r_i u .
+\]
+一次项为 $r_1\otimes(1,0)+r_2\otimes(0,1)$，两组因子各自线性无关，张量秩为二。它也不可能线性提升。两例分别检验式 (5) 中的单位条件和纯张量条件。
+
+\topic{从轨道函子辨认零截面}\label{sec:zero}
+\key{定理 8（任意模的恢复，K12）} 设 $k$ 为域，$R$ 为任意结合幺 $k$-代数，$X,Y$ 为任意左 $R$-模。则 $f\mapsto Q_f$ 诱导双射
+\[
+ \boxed{\Iso_R(X,Y)/k^\times\ \xrightarrow{\sim}\ \Iso(Q_X,Q_Y).} \tag{6}
+\]
+右侧不要求同构预先保持零截面。即使 $R$ 不直接有限，也有 $Q_X\simeq Q_Y$ 当且仅当 $X\simeq_R Y$。当 $X\ne0$，自同构群是 $\Aut_R(X)/k^\times$。
+
+\key{第一步，平方零纤维} 取 $F:Q_X\xrightarrow{\sim}Q_Y$。在 $R$ 处的轨道集为单点当且仅当模为零，故可设两模非零。若 $F_R([0])=[c]$ 且 $c\ne0$，需导出矛盾。对每个测试代数 $S$，记 $X_S=S\otimes_R X$，$Y_S=S\otimes_RY$，$c_S=1\otimes c$。对 $k$-中心 $S$-双模 $M$，沿 $S\ltimes M\to S$ 在 $[c_S]$ 上方的纤维为
+\[
+ \Stab_{S^\times}(c_S)\backslash
+ \bigl(M\otimes_S(Y_S/Sc_S)\bigr). \tag{7}
+\]
+确实，$(S\ltimes M)\otimes_RY\simeq Y_S\oplus(M\otimes_S Y_S)$。使用常值单位可把第一分量固定成 $c_S$。两个这样的代表相差单位 $(v,m)$（$v\in S^\times$，$m\in M$）当且仅当 $v c_S=c_S$ 且其第二分量满足 $z'=vz+m\otimes c_S$。平移项正是 $M\otimes_S Sc_S$ 的像，取商由张量右正合得到式 (7)。源的零纤维相应为 $S^\times\backslash(M\otimes_S X_S)$。
+
+\key{第二步，在两个纤维上比较同一自同构} 取 $K=k(t)$，$S=K\otimes_kR$，$M=S\otimes_K S$。此时 $X_S\simeq K\otimes_k X$，同理有 $Y_S\simeq K\otimes_k Y$。域扩张保留非零向量，故 $c_S\ne0$。以 $\bar Y=Y_S/Sc_S$ 记商。自同构
+\[
+ \sigma:S\ltimes M\longrightarrow S\ltimes M,\qquad (a,m)\longmapsto(a,tm)
+\]
+在源零纤维上处处固定轨道，因为 $t1_S$ 是单位。该纤维不止一点，因为 $M\otimes_S X_S\simeq S\otimes_K X_S\ne0$。若 $\bar Y=0$，目标纤维只有一点，已经矛盾。
+
+若 $\bar Y\ne0$，在 $S\otimes_K\bar Y$ 里取 $1\otimes\bar y$，$\bar y\ne0$。若其轨道被固定，则某个稳定 $c_S$ 的单位 $v$ 满足 $v\otimes\bar y=t1_S\otimes\bar y$，故 $v=t1_S$。这与 $(t-1)c_S\ne0$ 矛盾。自然同构须在两纤维上给出与 $\sigma$ 相容的双射，故 $c=0$。沿 $R\to A$ 特化知 $F$ 与 $F^{-1}$ 均保零。
+
+\topic{逆态射的一次项迫使线性提升}\label{sec:inverse}
+\key{第三步，截断后计算复合} 记 $G=F^{-1}$。取 $X$ 中不全为零的有限元组 $e$，写 $p_1=\sum_{j=1}^s r_j\otimes(y_{ji})_i$，如第 \ref{sec:lift} 节。这里 $p_1\ne0$，因为特化可得到非零输入，$F$ 是保零同构，且式 (3) 成立。用全部 $y_{ji}$ 作为 $Y$ 中的一个有限元组，给 $G$ 另取自由坐标 $z_{ji}$。其代表的一次项写为
+\[
+ q_1(z)=\sum_{\alpha=1}^l s_\alpha\sum_{j,i} z_{ji}\otimes w_{\alpha ji},
+ \qquad w_{\alpha ji}\in X.
+\]
+由于 $y_{ji}$ 不全为零，特化到其中一个非零分量，同理可知 $q_1\ne0$，即 $l\ge1$。两组系数都按最短分解选取，故存在
+$b_jr_h=\delta_{jh}1$，$d_\alpha s_\beta=\delta_{\alpha\beta}1$。
+
+取 $P_{\ge2}=\bigoplus_{d\ge2} P_d$，在 $T=P/P_{\ge2}=R\ltimes P_1$ 中计算。所有高次项均变为零，$F_T([\xi_e])$ 恰由 $\sum_{j,i} r_j x_i\otimes y_{ji}$ 代表。由自然性，将 $z_{ji}\mapsto r_j x_i$ 代入 $q$ 即可计算 $G_T$ 的值。因这些像在平方零理想中，只有 $q_1$ 有贡献。代入得到的是 $s_\alpha(r_j x_i)$，故系数的顺序由复合 $G_T F_T$ 确定。由 $G_T F_T=\id$，在 $R\otimes_k X^n$ 中
+\[
+ \sum_{\alpha,j}s_\alpha r_j\otimes(w_{\alpha ji})_i
+       =u\otimes(e_i)_i,\qquad u\in R^\times . \tag{8}
+\]
+这里 $u$ 是 $T$ 中联系两代表的同一个单位的常数项，其正次部分乘 $x_i$ 为零。无需把这个单位提升到 $P$。用 $X^n$ 上在 $(e_i)_i$ 处取值 $1$ 的线性泛函收缩，即得 $u$ 是各 $s_\alpha r_j$ 的 $k$-线性组合。
+
+\key{第四步，分裂族中的单位} 有 $(b_jd_\alpha)(s_\beta r_h)=\delta_{\alpha\beta}\delta_{jh}1$。一般地，若 $c_i a_j=\delta_{ij}1$，而 $u=\sum\lambda_j a_j$ 可逆，$\lambda_j\in k$，则对某个 $\lambda_i\ne0$ 有 $c_i=\lambda_i u^{-1}$ 可逆。其余 $a_j$ 必为零，与 $c_ja_j=1$ 矛盾。因此族中只能有一个元素。应用于式 (8) 得 $s=l=1$，且 $s_1r_1$ 可逆。于是 $s_1$ 有右逆 $r_1(s_1r_1)^{-1}$，又有左逆 $d_1$，故 $s_1,r_1$ 都可逆。
+
+\key{第五步，拼合} 对任意非零有限生成子模取其生成元组，定理 5 给出提升。第 \ref{sec:finite} 节的拼合引理分别给出 $F=Q_f$、$G=Q_g$。定理 6 使 $gf,fg$ 各为非零标量倍的恒等，故 $f$ 为同构，且唯一到 $k^\times$。反向将线性同构及其逆分别射影化即可。\done
+
+\topic{一般交换系数环的精确判据}\label{sec:general}
+恢复任意交换幺环 $k$，$R$ 仍为结合幺 $k$-代数。设 $X$ 有有限生成元组 $e$，$Y$ 任意，$F\in\Nat_*(Q_X,Q_Y)$。若 $p_1=0$，由式 (3) 得到零映射。以下设 $p_1\ne0$。
+
+\key{定理 9（K08）} 取万有代表 $p$ 并用定理 4 写 $p=hp_1$。$F$ 有线性提升当且仅当下列两条同时成立。
+\[
+ \begin{aligned}
+ &p_1=r\otimes y\in R\otimes_k Y^n
+       &&(r\in R^\times,\ y\in Y^n),\\
+ &\bar h\in\operatorname{im}\big(P^\times\longrightarrow(P/J)^\times\big)
+       &&(J=\{a\in P:ap_1=0\}).
+ \end{aligned} \tag{9}
+\]
+第一条成立时 $J$ 是齐次双边理想，$\bar h$ 自动为单位。第二条检验这个单位能否提升为 $P$ 中的单位。
+
+\key{证明} 由前缀分解 $P\otimes_k Y^n\simeq(P\otimes_R Y)_{\ge1}$，有 $ap_1=0$ 当且仅当 $ar\otimes y=0$，亦即 $a\otimes y=0$，最后一步用第一因子上右乘 $r^{-1}$。对第一因子左右乘任意元素都是 $k$-线性映射，故该核是双边理想。按次数分解知它齐次。$h$ 的任意两个选择相差 $J$ 中的元素。
+
+由 $p_1=gp$ 知 $\bar g\bar h=1$，比较一次项得 $\bar h_0=1$。因此 $1-\bar h\bar g$ 是常数项为零的幂等元，如定理 5 所证必为零。若存在 $u\in P^\times$ 提升 $\bar h$，则 $p=up_1=urL_y$，按定理 5 的关系检验即可得到提升。反向若 $p=wL_{(f(e_i))}$，$w\in P^\times$，则 $p_1=w_0L_{(f(e_i))}$，故 $p=ww_0^{-1}p_1$，两条均成立。特别地，若把 $p$ 改成 $vp$，一次项左乘 $v_0$，可取新的乘子 $vhv_0^{-1}$，所以判据与代表无关。\done
+
+\key{何时诱导同一轨道态射} 对任意 $R$-线性映射 $f,g:X\to Y$，
+\[
+ Q_f=Q_g\quad\Longleftrightarrow\quad
+ 1\otimes(g(e_i))_i=u\otimes(f(e_i))_i\ \text{于 }R\otimes_kY^n
+ \quad\text{对某个 }u\in R^\times . \tag{10}
+\]
+必要性由万有代表比较一次项。反之，两代表本身就是一次式，故在 $P$ 上相差常单位，沿所有特化即得。仅比较 $R$ 上的轨道不足以推出式 (10)。例如取 $k=\mathbb Q$，$R=X=Y=k\times k$，$f=\id$，$g(x)=x(1,2)$。它们在 $R$ 上诱导相同的轨道映射，但 $1\otimes(1,2)$ 不等于任何 $u\otimes1$。当 $k$ 为域且式 (9) 第一条成立时，$J=0$。因此域上的式 (9)、(10) 分别还原定理 5、6。
+
+\topic{结论的范围与后续问题}\label{sec:further}
+\key{与交换测试的关系} \src{18-orbit-reconstruction/orbit-reconstruction.tex}{原稿 18} 研究交换底环上的交换代数测试。定理 8 允许 $R$ 非交换，要求 $R$ 已给定域 $k$ 的代数结构，且使用全部带 $R\to A$ 的结合 $k$-代数。即使 $R$ 交换，也不能把定理 8 的同构限制到交换测试之后，再反向断言每个受限同构均有延拓。原稿 18 的反例和本篇的恢复定理各有自己的测试范围。
+
+\key{方程与代表} 设 $R=k$ 为域。在 $M_2(k)$ 中取 $x=E_{12}$ 和 $u=E_{12}+E_{21}$，有 $x^2=0$ 但 $(ux)^2=E_{22}$。因此 $x^2=0$ 连轨道不变性都没有。定理 3 进一步说明，若整个方程组不变，其双边定义理想已有线性生成描述。它并未要求原方程组逐式线性，也未分类任意子函子。
+
+\key{保零与同构} \old{272}{原稿 44 定理 4} 在 $R=k$、有限自由模的情形还分类了不保零的态射。本篇对一般 $R$ 的定理 5、7、9 要求保零。定理 8 只对同构去掉这一要求，借助的是平方零纤维中的全部换环映射。第 \ref{sec:counter} 节两例给出非线性提升障碍，没有给出模恢复的反例。
+
+\focus{若只检验一个有限生成源模上的线性提升，先用式 (3) 提取一次项。域上检验式 (5)，一般交换系数环检验式 (9)。若已知是域上全部测试的自然同构，式 (6) 直接适用。}
+
+\key{待研究（讨论）} 以下问题以本篇的结论为起点，分别涉及态射、关联、方程和局部化。
+\par\textbf{K13}\quad 设 $k$ 为域、$R$ 不直接有限。固定 $X$ 的有限生成元组及一次项的 $R^\times$-轨道，怎样分类产生它的全部保零轨道态射？式 (3) 给出循环子模相等，尚须判定单位等价。
+\par\textbf{K14}\quad 在各阶 $M_d(k)$ 上，给定保持秩和包含关系且与矩阵代数间换环相容的双射族，何时可延拓为 $Q_X$ 的自然自同构？
+\par\textbf{K15}\quad 若在测试代数中指定中心子环、要求箭头保持这些子环，并只按其单位缩放，哪些齐次双边理想能从抽象射影零点函子恢复到线性换元？这里不保留到环境空间的嵌入。
+\par\textbf{K16}\quad 对哪些非交换测试拓扑，单位轨道的集合层化能用局部循环子模描述？对幺模向量部分，还需比较可局部平凡化的右模商与逐点自由商。
+\end{document}
