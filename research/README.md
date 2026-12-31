@@ -4,7 +4,7 @@
 
 ## 收录范围
 
-以可单独回答的问题为单位。沿用 [v4 纲领](../reading/v4/RESEARCH.md) 的 42 项和题号，按篇补入已解决的核心问题、反例、后续讨论与原稿 15–42。旧版纲领作为历史记录保留。定义、例题中的引导问句和重复表述归到相应题目，逐节证明细节仍查 [审校记录](../reading/v4/AUDIT.md)。讨论中的建议用“讨论”标注，须与正文已经证明的结论区分。
+以可单独回答的问题为单位。沿用 [v4 纲领](../reading/v4/RESEARCH.md) 的 42 项和题号，按篇补入已解决的核心问题、反例、后续讨论与原稿 15–43。旧版纲领作为历史记录保留。定义、例题中的引导问句和重复表述归到相应题目，逐节证明细节仍查 [审校记录](../reading/v4/AUDIT.md)。讨论中的建议用“讨论”标注，须与正文已经证明的结论区分。
 
 | 原稿 | 主题与入口 |
 | --- | --- |
@@ -50,6 +50,7 @@
 | 40 | [维数跳跃、可表性与射影参数方程](records.md#d01) |
 | 41 | [射影交数、去顶层化与无穷远贡献](records.md#d07) |
 | 42 | [截面与截断](records.md#e04)、[可变系数与连接映射](records.md#e07) |
+| 43 | [固定零阶空间、首层实现与相对提升](records.md#e03) |
 
 ## 随研究更新
 
@@ -66,6 +67,10 @@ python3 research/index.py --check
 校验覆盖 v4 题号保留、锚点、状态、关联目标、本地文件、源码行号范围和汇总一致性。移动源码段落后仍须人工复核链接指向的命题。
 
 ## 修订记录
+
+### 2026-12-31　原稿 43：固定零阶空间的逐阶提升
+
+[E03](records.md#e03) 从待研究改为已证。[定理 2](../raw/43-postnikov-lifts/postnikov-lifts.tex#L73) 给出相容方程与变换式；分别在[稳定子基](../raw/43-postnikov-lifts/postnikov-lifts.tex#L92)和[非可逆偏序图](../raw/43-postnikov-lifts/postnikov-lifts.tex#L122)上检验。[命题 7、推论 8](../raw/43-postnikov-lifts/postnikov-lifts.tex#L150) 与[例 9](../raw/43-postnikov-lifts/postnikov-lifts.tex#L174) 区分各阶系数单独可行与共用一个首层。[定理 10](../raw/43-postnikov-lifts/postnikov-lifts.tex#L178)、[定理 11](../raw/43-postnikov-lifts/postnikov-lifts.tex#L191) 和[例 12](../raw/43-postnikov-lifts/postnikov-lifts.tex#L204) 给出带标识分类、指定限制的相对障碍与奇偶反例。[第 8 节](../raw/43-postnikov-lifts/postnikov-lifts.tex#L212) 核验限制映射并重构整塔。范围为任意小指标上的空间值预层，不含层内收敛问题 E05。共 160 项。
 
 ### 2026-12-31　原稿 42：截面上同调与截断的精确阶差
 

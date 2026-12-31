@@ -63,6 +63,7 @@
 | 40 | 纤维维数跳跃的闭性与参数方程 | [PDF](raw/40-dimension-jumps/dimension-jumps.pdf) · [TeX](raw/40-dimension-jumps/dimension-jumps.tex) |
 | 41 | 射影完全交的长度与无穷远贡献 | [PDF](raw/41-projective-length/projective-length.pdf) · [TeX](raw/41-projective-length/projective-length.tex) |
 | 42 | 截面上同调与截断的精确阶差 | [PDF](raw/42-section-truncation/section-truncation.pdf) · [TeX](raw/42-section-truncation/section-truncation.tex) |
+| 43 | 固定零阶空间的逐阶提升 | [PDF](raw/43-postnikov-lifts/postnikov-lifts.pdf) · [TeX](raw/43-postnikov-lifts/postnikov-lifts.tex) |
 
 第 01 篇第 1–3 节讨论广义点、仿射化与态射，第 4–5 节讨论零点闭包和理想系统，第 6–7 节讨论基变换与下降，第 8–11 节讨论朴素射影化、齐次理想与射影态射。
 
@@ -148,6 +149,8 @@
 
 第 42 篇解决 [E04](research/records.md#e04)、[E07](research/records.md#e07)。第 1–3 节计算可变系数的截面群与连接映射，第 4–6 节给出普遍交换的精确阶差并区分提升空间与临界纤维，第 7–8 节处理同阶截断和零阶端点。
 
+第 43 篇解决 [E03](research/records.md#e03)。第 1–4 节给出首层实现方程，用群扩张和四十个对象的偏序集检验障碍。第 5–6 节判断各阶系数能否共用同一首层，并分类高阶提升。第 7–8 节区分指定逐点粘合类与指定限制等价，给出整塔的等价判据。
+
 ## 编译
 
 各篇均使用 XeLaTeX，需安装 Noto Serif CJK SC 和 Noto Sans CJK SC 字体。在仓库根目录运行
@@ -199,4 +202,5 @@
 (cd raw/40-dimension-jumps && latexmk -xelatex dimension-jumps.tex)
 (cd raw/41-projective-length && latexmk -xelatex projective-length.tex)
 (cd raw/42-section-truncation && latexmk -xelatex section-truncation.tex)
+(cd raw/43-postnikov-lifts && latexmk -xelatex postnikov-lifts.tex)
 ```

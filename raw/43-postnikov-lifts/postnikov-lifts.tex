@@ -1,0 +1,237 @@
+% !TeX program = xelatex
+% UTF-8. Run XeLaTeX twice. Fonts: Noto Serif CJK SC and Noto Sans CJK SC.
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec,amsmath,amssymb,booktabs,xcolor,fancyhdr,lastpage}
+\usepackage[left=25mm,right=25mm,top=25.5mm,bottom=24mm,headheight=26pt,headsep=8mm,footskip=12mm]{geometry}
+\definecolor{ink}{HTML}{193749}
+\definecolor{accent}{HTML}{006966}
+\definecolor{muted}{HTML}{506477}
+\definecolor{wash}{HTML}{EEF6F5}
+\usepackage[unicode,colorlinks,urlcolor=accent,linkcolor=accent,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={固定零阶空间的逐阶提升},pdfsubject={广义空间研究问题 E03}}
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1.4pt
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}广义空间\quad{\color{accent} / }\quad 逐阶提升}
+\fancyhead[R]{\small\sffamily\color{accent}原始笔记\quad 43\enspace / \enspace E03}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}逐阶提升}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage\enspace{\color{muted}/\enspace\pageref*{LastPage}}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\linespread{1.23}\raggedbottom\emergencystretch=3em
+\newcommand{\topic}[1]{\clearpage\section[#1]{\color{ink}\sffamily #1}}
+\newcommand{\key}[1]{\par\smallskip{\sffamily\bfseries\color{accent}#1}\quad}
+\newcommand{\focus}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}%
+\noindent\colorbox{wash}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+
+\DeclareMathOperator{\Map}{Map}
+\DeclareMathOperator{\Fun}{Fun}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Out}{Out}
+\DeclareMathOperator{\Ad}{Ad}
+\DeclareMathOperator{\fib}{fib}
+\DeclareMathOperator{\im}{im}
+\newcommand{\I}{\mathcal I}
+\newcommand{\J}{\mathcal J}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Spc}{\mathcal S}
+\newcommand{\Ab}{\mathrm{Ab}}
+\newcommand{\Set}{\mathrm{Set}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\tr}[1]{\tau_{\le #1}}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\htt}[2]{\href{https://www.math.ias.edu/~lurie/papers/HTT.pdf\#page=#1}{#2}}
+\newcommand{\src}[2]{\href{https://github.com/iH-3/General-Space/blob/dff8fd838f0b8c548d71244c9ab80edf8867f0f4/raw/#1}{#2}}
+\begin{document}
+{\sffamily\bfseries\color{ink}\LARGE 固定零阶空间的逐阶提升\par}
+{\sffamily\color{accent}广义空间原始笔记 43\quad 2026 年 12 月 31 日\quad E03}
+
+\section[从集合值函子出发]{\sffamily\color{ink}从集合值函子出发}
+固定小 $\infty$-范畴 $\I$ 和集合值函子 $X:\I\to\Set$。能否构造空间值图 $V$，使 $\pi_0 V$ 标识为 $X$，并使各阶同伦群及其搬运符合给定数据？等价须尊重哪些标识，也视为问题的一部分。这里延续\src{10-higher-spaces/higher.tex\#L115}{原稿 10 第 4 节}的预层约定，不加层条件。
+
+\focus{首层要使群同态之间的共轭选择同时相容。高层要先检验各组系数能否放在同一个首层上；此后若不指定逐点的粘合类，每阶都有零类可选。若指定这些类，即便沿每条箭头都相容，仍可能无法组装。}
+
+\key{引理 1（换底）} 对任何 $Y:\I\to\Spc$，令 $\D_Y=\int_{\I}Y$ 为相应左纤维化的全范畴。则有
+\[
+ \Fun(\I,\Spc)_{/Y}\simeq\Fun(\D_Y,\Spc),\qquad
+ (W\to Y)\longmapsto\big((i,y)\mapsto\fib_y(W_i\to Y_i)\big). \tag{1}
+\]
+特别地，记 $\J=\D_X$，原问题等价于在 $\J$ 上构造逐点非空连通的图。
+
+\key{证明} 箭头由基箭头和目标纤维内的路径组成，故右端取纤维的公式带有自然搬运。反过来，对右端的图作 Grothendieck 构造得到左纤维化，再与 $\D_Y\to\I$ 复合。所得左纤维化在 $i$ 上的空间是沿 $y\in Y_i$ 对这些纤维取同伦和，并自然映到 $Y_i$。空间上的族与其纤维图互相恢复，且此对应与拉回相容，故两构造在对象与映射上互逆。见 \htt{92}{Lurie，HTT 定理 2.2.1.2} 的协变版本。若 $Y=X$ 离散，同伦和就是不交并，最后的断言随之成立。\done
+
+\key{群作用基} 若 $\I=BG$，则 $\J=X/\!/G\simeq\coprod_{[x]\in X/G}BG_x$。每个轨道选一代表，以稳定子为基独立求解。以下先在 $\J$ 上作首层，再把所得图还原为 $\I$ 上的 $Y_1\to X$。全篇的纤维、极限与拉回都取同伦意义。
+
+\key{输入与输出} 记 $Y_0=X$，逐阶要求 $\tr{r-1}Y_r\simeq Y_{r-1}$ 且 $Y_r$ 为 $r$ 型图。若只给了各点的同伦群，需连同搬运一起求解；若已给出搬运，就固定这些数据。第 2–5 节给出群方程，第 6–7 节给出上同调判据，第 8 节说明如何比较两座塔。这里的标识是指定的同构或等价，不要求在每个空间里选择相容基点。
+
+\topic{首层：三角形的选择与四面体的方程}
+以单纯集模型表示 $\J$。给每个顶点 $i$ 一个群 $K_i$，每条边 $i\to j$ 一个同态 $\alpha_{ij}:K_i\to K_j$ 的目标共轭类。下标只记当前单形内的位置，平行边可有不同数据。取代表，退化边取恒等。写 $\Ad_a(b)=aba^{-1}$。
+
+\key{定理 2（首层判据）} 存在实现上述数据的连通 $1$ 型图，当且仅当能为每个三角形选 $f_{012}\in K_2$，退化三角形取 $1$，同时满足
+\begin{align}
+ \alpha_{12}\alpha_{01}&=\Ad_{f_{012}}\alpha_{02},            \tag{2}\\
+ \alpha_{23}(f_{012})f_{023}&=f_{123}f_{013}
+                         \quad\text{（每个四面体）}.           \tag{3}
+\end{align}
+具体地，式 (2) 无解先排除。否则每个非退化三角形的选择是 $f_{012}^0 C_{K_2}(\im\alpha_{02})$。在这些选择的乘积上取式 (3) 右端的逆乘左端，得到各 $C_{K_3}(\im\alpha_{03})$ 中的缺陷。障碍消失指缺陷组的像含全单位元，必须用同一组选择消去全部缺陷。一般中心化子不交换。
+
+\key{等价关系} 先用顶点同构 $u_i:K_i\to K'_i$ 把数据搬到同一批群上，即把 $\alpha_{ij}$ 换成 $u_j\alpha_{ij}u_i^{-1}$、$f_{012}$ 换成 $u_2(f_{012})$。再用边元素 $t_{ij}\in K'_j$（退化边取 $1$）作变换，下式右边记搬运后的数据：
+\[
+ \alpha'_{ij}=\Ad_{t_{ij}}\alpha_{ij},\qquad
+ f'_{012}=t_{12}\alpha_{12}(t_{01}) f_{012}t_{02}^{-1}.       \tag{4}
+\]
+两解等价当且仅当能如此互变。若固定各顶点的群标识至内自同构，则允许的 $u_i=\Ad_{a_i}$ 可吸收为 $t_{ij}=a_j\alpha_{ij}(a_i)^{-1}$。再固定边代表后，只需用中心化子中的 $t_{ij}$。
+
+\key{证明} 每个连通 $1$ 型等价于单对象群胚 $BK$。从 $BK$ 到 $BL$ 的映射空间是同态及其目标共轭所成群胚的神经：其 $n$ 单形正是 $BK\times[n]\to BL$ 的函子。故可用这个严格 $(2,1)$-范畴的 Duskin 神经。把可逆比较胞腔写成从直边指向复合的方向，正是式 (2)；四面体的两种复合给出式 (3)，更高单形唯一确定。见 \href{https://kerodon.net/tag/009T}{Kerodon §2.3.1}、\href{https://kerodon.net/tag/00KM}{例 2.4.3.11}。
+
+比较两个图时在 $\J\times\Delta^1$ 上取处处为等价的变换。用竖边同构 $u_i$ 识别两端的群。每个方形的两条比较经公共对角线相除给出 $t_{ij}$，三角柱的两个边界复合满足 $f'_{012}t_{02}=t_{12}\alpha_{12}(t_{01})f_{012}$。反之，跨层斜边取下层的 $\alpha_{ij}$，高度为 $001,011$ 的三角形分别取 $f_{012},t_{12}f_{012}$。代入式 (3)，高度 $0001,0011$ 化为下层方程，$0111$ 化为式 (4)，故得到等价。\done
+
+\topic{稳定子上的抽象核与不可实现的外作用}
+设 $\J=BH$。连通 $1$ 型 $BK$ 的相容作用给出纤维列 $BK\to BE\to BH$：长正合列说明总空间连通、无二阶及以上同伦群，且
+\[
+             1\longrightarrow K\longrightarrow E
+                 \longrightarrow H\longrightarrow 1
+\]
+正合。反之，扩张给出这样的纤维列。这里问扩张是否存在，\src{07-base-examples/examples.tex\#L111}{原稿 07 例 10}则已给定扩张，问它能否分裂。
+
+\key{命题 3（经典抽象核定理）} 给定 $\rho:H\to\Out(K)$，以它在 $Z(K)$ 上诱导的作用为系数。存在障碍 $[c]\in H^3(H;Z(K))$。它为零当且仅当 $\rho$ 能由扩张实现；此时固定核与商标识的扩张等价类组成 $H^2(H;Z(K))$ 的主齐性集。参见 \href{https://webhomes.maths.ed.ac.uk/~v1ranick/papers/maclane_homology.pdf\#page=132}{Mac Lane，Homology，第 IV 章 §8}。
+
+\key{证明} 选代表 $\alpha_g$，并取 $\alpha_g\alpha_h=\Ad_{f(g,h)}\alpha_{gh}$，单位处正规化。这里先 $h$ 后 $g$。令
+\[
+ c(g,h,l)=\alpha_g(f(h,l))\,f(g,hl)\,f(gh,l)^{-1} f(g,h)^{-1}. \tag{5}
+\]
+由结合律的两种展开及 $\alpha_{ghl}$ 的满射性，$c$ 为中心元。把下式
+\[
+                  \alpha_g(\alpha_h(f(l,m)) f(h,lm))f(g,hlm)
+\]
+先展开内部或先用 $\alpha_g\alpha_h=\Ad_{f(g,h)}\alpha_{gh}$，消去公共右因子 $f(g,h)f(gh,l)f(ghl,m)$，得
+\[
+ {}^gc(h,l,m)c(g,hl,m)c(g,h,l)=c(gh,l,m)c(g,h,lm).
+\]
+式 (4) 换代表不改 $c$，把 $f$ 乘中心值上链 $z$ 则 $c$ 乘 $\delta z$。故 $[c]=0$ 当且仅当能令 $c=1$。此时乘法
+$(a,g)(b,h)=(a\alpha_g(b)f(g,h),gh)$
+结合，有单位且左右乘均双射。反向在扩张中选提升即得解。固定代表后两解之比是中心值二余循环，式 (4) 恰商掉二余边界。\done
+
+\key{例 4（十六阶二面体群）} 取 $K=D_{16}=\langle r,s\mid r^8=s^2=1,\ srs=r^{-1}\rangle$。令 $\alpha(r)=r^3,\ \alpha(s)=rs$。两像满足关系且生成全群，内自同构只能把 $r$ 送到 $r^{\pm1}$，故 $\alpha$ 非内；直接计算有 $\alpha^2=\Ad_{r^2}$。若对应的 $C_2$ 外作用可实现，调整生成元提升 $u$ 使其共轭为 $\alpha$。于是 $u^2\in r^2 Z(K)=\{r^2,r^6\}$。但 $\alpha$ 交换两者，而 $u$ 必须与 $u^2$ 交换。式 (5) 取 $f(g,g)=r^2$ 给出 $c(g,g,g)=r^4$，其中 $g\ne 1$。这也直接检出非零类：中心为平凡 $C_2$-模，正规化二上链的余边界在 $(g,g,g)$ 处恒为单位。
+\topic{没有非平凡自同构的有限反例}
+仅在每个对象的自同构群上检验首层不够。下面的偏序集上没有非平凡自同构，且每条严格箭头的群同态都不是同构，障碍仍然存在。
+
+\key{命题 5（立方判据）} 设 $P$ 为偏序集，$x$ 是其神经上的 $\F_2$ 值一余循环，即 $x_{02}=x_{01}+x_{12}$。各点放 $K=D_{16}\times S_3$。对严格箭头 $i<j$，指定如下同态的共轭类：
+\[
+             (a,b)\longmapsto (\alpha^{x_{ij}}(a),1),
+                   \qquad \alpha\ \text{如例 4}.
+\]
+则首层可实现当且仅当 $[x]^3=0\in H^3(|NP|;\F_2)$。
+
+\key{证明} 在严格三角形上，由 $\alpha^2=\Ad_{r^2}$，式 (2) 的所有解为
+\[
+ f_{012}=(r^{\,2x_{12}x_{01}+4z_{012}},\,b_{012}),
+ \qquad z_{012}\in\F_2,\quad b_{012}\in S_3 .
+\]
+这里中心化子是 $\langle r^4\rangle\times S_3$。投影到第一因子，式 (5) 的缺陷仅在三条相邻边皆标为 $1$ 时贡献 $r^4$，而 $\alpha$ 固定 $r^4$，所以式 (3) 要求
+\[
+        z_{123}+z_{023}+z_{013}+z_{012}
+                      = x_{01}x_{12}x_{23}.                   \tag{6}
+\]
+这就是 $\delta z=x\smile x\smile x$。反之若有解，所有 $b_{012}$ 取单位即可，退化单形由正规化处理。\done
+
+\key{例 6（四十个对象）} 取 $\{1,2,3,4\}$ 的非空子集，每个元素标正负号，整体反号视为相同。按限制排序，故有 $(3^4-1)/2=40$ 个对象。每个对象取最小元素为正的代表。若大对象的代表限制到小对象时需整体反号才是其代表，就将这条边标为 $1$，否则标为 $0$。逐次限制时反号次数相加，得到一余循环 $x$。
+
+把全部 $4!\cdot 2^3=192$ 条极大链在模二下相加。每条三顶点链恰有两种补法：缺中间一层可交换两次加入的顺序，缺底层可选两个单点之一，缺顶层可给最后一个元素任选符号。因此此和是三循环。
+
+若连续三条边都标 $1$，每次加入的元素必须比原最小者小，加入顺序只能是 $4,3,2,1$；在最终代表中它们的符号还必须交替，恰有一条链符合。故式 (6) 右端对该循环取值为 $1$，左端必为 $0$。这给出不依赖空间识别或程序输出的有限证书。
+
+\topic{高阶系数能否共用同一个首层？}
+令 $Y_1$ 为已选首层。对每个 $r\ge2$，所谓相容系数是一个函子 $A:\D_{Y_1}\to\Ab$。它在各纤维内是局部系统，沿基箭头允许一般同态。若要求所有搬运可逆，只需再要求这些同态为同构。
+
+\key{命题 7（系数检验）} 在第 2 节的坐标中，系数恰为各顶点的阿贝尔群 $A_i$、作用 $\beta_i:K_i\to\Aut(A_i)$ 及边同态 $T_{ij}:A_i\to A_j$，满足
+\[
+ T_{ij}\beta_i(a)=\beta_j(\alpha_{ij}(a))T_{ij},\qquad
+ T_{12}T_{01}=\beta_2(f_{012})T_{02}.                         \tag{7}
+\]
+退化边取恒等。换代表 (4) 时，在已搬运顶点标识后 $T'_{ij}=\beta_j(t_{ij})T_{ij}$。
+
+\key{证明} 系数只见 $h\D_{Y_1}$。先在 $\J$ 上看 $BK_i$ 的总范畴。其箭头由纤维群和边的选定提升 $e_{ij}$ 生成，关系为
+$e_{ij}a=\alpha_{ij}(a)e_{ij}$、
+$e_{12}e_{01}=f_{012}e_{02}$。
+确实，一条边上任意箭头形如 $be_{ij}$；底三角形的提升把两段 $(c e_{12})(b e_{01})$ 合成为 $c\alpha_{12}(b) f_{012}e_{02}$。同伦范畴的关系由全部三角形生成，故送入 $\Ab$ 正得式 (7)。换 $e_{ij}$ 为 $t_{ij}e_{ij}$ 即得变换式。\done
+
+\key{推论 8（群基上的同步选择）} 固定一个实现，因子为 $f$。另选实现相当于用 $zf$，其中 $z$ 为中心值二余循环。给定 $\beta:K\to\Aut(A)$，以及外搬运 $\sigma:H\to N_{\Aut(A)}(\beta(K))/\beta(K)$（群同态）。为 $\sigma(g)$ 选正规化代表 $T_g$，要求其满足式 (7) 第一式；若选不到，则无解。记 $B=Z(\beta(K))$。则
+\[
+ d(g,h)=T_gT_hT_{gh}^{-1}\beta(f(g,h))^{-1}\in B,\qquad
+ \text{相容}\ \Longleftrightarrow\ \beta_*[z]=[d]\in H^2(H;B). \tag{8}
+\]
+事实上，两因子 $T_gT_hT_{gh}^{-1}$ 与 $\beta(f(g,h))$ 都在 $\beta(K)$ 中且诱导同一共轭。$T_g$ 的共轭给出 $B$ 上的群作用，使 $\beta:Z(K)\to B$ 等变。将 $T_gT_hT_l$ 用两种括号展开，利用式 (7) 第一式和 $f$ 的式 (3)，消去右因子 $\beta(f(g,h) f(gh,l))T_{ghl}$，得到
+\[
+                 d(g,h)d(gh,l)={}^g d(h,l)d(g,hl).
+\]
+符合第一式及指定类的代表只差 $B$ 值一上链，故 $d$ 只差余边界；改为 $zf$ 则 $d$ 除以 $\beta(z)$，得到 (8)。多组系数必须共用同一 $[z]$。所以把各 $\beta_*$ 合成到直积群的映射后，障碍是各 $[d]$ 组成的向量在其余核中的像；可行的首层类若非空，就是此映射的核的一个陪集。
+
+\topic{固定系数后，高层由哪个上同调分类？}
+\key{例 9（分别可行、合起来不可行）} 取 $K=H=C_2$，核的生成元记作 $a$。生成元的提升 $u$ 满足 $u^2=1$ 或 $a$，分别给出 $C_2\times C_2$ 或 $C_4$。在两个不同高阶均取加法群 $\Z/5$，令 $a$ 作用为 $-1$。第一组要求 $u$ 的作用模 $\{\pm1\}$ 为 $[1]$，第二组要求为 $[2]$。由于 $(\pm1)^2=1$ 而 $(\pm2)^2=-1$，分别强迫分裂与不分裂。每组都能单独实现，不可能同时实现。这是只给出逐点作用与外搬运时的障碍。
+
+现在对 $r\ge2$ 固定前一层 $Y=Y_{r-1}$，并给定实际的 $A:\D_Y\to\Ab$。这样的系数等价于第 5 节的首层系数：$\D_Y\to\D_{Y_1}$ 诱导同伦范畴等价。事实上，对固定始末点，箭头空间投到基的映射空间，纤维是目标值中的路径空间。截到一阶不改变这些路径空间的分支；连同底环路的搬运，故不改变总箭头空间的分支，且顶点本质满。
+
+\focus{\textbf{定理 10（带标识的第 $r$ 层）}\quad 固定前层及系数标识，所有提升 $Y_r\to Y$ 的空间为
+\[
+ \mathcal L_r(Y,A)\simeq\lim_{\D_Y} K(A,r+1),\qquad
+ \pi_i\mathcal L_r=H^{r+1-i}(\D_Y;A)\quad(0\le i\le r+1).      \tag{9}
+\]
+更高同伦群为零。这里 $H^j(\D;A)=\pi_{-j}\lim_{\D} HA$，$HA$ 为逐点的 Eilenberg--Mac Lane 谱。}
+
+\key{证明} 式 (1) 把提升变成逐点 $(r-1)$-连通的 $r$ 型图，其 $\pi_r$ 标识为 $A$。反向合成后，纤维长正合列保证截到 $r-1$ 阶正是 $Y$。在预层 $\infty$-拓扑斯 $\Fun(\D_Y,\Spc)$ 中这恰是以 $A$ 为带的 $r$-gerbe。由 \htt{752}{HTT 定理 7.2.2.26} 在终对象处的表示性，分类空间为从终对象到 $K(A,r+1)$ 的映射空间。具体地，用代表截面 $k$ 与零截面作同伦拉回得到纤维图。具体计算用 $\lim K(A,r+1)\simeq\Omega^\infty((\lim HA)[r+1])$，见\src{42-section-truncation/section-truncation.tex\#L63}{原稿 42 命题 1}。\done
+
+若未指定逐点粘合类，$k=0$ 总给出一解。因此，只给零阶、首层外数据和各阶系数搬运而不指定粘合类时，式 (2)、(3)、(7) 同时可解就是整塔存在的充要条件。若 $\I=BH$ 且只有一个零阶点，则 $\D_Y$ 是前层的同伦商；除非另有理由，不能把它换成 $BH$。
+\topic{指定逐点粘合类时的相对障碍}
+给定 $j:\D'\to\D=\D_Y$，例如 $\D'=\coprod_{i\in\mathrm{Ob}(\I)}Y_i$ 只保留每个顶点上的整条前层纤维，或只挑出若干顶点。在群作用基上，只问限制类时可每轨道取一代表，并核对其余指定类是否由搬运得到。若还保留限制等价，不得任意删去比较数据。
+
+\key{定理 11（相对提升）} 写
+\[
+ C=\lim_{\D}HA,\qquad C'=\lim_{\D'}Hj^*A,\qquad
+ H^q(\D,\D';A)=\pi_{-q}\fib(C\to C').
+\]
+指定局部类 $k'\in H^{r+1}(\D';j^*A)$。存在全局提升限制为此类，当且仅当
+\[
+             \partial k'=0\quad\text{于 } H^{r+2}(\D,\D';A).
+\]
+非空时，仅要求限制类相同的解类组成 $\ker(H^{r+1}(\D;A)\to H^{r+1}(\D';j^*A))$ 的主齐性集。若还选择限制与指定对象之间的等价，并要求比较保留该等价，则解类组成相对 $H^{r+1}$ 的主齐性集；选定一解后，解空间的第 $i$ 个同伦群为相对 $H^{r+1-i}$（$1\le i\le r+1$）。
+
+\key{证明} 第一问取上同调限制映射的集合纤维，用谱纤维列长正合列。第二问取式 (9) 中限制映射在指定点的同伦纤维。选一解后平移到零点，得到 $\Omega^\infty(\fib(C\to C')[r+1])$，其中方括号表示悬挂。两种解类之差由 $H^r(\D;A)\to H^r(\D';j^*A)$ 的余核衡量。\done
+
+\key{例 12（沿每条箭头都相容仍不够）} 取 $\I=BC_2$，前一层来自不分裂扩张 $C_2\hookrightarrow C_4\twoheadrightarrow C_2$，所以 $\D=BC_4$，顶点纤维为 $\D'=BC_2$。更高的前层同伦群取零。系数取平凡 $\F_2$。因总群交换，纤维上的每个类都不变。但在正次数 $q$，
+\[
+ H^q(C_4;\F_2)\longrightarrow H^q(C_2;\F_2)
+ \quad\text{是}\quad
+ \begin{cases}0,&q\text{ 奇},\\ \text{同构},&q\text{ 偶}.\end{cases} \tag{10}
+\]
+因此指定非零的逐点 $k'$ 时，偶数层 $r\ge2$ 无解，奇数层 $r\ge3$ 有唯一全局类。奇数层若还指定限制等价，则反而有两个解类。
+
+\topic{周期计算、遗忘标识与整塔重构}
+\key{式 (10) 的验证} 对 $C_m=\langle v\rangle$ 用群环上的周期自由分解，奇次微分为 $v-1$，偶次为 $N_v=1+v+\cdots+v^{m-1}$（正次数）。比较系数可见 $v-1$ 的核为 $\Z N_v$，$N_v$ 的核为增广理想 $(v-1)$，故正合。
+
+写 $C_4=\langle u\rangle$，子群生成元 $v=u^2$。将大群分解限制到子群后仍是自由分解。从子群分解到它的链映射在偶次将 $1$ 送到 $1$，奇次送到 $1+u$，因为
+\[
+        (u-1)(1+u)=v-1,\qquad (1+u)(1+v)=N_u .
+\]
+它提升恒等增广，故计算限制。两分解分别对平凡 $\F_2$ 取等变 Hom 后微分全零，而比较在奇次乘 $2$、偶次乘 $1$，证得式 (10)。当 $r$ 奇时，定理 11 的余核为 $\F_2$，这解释了那两个带限制标识的解类。
+
+\key{提升与截面} 若前层是常值点、基为 $BC_2$，取 $r=2$ 与平凡 $\F_2$。式 (9) 有两个类，因为 $H^3(C_2;\F_2)=\F_2$。两图的取值都等价于 $K(\F_2,2)$，对 $\pi_2$ 的作用都平凡。但全局截面正是从 $k$ 到零的相容路径，只有零类有截面。所以即使遗忘标识，这两个提升仍不等价。
+
+\key{整塔的等价判据} 从首层的式 (4) 开始。给定前层等价 $u:Y\to\widetilde Y$，及系数同构 $b:A\to u^*\widetilde A$，此比较可延拓当且仅当
+\[
+              b_*[k]=u^*[\widetilde k]\quad\text{于 }
+                    H^{r+1}(\D_Y;u^*\widetilde A).
+\]
+这是式 (9) 的自然性：延拓空间正是两代表间的路径空间。若不固定标识，单步判等须遍历许可的 $(u,b)$，即按前层和系数的自等价取同伦商；有指定限制时改在相对解空间内比较。
+
+\key{整塔的实现} 令 $V=\lim_r Y_r$。逐点看，每个固定同伦群最终稳定，逆极限的 $\lim^1$ 项为零（分支处亦然），故 $\tr r V\simeq Y_r$。反向取截断后再取极限，由空间的 Postnikov 收敛性恢复原图。对另一塔 $\widetilde Y_r$ 的极限 $\widetilde V$，由截断伴随，
+\[
+ \Map(V,\widetilde V)\simeq\lim_r\Map(V,\widetilde Y_r)
+              \simeq\lim_r\Map(Y_r,\widetilde Y_r).
+\]
+\focus{无限情形要保留逐阶相容的比较，不能直接用各阶等价类的集合极限替代分类空间的极限。本篇只解答预层问题，不预设层内截断塔的收敛性。}
+
+\end{document}

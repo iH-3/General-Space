@@ -896,9 +896,11 @@
 
 ### E03　固定零阶空间的提升
 
-**待研究** · 延伸 · [10](../raw/10-higher-spaces/higher.tex) §4
+**已证** · 延伸 · [原稿 10 §4](../raw/10-higher-spaces/higher.tex#L115) · [原稿 43 定理 2](../raw/43-postnikov-lifts/postnikov-lifts.tex#L73) · [命题 3 与例 4](../raw/43-postnikov-lifts/postnikov-lifts.tex#L100) · [命题 5 与例 6](../raw/43-postnikov-lifts/postnikov-lifts.tex#L122) · [系数检验](../raw/43-postnikov-lifts/postnikov-lifts.tex#L150) · [定理 10](../raw/43-postnikov-lifts/postnikov-lifts.tex#L178) · [定理 11 与例 12](../raw/43-postnikov-lifts/postnikov-lifts.tex#L191) · [等价与重构](../raw/43-postnikov-lifts/postnikov-lifts.tex#L223)
 
 固定集合值函子及各阶局部系数系统，构造逐阶提升的障碍与等价关系。先在群作用基上检验，区分逐点可提升与自然相容的提升。
+
+**结论**　对小 $\infty$-范畴上的空间值预层，先在零阶函子的元素范畴上求解首层的共轭与四面体方程，并让各阶系数同时满足搬运方程。不指定逐点粘合类时，这就是整塔存在的充要条件。群作用基上按稳定子分解，首层的外作用有中心系数的三阶障碍；一般指标上即使所有对象都没有非平凡自同构，首层仍可能无解。固定前层 $Y$ 和实际系数 $A$ 后，第 $r\ge2$ 层的带标识等价类由 $H^{r+1}(\int Y;A)$ 分类。指定逐点粘合类时，延拓障碍落在相对 $H^{r+2}$。仅固定限制类与还固定限制等价的答案可不同。整塔判等须保留逐阶比较的相容性。
 
 关联　[E08](#e08) · [E07](#e07)
 
