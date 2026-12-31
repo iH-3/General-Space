@@ -748,9 +748,11 @@
 
 ### D01　维数跳跃轨迹
 
-**待研究** · 原题 · [09](../raw/09-intersection-geometry/intersection.tex) §7
+**已证** · 原题 · [原稿 09 §7](../raw/09-intersection-geometry/intersection.tex#L178) · [原稿 40 定理 2](../raw/40-dimension-jumps/dimension-jumps.tex#L68) · [广义参数](../raw/40-dimension-jumps/dimension-jumps.tex#L84) · [命题 4](../raw/40-dimension-jumps/dimension-jumps.tex#L93) · [定理 5](../raw/40-dimension-jumps/dimension-jumps.tex#L121) · [定理 6](../raw/40-dimension-jumps/dimension-jumps.tex#L143) · [例 7](../raw/40-dimension-jumps/dimension-jumps.tex#L166)
 
 给定有限表示的参数族，指定纤维维数的阈值。确定何种有限性或适当性保证跳跃轨迹由严格理想系统切出，并比较闭集与带重数的闭子空间。
+
+**结论**　有限表示概形族的维数阈值集局部可构造，适当时闭。只要求在域值点上相符，存在严格理想系统当且仅当阈值集闭；要求在每个测试谱上逐点成立的子函子本身为严格闭子空间，则当且仅当阈值集既开又闭。对一般广义参数，后一判据逐仿射测试应用。对 $\mathbb P^N$ 中次数至多 $D$ 的有限齐次表示，取 $D\ge1$、$0\le d\le N$。检测维数至少 $d$ 时，通用切片满行子式法的最优统一次数为 $(N+1-d)(D-1)+1$；不切片时，定理 6 给出单次 Hilbert 函数阈值的充要条件。两种方程均可任意换环，不能只凭支集唯一指定厚度。
 
 关联　[D09](#d09) · [D02](#d02)
 

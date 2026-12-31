@@ -1,0 +1,197 @@
+% !TeX program = xelatex
+% UTF-8. Run XeLaTeX twice. Fonts: Noto Serif CJK SC and Noto Sans CJK SC.
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec,amsmath,amssymb,booktabs,xcolor,fancyhdr,lastpage}
+\usepackage[left=25mm,right=25mm,top=25.5mm,bottom=24mm,headheight=26pt,headsep=8mm,footskip=12mm]{geometry}
+\definecolor{ink}{HTML}{193749}
+\definecolor{accent}{HTML}{006966}
+\definecolor{muted}{HTML}{506477}
+\definecolor{wash}{HTML}{EEF6F5}
+\usepackage[unicode,colorlinks,urlcolor=accent,linkcolor=accent,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={纤维维数跳跃的闭性与参数方程},pdfsubject={广义空间研究问题 D01}}
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1.4pt
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}广义空间\quad{\color{accent} / }\quad 维数跳跃与参数方程}
+\fancyhead[R]{\small\sffamily\color{accent}原始笔记\quad 40\enspace / \enspace D01}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}维数跳跃与参数方程}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage\enspace{\color{muted}/\enspace\pageref*{LastPage}}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\linespread{1.23}\raggedbottom\emergencystretch=3em
+\newcommand{\topic}[1]{\clearpage\section[#1]{\color{ink}\sffamily #1}}
+\newcommand{\key}[1]{\par\smallskip{\sffamily\bfseries\color{accent}#1}\quad}
+\newcommand{\focus}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}%
+\noindent\colorbox{wash}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Proj}{Proj}
+\DeclareMathOperator{\Fit}{Fitt}
+\DeclareMathOperator{\rk}{rank}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Aff}{\mathbb A}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\JJ}{\mathcal J}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\st}[2]{\href{https://stacks.math.columbia.edu/tag/#1}{#2}}
+\newcommand{\src}[2]{\href{https://github.com/iH-3/General-Space/blob/65ad0860f9d71dd8510a7151cf4b9709409bf6bd/raw/#1}{#2}}
+\begin{document}
+{\sffamily\bfseries\color{ink}\LARGE 纤维维数跳跃的闭性与参数方程\par}
+{\sffamily\color{accent}广义空间原始笔记 40\quad 2026 年 12 月 31 日\quad D01}
+
+\section[闭集、逐点条件与严格方程]{\sffamily\color{ink}闭集、逐点条件与严格方程}
+\src{09-intersection-geometry/intersection.tex\#L178}{原稿 09 第 7 节}的交族 $\mathbb Z[x]/(px)$ 在特征 $p$ 的纤维多出一维。若用 $p^2x$ 代替 $px$，所有域上的维数仍相同。要谈跳跃轨迹的重数，先要说明保留哪一种参数条件。
+
+设 $f:X\to S$ 是有限表示的概形态射，$d\ge0$。约定空纤维维数为 $-\infty$。考虑
+\[
+ D_d=\{s\in S:\dim X_s\ge d\},\qquad
+ \NN_d(T)=\{u:T\to S:\ |u|(|T|)\subseteq D_d\}.             \tag{1}
+\]
+由\st{05F6}{纤维维数的换基不变性}，后一条件等价于 $X_T\to T$ 的每个纤维维数至少为 $d$。作为集合，$D_d$ 随任意换基取逆像。
+
+\focus{闭集 $D_d$ 可以带上不同的闭子概形结构。逐点条件 $\NN_d$ 本身由严格理想系统切出，当且仅当 $D_d$ 既开又闭。若有有限齐次方程，第 4–5 节给出两种随任意换环相容的严格方程，它们只要求在域值点上与式 (1) 一致。}
+
+\key{命题 1（何时是闭集）} $D_d$ 局部可构造，因而闭当且仅当对特化稳定。适当态射保证闭性；平坦且有限表示保证开性；两者兼有时纤维维数局部常值。
+
+\key{证明} \st{05F9}{有限表示态射的纤维维数等值集局部可构造}。在仿射底上用有限个仿射图及其代数生成元数给出纤维维数上界，故只须取有限并。仿射谱上的可构造集是有限个 $V(J)\cap D(a)$ 的并，其中 $J$ 有限生成。每一块闭包中的点 $\mathfrak p$ 都是该块某点的特化：否则 $(R_\mathfrak p/JR_\mathfrak p)_a=0$，通分就得到避开该块的开邻域。这也给出开性与对一般化稳定的等价。
+
+适当时，纤维局部维数至少为 $d$ 的点在 $X$ 中成闭集，$D_d$ 正是它的闭像。相应的上半连续、下半连续和局部常值结论依次见 \st{0D4I}{Stacks 0D4I}、\st{0D4H}{0D4H}、\st{0D4J}{0D4J}。\done
+
+\key{反例} $S=\Aff^1_k$，坐标为 $t$。取 $X=S\amalg(\Aff^1_k\times D(t))$ 自然投影到 $S$。该态射平坦、分离、有限表示，所有纤维非空，但 $D_1=D(t)$ 不闭。
+
+\topic{逐点条件究竟能否表示？}
+按\src{01-foundations/general-spaces.tex\#L132}{原稿 01 第 5 节}，严格理想系统要求每个仿射参数 $x:\Spec R\to S$ 的理想 $J_x$ 满足 $J_{x_B}=J_xB$。在概形上这等价于给定闭子概形：在仿射开集上取定义理想，局部化相容性使之粘合。
+
+\focus{\textbf{定理 2}\quad 设 $D\subseteq |S|$ 局部可构造，以 $\NN_D$ 记式 (1) 的逐点条件。它能由概形表示，当且仅当 $D$ 开；允许代数空间也不扩大范围。它能由严格理想系统切出，当且仅当 $D$ 既开又闭。底概形不必诺特。}
+
+\key{第一步：闭支集的局部障碍} 设 $S=\Spec R$，$R$ 局部，$D=V(J)$ 包含闭点，$J$ 有限生成。若 $\NN_D$ 由代数空间 $Z$ 表示，取一个仿射概形 $U$ 到 $Z$ 的 étale 映射，使其像含闭点给出的 $Z$ 上的点。可由\st{025Y}{代数空间的 étale 图}取得。若 $Z$ 是概形，只需取仿射开邻域。
+
+因 $U\to S$ 的像落在 $V(J)$ 内，$J\OO_U$ 是有限生成的幂零元理想，故存在 $b\ge1$ 使 $J^b\OO_U=0$。另一方面每个 $T_n=\Spec(R/J^n)$ 都有唯一的提升 $T_n\to Z$。于是
+\[
+                         U\times_Z T_n\longrightarrow T_n
+\]
+是满的 étale 态射：像开且包含局部谱的闭点。沿此忠实平坦覆盖检验零映射，得 $J^b\subseteq J^n$ 对所有 $n$ 成立。取 $n=b+1$，由 Nakayama 引理知 $J^b=0$，即 $D=S$。
+
+\key{第二步：非开支集归约到第一步} 若 $D$ 不开，由命题 1 中的拓扑判据，可在某个 $s\in D$ 的局部谱中找到一个不属于 $D$ 的一般化。取补集中按包含极大的素理想 $\mathfrak p$。它存在，因为补集可构造，素理想链的并仍在补集中：描述可构造集的有限多个元素的隶属关系在链上最终稳定。
+
+换到 $\Spec(\OO_{S,s}/\mathfrak p)$，支集变成除了泛点外的全部点。单点泛点集可构造且对一般化稳定，因此开，且为有限个基本开集的并。支集遂由一个有限生成理想定义，包含闭点但不含泛点，违背第一步。这里表示性随换基保持。
+
+若 $D$ 开，像落在其中就唯一经该开子概形分解；这支开浸入同时是闭浸入当且仅当 $D$ 也闭。由表示的唯一性得余下结论。\done
+
+\key{一般广义参数空间} 若每个 $x:\Spec R\to\mathbb V$ 都给出有限表示族 $X_x$，且沿测试环同态按换基相容，则逐点维数条件是严格闭子空间，当且仅当每个测试谱上的跳跃集都既开又闭。必要性逐图用定理 2；反之，在每个测试谱上取相应开闭子概形的理想。开闭子概形由支集唯一确定且取逆像仍开闭，因而这些理想自动满足严格等式。
+
+\topic{严格闭子空间与整族无穷小邻域}
+\key{命题 3（只指定域值点）} 存在严格理想系统，在每个域值点上恰好切出 $D_d$，当且仅当 $D_d$ 闭。必要性取剩余域点。充分性可固定 $D_d$ 的诱导既约闭子概形，并对每个参数延拓其理想。若 $S$ 拟紧拟分离，还可以选有限型准凝聚理想：补开集局部可构造且开，故在每个仿射开集上拟紧，用 \st{01PH}{Stacks 01PH} 即可。
+
+此法先在原底上选定方程，再换基。若每次都重新取既约结构，便不再严格：沿 $k[t]\to k[u]$，$t\mapsto u^2$，$(t)$ 延拓为 $(u^2)$，新支集的根理想却为 $(u)$。
+
+\key{不能仅用支集选出自然厚度} 假设只凭底概形和闭支集就能指定相应闭子概形，且与任意换基相容。在 $k[t]$ 上给原点的理想必为 $(t^b)$，$b\ge1$。自换基 $t\mapsto t^2$ 保持支集，却把理想变为 $(t^{2b})$，矛盾。这不排除利用族本身的额外数据。
+
+\key{命题 4（不选单一厚度）} 在仿射参数图上写 $D_d=V(J)$，$J\subset R$ 有限生成。这在 $D_d$ 闭时总能做到，因为补开集拟紧。则对每个 $R$-代数 $B$，
+\[
+ \Spec B\to\Spec R\text{ 满足逐点条件}
+       \quad\Longleftrightarrow\quad
+         J^nB=0\ \text{对某个 }n\ge1.                    \tag{2}
+\]
+因此在仿射测试上 $\NN_d=\bigcup_{n\ge1}h_{R/J^n}$，每一层都是严格闭子空间。两个有限生成理想只要有相同根理想，它们的幂塔就互相共尾。
+
+\key{证明} 左边等价于 $JB$ 落在 $B$ 的幂零根中。取 $J$ 的有限组生成元，各自的幂零指数之和就是可取的 $n$。同理若 $V(J)=V(K)$ 且 $K$ 也有限生成，则有 $J^a\subseteq K$ 和 $K^b\subseteq J$；取幂即得共尾。式 (2) 适用于所有仿射测试，故任意换基后仍适用。非拟紧测试一般只能局部选 $n$。\done
+
+\key{方程闭包会丢失什么} 对原底环 $R$，这些测试的交核是 $\bigcap_n J^n$，因为商环点都允许。取 $R=k[t], J=(t)$，交核为零，故包含全部测试的最小闭子概形是整条直线。但换到 $t=1$ 后支集为空，交核为单位理想。交核本身并非严格系统。
+
+\key{有限表示的作用} 取 $R=\prod_{n\ge1}k$ 和有限支承序列的理想 $J=\bigoplus_{n\ge1}k$。闭浸入 $\Spec(R/J)\to\Spec R$ 适当但非有限表示。$J$ 由幂等元生成，所以其像全为幂零元就等价于其像为零，逐点非空条件已由此闭浸入表示。但 $V(J)$ 不开：补集是无限多个互不相交的非空坐标基本开集之并，不拟紧。
+
+\topic{用通用线性切片写出有限方程}
+在任意底环 $R$ 上固定齐次表示
+\[
+ X=\Proj R[x_0,\ldots,x_N]/(F_1,\ldots,F_m),\qquad
+ \deg F_i=e_i\le D,\quad D\ge1.
+\]
+取 $0\le d\le N$，记 $u=N+1-d$；$d>N$ 时轨迹为空。以 $u$ 个变量 $z_1,\ldots,z_u$ 作通用代换 $x_i=\sum_j a_{ij}z_j$，写 $A=(a_{ij})$，$S=R[A][z_1,\ldots,z_u]$，只按 $z$ 分次。取
+\[
+ n_*=u(D-1)+1,\qquad
+ \Phi_n(A):\bigoplus_i S_{n-e_i}\longrightarrow S_n,\quad
+      (G_i)\longmapsto\sum_iG_i F_i(Az).                  \tag{3}
+\]
+负次空间为零。令 $J_n$ 由 $\Phi_n(A)$ 所有满行子式作为 $A$ 的多项式的全部系数生成；列不够时取零理想。
+
+\focus{\textbf{定理 5（切片方程）}\quad 每个固定的 $n\ge n_*$ 都给出 $V(J_n)=D_d$，且此理想的构造与任意换环相容。作为式 (3) 对所有次数至多 $D$ 的表示都有效的最低次数，$n_*$ 最优。}
+
+\key{证明} 系数提取与子式均随换环相容。验支集可扩到代数闭域。当代换矩阵 $A$ 满列秩时，它给出余维 $d$ 的线性子空间。若 $\dim X_s\ge d$，则每个这样的子空间都与纤维相交（逐次截超平面）。在公共点求值可见 $\Phi_n(A)$ 不满行秩。满列秩代换稠密，所以子式作为多项式恒为零。
+
+若 $\dim X_s<d$，逐次选独立的超平面，使其不包含当前交的任何分量，得到一个不与纤维相交的切片。将各切片方程乘上所有补足到 $D$ 次的单项式，仍无射影公共零点。由无限域上的有限次线性避让，可从它们的线性张成中依次取 $u$ 个 $D$ 次式，使每次射影维数至少下降一，最后没有公共点。它们在多项式环中是齐次参数系，因而是\st{02JN}{正则序列}（在齐次极大理想处检验即可）。每模去一项，Hilbert 级数乘 $1-T^D$，故最后为
+\[
+                    (1+T+\cdots+T^{D-1})^u .             \tag{4}
+\]
+故从 $n_*$ 起切片商的分次片全为零，有满行子式非零。\done
+
+\key{最优性} 取 $x_0^D,\ldots,x_{u-1}^D$，纤维维数小于 $d$。一般代换后仍是 $u$ 个独立线性型的 $D$ 次幂。式 (4) 在 $0\le n<n_*$ 每次均非零，故这些次数的子式都恒为零，误把该纤维计入。
+
+\key{换坐标} 改变环境线性坐标等于对 $A$ 作可逆线性代换，系数理想双向包含。更换同一齐次理想的生成系也不改变 $J_n$，因为满行子式生成的是切片商第 $n$ 次片的第零 Fitting 理想。这里不声称只要 $\Proj$ 相同，未饱和的齐次理想就可以任意替换。
+
+\topic{不用切片：单个分次片的精确阈值}
+仍用第 4 节的表示。设原齐次商环的第 $n$ 次片为 $M_n$，$n\ge0$，记
+\[
+ A_n=\binom{n+d}{d},\qquad
+ B_n=[T^n]\frac{(1+T+\cdots+T^{D-1})^u}{(1-T)^d}.
+\]
+这次直接读取原方程在该次数的商空间维数 $H_s(n)=\dim_{\kappa(s)}(M_n\otimes_R\kappa(s))$，不使用通用切片的系数。
+
+\focus{\textbf{定理 6（最佳统一分界）}\quad 在只给 $N,d,D$ 且不限制方程个数的类中，
+\[
+ \dim X_s\ge d\ \Longrightarrow\ H_s(n)\ge A_n,\qquad
+ \dim X_s<d\ \Longrightarrow\ H_s(n)\le B_n .
+\]
+两个界都能取到。仅用 $H_s(n)\ge q$ 一条不等式统一判定维数阈值的充要条件是 $B_n<q\le A_n$。}
+
+\key{证明} 可先扩到代数闭域 $k$。若纤维维数至少 $d$，取一个维数至少 $d$ 的不可约分量，其齐次坐标环的超越次数至少 $d+1$。坐标中可选出 $d+1$ 个代数无关元，其 $n$ 次单项式给出下界。线性子空间 $\PP^d$ 取到等号。
+
+若纤维维数小于 $d$，按第 4 节选 $d$ 个独立线性型，模去后商环是式 (4) 对应的完全交环的商。取切片商的一组齐次基并提升。让 $k[t_1,\ldots,t_d]$ 的变量分别按这 $d$ 个线性型作用，则这些提升生成原分次环作为该多项式环上的模。事实上，任一齐次元减去提升的线性组合，余项可写为各线性型乘上低一次的系数之和，按次数归纳即可。故逐项上界为式 (4) 乘以 $(1-T)^{-d}$。第 4 节的幂方程加上 $d$ 个自由坐标恰取等号。两端的例子也说明分界条件必要。\done
+
+\key{直接取值} 对 $d=0$ 取 $n=n_*$。对 $d\ge1$，有
+\[
+ B_n\le D^u\binom{n+d-1}{d-1},\qquad
+ A_n=\frac{n+d}{d}\binom{n+d-1}{d-1}.
+\]
+故 $n>d(D^u-1)$ 就足够；若要最低可行次数，只需从零开始比较 $A_n,B_n$。
+
+\key{严格理想} 取任一可行的 $(n,q)$，用 $\Fit_{q-1}(M_n)$ 作方程。原方程的次数 $n$ 乘法矩阵给出有限表示，有 $b=\binom{n+N}{N}$ 行。取 $b-q+1$ 阶子式即可。由\st{07Z6}{Fitting 理想的换环公式}，即使换环不平坦，所得理想也严格相容。
+
+\key{次数对照} 取 $N=D=2,d=1$。切片只需 $n_*=3$。不切片时 $A_n=n+1$，$B_n$ 依次为 $1,3,4,4,\ldots$，故到 $n=4$ 才能统一分开，取 $q=5$。
+
+\topic{同一个族可以有不同的无穷小结构}
+\key{例 7} 取域 $k$，$R=k[t]$，$a\ge1$，在 $\PP^1_R$ 内令
+\[
+             X_a=V_+(t^a x_0),\qquad d=1 .
+\]
+$t\ne0$ 的纤维是点 $[0:1]$，$t=0$ 的纤维是整条射影直线。于是 $D_1=V(t)$。对 $n\ge1$，$x_1^n$ 无关系，含 $x_0$ 的其余 $n$ 个单项式各有关系 $t^a$，故
+\[
+ M_n\simeq R\oplus(R/(t^a))^n,\qquad
+ \Fit_{q-1}(M_n)=(t^{a(n+2-q)})\quad(2\le q\le n+1).
+                                                        \tag{5}
+\]
+确实，矩阵有一行零，其余为 $t^a$ 倍的 $n$ 阶单位阵。这里 $A_n=n+1$，$B_n=1$。
+
+\key{同一参数的四种问法} 给定 $R\to B$，记 $t$ 的像为 $b$。
+\begin{center}
+\renewcommand{\arraystretch}{1.38}
+\begin{tabular}{@{}ll@{}}
+\toprule
+参数条件 & 在 $B$ 中的判据\\
+\midrule
+每个纤维的维数都至少为 1 & $b$ 幂零\\
+经原底上的既约闭支集分解 & $b=0$\\
+$X_{a,B}$ 包含整条 $\PP^1_B$ & $b^a=0$\\
+第 $n$ 次片取阈值 $q=2$ & $b^{an}=0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+第三行可代入 $[1:0]$ 看必要性，充分性显然。在忠实平坦覆盖后要求此包含关系也不变，所以实际条件、局部条件及其方程闭包都是 $V(t^a)$。第 4 节切片只剩一个变量，子式的系数理想也是 $(t^a)$，与式 (5) 中 $q=n+1$ 的选择相同。
+
+\key{一次检出差异} 固定 $a=2$，在 $B=k[\epsilon]/(\epsilon^4)$ 中取 $b=\epsilon$。第一行成立，第二、三行不成立，第四行在 $n=1$ 时不成立而在 $n=2$ 时成立。域值点却无法区分表中任何两行。
+
+\focus{对一般广义参数空间，逐个仿射测试判定闭性还不足以粘合任意选出的厚度。若族在每个测试上有相容的齐次表示，且 $N,d,D$ 和检验次数、阈值事先固定，第 4、5 节的构造直接给出严格系统。若跳跃集闭而不开，逐点条件在仿射图上由式 (2) 的整座幂塔给出，不是某个固定厚度。}
+\end{document}
