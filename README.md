@@ -53,6 +53,7 @@
 | 30 | 幂等迭代与自然单位 | [PDF](raw/30-idempotent-iteration/idempotent-iteration.pdf) · [TeX](raw/30-idempotent-iteration/idempotent-iteration.tex) |
 | 31 | 二阶广义空间、张量升阶与恢复定理 | [PDF](raw/31-tensor-lift/tensor-lift.pdf) · [TeX](raw/31-tensor-lift/tensor-lift.tex) |
 | 32 | 截断环上的理想提升与幂零邻域 | [PDF](raw/32-ideal-lifts/ideal-lifts.pdf) · [TeX](raw/32-ideal-lifts/ideal-lifts.tex) |
+| 33 | 单位轨道的集合层化与局部生成元数 | [PDF](raw/33-orbit-sheaves/orbit-sheaves.pdf) · [TeX](raw/33-orbit-sheaves/orbit-sheaves.tex) |
 
 第 01 篇第 1–3 节讨论广义点、仿射化与态射，第 4–5 节讨论零点闭包和理想系统，第 6–7 节讨论基变换与下降，第 8–11 节讨论朴素射影化、齐次理想与射影态射。
 
@@ -118,6 +119,8 @@
 
 第 32 篇解决 [B04](research/records.md#b04)。任意阶截断环上，指定垂直核的理想提升归结为一次模同态延拓。第 2–3 节给出三阶障碍及首次平坦提升失败的例子，第 4–5 节讨论相容塔、换环与两种幂零邻域。
 
+第 33 篇解决 [C29](research/records.md#c29)。任意模的单位轨道在 Zariski、fpqc 和有限纯净拓扑下的集合层化均为局部循环子模函子。第 2–4 节给出局部生成元数的纤维公式和子模下降的直接证明，第 5 节同时处理一般线性群作用下的元组轨道。
+
 ## 编译
 
 各篇均使用 XeLaTeX，需安装 Noto Serif CJK SC 和 Noto Sans CJK SC 字体。在仓库根目录运行
@@ -159,4 +162,5 @@
 (cd raw/30-idempotent-iteration && latexmk -xelatex idempotent-iteration.tex)
 (cd raw/31-tensor-lift && latexmk -xelatex tensor-lift.tex)
 (cd raw/32-ideal-lifts && latexmk -xelatex ideal-lifts.tex)
+(cd raw/33-orbit-sheaves && latexmk -xelatex orbit-sheaves.tex)
 ```

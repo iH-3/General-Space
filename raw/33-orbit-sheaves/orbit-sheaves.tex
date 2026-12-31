@@ -1,0 +1,174 @@
+% !TeX program = xelatex
+% UTF-8. Run XeLaTeX twice. Fonts: Noto Serif CJK SC and Noto Sans CJK SC.
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec,amsmath,amssymb,booktabs,xcolor,fancyhdr,lastpage}
+\usepackage[left=25mm,right=25mm,top=25.5mm,bottom=24mm,headheight=26pt,headsep=8mm,footskip=12mm]{geometry}
+\definecolor{ink}{HTML}{193749}
+\definecolor{accent}{HTML}{006966}
+\definecolor{muted}{HTML}{506477}
+\definecolor{wash}{HTML}{EEF6F5}
+\usepackage[unicode,colorlinks,urlcolor=accent,linkcolor=accent,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={单位轨道的集合层化与局部生成元数},pdfsubject={广义空间研究问题 C29}}
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1.4pt
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}广义空间\quad{\color{accent} / }\quad 单位轨道的集合层化}
+\fancyhead[R]{\small\sffamily\color{accent}原始笔记\quad 33\enspace / \enspace C29}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}单位轨道的集合层化}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage\enspace{\color{muted}/\enspace\pageref*{LastPage}}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\linespread{1.23}\raggedbottom\emergencystretch=3em
+\newcommand{\topic}[1]{\clearpage\section[#1]{\color{ink}\sffamily #1}}
+\newcommand{\key}[1]{\par\smallskip{\sffamily\bfseries\color{accent}#1}\quad}
+\newcommand{\focus}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}%
+\noindent\colorbox{wash}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Ann}{Ann}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\coker}{coker}
+\newcommand{\pp}{\mathfrak p}
+\newcommand{\qq}{\mathfrak q}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\Cyc}{\mathcal C}
+\newcommand{\Jp}{J_{\mathrm{pur}}}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\src}[2]{\href{https://github.com/iH-3/General-Space/blob/c19e127aea36c86fd50d06ea38bc3fe779eca006/raw/#1}{#2}}
+\begin{document}
+{\sffamily\bfseries\color{ink}\LARGE 单位轨道的集合层化与局部生成元数\par}
+{\sffamily\color{accent}广义空间原始笔记 33\quad 2026 年 12 月 31 日\quad C29}
+
+\section[从向量的轨道到子模]{\sffamily\color{ink}从向量的轨道到子模}
+固定交换幺环 $R$ 及任意 $R$-模 $M$。对每个交换含幺 $R$-代数 $A$，记 $M_A=M\otimes_R A$，$Q_M(A)=M_A/A^\times$，保留零向量。本文回答 \src{26-pure-topology/pure-topology.tex\#L239}{原稿 26 末的集合层化问题}。不要求 $M$ 有限生成、投射或平坦。
+
+对 $A$-模 $P$、子模 $N\subseteq P$ 和 $A\to B$，约定
+\[
+ N[B]=\im(N\otimes_A B\longrightarrow P\otimes_A B).
+ \tag{1}
+\]
+这是 $P\otimes_A B$ 中由 $n\otimes1$（$n\in N$）生成的子模，故 $N[B][C]=N[C]$。记 $\Cyc_{M,d}(A)$ 为 $M_A$ 中在某个 Zariski 开覆盖上至多由 $d$ 个元素生成的子模全体，$d\ge0$。按式 (1) 换环，局部生成族拉回后仍生成像。
+
+\key{定理 1（C29）} 由 $[x]\mapsto Ax$ 诱导的典范同构为
+\[
+ \boxed{\,a_{\mathrm{Zar}} Q_M\ \simeq\
+ a_{\mathrm{fpqc}} Q_M\ \simeq\ a_{\mathrm{pur}} Q_M\
+ \simeq\ \Cyc_{M,1}.\,}
+ \tag{2}
+\]
+更一般地，令 $Q_{M,d}(A)=M_A^d/\GL_d(A)$，对 $d\ge1$ 将元组看成 $A^d\to M_A$，以可逆矩阵预合成。取像给出上述三种集合层化与 $\Cyc_{M,d}$ 的典范同构。结论也适用于两端之间的 étale、fppf 拓扑。
+
+\focus{这里的纯净覆盖是有限族 $A\to B_i$，要求 $A\to\prod_i B_i$ 纯净，即对每个 $A$-模 $X$ 都有 $X\hookrightarrow X\otimes_A\prod_i B_i$，不要求平坦。由 \src{26-pure-topology/pure-topology.tex\#L64}{原稿 26 第 2 节}，$J_{\rm Zar}\subseteq J_{\rm fpqc}\subseteq\Jp$。本结论是特定预层的层化比较，不是说这些拓扑相同。}
+
+\key{为何必须取像} 令 $A=k[t]$，$P=A$，$N=(t)$，$B=A\times A/(t)$，其中 $k$ 为域。对角换环有第一投影作左逆，故纯净。但
+\[
+ N\otimes_A B\simeq (t)\times k,\qquad N[B]=(t)\times0.
+\]
+在 $(t)$ 上方的两个点中，第一分量处的像需要一个生成元，第二分量处的像却为零，而抽象张量积在两处均需要一个生成元。第 3 节将说明为何必须取纤维上的最大值。
+
+\topic{每条纤维上选取一个纯净局部化}
+先把纯净性写成线性方程的形式：设 $C\to T$ 纯净，$u:X\to Y$ 为任意 $C$-线性映射，$y\in Y$。则
+\[
+ y\otimes1\in\im(u\otimes_C T)\ \Longrightarrow\ y\in\im u .
+ \tag{3}
+\]
+事实上 $y$ 在 $\coker u$ 中的类张量后为零，故原来为零。这里既不限制未知量所在的模，也不要求余核有限表示。
+
+\key{引理 2（局部判据）} 环同态 $A\to B$ 纯净，当且仅当对每个 $\pp\in\Spec A$ 存在 $\qq\in\Spec B$，收缩为 $\pp$，且
+\[
+ A_{\pp}\longrightarrow B_{\qq}\quad\text{纯净}.
+ \tag{4}
+\]
+若 $A\to B$ 纯净，则满足式 (4) 的点在该纤维中构成非空闭集。所取 $\qq$ 同时适用于所有 $A_\pp$-模。
+
+\key{证明} 假设 $A\to B$ 纯净。令 $C=A_{\pp}$，$\mm=\pp C$，$T=C\otimes_A B$。因 $X\otimes_C T=X\otimes_A B$ 对任意 $C$-模成立，$C\to T$ 纯净。令
+\[
+ J=\sum_{(X,x)}\Ann_T(x\otimes1),
+\]
+其中 $X$ 遍历有限表示 $C$-模的代表，$0\ne x\in X$。对 $v\in\mm$ 取 $X=C/(v)$ 中的 $\bar1$，得到 $\mm T\subseteq J$。
+
+若 $J=T$，则有有限多个 $X_i,x_i$ 和 $b_i\in T$ 满足 $\sum_i b_i=1$，$b_i(x_i\otimes1)=0$。对映射
+\[
+ C^s\longrightarrow C\oplus\bigoplus_{i=1}^s X_i,\qquad
+ (a_i)\longmapsto\left(\sum_i a_i,(a_i x_i)_i\right)
+\]
+应用式 (3)，得到 $\sum_i a_i=1$ 且 $a_ix_i=0$。局部环中必有某个 $a_i$ 是单位，与 $x_i\ne0$ 矛盾。故 $J$ 是真理想。
+
+取 $\mathfrak r\in V(J)\subseteq\Spec T$。它在 $C$ 上收缩为 $\mm$，对应 $B$ 中的 $\qq$，且 $T_{\mathfrak r}=B_{\qq}$。每个上述 $x\otimes1$ 在此局部化后非零，因其消去子包含于 $\mathfrak r$。用 \src{26-pure-topology/pure-topology.tex\#L54}{原稿 26 命题 1} 的有限表示模判据，式 (4) 成立。这里能只检验有限表示模，是因为任意模都是有限表示模的滤过余极限，且滤过余极限保持单射。反过来，满足式 (4) 的点必包含所有这些消去子，故恰得 $V(J)$。
+
+最后，若每条纤维都有这样的点，任意模中张量到 $B$ 后消失的元素在所有 $A_{\pp}$ 上都为零，所以原来为零。\done
+
+\topic{像子模的最小生成元数}
+记 $\mu_C(U)$ 为 $C$-模 $U$ 的生成集的最小基数，允许无限基数，$\mu_C(0)=0$。设 $A\to B$ 纯净，$P$ 为任意 $A$-模，$N\subseteq P$ 为子模。
+
+\key{定理 3（精确的纤维公式）} 对每个 $\pp\in\Spec A$，
+\[
+ \boxed{\quad\mu_{A_\pp}(N_\pp)
+ =\max_{\qq\cap A=\pp}\mu_{B_\qq}\bigl(N[B]_\qq\bigr).\quad}
+ \tag{5}
+\]
+引理 2 选出的任一点对全部 $P,N$ 同时取到最大值。反过来，某点若对所有 $P,N$ 都取到左边的值，则该点满足式 (4)。
+
+\key{证明} 记 $C=A_\pp$，$T=B_\qq$。任意生成族换环后生成像，故右边每一项至多为左边。选式 (4) 的点，记 $W=N[B]_\qq$。若 $W$ 由来自 $N_\pp$ 的一族生成，令 $N_0$ 为该族在 $C$ 上的张成。每个 $n\in N_\pp$ 在 $(P_\pp/N_0)\otimes_C T$ 中消失，由纯净性知 $N_\pp=N_0$。
+
+若 $W$ 有限生成，所有 $n\otimes1$ 在剩余域上的像张成 $W/\qq T W$。在这些像中选一组基。由 \href{https://stacks.math.columbia.edu/tag/07RC}{\mbox{Nakayama 引理}}，对应的元素生成 $W$，个数恰为 $\mu_T(W)$。若 $\mu_T(W)=\kappa$ 为无限基数，把一组大小为 $\kappa$ 的生成族逐项写成有限和；涉及至多 $\kappa$ 个来自 $N_\pp$ 的元素，仍生成 $W$。两种情形都由上一段得到反向不等式。
+
+若式 (4) 失败，取一个 $C$-模 $P$ 和非零元素 $x$，使 $x\otimes1=0$ 于 $P\otimes_C T$。限制标量到 $A$ 并取 $N=Ax$，则 $N_\pp=Cx\ne0$ 而 $N[B]_\qq=0$，矛盾。\done
+
+\key{推论 4（局部生成界下降）} 对任意有限的 $d\ge0$，$N[B]$ 在 Zariski 局部至多由 $d$ 个元素生成，当且仅当 $N$ 具有同样性质。
+
+\key{证明} 只证下降。由拟紧性取有限主开覆盖，将各支有限生成族清分母，合起来生成 $N[B]$，因为所得商在覆盖上为零。将这些生成元写成有限和，涉及 $N$ 中有限多个元素。它们张成 $N_0$，纯净性应用于 $P/N_0$ 给出 $N=N_0$。由式 (5)，每个 $N_\pp$ 至多需 $d$ 个生成元。将它们取分子，向 $N$ 的有限生成族逐项清分母，即在 $\pp$ 的某个主开邻域上生成 $N$。\done
+
+\focus{不能只检查每个茎。例：$A=k[t]$，$k$ 为无限域，$N=\bigoplus_{b\in k}A/(t-b)$。各茎都是循环模，但每个非空主开仍留有无穷多个非零直和项，因而在其上不有限生成。}
+
+\topic{直接下降子模，不先下降抽象模}
+\key{命题 5（子模等化子）} 设 $A\to B$ 纯净，$P$ 为 $A$-模，$H\subseteq P_B=P\otimes_A B$。记 $p_1,p_2:B\to B\otimes_A B$ 为两个因子映射。按式 (1) 取像。若 $H[p_1]=H[p_2]$，则
+\[
+ N=\{n\in P:n\otimes1\in H\}
+ \quad\text{是唯一满足}\quad N[B]=H\quad\text{的子模。}
+\]
+此为 \src{26-pure-topology/pure-topology.tex\#L118}{原稿 26 定理 5} 在纯净单支上的情形，以下给出不调用模有效下降定理的证明。
+
+\key{证明} 若 $H=N'[B]$，对 $P/N'$ 用纯净性即得 $N'=N$。显然 $N[B]\subseteq H$，只需证反向包含。用 $B_1,B_2$ 标记 $B$ 的两份拷贝。下文未标的张量积均在 $A$ 上取。令
+\[
+ \iota_1(p\otimes b)=p\otimes b\otimes1,\qquad
+ \iota_2(p\otimes b)=p\otimes1\otimes b .
+\]
+对 $h\in H$，由重叠上的相等可写
+\[
+ \iota_1(h)=\sum_{i=1}^s(b_i\otimes1)\,\iota_2(h_i),
+ \qquad b_i\in B_1,\quad h_i\in H .
+ \tag{6}
+\]
+式中括号表示在第一环因子上乘 $b_i$；第二环因子的系数已吸收进 $h_i$。另一方面，每个 $\iota_2(h_i)$ 都属于 $H[p_1]$，故在 $(P_{B_1}/H)\otimes B_2$ 中为零。
+
+令 $\bar z$ 表示 $z\in P_{B_1}$ 在商模 $P_{B_1}/H$ 中的类。考虑 $A$-线性映射
+\[
+ u:P^s\longrightarrow P_{B_1}\oplus (P_{B_1}/H)^s,\qquad
+ (n_i)\longmapsto
+ \left(\sum_i n_i\otimes b_i,\ (\overline{n_i\otimes1})_i\right).
+\]
+将 $u$ 张量 $B_2$ 后，$(h_i)_i$ 是 $(h,0)\otimes1$ 的原像：第一分量由式 (6) 给出，余下各分量正是上一段的消失条件。由式 (3)，存在 $(n_i)\in P^s$ 使 $u((n_i))=(h,0)$。于是每个 $n_i\in N$，且 $h=\sum_i n_i\otimes b_i\in N[B]$。\done
+
+\key{有限族} 对 $B=\prod_i B_i$，张量模、子模及其二重交上的像均按正交幂等元逐分量分解。空积为零环，只有零子模。故全部子模按式 (1) 构成纯净层。若每支都局部至多由 $d$ 个元素生成，则在有限不交并上仍有同一界。由推论 4，此界下降到 $A$，即 $\Cyc_{M,d}$ 是纯净层，从而是 fpqc 层和 Zariski 层。
+
+\topic{轨道层的识别与全局代表}
+\key{定理 1 的证明} 取像映射 $Q_{M,d}\to\Cyc_{M,d}$ 自然且 Zariski 局部满：在每个相应的主开集上选至多 $d$ 个生成元，再用零补齐。下面证明像相同的元组在 Zariski 局部属于同一轨道。
+
+在局部环 $(C,\mm)$ 上，若两个 $d$ 元组生成同一子模 $U$，从各元组中分别选出模 $\mm U$ 后构成基的子列。设其长度为 $s$。由 Nakayama 引理，这些子列都生成 $U$。分别置换到前 $s$ 位，再用初等列变换将其余各列化为零。两组前 $s$ 列间存在过渡矩阵，其模 $\mm$ 的像是基变换，故行列式为单位。补上恒等块即可。若 $U=0$，两个元组本来就都为零。
+
+逐点局部化使用上段结论。有限个矩阵条目、行列式的逆以及有限条模中等式均可在一个主开邻域上实现：先取共同分母，再缩小使各差为零。这不需要 $M$ 有限生成。故像相同就局部同轨。特别地 $d=1$ 时，若 $Ax=Ay$，则 $x,y$ 局部相差单位。
+
+由第 4 节，目标在三种拓扑下都是层。给定从轨道预层到任一相应集合层的映射，在有生成元组的主开覆盖上取代表并取其像。交上局部同轨保证这些像相同，因而唯一粘合，且细化或换环均不改变结果。这证明了所需的层化泛性质。\done
+
+\key{实际轨道与层化点} 对非零 $N\in\Cyc_{M,1}(A)$ 令 $C=A/\Ann_A(N)$。有限生成使消去子与局部化交换，局部生成元遂给出 $N$ 在 $C$ 上局部自由秩一。它有全局向量代表当且仅当 $N\simeq C$：任意生成元的消去子就是 $\Ann_A(N)$，反过来同构把 $1$ 送到生成元。此时选定一个生成元后，其余生成元都是它的唯一 $C$-单位倍，故代表的单位轨道组成 $C^\times/\im(A^\times)$ 的主齐性集。零子模单独给出唯一轨道。参照 \src{25-projective-descent/projective-descent.tex\#L106}{原稿 25 的有限坐标描述}。
+
+\key{例：两个轨道合并} 取 $A=R=\mathbb Z$，$M=\mathbb Z/5$。$1,2$ 不相差整数单位，却生成同一子模。它们在 $D(2)$ 上相差单位，在 $D(5)$ 上同为零。
+
+\key{例：没有全局代表} 在 $A=R=\mathbb Z[\sqrt{-5}]$，$M=A$ 上取 $I=(2,1+\sqrt{-5})$。写 $s=\sqrt{-5}$，则 $I^2\subseteq(2)$ 且含 $4$ 与 $2(1+s)-(1+s)^2=6$，故 $I^2=(2)$。分式理想 $I/2$ 是 $I$ 的逆，故 $I$ 局部主。商环有两个元素；若 $I=(a+b\sqrt{-5})$，则乘法矩阵行列式给出 $a^2+5b^2=2$，不可能。
+
+\focus{式 (2) 只比较集合层化。它保留像子模，不记录稳定子及代表之间的同构；也不把一般局部轨道提升为全局线模及截面。这里没有将结论扩至任意无限理想粘合覆盖。}
+\end{document}

@@ -168,7 +168,9 @@
 
 对任意使模有效下降的筛，下降商映射再取核。子模换环取像。纯净层化保持全局函数、严格相容理想系统及两种零点闭包，见[命题 6](../raw/26-pure-topology/pure-topology.tex#L155)。
 
-关联　[A06](#a06) · [A07](#a07) · [A15](#a15) · [G07](#g07)
+对有限纯净覆盖，[原稿 33 命题 5](../raw/33-orbit-sheaves/orbit-sheaves.tex#L128) 直接用余核上的单射性下降子模，无须先调用模的有效下降。
+
+关联　[A06](#a06) · [A07](#a07) · [A15](#a15) · [G07](#g07) · [C29](#c29)
 
 <a id="a17"></a>
 
@@ -726,11 +728,13 @@
 
 ### C29　朴素射影化的 fpqc 与纯净集合层化何时相同？
 
-**待研究** · 专题 · [原稿 26 §8](../raw/26-pure-topology/pure-topology.tex#L239)
+**已证** · 专题 · [原稿 26 §8](../raw/26-pure-topology/pure-topology.tex#L239) · [原稿 33 定理 1](../raw/33-orbit-sheaves/orbit-sheaves.tex#L55) · [定理 3 与推论 4](../raw/33-orbit-sheaves/orbit-sheaves.tex#L107) · [证明与例子](../raw/33-orbit-sheaves/orbit-sheaves.tex#L159)
 
 比较任意模的单位轨道在两种拓扑下的集合层化。线模及截面的群胚下降不能直接判定同构类的粘合。
 
-关联　[C03](#c03) · [C26](#c26) · [A16](#a16)
+**结论**　对任意 $R$-模 $M$，映射 $[x]\mapsto Ax$ 把 Zariski、fpqc 及有限纯净拓扑下的集合层化典范地识别为 $M\otimes_R A$ 中 Zariski 局部循环的子模，换环取像。更一般地，$d$ 元组按 $\operatorname{GL}_d$ 换基的轨道层对应局部至多有 $d$ 个生成元的子模。不能仅以每个茎循环替代开覆盖上的局部循环。
+
+关联　[C03](#c03) · [C25](#c25) · [C26](#c26) · [A16](#a16)
 
 ## D　相交、退化与取值变化
 
