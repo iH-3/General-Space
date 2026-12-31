@@ -47,6 +47,7 @@
 | 24 | 固定基上的有效商与正合完备化 | [PDF](raw/24-effective-quotients/effective-quotients.pdf) · [TeX](raw/24-effective-quotients/effective-quotients.tex) |
 | 25 | 射影化的下降、模恢复与理想测试 | [PDF](raw/25-projective-descent/projective-descent.pdf) · [TeX](raw/25-projective-descent/projective-descent.tex) |
 | 26 | 纯净拓扑、局部几何与下降理论 | [PDF](raw/26-pure-topology/pure-topology.pdf) · [TeX](raw/26-pure-topology/pure-topology.tex) |
+| 27 | 无限覆盖与导出模下降 | [PDF](raw/27-module-descent/module-descent.pdf) · [TeX](raw/27-module-descent/module-descent.tex) |
 
 第 01 篇第 1–3 节讨论广义点、仿射化与态射，第 4–5 节讨论零点闭包和理想系统，第 6–7 节讨论基变换与下降，第 8–11 节讨论朴素射影化、齐次理想与射影态射。
 
@@ -98,7 +99,9 @@
 
 第 25 篇先分类[局部轨道](research/records.md#c03)，再证明对任意模，在保留零向量的商栈中[指定平凡线模的零点就能恢复原模](research/records.md#c27)。第 11–12 节检验[相交](research/records.md#d05)，第 13–15 节给出[理想测试的最优规模](research/records.md#b19)，第 16–18 节处理可表开子层、[局部主理想](research/records.md#i01)和乘法纤维。
 
-第 26 篇用[有限覆盖上的零元检测](research/records.md#a15)刻画纯净拓扑，借[商映射下降子模](research/records.md#a16)，并用二次锥面、可数点集族和单点族[区分四种拓扑](research/records.md#a06)。[无限覆盖的模下降](research/records.md#a19)仍待研究。
+第 26 篇用[有限覆盖上的零元检测](research/records.md#a15)刻画纯净拓扑，借[商映射下降子模](research/records.md#a16)，并用二次锥面、可数点集族和单点族[区分四种拓扑](research/records.md#a06)。无限覆盖上的后续问题由第 27 篇处理。
+
+第 27 篇否定 [A19](research/records.md#a19)：原稿 26 的可数点集覆盖能普遍粘合理想，却不能有效下降任意模。解决 [E12](research/records.md#e12)：任意普通交换环的纯净同态均有效下降无界导出模，证明以同调像反映及分裂塔的有限阶段稳定为关键。
 
 ## 编译
 
@@ -135,4 +138,5 @@
 (cd raw/24-effective-quotients && latexmk -xelatex effective-quotients.tex)
 (cd raw/25-projective-descent && latexmk -xelatex projective-descent.tex)
 (cd raw/26-pure-topology && latexmk -xelatex pure-topology.tex)
+(cd raw/27-module-descent && latexmk -xelatex module-descent.tex)
 ```

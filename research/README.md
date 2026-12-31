@@ -4,7 +4,7 @@
 
 ## 收录范围
 
-以可单独回答的问题为单位。沿用 [v4 纲领](../reading/v4/RESEARCH.md) 的 42 项和题号，按篇补入已解决的核心问题、反例、后续讨论与原稿 15–26。旧版纲领作为历史记录保留。定义、例题中的引导问句和重复表述归到相应题目，逐节证明细节仍查 [审校记录](../reading/v4/AUDIT.md)。讨论中的建议用“讨论”标注，须与正文已经证明的结论区分。
+以可单独回答的问题为单位。沿用 [v4 纲领](../reading/v4/RESEARCH.md) 的 42 项和题号，按篇补入已解决的核心问题、反例、后续讨论与原稿 15–27。旧版纲领作为历史记录保留。定义、例题中的引导问句和重复表述归到相应题目，逐节证明细节仍查 [审校记录](../reading/v4/AUDIT.md)。讨论中的建议用“讨论”标注，须与正文已经证明的结论区分。
 
 | 原稿 | 主题与入口 |
 | --- | --- |
@@ -34,6 +34,7 @@
 | 24 | [固定基上的完备化](records.md#f19)、[正向传递](records.md#f20)、[与旧商比较](records.md#f21)、[充分条件](records.md#f22)、[切片扩充](records.md#f23)、[拓扑斯判据](records.md#f06)、[重建](records.md#f24) |
 | 25 | [轨道层](records.md#c03)、[提升](records.md#c25)、[商栈态射](records.md#c26)、[模恢复](records.md#c27)、[实现](records.md#c28)、[相交](records.md#d05)、[理想运算](records.md#b18)、[次数界](records.md#b19)、[可数泛测试](records.md#b20)、[局部主理想](records.md#i01) |
 | 26 | [纯净拓扑](records.md#a15)、[子模下降](records.md#a16)、[覆盖比较](records.md#a17)、[无限下降](records.md#a19)、[仿射可表性](records.md#a20)、[轨道层](records.md#c29)、[导出模](records.md#e12) |
+| 27 | [无限覆盖反例](records.md#a19)、[无界导出模下降](records.md#e12) |
 
 ## 随研究更新
 
@@ -50,6 +51,10 @@ python3 research/index.py --check
 校验覆盖 v4 题号保留、锚点、状态、关联目标、本地文件、源码行号范围和汇总一致性。移动源码段落后仍须人工复核链接指向的命题。
 
 ## 修订记录
+
+### 2026-12-31　原稿 27 与模有效下降
+
+[A19](records.md#a19) 从待研究改为反例，[E12](records.md#e12) 从待研究改为已证。依据分别为[原稿 27 定理 2](../raw/27-module-descent/module-descent.tex#L91)与[定理 5](../raw/27-module-descent/module-descent.tex#L191)。题号总数仍为 154；A21、C29 保持原状态。
 
 ### 2026-12-30　原稿 26 与纯净拓扑
 

@@ -1,0 +1,224 @@
+% !TeX program = xelatex
+% UTF-8. Run XeLaTeX twice. Fonts: Noto Serif CJK SC and Noto Sans CJK SC.
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec,amsmath,amssymb,booktabs,xcolor,fancyhdr,lastpage}
+\usepackage[left=25mm,right=25mm,top=25.5mm,bottom=24mm,headheight=26pt,headsep=8mm,footskip=12mm]{geometry}
+\definecolor{ink}{HTML}{193749}
+\definecolor{accent}{HTML}{006966}
+\definecolor{muted}{HTML}{506477}
+\definecolor{wash}{HTML}{EEF6F5}
+\usepackage[unicode,colorlinks,urlcolor=accent,linkcolor=accent,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={无限覆盖与导出模下降},pdfsubject={广义空间研究问题 A19、E12}}
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1.4pt
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}广义空间\quad{\color{accent} / }\quad 模有效下降}
+\fancyhead[R]{\small\sffamily\color{accent}原始笔记\quad 27\enspace / \enspace A、E 组}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}无限覆盖与导出模下降}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage\enspace{\color{muted}/\enspace\pageref*{LastPage}}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\linespread{1.23}\raggedbottom\emergencystretch=3em
+\newcommand{\topic}[1]{\clearpage\section[#1]{\color{ink}\sffamily #1}}
+\newcommand{\key}[1]{\par\smallskip{\sffamily\bfseries\color{accent}#1}\quad}
+\newcommand{\focus}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}%
+\noindent\colorbox{wash}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+
+\newcommand{\A}{\mathcal A}
+\newcommand{\Jp}{J_{\mathrm{pur}}}
+\newcommand{\Jf}{J_{\mathrm{fpqc}}}
+\newcommand{\Ji}{J_{\mathrm{Id}}}
+\newcommand{\Jd}{J_{\mathrm{det}}}
+\newcommand{\Id}{\mathbb I\mathrm d_R}
+\newcommand{\Mod}{\operatorname{Mod}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Eq}{\operatorname{Eq}}
+\newcommand{\Nat}{\operatorname{Nat}}
+\newcommand{\U}{\mathbb U}
+\newcommand{\V}{\mathbb V}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\src}[2]{\href{https://github.com/iH-3/General-Space/blob/7c7952f1a46824960e98292b7b7b3c5b5ef65a61/raw/#1}{#2}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Tot}{\operatorname{Tot}}
+\newcommand{\cofib}{\operatorname{cofib}}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\tensor}{\otimes^{\mathbf L}}
+\begin{document}
+{\sffamily\bfseries\color{ink}\fontsize{22}{31}\selectfont 无限覆盖与导出模下降}\par
+{\sffamily\color{accent}广义空间原始笔记 27\quad 2026 年 12 月 31 日\quad A19、E12}
+\section{两个下降问题}
+\src{26-pure-topology/pure-topology.tex}{原稿 26} 区分有限纯净覆盖与无限生成的理想下降筛。本文回答第 8 节提出的两个问题。底环为普通交换幺环，导出模范畴取稳定 $\infty$-范畴 $\D(A)$，而非其同伦范畴。导出切赫图在次数 $n$ 处使用 $n+1$ 个因子的导出张量积。
+
+\focus{\textbf{A19（否定）} 对任意不可数代数闭域 $k$，原稿 26 定理 8 中 $k[t]$ 的全部可数点集局部化生成的覆盖可普遍粘合理想，却存在不来自全局模的下降数据。\\[3pt]
+\textbf{E12（肯定）} 对任意纯净环同态 $A\to B$，比较函子
+\[
+ \D(A)\longrightarrow\Tot_{[n]\in\Delta}\D(B^{\tensor_A(n+1)})
+\]
+为等价，不要求平坦、有限 Tor 维数、可数性或分裂。有限纯净覆盖也具有相应性质。}
+A19 利用无限覆盖中局部截面的扭转；E12 利用纯净性在导出层面反映同调像，从而控制任意扩张标量后分裂的余单纯对象的全极限，而不只是全局对象的 Amitsur 复形。两者不将理想下降筛等同于纯净覆盖，不把普通张量积替代导出张量积。
+
+\topic{不可数集上的模有限相容函数}
+\key{引理 1}设 $k$ 为不可数域。对于所有至多可数的 $E\subseteq k$，可选取函数 $h_E:E\to k$，满足：
+\begin{enumerate}
+\item 任意 $E,F$ 在 $E\cap F$ 上的函数差只有有限支撑；
+\item 不存在全局函数 $h:k\to k$ 使所有 $h|_E-h_E$ 均只有有限支撑。
+\end{enumerate}
+\key{证明} 先在 ZFC 中构造有限对一的函数族 $e_\alpha:\alpha\to\mathbb N$（$\alpha<\omega_1$），使 $e_\beta|_\alpha$ 与 $e_\alpha$ 仅在有限多点不同（$\alpha<\beta<\omega_1$）。用超限递归。$e_0$ 为空函数；后继步延拓一个点。
+对于非零可数极限序数 $\lambda$，取严格递增的共尾序列 $0=\lambda_0<\lambda_1<\dots<\lambda$。在段 $[\lambda_n,\lambda_{n+1})$ 上定义
+\[
+ e_\lambda(\xi)=\max\{n,e_{\lambda_{n+1}}(\xi)\}.
+\]
+每段只改变有限多个点，因为 $e_{\lambda_{n+1}}$ 有限对一。对每个 $r\in\mathbb N$，新函数的 $r$ 纤维只在 $n\le r$ 的有限多段非空，且各段有限，故仍有限对一。对任意 $j$，在 $\lambda_j$ 上仅涉及前 $j$ 段；每段新值与 $e_{\lambda_{n+1}}$ 只有限不同，后者与 $e_{\lambda_j}$ 在该段也只有限不同。因此 $e_\lambda$ 与 $e_{\lambda_j}$ 在 $\lambda_j$ 上模有限相容。任意 $\alpha<\lambda$ 均包含于某个 $\lambda_j$，由递归假设得到所需相容性。
+
+选取互异元素 $b_\xi\in k$（$\xi<\omega_1$），并取集合单射 $\iota:\mathbb N\hookrightarrow k$（无需为环同态，适用于正特征）。对每个 $E$ 选择 $\alpha_E<\omega_1$，使所有满足 $b_\xi\in E$ 的 $\xi<\alpha_E$；因可数多个可数序数的上确界仍可数，故可做到。令
+\[
+ h_E(b)=
+ \begin{cases}
+ \iota(e_{\alpha_E}(\xi)),&b=b_\xi\in E,\\
+ 0,&b\in E\setminus\{b_\xi:\xi<\omega_1\}.
+ \end{cases}
+\]
+两个序数函数在共同定义域上仅有限不同，非标记点均取零，故条件 (1) 成立。
+
+若存在与所有 $h_E$ 模有限相容的全局 $h$，取值在 $\iota(\mathbb N)$ 之外的标记点至多有限，否则取其中可数无限子集为 $E$ 即矛盾。对每个 $r$，取值 $\iota(r)$ 的标记点也必有限：若无限，取其中可数无限子集为 $E$，$h_E$ 的该值纤维有限，与相容性矛盾。可数个有限集合加上有限例外不足以覆盖 $\omega_1$ 个标记点。\done
+
+相关经典组合构造见 J. Bergfalk、C. Lambie-Hanson，\href{https://arxiv.org/abs/1902.02736}{The Cohomology of the Ordinals I: Basic Theory and Consistency Results}，第 2 节。以上给出所需的完整递归与非平凡性证明。
+
+\topic{无限局部化族上的模下降反例}
+\key{定理 2（A19）}令 $k$ 为不可数代数闭域，$A=k[t]$。对每个至多可数的 $E\subseteq k$，令
+\[
+ S_E=\{s\in A\setminus\{0\}:s(b)\ne0\ \text{对每个 } b\in E\},\quad
+ A_E=S_E^{-1}A .
+\]
+则由全部 $A\to A_E$ 生成的筛不满足普通模的有效下降。它却属于理想下降拓扑 $\Ji$，见 \src{26-pure-topology/pure-topology.tex\#L201}{原稿 26 定理 8}。即使各覆盖箭头平坦，无限覆盖上的普遍理想粘合也不推出任意模的有效下降。
+
+\key{构造下降数据} 写 $\kappa_b=A/(t-b)\simeq k$，取引理 1 的 $h_E$。在每个 $A_E$ 上令
+\[
+ T_E=\bigoplus_{b\in E}\kappa_b,\qquad N_E=A_E\oplus T_E.
+\]
+标量在 $\kappa_b$ 上通过求值作用。若 $G\subseteq E$，局部化 $A_E\to A_G$ 恰删除 $E\setminus G$ 的挠模直和项：$t-b$ 成为单位当且仅当 $b\notin G$，保留项的所有新增分母均为非零标量。因此 $N_E\otimes_{A_E}A_G\simeq A_G\oplus T_G$。
+由一次因子分解，$A_E\otimes_A A_F\simeq A_{E\cap F}$。在交 $G=E\cap F$ 上定义
+\[
+ \theta_{EF}(a,z)=\bigl(a,z+a(h_E|_G-h_F|_G)\bigr).
+\]
+差有有限支撑，故为良定义的 $A_G$-线性同构，逆为 $\theta_{FE}$。三重交上的差相消，故 $\theta_{FH}\theta_{EF}=\theta_{EH}$（先拉回三重交），且 $\theta_{EE}=1$。
+这些数据延拓为生成筛上的下降对象：筛中箭头 $A\to C$ 经过某个 $A_E$，取 $N_E\otimes_{A_E}C$。若经过两支，则 $C$ 是其张量积的代数，拉回 $\theta_{EF}$ 比较二者；余循环保证一致性。沿筛中箭头再作扩张标量即可。局部化的泛性质保证同一支的分解唯一。
+
+\key{无法下降} 假定有 $A$-模 $M$ 及相容同构 $\psi_E:M\otimes_A A_E\simeq N_E$。对 $m\in M$，各 $\psi_E(m\otimes1)$ 的首分量在交上相容，在 $K=k(t)=A_\varnothing$ 中有相同值；该值属于每个 $A_{\{b\}}$，因而位于
+\[
+ \bigcap_{b\in k} A_{\{b\}}=A\quad(\text{交在 }K\text{ 中取}).
+\]
+等式由约分后非常数分母必有零点得到。这定义 $A$-线性映射 $q:M\to A$。局部化 $q\otimes_A A_E$ 正是经 $\psi_E$ 的首分量投影（在 $m\otimes1$ 上一致），在所有极大理想处满射。故 $\coker(q)$ 在所有极大理想处为零，从而 $q$ 满射。不预设下降函子已是满的。
+取 $q(m)=1$，写 $\psi_E(m\otimes1)=(1,z_E)$。在交上
+\[
+ z_F|_G=z_E|_G+h_E|_G-h_F|_G .
+\]
+所以 $z_E+h_E$ 在每个交上完全相同，拼为全局 $h:k\to k$；每个 $z_E$ 只有有限支撑，矛盾于引理 1。\done
+
+\focus{反例否定任意局部对象有效性，而不仅是固定全局模的子模粘合或者态射下降。局部模未要求有限生成，不回答有限表示对象的下降。}
+
+\topic{纯净性在导出范畴中反映同调像}
+以下 $A\to B$ 为普通交换环的纯净同态。用 $F:\D(A)\to\D(B)$ 表示 $B\tensor_A-$，用 $U$ 表示限制标量。除明确出现的普通模或逐项复形的张量外，以下张量均为导出的。
+
+\key{引理 3} 对任意 $X\in\D(A)$ 和整数 $q$，单位映射诱导单射
+\[
+ H^q(X)\hookrightarrow H^q(UFX).
+\]
+因此 $F$ 保守。更进一步，对任意 $f:X\to Y$，
+\[
+ \im H^q(f)=
+ (H^q(Y)\longrightarrow H^q(UFY))^{-1}
+ \bigl(\im H^q(UFf)\bigr).             \tag{1}
+\]
+亦即同调像可由扩张标量后的同调像反映。
+
+\key{证明} 取 $X$ 的 K-flat 复形代表 $P$（无界情形也有 K-flat 替换）。逐项普通张量 $P\otimes_A B$ 计算 $UFX$，单位映射由 $P\to P\otimes_A B$ 给出。设闭元 $z\in P^q$ 的像在该张量复形中为边界。令 $Q=\coker(d^{q-1}:P^{q-1}\to P^q)$（普通模的余核）。由普通张量的右正合性，$z+\im d^{q-1}$ 在 $Q\otimes_A B$ 中为零。纯净性给出 $Q\hookrightarrow Q\otimes_A B$，故 $z\in\im d^{q-1}$。这证明所需单射，而没有用普通张量的左正合性。
+
+若 $Ff$ 为等价，取余纤维 $\cofib(f)$；$F$ 正合，其像为零，由上述单射所有同调为零，所以 $f$ 为等价，$F$ 保守。最后，将 $f$ 放入余纤维序列
+\[
+ X\xrightarrow{f}Y\longrightarrow\cofib(f).
+\]
+若 $H^q(Y)$ 中的类扩张标量后属于 $H^q(UFf)$ 的像，则在 $H^q(UF\cofib(f))$ 中为零。由余纤维的同调单射，此类已在 $H^q(\cofib(f))$ 中为零，再用长正合列即得它属于 $H^q(f)$ 的像。反向包含由自然性显然。\done
+
+\focus{式 (1) 是反映像的断言，不是 $H^q(UFX)=B\otimes_A H^q(X)$ 的断言。后式在非平坦情形一般不可使用。}
+
+\topic{分裂全极限的有限阶段像}
+\begingroup\fontsize{11.5}{14}\selectfont\setlength{\parskip}{3pt}\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\key{引理 4} 设 $X^\bullet$ 为 $\D(A)$ 中任意余单纯对象，使 $FX^\bullet$ 可延拓为分裂的增广余单纯对象。写 $T_n=\Tot_n X^\bullet$，增广次数 $-1$ 的对象记为 $Y\in\D(B)$。存在整数 $j\ge0$，只依赖于该分裂塔而与 $M,q$ 无关，使对任意 $M\in\D(A)$、整数 $q$，自然投影诱导
+\[
+ \begin{split}
+ H^q\bigl(\varprojlim_n(M\tensor_A T_n)\bigr)
+ &\simeq\im\bigl[H^q(M\tensor_A T_j)\\
+ &\hspace{22mm}\longrightarrow H^q(M\tensor_A T_0)\bigr].
+ \end{split}                                      \tag{2}
+\]
+
+\key{分裂塔的已知性质} 有限部分全极限 $\Tot_n$ 可由有限极限构造，所以正合函子 $F$ 与它交换。由分裂增广对象的全极限普遍性，$Y\simeq\Tot(FX^\bullet)$，且自然增广
+\[
+ Y\longrightarrow\{FT_n\}_{n\ge0}
+\]
+在 $\operatorname{Pro}(\D(B))$ 中为等价。参见 A. Mathew，\href{https://www.sas.rochester.edu/mth/sites/doug-ravenel/otherpapers/Mathew-Galois.pdf#page=26}{The Galois group of a stable homotopy theory}，Example 3.11（及 Proposition 3.10）。各 $Y\to FT_n$ 有左逆：分裂增广的额外余退化给出 $FT_0\to Y$，再与 $FT_n\to FT_0$ 复合。
+
+令 $C_n=\cofib(Y\to FT_n)$。逐层余纤维计算稳定 pro-范畴中的余纤维，所以 $\{C_n\}$ 为零 pro-对象。具体地，对每个 $n$ 存在 $j(n)\ge n$，使所有 $m\ge j(n)$ 的过渡 $C_m\to C_n$ 零伦。理由是映向常值对象 $C_n$ 的 pro-映射空间为 $\operatorname{colim}_m\operatorname{Map}(C_m,C_n)$，其中由恒等映射代表的类为零，故已在某个有限阶段的 $\pi_0$ 中为零；以后的过渡经该阶段，仍零伦。限制标量、再张量任意 $M$ 都保持这些零映射。此处先选 $j(n)$，再选 $M,q$。
+
+\key{像稳定与极限} 固定 $M,q$，令
+\[
+ V_n=H^q(M\tensor_A T_n),\quad W_n=H^q(M\tensor_A UFT_n),\quad
+ L=H^q(M\tensor_A UY).
+\]
+由引理 3，$V_n\hookrightarrow W_n$，因为 $UF(M\tensor_A T_n)\simeq M\tensor_A UFT_n$，且单位映射对应自然映射。分裂增广给出相容单射 $L\hookrightarrow W_n$。当 $m\ge j(n)$，由 $C_m\to C_n$ 零伦及余纤维长正合列，$\im(W_m\to W_n)$ 包含于 $L$ 在 $W_n$ 中的像；反向包含由相容增广得到。用式 (1) 于 $M\tensor_A(T_m\to T_n)$ 得
+\[
+ \im(V_m\to V_n)=V_n\cap L=:L_n\quad(m\ge j(n)).        \tag{3}
+\]
+交在 $W_n$ 中取。各 $L_n$ 经 $L\hookrightarrow W_n$ 识别为 $L$ 的子模。过渡 $L_{n+1}\to L_n$ 单射，因为在 $L$ 中由恒等映射诱导。它也满射：选 $m\ge\max\{j(n),j(n+1),n+1\}$，将 $L_n$ 中任一元素用 (3) 提升至 $V_m$，再投到 $V_{n+1}$，所得元素属于 $L_{n+1}$ 且映到原元素。
+
+所以每个同调次数的 $V_n$ 塔满足 Mittag--Leffler 条件，极限经第零阶段投影同构于 $L_0$：任何相容族的各分量属于稳定像；反过来 $L_n$ 间过渡均为同构，每个 $L_0$ 元素唯一提升到这样的相容族。无界复形的可数塔仍适用 Milnor 正合列
+\[
+ \begin{split}
+ 0\longrightarrow\varprojlim{}^1_n H^{q-1}(M\tensor_A T_n)
+ &\longrightarrow H^q(\varprojlim_n(M\tensor_A T_n))\\
+ &\longrightarrow\varprojlim_n V_n\longrightarrow0 .
+ \end{split}
+\]
+首项消失，因为同一论证在 $q-1$ 次成立。于是由式 (3) 取 $j=j(0)$ 即得式 (2)。\done
+
+\endgroup
+
+\topic{无界导出模的有效下降}
+\key{定理 5（E12）}每个普通交换环的纯净同态 $A\to B$ 都使下列比较函子成为稳定 $\infty$-范畴的等价：
+\[
+ \D(A)\longrightarrow\Tot_{[n]\in\Delta}
+ \D(B^{\tensor_A(n+1)}).
+\]
+导出环的张量幂视为 $E_\infty$-环，$\D$ 表示其无界模范畴。比较由扩张标量给出。零环情形为平凡等价。
+
+\key{证明} 仍取引理 4 中任意 $F$-分裂的 $X^\bullet$ 及部分全极限 $T_n$。定义自然比较
+\[
+ \eta_M:M\tensor_A\varprojlim_n T_n
+ \longrightarrow\varprojlim_n(M\tensor_A T_n).
+\]
+两侧关于 $M$ 都为正合函子：张量正合，稳定 $\infty$-范畴中的极限保持有限极限，因此正合。左侧保持任意余积。由引理 4，右侧也保持任意余积：固定 $q$，对任意族 $(M_i)$，自然比较在 $H^q$ 上由式 (2) 化为同一对固定阶段 $j,0$ 的同调像之间的比较。张量和 $H^q$ 保持任意直和；模范畴中直和正合而保持像，故该比较为同构。所有同调次数上同构即为等价。这里需要 $j$ 对各 $M_i$ 一致，不能逐个对象另选阶段再交换极限。
+
+令 $\mathcal L$ 为 $\eta_M$ 是等价的对象的满子范畴。两边函子正合且保持余积，故 $\mathcal L$ 为局部化子范畴。$\eta_A$ 是恒等比较，$A\in\mathcal L$；而 $A$ 是 $\D(A)$ 的局部化生成元，故 $\mathcal L=\D(A)$。特别地 $M=B$ 时
+\[
+ B\tensor_A\Tot X^\bullet\simeq\Tot(B\tensor_A X^\bullet).
+\]
+上述比较可在 $\D(B)$ 中检验，因为限制标量创造极限并反映等价。由引理 3，$F$ 保守，且已证明 $F$ 保持任意 $F$-分裂余单纯对象的全极限。故 $F\dashv U$ 满足 Barr--Beck--Lurie 余单子性定理，$\D(A)$ 等价于该伴随诱导的余单子余模范畴。后者与导出切赫模范畴的全极限标准等价，得到定理。\done
+
+\key{有限覆盖} 对有限纯净族 $(A\to B_i)_i$，$B=\prod_i B_i$ 纯净。有限直积在底层稳定模范畴中也是有限直和，导出张量保持有限直和；作为交换导出环，$B^{\tensor_A(n+1)}$ 分解为各指标元组对应的导出张量积的有限直积。有限直积环的模范畴按幂等元分解，余单纯过渡与该分解相容，因而单支比较等价正是有限族导出切赫比较等价。空族只在零环上处理。
+
+\key{引用的标准定理} Barr--Beck--Lurie 及分裂塔：A. Mathew，\href{https://www.sas.rochester.edu/mth/sites/doug-ravenel/otherpapers/Mathew-Galois.pdf}{The Galois group of a stable homotopy theory}，Theorem 3.3、Example 3.11。余单子余模与导出切赫图比较：J. Lurie，\href{https://www.math.ias.edu/~lurie/papers/SAG-rootfile.pdf}{Spectral Algebraic Geometry}，Lemma D.3.5.7；亦见 A. Mathew，\href{https://math.uchicago.edu/~amathew/Vancouver.pdf#page=10}{Examples of descent up to nilpotence}，Theorem 2.41 的证明。本文用的是标准余单子识别，而非预先假设该文中的 descendability。
+
+\topic{结论的边界}
+\begin{itemize}
+\item 原稿 26 定理 5 从模有效下降推出子模、理想粘合。定理 2 对其逆向命题给出反例，使用的正是原稿 26 定理 8 的覆盖。
+\item 定理 5 不声称单位属于由 $B$ 生成的厚张量理想，因而不与忠实平坦但 non-descendable 的例子冲突。参见 I. Zelich，\href{https://arxiv.org/abs/2405.08124}{arXiv:2405.08124}。引理 4 仅给出同调像稳定，未断言原 $\{T_n\}$ 在 $\operatorname{Pro}(\D(A))$ 中为常值。
+\item E12 的结论是无界导出模沿普通纯净同态的导出切赫下降。并不声称一切导出环同态由 $\pi_0$ 的纯净性完全刻画，也不声称纯净性为任意导出模有效下降同态的必要条件。
+\item 本文不对一般无限覆盖下有限生成或有限表示的局部模作结论。一般概形下降（A21）及集合层化（C29）保持独立研究状态。
+\end{itemize}
+
+\focus{有限纯净覆盖的普通模下降和无界导出模下降均成立。允许无限理想下降覆盖不会自动获得普通模的有效性。选取局部几何的拓扑时，应明确所要粘合的是固定对象的子对象、一般模、导出模，还是更一般的几何对象。}
+\end{document}
