@@ -20,21 +20,25 @@
 
 ### A02　全局理想恢复
 
-**待研究** · 边界 · [01](../raw/01-foundations/general-spaces.tex) §4–5
+**已证** · 边界 · [原稿 01 §4–5](../raw/01-foundations/general-spaces.tex#L109) · [原稿 36 定理 2](../raw/36-global-recovery/global-recovery.tex#L65) · [推论 3](../raw/36-global-recovery/global-recovery.tex#L74) · [命题 4](../raw/36-global-recovery/global-recovery.tex#L86)
 
 穿孔平面说明全局函数不足。对有限仿射覆盖的拟仿射对象，把 $\Gamma(\widetilde I)=I$ 改写成可由覆盖及交叠环计算的条件，区分单个理想与所有理想同时成立。
 
-关联　[A09](#a09) · [H02](#h02) · [H05](#h05)
+**结论**　拟紧拟仿射概形 $X$ 在全局环 $B$ 的谱中典范地写成 $D(J)$，其中 $J$ 有限生成。有限覆盖的等化子给出 $\Gamma(\widetilde I)=I:J^\infty$。单个理想可恢复当且仅当 $B/I$ 无非零 $J$-幂挠元；全部理想均可恢复当且仅当 $X$ 仿射，仅要求全部有限生成理想也等价。式 (3) 给出饱和与任意换环的比较。
+
+关联　[A09](#a09) · [H02](#h02) · [H05](#h05) · [A03](#a03)
 
 <a id="a03"></a>
 
 ### A03　换环与仿射化
 
-**待研究** · 边界 · [01](../raw/01-foundations/general-spaces.tex) §6–7
+**已证** · 边界 · [原稿 01 §6–7](../raw/01-foundations/general-spaces.tex#L185) · [原稿 36 定理 5](../raw/36-global-recovery/global-recovery.tex#L110) · [推论 6 与例 7–8](../raw/36-global-recovery/global-recovery.tex#L127) · [几何实现](../raw/36-global-recovery/global-recovery.tex#L158) · [定理 10](../raw/36-global-recovery/global-recovery.tex#L180)
 
 无限余积已排除只靠忠实平坦的结论。找出有限表示条件，使 $S\otimes_R\mathcal O(V)\to\mathcal O(V_S)$ 为同构；分别测试单射性、满射性和非平坦换环。
 
-关联　[A10](#a10) · [A13](#a13)
+**结论**　拟紧拟分离概形和有限仿射图的预层余极限均可用两个短正合列检验。平坦概形族在此范围内的核、余核分别为同一差映射余核的二阶、一阶 Tor。固定 $R\to S$ 时，对所有有限表示概形均单射或均满射各自等价于 $S$ 平坦。对全部广义空间，均单射等价于平坦且满足 Mittag-Leffler 条件；均满射等价于有限投射，也等价于均为同构。仅用全部概形作测试，结论不变。
+
+关联　[A10](#a10) · [A13](#a13) · [A02](#a02)
 
 <a id="a04"></a>
 

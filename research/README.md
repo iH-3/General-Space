@@ -4,7 +4,7 @@
 
 ## 收录范围
 
-以可单独回答的问题为单位。沿用 [v4 纲领](../reading/v4/RESEARCH.md) 的 42 项和题号，按篇补入已解决的核心问题、反例、后续讨论与原稿 15–35。旧版纲领作为历史记录保留。定义、例题中的引导问句和重复表述归到相应题目，逐节证明细节仍查 [审校记录](../reading/v4/AUDIT.md)。讨论中的建议用“讨论”标注，须与正文已经证明的结论区分。
+以可单独回答的问题为单位。沿用 [v4 纲领](../reading/v4/RESEARCH.md) 的 42 项和题号，按篇补入已解决的核心问题、反例、后续讨论与原稿 15–36。旧版纲领作为历史记录保留。定义、例题中的引导问句和重复表述归到相应题目，逐节证明细节仍查 [审校记录](../reading/v4/AUDIT.md)。讨论中的建议用“讨论”标注，须与正文已经证明的结论区分。
 
 | 原稿 | 主题与入口 |
 | --- | --- |
@@ -43,6 +43,7 @@
 | 33 | [轨道集合层化与局部生成元数](records.md#c29)、[子模下降的直接证明](records.md#a16) |
 | 34 | [单参数喷射恢复重数与阶数选择](records.md#d04) |
 | 35 | [标记交点的退化方程与投影](records.md#d03) |
+| 36 | [理想恢复与饱和](records.md#a02)、[仿射化的换环](records.md#a03) |
 
 ## 随研究更新
 
@@ -59,6 +60,10 @@ python3 research/index.py --check
 校验覆盖 v4 题号保留、锚点、状态、关联目标、本地文件、源码行号范围和汇总一致性。移动源码段落后仍须人工复核链接指向的命题。
 
 ## 修订记录
+
+### 2026-12-31　原稿 36：全局理想恢复与仿射化的换环
+
+[A02](records.md#a02)、[A03](records.md#a03) 从待研究改为已证。依据为[定理 2、推论 3](../raw/36-global-recovery/global-recovery.tex#L65)、[饱和换环](../raw/36-global-recovery/global-recovery.tex#L86)、[定理 5 与推论 6](../raw/36-global-recovery/global-recovery.tex#L110)、[引理 9](../raw/36-global-recovery/global-recovery.tex#L158) 和[定理 10](../raw/36-global-recovery/global-recovery.tex#L180)。区分固定对象与固定换环的量词；[例 8](../raw/36-global-recovery/global-recovery.tex#L143) 说明全局函数普遍交换仍不足以保证饱和交换。共 160 项。
 
 ### 2026-12-31　原稿 35：变动超曲面的奇异与高阶接触
 

@@ -1,0 +1,206 @@
+% !TeX program = xelatex
+% UTF-8. Run XeLaTeX twice. Fonts: Noto Serif CJK SC and Noto Sans CJK SC.
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec,amsmath,amssymb,booktabs,xcolor,fancyhdr,lastpage}
+\usepackage[left=25mm,right=25mm,top=25.5mm,bottom=24mm,headheight=26pt,headsep=8mm,footskip=12mm]{geometry}
+\definecolor{ink}{HTML}{193749}
+\definecolor{accent}{HTML}{006966}
+\definecolor{muted}{HTML}{506477}
+\definecolor{wash}{HTML}{EEF6F5}
+\usepackage[unicode,colorlinks,urlcolor=accent,linkcolor=accent,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={全局理想恢复与仿射化的换环},pdfsubject={广义空间研究问题 A02、A03}}
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1.4pt
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}广义空间\quad{\color{accent} / }\quad 全局理想恢复与换环}
+\fancyhead[R]{\small\sffamily\color{accent}原始笔记\quad 36\enspace / \enspace A02、A03}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}全局理想恢复与换环}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage\enspace{\color{muted}/\enspace\pageref*{LastPage}}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\linespread{1.23}\raggedbottom\emergencystretch=3em
+\newcommand{\topic}[1]{\clearpage\section[#1]{\color{ink}\sffamily #1}}
+\newcommand{\key}[1]{\par\smallskip{\sffamily\bfseries\color{accent}#1}\quad}
+\newcommand{\focus}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}%
+\noindent\colorbox{wash}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Tor}{Tor}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\coker}{coker}
+\DeclareMathOperator{\Ass}{Ass}
+\DeclareMathOperator{\fd}{fd}
+\newcommand{\V}{\mathbb V}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\JJ}{\mathcal J}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\st}[2]{\href{https://stacks.math.columbia.edu/tag/#1}{#2}}
+\newcommand{\src}[2]{\href{https://github.com/iH-3/General-Space/blob/e4b874220444e4091aa76d30d5c080163dfcf6e1/raw/#1}{#2}}
+\begin{document}
+{\sffamily\bfseries\color{ink}\LARGE 全局理想恢复与仿射化的换环\par}
+{\sffamily\color{accent}广义空间原始笔记 36\quad 2026 年 12 月 31 日\quad A02、A03}
+
+\section[由有限覆盖计算恢复理想]{\sffamily\color{ink}由有限覆盖计算恢复理想}
+沿用 \src{01-foundations/general-spaces.tex\#L109}{原稿 01 第 4–7 节}。所有环交换含幺，图表与乘积在足够大的宇宙中取。设 $X$ 为 $R$-概形，$B=\Gamma(X,\OO_X)$，$I\triangleleft B$。把全局方程在每个仿射测试上生成的理想记作 $\widetilde I$。在概形上它对应像理想层 $I\OO_X$，故记
+\[
+ I_X^\ast=\Gamma(\widetilde I)=\Gamma(X,I\OO_X)\subseteq B.
+\]
+这里全局函数和理想先在仿射开集计算，再由层条件粘合。一个全局函数若在各图属于扩张理想，则在任意仿射测试拉回的开覆盖上也属于相应扩张理想，因而在该测试环中属于它。反向直接取各图。
+
+\key{命题 1（有限检验）} 取有限仿射开覆盖 $U_i=\Spec B_i$，并用有限个仿射开 $\Spec B_{ij\alpha}$ 覆盖每个 $U_i\cap U_j$。则
+\[
+ \begin{aligned}
+ B&=\ker\left(\prod_i B_i\xrightarrow{\partial}
+                         \prod_{i<j,\alpha}B_{ij\alpha}\right),\\
+ I_X^\ast&=\ker\left(\prod_i IB_i\xrightarrow{\partial}
+                         \prod_{i<j,\alpha}IB_{ij\alpha}\right)
+           =\ker\left(B\longrightarrow\prod_i B_i/IB_i\right).
+ \end{aligned}
+ \tag{1}
+\]
+$\partial$ 在每个交叠图上取两次限制之差，是模同态。首式与第二行首式都是截面的粘合条件；末式逐图检测成员关系。故单个理想能恢复当且仅当 $B/I\to\prod_i B_i/IB_i$ 单射。
+
+\key{定理 2（A02：拟仿射情形）} 设 $X$ 拟紧且拟仿射。以\st{01P9}{典范开浸入}把 $X$ 写成 $\Spec B$ 中的 $D(J)=\bigcup_{i=1}^mD(f_i)$，$J=(f_1,\ldots,f_m)$。则
+\[
+ \boxed{\ I_X^\ast=\bigcap_i\{b\in B:b/1\in IB_{f_i}\}
+                 =I:J^\infty=\bigcup_{q\ge0}(I:J^q).\ }
+ \tag{2}
+\]
+\key{证明} 第一等号来自式 (1)。若 $b/1$ 在各支属于扩张理想，取 $a_i\ge1$ 使 $f_i^{a_i}b\in I$。总次数 $1+\sum_i(a_i-1)$ 的每个单项式都含某个 $f_i^{a_i}$，故该次幂的 $J$ 乘 $b$ 落入 $I$。反向只取各 $f_i$ 的幂。\done
+
+\topic{单个理想、全部理想及饱和换环}
+\key{推论 3（恢复范围）} 在定理 2 中，以下三个层次各有精确判据。
+
+\textbf{一个理想。} $I_X^\ast=I$ 当且仅当 $B/I$ 没有非零元素被某个 $J^q$ 消去。若 $B$ 是 Noether 环，则等价于 $\Ass_B(B/I)\cap V(J)=\varnothing$。确实，非零的 $J$-幂挠子模有\st{00L9}{关联素理想}，它包含 $J$；反向用消去子恰为该素理想的元素。Noether 情形还可逐次取 $I\mapsto I:J$ 直至稳定，由升链条件终止。
+
+\textbf{所有拟凝聚理想层。} 限制与取全局截面给出 $J$-饱和理想和 $X$ 的拟凝聚理想层之间的保序双射。若 $\JJ\subseteq\OO_X$ 拟凝聚，将有限主开覆盖的截面等化子局部化于 $f_i$。局部化正合且与有限积交换，右侧是 $D(f_i)$ 上诱导覆盖的等化子，所以
+\[
+ \Gamma(X,\JJ)_{f_i}\simeq\Gamma(D(f_i),\JJ).
+\]
+即全局截面再扩张可恢复 $\JJ$。反向由式 (2) 恰好恢复饱和理想。
+
+\textbf{全部全局理想。} 所有理想可恢复、所有有限生成理想可恢复、$X$ 仿射，三者等价。若典范开集不满，则 $J$ 是有限生成真理想却有 $J\OO_X=\OO_X$。若开集为全体，则 $X=\Spec B$，结论显然。不可删去拟仿射假设：$\mathbb P^1_k$ 的全局环是域 $k$，其中两个理想均能恢复，但它不仿射。
+
+\key{命题 4（饱和与任意换环）} 令 $A=I:J^\infty$，$B_S=S\otimes_R B$。下式的扩张理想均取像。对任意 $R$-代数 $S$ 有
+\[
+ \frac{IB_S:(JB_S)^\infty}{AB_S}
+ \ \simeq\ \ker\left(S\otimes_R(B/A)\longrightarrow
+                      S\otimes_R\prod_i(B/I)_{f_i}\right).
+ \tag{3}
+\]
+\key{证明} 由式 (2)，括号内张量前是单射。张量后源为 $B_S/AB_S$，靶为 $\prod_i(B_S/IB_S)_{f_i}$。再用式 (2) 的局部化计算即得结论。这一步只在给定环 $B_S$ 内算饱和，并未假设 $B_S$ 等于 $X_S$ 的全局环。\done
+
+故平坦换环保持饱和运算，忠实平坦换环还反映 $A=I$。饱和运算与所有 $S$ 交换，恰当且仅当上述单射是纯的（与任意模张量仍单）：要测试任意 $R$-模 $T$，只需取平方零代数 $S=R\ltimes T$ 并分离出 $T$ 分量。
+
+\key{非 Noether 时可能没有稳定步} 取 $B=k[x,y,z_1,z_2,\ldots]$，$J=(x,y)$，$X=D(J)$，则由 $B_x\cap B_y=B$ 知其全局环确为 $B$。取 $I=\sum_{j\ge1}z_jJ^j$。对每个 $i\ge0$，$z_{i+1}\in I:J^{i+1}$，但单项式 $x^iz_{i+1}\notin I$。故每步包含都严格，有限覆盖不保证有限次取冒号即可终止。
+
+\topic{换环的两个障碍}
+令 $\V$ 为广义 $R$-空间，即从交换 $R$-代数到集合的协变函子。记 $\OO_R(\V)$ 为到仿射直线的自然变换环，$\V_S$ 为限制到 $S$-代数的函子。考虑
+\[
+ \beta_S:S\otimes_R\OO_R(\V)\longrightarrow\OO_S(\V_S).
+\]
+我们先固定 $\V$，考虑以下两类有限等化子。
+
+\key{概形情形} 若 $X$ 拟紧拟分离，取式 (1) 的仿射图及交叠的有限仿射细分。它们在换环后仍覆盖对应各处。因此记式 (1) 的第一行差映射为 $\partial:C^0\to C^1$，则换环前后全局函数分别是 $\ker\partial$ 和 $\ker(1_S\otimes\partial)$。这不要求交叠本身仿射。
+
+\key{有限图情形} 若 $\V$ 是有限个仿射可表预层 $h_{B_i}$ 及有限条箭头的逐点余极限，对每个箭头 $h_{B_i}\to h_{B_j}$ 有环映射 $B_j\to B_i$。取 $C^0=\prod_iB_i$，$C^1$ 为逐箭头取源环 $B_i$ 的积，$\partial$ 取源处值与靶处值拉回之差。由余极限泛性质及限制保持余极限，同样得到这两个核。这里要求实际的余极限表示，不把任意预层的点集覆盖当作粘合图。
+
+\key{定理 5（A03：核与余核）} 写 $K=\ker\partial$、$L=\im\partial$、$Q=\coker\partial$。记 $S\otimes_R(-)$ 为下标 $S$。则
+\[
+ \begin{aligned}
+ \ker\beta_S&=\ker(K_S\to C^0_S)
+       =\im\big(\Tor_1^R(S,L)\to K_S\big),\\
+ \coker\beta_S&\simeq\ker(L_S\to C^1_S)
+       =\im\big(\Tor_1^R(S,Q)\to L_S\big).
+ \end{aligned}
+ \tag{4}
+\]
+\key{证明} 分解为 $0\to K\to C^0\to L\to0$ 和 $0\to L\to C^1\to Q\to0$。张量后 $C^0_S\to L_S$ 仍满，$\ker\partial_S$ 在此满射下的像正是 $\ker(L_S\to C^1_S)$，限制的核是 $\im(K_S\to C^0_S)$。两段长正合列给出式 (4)。\done
+
+\focus{对所有 $S$，比较映射都单射当且仅当 $K\to C^0$ 是纯单射，都满射当且仅当 $L\to C^1$ 是纯单射。这由第 2 节的平方零测试得到，参见 \st{058H}{Stacks Project, Tag 058H}。给定平坦的 $S$，两项总消失，概形情形也见\st{02KH}{平坦换基定理}。}
+
+\key{另一种有限性} 对固定的 $S$，若它作为 $R$-模有限表示，则式 (4) 也适用于无限仿射图的预层余极限。因为此时 $S\otimes_R-$ 与任意直积交换：用有限自由表示取余核，直积逐项正合。于是即使 $C^0,C^1$ 是无限乘积，换环后的两个环仍可写成 $C^0_S,C^1_S$。这一步只把问题化为核比较，没有假定张量保核。
+
+\topic{平坦族、非平坦换环与独立反例}
+\key{推论 6（平坦图）} 若 $C^0,C^1$ 都是平坦 $R$-模，特别是 $X\to\Spec R$ 平坦且拟紧拟分离时，有自然同构
+\[
+ \boxed{\quad\ker\beta_S\simeq\Tor_2^R(S,Q),\qquad
+       \coker\beta_S\simeq\Tor_1^R(S,Q).\quad}
+ \tag{5}
+\]
+由第一段正合列得 $\ker\beta_S\simeq\Tor_1^R(S,L)$，再沿第二段移维即可。故对所有 $S$ 单射等价于 $\fd_R Q\le1$，对所有 $S$ 满射等价于 $Q$ 平坦，也等价于对所有 $S$ 同构。这里 $\fd$ 表示平坦维数：取自由模满射至 $Q$，其核平坦恰等价于所有二阶 Tor 消失。若取两张仿射图且交叠仿射，并直接使用该交叠的环，则 $Q$ 就是 $H^1(X,\OO_X)$；一般的 $Q$ 是所选差映射的余核，不能省略下一项微分而径称为上同调。
+
+\key{例 7（固定一次换环）} 取域 $k$。下列开浸入或相对开子概形都是平坦、分离、有限表示的族。两图上的函数在 Laurent 多项式环中取交即可计算全局环。
+
+\textbf{单而不满。} 令 $R=k[t]$，$X=D(t)\cup D(x)\subset\Spec R[x]$。在 $k[t^{\pm1},x^{\pm1}]$ 中，两图的交环是 $R[x]$。沿 $S=R/(t)$ 换环，只剩 $D(x)$，故比较是 $k[x]\to k[x,x^{-1}]$。
+
+\textbf{满而不单。} 令 $R=k[x,y]$，$X=D(x)\cup D(y)\subset\Spec R$，$S=R/(x,y)=k$。则 $\Gamma(X,\OO_X)=R$，$X_S$ 为空，比较为 $k\to0$。若要非空纤维，给 $X$ 作不交并 $X\amalg\Spec R$，比较变成投影 $k\times k\to k$。
+
+\textbf{既不单也不满。} 保持后一穿孔平面，改取 $S=R/(x^2,xy)$。$D(x)$ 消失，$D(y)$ 上 $x=0$，故比较为 $S\to k[y,y^{-1}]$，既杀掉非零的 $x$，又缺少 $y^{-1}$。
+
+\key{例 8（函数交换不保证理想恢复交换）} 在 $R=k[t]$ 上取
+\[
+ B=R[x,y],\qquad X=D(x)\cup D(y)\subset\Spec B,\qquad I=(x,y-t).
+\]
+对任意 $R$-代数 $S$，换环后的全局环都是 $S[x,y]$，因为 Laurent 单项式在任意系数环上仍线性无关。但 $B/I=k[t]$ 中 $(x,y)$ 的像为 $(t)$，无幂挠，所以 $I$ 已饱和。令 $t=0$ 后，$I$ 变成 $(x,y)$，其饱和为整个环。
+
+\topic{用射影直线上的平方零加厚检验平坦性}
+现在固定 $R\to S$，改变测试对象。先把任意模映射的核比较
+\[
+ S\otimes_R\ker u\longrightarrow\ker(1_S\otimes u),
+ \qquad u:P\to Q
+ \tag{6}
+\]
+实现为真正概形的全局函数比较的一部分。
+
+\key{引理 9（几何实现）} 对一族 $u_i:P\to Q$（非空指标集），存在 $R$-概形 $X$，对任意 $S$ 都有
+\[
+ \Gamma(X_S,\OO)=S\ltimes\bigcap_i\ker(1_S\otimes u_i).
+ \tag{7}
+\]
+只有一条映射且 $P,Q$ 有限表示时，$X$ 适当且有限表示；若二者还平坦，则 $X$ 平坦。
+
+\key{构造与证明} 令 $Y$ 由一张共同的仿射图 $U=\Spec R[z]$ 和每个 $i$ 一张无穷远图 $V_i=\Spec R[z^{-1}]$ 沿公共开集 $\Spec R[z,z^{-1}]$ 粘合，所有图在交上用同一坐标。在 $Y$ 上把各图中由 $P\oplus Q$ 扩张得到的模粘成拟凝聚层 $\mathcal E$。从 $V_i$ 到 $U$ 的过渡同构为
+\[
+      (p,q)\longmapsto \bigl(p,\ z^{-2}q+z^{-1}u_i(p)\bigr).
+\]
+两张无穷远图之间按经 $U$ 的复合定义，故满足余循环。取 $X=\Spec_Y(\OO_Y\ltimes\mathcal E)$。这里第二直和项的乘积为零。
+
+换到 $S$ 后，全局标量仍是 $S$。匹配的 $p$ 既是 $z$ 多项式也是 $z^{-1}$ 多项式，故为常量。第二分量在 $U$ 只有非负次幂，在 $V_i$ 转过来却只有负次幂；比较 $-1$ 次系数给出 $(1_S\otimes u_i)(p)=0$，再比较其余系数得所有 $q=0$。这就证明了式 (7)，且比较映射由标量恒等和相应的核比较组成。
+
+单箭头时 $Y=\mathbb P_R^1$。若 $P,Q$ 有限表示，局部的平方零代数是有限模，且有有限代数表示：取有限模生成元和关系，再加全部两两乘积为零。因此 $X\to Y$ 有限且有限表示，故 $X$ 对 $R$ 适当且有限表示。平坦性由各仿射图的直和分解得到。\done
+
+\focus{在预层中也能直接实现式 (6)：取 $R\ltimes P\rightrightarrows R\ltimes Q$ 两箭头分别由 $u,0$ 诱导。对其反向的可表空间图取余等化子，全局环是 $R\ltimes\ker u$，而换环后以 $1_S\otimes u$ 代替 $u$。}
+
+\key{一维的非平坦换环} 取 $R=k[t]$、$S=k$（令 $t=0$）。在 $P=Q=R$ 上令 $u$ 为乘 $t$，式 (6) 就是 $0\to k$。若改取商映射 $u:R\to R/(t)$，则式 (6) 为 $(t)/(t^2)\to0$。两者都是适当有限表示的例子，但只有前者的加厚在 $R$ 上平坦。
+
+\topic{固定换环，改变测试对象}
+\key{定理 10（精确测试范围）} 表内条件均指 $S$ 作为 $R$-模的性质。每一行要求比较映射对该行所有对象成立。
+\begin{center}
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+测试对象 & 单射 & 满射 & 同构\\
+\midrule
+平坦且有限表示的概形 & $\fd_R S\le1$ & 平坦 & 平坦\\
+有限表示的概形 & 平坦 & 平坦 & 平坦\\
+有限仿射图的预层余极限 & 平坦 & 平坦 & 平坦\\
+全部概形或全部广义空间 & 平坦且 ML & 有限投射 & 有限投射\\
+\bottomrule
+\end{tabular}
+\end{center}
+前两行即使只测其中的适当概形，答案也不变。ML 是 \st{059M}{Mittag-Leffler 条件}，即对每族 $R$-模 $P_i$，下列映射都是单射：
+\[
+ \theta:S\otimes_R\prod_i P_i\longrightarrow\prod_i(S\otimes_R P_i).
+ \tag{8}
+\]
+
+\key{证明：有限测试} 前三行的充分性由第 3–4 节给出。令 $H$ 遍历有限生成理想，取有限自由模间的 $u:R^m\to R$，像为 $H$。式 (6) 的余核为 $\Tor_1^R(S,R/H)$，核为 $\Tor_2^R(S,R/H)$。引理 9 和\st{00M5}{平坦性判据}给出满射的必要性。二阶 Tor 全消失时，对任一自由满射 $F\to S$ 的核应用同一判据，得 $\fd_R S\le1$。要在第二、三行由单射推出平坦，取 $u:R\to R/H$，此时式 (6) 的单射性正是 $S\otimes_R H\to S$ 单射。这些必要性测试所用的仿射表示代数都可取为有限表示。
+
+\key{证明：不限对象} 若对全部概形单射，已知 $S$ 平坦。取 $\Spec(R\ltimes P_i)$ 的不交并，限制到平方零项得式 (8) 单射。反之，对任意广义空间，按\src{01-foundations/general-spaces.tex\#L79}{所有仿射点}把全局函数写成乘积的子模。先由平坦性保持嵌入，再用式 (8) 逐点检测：对每个 $x\in\V(A)$，换环后在 $S\otimes_R A$ 上取 $x$ 的像作测试，所得值正是相应的张量坐标。故比较单射。
+
+若对全部概形满射，也已知 $S$ 平坦。对任一非空模族取 $P=Q=\prod_i P_i$，$u_i$ 为投影到第 $i$ 项再嵌回。原交核为零，换环后交核为 $\ker\theta$。由式 (7) 及满射性得 $\ker\theta=0$。对上段的不交并再用满射性，得式 (8) 亦满。因而 $S$ 有限表示（\st{059H}{张量与任意直积}），再由\st{00NX}{有限表示平坦判据}知 $S$ 有限投射。反向，有限投射模张量保持所有小极限，或直接用\src{01-foundations/general-spaces.tex\#L191}{原稿 01 第 7 节}。概形是广义空间的特例，故末行两种测试等价。\done
+\focus{例如取多项式扩张 $k\to k[t]$，作为代数有限表示，作为模自由但非有限生成。表中末行表明对全部对象单射却不总满射，正与\src{01-foundations/general-spaces.tex\#L192}{原稿 01 的无限余积反例}吻合。}
+\end{document}

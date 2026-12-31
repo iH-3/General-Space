@@ -56,6 +56,7 @@
 | 33 | 单位轨道的集合层化与局部生成元数 | [PDF](raw/33-orbit-sheaves/orbit-sheaves.pdf) · [TeX](raw/33-orbit-sheaves/orbit-sheaves.tex) |
 | 34 | 单参数喷射恢复孤立完全交的重数 | [PDF](raw/34-jet-multiplicity/jet-multiplicity.pdf) · [TeX](raw/34-jet-multiplicity/jet-multiplicity.tex) |
 | 35 | 变动超曲面的奇异与高阶接触 | [PDF](raw/35-contact-loci/contact-loci.pdf) · [TeX](raw/35-contact-loci/contact-loci.tex) |
+| 36 | 全局理想恢复与仿射化的换环 | [PDF](raw/36-global-recovery/global-recovery.pdf) · [TeX](raw/36-global-recovery/global-recovery.tex) |
 
 第 01 篇第 1–3 节讨论广义点、仿射化与态射，第 4–5 节讨论零点闭包和理想系统，第 6–7 节讨论基变换与下降，第 8–11 节讨论朴素射影化、齐次理想与射影态射。
 
@@ -127,6 +128,8 @@
 
 第 35 篇解决 [D03](research/records.md#d03)。在光滑环境中用 Hasse 系数及 Fitting 理想写出标记交点的退化方程；预期维数下用切片检测重数，一支光滑时还原为限制方程的主部。第 5–6 节区分几何交点的存在、概形像及原环上的实际交点。
 
+第 36 篇解决 [A02](research/records.md#a02)、[A03](research/records.md#a03)。第 1–2 节处理拟仿射概形的理想饱和，第 3–4 节分解换环比较的核与余核，第 5–6 节用射影直线的平方零加厚检验固定换环，区分有限表示对象与任意对象。
+
 ## 编译
 
 各篇均使用 XeLaTeX，需安装 Noto Serif CJK SC 和 Noto Sans CJK SC 字体。在仓库根目录运行
@@ -171,4 +174,5 @@
 (cd raw/33-orbit-sheaves && latexmk -xelatex orbit-sheaves.tex)
 (cd raw/34-jet-multiplicity && latexmk -xelatex jet-multiplicity.tex)
 (cd raw/35-contact-loci && latexmk -xelatex contact-loci.tex)
+(cd raw/36-global-recovery && latexmk -xelatex global-recovery.tex)
 ```
