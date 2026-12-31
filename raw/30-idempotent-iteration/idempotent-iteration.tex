@@ -1,0 +1,141 @@
+% !TeX program = xelatex
+% UTF-8. Run XeLaTeX twice. Fonts: Noto Serif CJK SC and Noto Sans CJK SC.
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec,amsmath,amssymb,booktabs,xcolor,fancyhdr,lastpage}
+\usepackage[left=25mm,right=25mm,top=25.5mm,bottom=24mm,headheight=26pt,headsep=8mm,footskip=12mm]{geometry}
+\definecolor{ink}{HTML}{193749}
+\definecolor{accent}{HTML}{006966}
+\definecolor{muted}{HTML}{506477}
+\definecolor{wash}{HTML}{EEF6F5}
+\usepackage[unicode,colorlinks,urlcolor=accent,linkcolor=accent,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={幂等迭代与自然单位},pdfsubject={广义空间研究问题 B06}}
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1.4pt
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}广义空间\quad{\color{accent} / }\quad 幂等迭代与自然单位}
+\fancyhead[R]{\small\sffamily\color{accent}原始笔记\quad 30\enspace / \enspace B06}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}幂等迭代与自然单位}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage\enspace{\color{muted}/\enspace\pageref*{LastPage}}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\linespread{1.23}\raggedbottom\emergencystretch=3em
+\newcommand{\topic}[1]{\clearpage\section[#1]{\color{ink}\sffamily #1}}
+\newcommand{\key}[1]{\par\smallskip{\sffamily\bfseries\color{accent}#1}\quad}
+\newcommand{\focus}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}%
+\noindent\colorbox{wash}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+
+\newcommand{\A}{\mathcal A}
+\newcommand{\Jp}{J_{\mathrm{pur}}}
+\newcommand{\Jf}{J_{\mathrm{fpqc}}}
+\newcommand{\Ji}{J_{\mathrm{Id}}}
+\newcommand{\Jd}{J_{\mathrm{det}}}
+\newcommand{\Id}{\mathbb I\mathrm d_R}
+\newcommand{\Mod}{\operatorname{Mod}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Eq}{\operatorname{Eq}}
+\newcommand{\Nat}{\operatorname{Nat}}
+\newcommand{\U}{\mathbb U}
+\newcommand{\V}{\mathbb V}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\src}[2]{\href{https://github.com/iH-3/General-Space/blob/e5e1434c9561c9ea3b0a66d0e43f46c7c71e40d3/raw/#1}{#2}}
+\newcommand{\T}{\mathbb T}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Frob}{\operatorname{Fr}}
+\newcommand{\Nil}{\operatorname{Nil}}
+\begin{document}
+{\sffamily\bfseries\color{ink}\fontsize{22}{31}\selectfont 幂等迭代与自然单位}\par
+{\sffamily\color{accent}广义空间原始笔记 30\quad 2026 年 12 月 31 日\quad B06}
+\section{指定复合同构的单位判据}
+沿用 \src{08-algebra-valued/algebra.tex}{原稿 08} 第 6--7 节。设 $\mathcal C$ 为局部小范畴，$T:\mathcal C\to\mathcal C$ 为自函子，给定自然同构 $\mu:T^2\xrightarrow{\sim} T$。问题是能否找到自然变换 $u:\id_{\mathcal C}\to T$，使 $(T,u,\mu)$ 成为单子。这里乘法 $\mu$ 固定，不只是要求存在某个复合同构。
+
+\key{定理 1（B06：指定乘法）}这样的单位存在，当且仅当同时成立：
+\begin{enumerate}
+\setlength{\itemsep}{3pt}
+\item[(a)] 对每个对象 $X$，$\mu_{TX}=T\mu_X:T^3X\to T^2X$；
+\item[(b)] 对任意 $X,Y$，$T:\Hom(X,TY)\to\Hom(TX,T^2Y)$ 是单射；
+\item[(c)] 对每个 $X$，$\mu_X^{-1}:TX\to T^2X$ 在 $T:\Hom(X,TX)\to\Hom(TX,T^2X)$ 的像中。
+\end{enumerate}
+若存在，单位唯一。
+
+\key{必要性} 单子结合律为 $\mu_X\circ T\mu_X=\mu_X\circ\mu_{TX}$，消去左边的同构 $\mu_X$ 得 (a)。两条单位律等价于
+\[
+ T u_X=u_{TX}=\mu_X^{-1}.
+ \tag{1}
+\]
+其中第一式给出 (c)。若 $f,g:X\to TY$ 且 $Tf=Tg$，由自然性，
+\[
+ u_{TY} f=Tf\,u_X=Tg\,u_X=u_{TY}g.
+\]
+由 (1)，$u_{TY}=\mu_Y^{-1}$ 为同构，故 $f=g$，得到 (b)。
+
+\key{充分性} 由 (b)、(c)，唯一选定 $u_X$ 使 $T u_X=\mu_X^{-1}$。对 $f:X\to Y$，由 $\mu$ 的自然性，
+\[
+ T(Tf\,u_X)=T^2f\,\mu_X^{-1}
+ =\mu_Y^{-1}Tf=T(u_Y f).
+\]
+由 (b)，$Tf\,u_X=u_Yf$，故 $u$ 自然。又
+\[
+ T u_{TX}=\mu_{TX}^{-1}=T(\mu_X^{-1}),
+\]
+由 (b)（源取 $TX$、目标取 $T^2X$）得 $u_{TX}=\mu_X^{-1}$。这给出两条单位律，(a) 给出结合律。唯一性也由 (b) 得到。\done
+
+\topic{严格幂等并不保证有单位}
+\key{反射的解释} 若上述单位存在，全子范畴 $\mathcal D$ 取所有与 $TY$ 同构的对象。对 $Z=TY$，预合成 $u_X$ 给出双射
+\[
+ \Hom(TX,Z)\longrightarrow\Hom(X,Z),\qquad h\longmapsto h u_X.
+\]
+逆映射是 $f\mapsto u_Z^{-1}Tf$。确实，自然性给出
+$u_Z^{-1}Tf\,u_X=f$；另一方面 $T u_X=u_{TX}$，故
+$u_Z^{-1}Th\,T u_X=h$。同构搬运至任意 $Z\in\mathcal D$，说明 $T$ 给出到 $\mathcal D$ 的反射。反射与幂等单子的经典对应可参见 \href{https://emilyriehl.github.io/files/context.pdf#page=202}{Riehl, \textit{Category Theory in Context}, 5.3.i}。定理 1 直接检验已指定的乘法。
+
+固定素数 $p$。在交换含幺 $\mathbb F_p$-代数范畴上，设 $F(A)=A^p$ 为 Frobenius $\Frob_A:a\mapsto a^p$ 的像子代数；在同态上取限制。定义
+\[
+ \mathcal C_m=\{A:A^{p^m}=A^{p^{m+1}}\}
+\]
+为相应全子范畴。若 $A$ 在第 $m$ 步稳定，所有后续像相等，且 $F^m(A)$ 的 Frobenius 满射。于是 $T=F^m$ 在 $\mathcal C_m$ 上是自函子，并有严格等式 $T^2=T$（包括同态）。
+
+\key{定理 2（无单位的严格幂等例）} 对每个 $m\ge1$，$\mathcal C_m$ 上的 $T=F^m$ 不存在幂等单子结构，即使允许任意自然同构 $T^2\to T$。
+
+\key{证明} 取
+\[
+ S=\mathbb F_p[t^{1/p^\infty}]/(t),\qquad
+ s=\overline{t^{1/p}},\qquad A=S[y]/(y^p).
+\]
+根式多项式环是 $\mathbb F_p[t^{1/p^j}]$ 的递增并。其单项式指数为非负有理数，分母为 $p$ 的幂；理想 $(t)$ 中每个单项式指数至少为 1，故 $s\ne0$ 而 $s^p=0$。每个多项式可取 $p$ 次根，故商环 $S$ 的 Frobenius 仍满射。对 $A$，任意 $p$ 次幂是常数，且所有 $S$ 元素皆可如此取得，故 $F(A)=S=F(S)$。特别地 $A,S\in\mathcal C_m$ 且 $TA=TS=S$。
+
+有两个不同的 $S$-代数同态 $g_0,g_1:A\to S$，分别令 $y\mapsto0,s$；二者均限制为 $\id_S$，从而 $Tg_0=Tg_1=\id_S$。由于目标 $S=TS$，定理 1 的条件 (b) 失败，与选取乘法无关。等价地，任何单位必须使 $u_S$ 为同构，但自然性迫使 $u_Sg_0=u_Sg_1$，矛盾。\done
+
+\focus{$T^2=T$ 只说明像已经稳定，不能保证从原对象到稳定像的反射。这里失去的是对两个不同同态的区分能力，而不是稳定所需的步数。}
+
+\topic{有界幂零性下的精确稳定指标}
+记 $N=\Nil(A)$ 为幂零根，$A_{\mathrm{red}}=A/N$。所谓有界 Frobenius 幂零性，是存在整数 $e\ge0$ 使 $\Frob_A^e(N)=0$；不要求 $N$ 有限生成。约化环的 Frobenius 总是单射；满射时称其为完美环。
+
+\key{定理 3（稳定的充要条件）} 对任意 $m\ge0$，
+\[
+ A^{p^m}=A^{p^{m+1}}\iff
+ A=A^p+\ker(\Frob_A^m).
+ \tag{2}
+\]
+若 $A$ 具有有界 Frobenius 幂零性，则上面两条件又等价于
+\[
+ A_{\mathrm{red}}\text{ 完美},\qquad \Frob_A^m(N)=0 .
+ \tag{3}
+\]
+因此在这一类环中，存在有限稳定步当且仅当 $A_{\mathrm{red}}$ 完美；此时最早稳定指标为使 $\Frob_A^m(N)=0$ 的最小非负整数 $m$。
+
+\key{证明} 若左边稳定，对每个 $a\in A$ 有 $b\in A$ 使 $a^{p^m}=b^{p^{m+1}}$，即 $a-b^p\in\ker(\Frob_A^m)$；反向应用 $\Frob_A^m$ 即得 (2)。由 (2) 取模 $N$ 可知 $A_{\mathrm{red}}$ 完美。令 $B=A^{p^m}$，则 $\Nil(B)=\Frob_A^m(N)$，因为 $a^{p^m}$ 幂零当且仅当 $a$ 幂零。稳定使 $\Frob_B$ 在 $B$ 上满射，且任一幂零元的根也是幂零元，所以在 $\Nil(B)$ 上也满射。另一方面，由 $\Frob_A^e(N)=0$，$\Frob_B^e$ 在 $\Nil(B)$ 上为零。满射且为零迫使 $\Nil(B)=0$，即 (3)。反之，若 (3) 成立，由完美性，每个 $a$ 存在 $b$ 使 $a-b^p\in N$，再取 $p^m$ 次幂即得 (2)。\done
+
+\key{推论 4（固定指数上的单位）} 固定 $m\ge0$，在满足 (3) 的全子范畴上，$T=F^m$ 自然同构于约化函子。限制商映射
+\[
+ q_A|_{TA}:TA\xrightarrow{\sim} A_{\mathrm{red}}
+\]
+满射（完美性），单射（核为 $TA\cap N=0$）。故
+$u_A=(q_A|_{TA})^{-1}q_A$
+自然，且在完美约化代数上为恒等。$T u_A$ 与 $u_{TA}$ 均为 $\id_{TA}$，得到乘法为恒等的幂等单子。这不是一般的原始 Frobenius 映射 $a\mapsto a^{p^m}$。
+
+\key{逐点与统一} Noetherian 环的幂零根为幂零理想，故符合有界假设。$A_j=\mathbb F_p[t]/(t^{p^j})$（$j\ge1$）的最早稳定指标恰为 $j$：$t^{p^m}\ne0$ 对 $m<j$，而第 $j$ 次 Frobenius 杀掉整个幂零根。因此即使限制到有限生成且逐点稳定的代数，也没有统一有限步；$\mathbb F_p[t]$ 则无有限稳定步。定理 2 中的 $S$ 不具有有界 Frobenius 幂零性。
+\end{document}

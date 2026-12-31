@@ -145,12 +145,12 @@ flowchart TD
 
 ## 按状态查找
 
-共 **154** 项，其中 **39** 项仍有待完成的工作。
+共 **154** 项，其中 **38** 项仍有待完成的工作。
 
 | 主题 | 部分 | 待研究 | 已证 | 反例 | 合计 |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | [A　测试代数、消失理想与局部化](research/records.md#a01) | 1 | 5 | 10 | 5 | 21 |
-| [B　理想运算、代数值与截面](research/records.md#b01) | 1 | 2 | 17 | 0 | 20 |
+| [B　理想运算、代数值与截面](research/records.md#b01) | 1 | 1 | 18 | 0 | 20 |
 | [C　朴素射影化与关联几何](research/records.md#c01) | 0 | 6 | 21 | 2 | 29 |
 | [D　相交、退化与取值变化](research/records.md#d01) | 0 | 5 | 5 | 1 | 11 |
 | [E　高阶截面与导出零点](research/records.md#e01) | 0 | 7 | 4 | 1 | 12 |
@@ -159,7 +159,7 @@ flowchart TD
 | [H　纯净生成性与闭包](research/records.md#h01) | 0 | 2 | 6 | 2 | 10 |
 | [I　纯净参数空间与子模空间](research/records.md#i01) | 2 | 0 | 4 | 0 | 6 |
 | [J　参数化广义空间族](research/records.md#j01) | 2 | 3 | 4 | 1 | 10 |
-| **合计** | 7 | 32 | 99 | 16 | 154 |
+| **合计** | 7 | 31 | 100 | 16 | 154 |
 
 ### 部分（7）
 
@@ -171,7 +171,7 @@ flowchart TD
 - [J05](research/records.md#j05)　参数族问题 A · 有效参数何时可表？
 - [J09](research/records.md#j09)　参数族问题 E · 多少阶无穷小测试足以判定常值？
 
-### 待研究（32）
+### 待研究（31）
 
 - [A01](research/records.md#a01)　足够的测试族
 - [A02](research/records.md#a02)　全局理想恢复
@@ -179,7 +179,6 @@ flowchart TD
 - [A04](research/records.md#a04)　严格相容的有限检验
 - [A05](research/records.md#a05)　局部闭包的有效计算
 - [B04](research/records.md#b04)　理想空间的高阶邻域
-- [B06](research/records.md#b06)　代数值函子的迭代
 - [C04](research/records.md#c04)　极值构型的轨道
 - [C05](research/records.md#c05)　从关联像恢复见证
 - [C06](research/records.md#c06)　线性作图的最少辅助对象
@@ -206,7 +205,7 @@ flowchart TD
 - [J07](research/records.md#j07)　参数族问题 C · 哪些分类空间的保关联自同构由环境诱导？
 - [J08](research/records.md#j08)　参数族问题 D · 能否由万有族的关联恢复内蕴交比？
 
-### 已证（99）
+### 已证（100）
 
 - [A08](research/records.md#a08)　广义点如何恢复空间与态射？
 - [A09](research/records.md#a09)　在全部仿射测试上能恢复定义理想吗？
@@ -222,6 +221,7 @@ flowchart TD
 - [B02](research/records.md#b02)　一般底环的系数理想
 - [B03](research/records.md#b03)　小测试与全部生成族
 - [B05](research/records.md#b05)　自然标量的分类
+- [B06](research/records.md#b06)　代数值函子的迭代
 - [B08](research/records.md#b08)　理想空间的开子空间和概形值态射由什么决定？
 - [B09](research/records.md#b09)　特征零域上的有限元自然理想运算如何分类？
 - [B10](research/records.md#b10)　平方零扩张中的理想提升保留哪些数据？

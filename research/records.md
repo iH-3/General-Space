@@ -282,9 +282,9 @@
 
 ### B06　代数值函子的迭代
 
-**待研究** · 延伸 · [08](../raw/08-algebra-valued/algebra.tex) §6–7
+**已证** · 延伸 · [原稿 30 定理 1](../raw/30-idempotent-iteration/idempotent-iteration.tex#L55) · [定理 2](../raw/30-idempotent-iteration/idempotent-iteration.tex#L101) · [定理 3 与推论 4](../raw/30-idempotent-iteration/idempotent-iteration.tex#L117)
 
-给定幂等自函子及复合同构，判定哪些自然单位能使其成为幂等单子。以约化和 Frobenius 像为测试，区分逐点稳定与统一有限步稳定。
+指定自然同构 $\mu:T^2\simeq T$ 后，存在唯一单子单位当且仅当乘法两侧相容、$T$ 在 $\Hom(X,TY)$ 上单射且 $\mu_X^{-1}$ 可逐点沿 $T$ 提升。Frobenius 像的严格幂等性不足以保证单位存在；有界 Frobenius 幂零性下有限步稳定恰等价于约化环完美，最早指标为杀掉幂零根的最小 Frobenius 指数。固定指数的相应全子范畴上稳定像自然同构于约化，并具有单位；逐点有限稳定不保证统一有限步。
 
 关联　[B11](#b11) · [B05](#b05)
 
