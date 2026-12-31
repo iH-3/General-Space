@@ -121,7 +121,7 @@ flowchart TD
   E07["E07 截面上同调"] --> E04
   E07 --> E03["E03 首层方程与高阶提升"]
   E03 -.-> E05
-  E04 -.-> E05["E05 下降与收敛"]
+  E04 --> E05["E05 超下降与截断塔收敛"]
 ```
 
 **二阶广义空间与张量升阶**
@@ -236,7 +236,7 @@ flowchart TD
 | 理想测试与局部主理想 | [B18](research/records.md#b18) 由齐次态射生成理想运算。[B19](research/records.md#b19) 给出有界时的最优规模，[B20](research/records.md#b20) 处理无界情形 | [I01](research/records.md#i01) 的参数空间是一维轨道层。[I02](research/records.md#i02) 计算乘法纤维，[I03](research/records.md#i03) 检验可表性，[I04](research/records.md#i04) 区分截面与除子。 |
 | 轨道、关联与交点 | [C10](research/records.md#c10) 给出域上提升，[C11](research/records.md#c11) 保留辅助对象 | [C05](research/records.md#c05) 研究遗忘后能否恢复见证，[D03](research/records.md#d03) 给出标记交点的退化方程并区分几何像与概形像，[D04](research/records.md#d04) 给出孤立完全交恢复重数的最优逐阶界和指定阶集判据。 |
 | 从普通相交到同伦信息 | [D10](research/records.md#d10) 否定相切必有正次 Tor，[D06](research/records.md#d06) 区分分次同调与整体分裂，[E11](research/records.md#e11) 保留零同伦 | [原稿 38 检验二](raw/38-excess-intersection/excess-intersection.tex#L249) 给出逐几何纤维分裂而整体不分裂的例子；[E02](research/records.md#e02) 给出一阶导出测试的等价判据，[原稿 39 例 7](raw/39-derived-equations/derived-equations.tex#L208) 则说明等价表示的原始关系模可以不同。 |
-| 截面与高阶提升 | [B13](research/records.md#b13) 建立截面语言，[E07](research/records.md#e07) 计算可变系数，[E04](research/records.md#e04) 给出精确阶差和临界纤维，[E03](research/records.md#e03) 解决固定零阶数据的逐阶提升 | [B07](research/records.md#b07) 改变基箭头，[E05](research/records.md#e05) 检验下降与收敛。 |
+| 截面与高阶提升 | [B13](research/records.md#b13) 建立截面语言，[E07](research/records.md#e07) 计算可变系数，[E04](research/records.md#e04) 给出精确阶差和临界纤维，[E03](research/records.md#e03) 解决固定零阶数据的逐阶提升 | [B07](research/records.md#b07) 改变基箭头。[E05](research/records.md#e05) 给出两类下降反例，并在开闭分块的谱空间上刻画截断塔收敛。 |
 | 商能否恢复原关系 | [F01](research/records.md#f01) 分解正则性条件，[F02](research/records.md#f02) 判定关系有效性 | [F04](research/records.md#f04) 在完备化中保留指定子集商的两端。[F17](research/records.md#f17) 进一步保留同一指标上不同标记的身份。 |
 | 商是否存在 | [F03](research/records.md#f03) 构造商并给出失败例。[F15](research/records.md#f15) 证明即使总范畴正则，基与纤维都正合，商仍可能不存在 | [F14](research/records.md#f14) 用不交且稳定的余积保证路径合成。[F16](research/records.md#f16) 对带标记的有限族给出充要条件。[F18](research/records.md#f18) 给出适用于一般索引系统的充分条件。 |
 | 补商的代价 | [F19](research/records.md#f19) 保持逆像与旧子对象，[F20](research/records.md#f20) 计算新正向传递，[F21](research/records.md#f21) 刻画能否回到旧对象 | [F22](research/records.md#f22) 给出全部正向传递的充分条件。[F23](research/records.md#f23) 允许增加子对象。[F06](research/records.md#f06) 和 [F24](research/records.md#f24) 再检验拓扑斯与重建条件。 |
@@ -255,7 +255,7 @@ flowchart TD
 
 ## 按状态查找
 
-共 **193** 项，其中 **35** 项仍有待完成的工作。
+共 **193** 项，其中 **34** 项仍有待完成的工作。
 
 | 主题 | 部分 | 待研究 | 已证 | 反例 | 合计 |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -263,14 +263,14 @@ flowchart TD
 | [B　理想运算、代数值与截面](research/records.md#b01) | 1 | 0 | 19 | 0 | 20 |
 | [C　朴素射影化与关联几何](research/records.md#c01) | 0 | 5 | 22 | 2 | 29 |
 | [D　相交、退化与取值变化](research/records.md#d01) | 0 | 0 | 10 | 1 | 11 |
-| [E　高阶截面与导出零点](research/records.md#e01) | 0 | 3 | 8 | 1 | 12 |
+| [E　高阶截面与导出零点](research/records.md#e01) | 0 | 2 | 9 | 1 | 12 |
 | [F　索引系统、正则性与正合性](research/records.md#f01) | 0 | 1 | 20 | 3 | 24 |
 | [G　纯净映射与闭浸入](research/records.md#g01) | 1 | 0 | 9 | 1 | 11 |
 | [H　纯净生成性与闭包](research/records.md#h01) | 0 | 2 | 6 | 2 | 10 |
 | [I　纯净参数空间与子模空间](research/records.md#i01) | 2 | 0 | 4 | 0 | 6 |
 | [J　参数化广义空间族](research/records.md#j01) | 5 | 4 | 9 | 6 | 24 |
 | [K　非交换广义空间](research/records.md#k01) | 1 | 8 | 15 | 1 | 25 |
-| **合计** | 12 | 23 | 136 | 22 | 193 |
+| **合计** | 12 | 22 | 137 | 22 | 193 |
 
 ### 部分（12）
 
@@ -287,7 +287,7 @@ flowchart TD
 - [J24](research/records.md#j24)　哪些交换幺环上的全部仿射可表空间都能由张量对角恢复？
 - [K24](research/records.md#k24)　交换子理想的全部逐阶商在什么条件下能恢复原算符化？
 
-### 待研究（23）
+### 待研究（22）
 
 - [C04](research/records.md#c04)　极值构型的轨道
 - [C05](research/records.md#c05)　从关联像恢复见证
@@ -295,7 +295,6 @@ flowchart TD
 - [C07](research/records.md#c07)　有限域上的检测层次
 - [C21](research/records.md#c21)　固定生成元数为 $\aleph_1$ 时，能否出现中间的实现数？
 - [E01](research/records.md#e01)　导出射影化的重构
-- [E05](research/records.md#e05)　高阶下降与收敛
 - [E06](research/records.md#e06)　高阶松比较的选择
 - [F07](research/records.md#f07)　系统改变与像分解
 - [H09](research/records.md#h09)　非概形函子能否用局部覆盖有效检验纯净生成性？
@@ -313,7 +312,7 @@ flowchart TD
 - [K23](research/records.md#k23)　哪些包含线性映射的多项式子范畴允许相容的自由算符化？
 - [K25](research/records.md#k25)　交换限制和两种典范算符化何时与层化相容？
 
-### 已证（136）
+### 已证（137）
 
 - [A01](research/records.md#a01)　足够的测试族
 - [A02](research/records.md#a02)　全局理想恢复
@@ -383,6 +382,7 @@ flowchart TD
 - [E02](research/records.md#e02)　高阶零点恢复关系
 - [E03](research/records.md#e03)　固定零阶空间的提升
 - [E04](research/records.md#e04)　截断与截面交换
+- [E05](research/records.md#e05)　高阶下降与收敛
 - [E07](research/records.md#e07)　截面上同调与局部系数
 - [E09](research/records.md#e09)　高阶射影商在零轨道上能读出什么？
 - [E10](research/records.md#e10)　怎样从基对象与映射空间描述高阶截面？

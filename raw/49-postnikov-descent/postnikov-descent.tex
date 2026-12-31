@@ -1,0 +1,192 @@
+% !TeX program = xelatex
+% UTF-8. Run XeLaTeX twice. Fonts: Noto Serif CJK SC and Noto Sans CJK SC.
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec,amsmath,amssymb,booktabs,xcolor,fancyhdr,lastpage}
+\usepackage[left=25mm,right=25mm,top=25.5mm,bottom=24mm,headheight=26pt,headsep=8mm,footskip=12mm]{geometry}
+\definecolor{ink}{HTML}{193749}
+\definecolor{accent}{HTML}{006966}
+\definecolor{muted}{HTML}{506477}
+\definecolor{wash}{HTML}{EEF6F5}
+\usepackage[unicode,colorlinks,urlcolor=accent,linkcolor=accent,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={超下降与截断塔的收敛界限},pdfsubject={广义空间研究问题 E05}}
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1.4pt
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}广义空间\quad{\color{accent} / }\quad 超下降与截断塔}
+\fancyhead[R]{\small\sffamily\color{accent}原始笔记\quad 49\enspace / \enspace E05}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}超下降与截断塔}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage\enspace{\color{muted}/\enspace\pageref*{LastPage}}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\linespread{1.23}\raggedbottom\emergencystretch=3em
+\newcommand{\topic}[1]{\clearpage\section[#1]{\color{ink}\sffamily #1}}
+\newcommand{\key}[1]{\par\smallskip{\sffamily\bfseries\color{accent}#1}\quad}
+\newcommand{\focus}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}%
+\noindent\colorbox{wash}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+
+\DeclareMathOperator{\Map}{Map}
+\DeclareMathOperator{\Fun}{Fun}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\coker}{coker}
+\DeclareMathOperator{\fib}{fib}
+\DeclareMathOperator{\cd}{cd}
+\DeclareMathOperator{\End}{End}
+\newcommand{\I}{\mathcal I}
+\newcommand{\Spc}{\mathcal S}
+\newcommand{\Ab}{\mathrm{Ab}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\G}{\Gamma}
+\newcommand{\pt}{\mathbf 1}
+\newcommand{\tr}[1]{\tau_{\le #1}}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\htt}[2]{\href{https://www.math.ias.edu/~lurie/papers/HTT.pdf\#page=#1}{#2}}
+\newcommand{\src}[2]{\href{https://github.com/iH-3/General-Space/blob/47f53338340f90948a98b5ac250b4d2c22f1f23f/raw/#1}{#2}}
+\DeclareMathOperator{\Sh}{Sh}
+\DeclareMathOperator*{\colim}{colim}
+\newcommand{\T}{\mathcal T}
+\newcommand{\Q}{\mathbb Q}
+\begin{document}
+{\sffamily\bfseries\color{ink}\LARGE 超下降与截断塔的收敛界限\par}
+{\sffamily\color{accent}广义空间原始笔记 49\quad 2027 年 1 月 1 日\quad E05}
+
+\section[三个条件与两个逆向问题]{\sffamily\color{ink}三个条件与两个逆向问题}
+选取概形的小 Zariski 站点。对底空间 $X$，记 $\Sh(X)$ 为取值于空间 $\Spc$ 的普通层组成的 $\infty$-范畴。极限、拉回和映射空间均取同伦意义。
+\key{普通下降} 预层把空集送到点，对任一开覆盖，开集上的值到覆盖的切赫全化是等价。以下的 $\tr m$ 是层内截断，即逐开集截断后再层化。
+\key{超下降} 允许每一步用覆盖细化匹配对象，即对所有超覆盖要求下降。等价地，层对所有无穷连通映射局部，称为超完备对象。参见 \htt{698}{HTT 定理 6.5.3.12 及推论 6.5.3.13}。
+\key{收敛与有效性} 说 $F$ 的塔收敛，是指
+\[
+              F\longrightarrow\lim_m\tr m F                    \tag{1}
+\]
+是等价。还可问任意由 $m$ 型层 $F_m$ 构成、满足 $\tr m F_{m+1}\simeq F_m$ 的塔是否有效，即 $\tr m(\lim_k F_k)\simeq F_m$，比较映射取自投影。
+
+\focus{收敛推出超下降，因为截断对象超完备，超完备对象对极限封闭。超下降推出普通下降。两个逆命题即使限定于仿射概形的小 Zariski 站点也都不成立。第 2 节与第 5 节分别给出反例。}
+
+\key{命题 1（两种正面情形）} 普通层若有统一有限截断界，则超完备且塔最终恒定。若 $X$ 是有限 Krull 维的谱空间，则对所有普通层都收敛，且所有相容塔都有效。
+\key{证明} 前者由截断的定义。后者用 \href{https://www.sas.rochester.edu/mth/sites/doug-ravenel/otherpapers/CM21.pdf\#page=31}{Clausen–Mathew 定理 3.12}：拟紧开基上同伦维数一致有界，再用 \htt{738}{HTT 命题 7.2.1.10}。\done
+
+本篇接续\src{02-local-geometry/local-geometry.tex\#L221}{原稿 02 的层化问题}和\src{10-higher-spaces/higher.tex\#L187}{原稿 10 的超覆盖问题}，不把预层逐点收敛直接移入层范畴。下文用到 \href{https://stacks.math.columbia.edu/tag/08YF}{Hochster 定理}：每个谱空间都同胚于某交换环的素谱。
+
+\topic{普通下降不推出超下降}
+下面把已知的双开集递推站点写成谱空间。原型见 \href{https://arxiv.org/pdf/math/0205027}{Dugger–Hollander–Isaksen，附录 A} 和 \href{https://arxiv.org/pdf/2210.14146\#page=12}{Mondal–Reinecke，例 3.29}。这里直接给出一个层。
+
+\key{例 2（每缩小一次开集就升一阶）} 点集为 $\{\eta\}\sqcup\{a_n,b_n:n\ge0\}$。非空开集恰为
+\[
+ X_n=\{\eta\}\cup\{a_j,b_j:j\ge n\},\qquad
+ U_n=\{a_n\}\cup X_{n+1},\qquad V_n=\{b_n\}\cup X_{n+1}.
+\]
+特别地，$X_n=U_n\cup V_n$ 且 $U_n\cap V_n=X_{n+1}$。这些集合连同空集构成拓扑。$U_n,V_n$ 的任何开覆盖都包含自身，$X_n$ 由这两者覆盖，故每个开集都拟紧。空间为 $T_0$，每个真闭集有限，非空不可约真闭集有唯一泛点；全空间的泛点是 $\eta$。因此这是谱空间。
+
+设 $F(\varnothing)=*$，并要求
+\[
+ F(U_n)=F(V_n)=*,\qquad F(X_n)\simeq K(\Z,n),\qquad
+ F(X_n)\simeq *\times_{F(X_{n+1})}*.                          \tag{2}
+\]
+最后的拉回取两个零点，使用标准环路等价。每个覆盖筛要么是极大筛，要么由这一个双开覆盖生成（空覆盖另计），而两个子开集的可表预层沿交集作推出恰为所生成的筛。因此式 (2) 已是普通下降。
+
+\key{如何给出相干图} 先截到 $X_N$，末项放带基点的 $K(\Z,N)$。往前一步，在 $U_{N-1},V_{N-1}$ 上放点，选末项的基点，再在 $X_{N-1}$ 放同伦拉回。重复至 $X_0$。在每步，通向更小开集的比较由经交集的锥给出。深度加一后，限制到旧末项得到 $\Omega K(\Z,N+1)\simeq K(\Z,N)$，保基点等价逐步诱导全部旧拉回的等价。取这些有限图的相容系统即得全图：开集指标是有限段的递增并，函子范畴相应取逆极限。这里不能把环路锥中的指定同伦换成常同伦。
+
+\key{检验} 在 $a_n,b_n$ 处，最小邻域的值都是点；在 $\eta$ 处，$U_n$ 共尾，茎也为点。因此 $F\to *$ 在所有茎上是等价，所有同伦层均平凡，故为无穷连通映射。但 $F(X_0)\simeq\Z$。若 $F$ 超完备，这个映射在超完备对象间必是等价，矛盾。
+
+\topic{开闭分块与一个极限点}
+以下换一个空间。给定非空有限偏序集 $P_j$（$j\ge1$），取上集拓扑。使
+\[
+ X=\{\infty\}\sqcup\bigsqcup_{j\ge1}P_j,\qquad
+ W_N=\{\infty\}\sqcup\bigsqcup_{j>N}P_j\quad(N\ge0)
+\]
+中的各 $P_j$ 为开闭子空间，$W_N$ 为 $\infty$ 的基本邻域。每个 $W_N$ 拟紧：覆盖 $\infty$ 的一项已含某个更小的尾部，剩下有限。尾部、各块的开集和空集给出对有限交封闭的拟紧开基。非空不可约闭集若遇到某块，必含于该块，否则就是 $\{\infty\}$。有限 $T_0$ 空间的每个非空不可约闭集都有唯一泛点，故 $X$ 为谱空间，由第 1 节亦可取为仿射概形的底空间。
+
+\key{块内计算} 最小开集 $\uparrow p$ 上覆盖必含自身，这些开集构成基。因此 $\Sh(P_j)\simeq\Fun(P_j,\Spc)$。取茎即在顶点求值，截断逐点作，全局截面即图的极限。对 $F\in\Sh(X)$，记 $D_j=F|_{P_j}$，$A=F_\infty$。置
+\[
+ B_N(D)=\prod_{j>N}\G D_j,\qquad Q(D)=\colim_{N} B_N(D),       \tag{3}
+\]
+过渡映射删去有限个开头因子。限制截面给出 $A\to Q(D)$。
+
+\focus{\textbf{引理 3（尾部公式）}\quad 任意普通层都有自然等价
+\[
+             F(W_N)\simeq A\times_{Q(D)} B_N(D).               \tag{4}
+\]
+特别地，这个空间上的所有普通层都超完备，与各块维数有无统一界无关。}
+
+\key{证明} 对 $M\ge N$，考虑从 $F(W_N)\to B_N(D)$ 到 $F(W_M)\to B_M(D)$ 的限制方块。它是拉回：上面一行由下面一行的两端同乘有限积 $\prod_{N<j\le M}\G D_j$ 得到，因为这些块与 $W_M$ 构成开闭分解。对 $M$ 取滤过余极限，空间的滤过余极限保有限极限，得到式 (4)。
+
+若层间的映射在所有茎上为等价，则各 $D_j$ 及 $A$ 上均为等价。由式 (4)，它在整个基上为等价。无穷连通映射在所有茎上为等价，故所有这类映射均为等价，结论得证。\done
+\topic{一般有限偏序集族的收敛判据}
+按\src{42-section-truncation/section-truncation.tex\#L63}{原稿 42} 的约定，$\cd(P)$ 使用全部协变阿贝尔群图 $M:P\to\Ab$，以 $H^q(P;M)=\pi_{-q}\lim_P HM$ 定义上同调，$HM$ 为逐项 Eilenberg--Mac Lane 谱。有限偏序集的 $\cd$ 不超过最长严格链的边数。
+
+\focus{\textbf{定理 4}\quad 对第 3 节的 $X$，以下三条等价：
+\par （一）$\sup_j\cd(P_j)<\infty$；
+\par （二）每个普通层的 Postnikov 塔都收敛；
+\par （三）每座相容截断塔都有效。}
+
+\key{单个对象的精确判据} 用 $\tr m D$ 表示逐块逐点截断，写
+\[
+                Q^\star(D)=\lim_m Q(\tr m D).
+\]
+对 $F$ 而言，令 $L=\lim_m\tr m F$。层内截断与取茎交换：层化不改变茎，空间截断与滤过余极限交换。在式 (4) 中逐阶取极限，利用空间的塔收敛及极限相互交换，得
+\[
+ \begin{aligned}
+ L(W_N)&\simeq A\times_{Q^\star(D)}B_N(D),\\
+ L_\infty&\simeq A\times_{Q^\star(D)}Q(D).
+ \end{aligned}                                                 \tag{5}
+\]
+第二式来自对 $N$ 取滤过余极限。各块已经收敛，故 $F$ 收敛当且仅当 $A\to A\times_{Q^\star(D)}Q(D)$ 为等价。这一式保留了茎与无穷乘积之间可能出现的差异。
+
+\key{证明（一）推出（二）、（三）} 设统一界为 $d$。固定 $k\ge0$，对 $m\ge\max(1,k+d)$，由\src{42-section-truncation/section-truncation.tex\#L139-L152}{原稿 42 定理 5}，
+\[
+             \tr k\G D_j\simeq \tr k\G(\tr m D_j)\qquad(\forall j).
+\]
+空间的 $k$ 型比较经任意乘积及滤过余极限保持，故同样适用于 $Q$。每个固定次数及再高一次最终稳定，塔的 Milnor 正合列（含分支情形）遂给出 $Q(D)\simeq Q^\star(D)$。由式 (5) 得（二）。
+
+给定任意相容塔 $F_m$，令 $A=\lim_m(F_m)_\infty$，$D_j=\lim_m F_m|_{P_j}$。空间和逐点图中的相容塔有效，故各阶数据正是 $A,D_j$ 的截断。对各 $F_m$ 用式 (4)，同样推得式 (5)，所以极限的茎为 $A$，块限制为 $D_j$。在这些茎上检验标准比较即得（三）。\done
+
+\topic{不收敛只发生在一个茎上}
+\key{定理 4 的逆向证明} 若各 $\cd(P_j)$ 无统一界，可选严格递增的块号 $j_l$、严格递增的正整数 $q_l$ 和系数图 $M_l$，使
+\[
+                       G_l=H^{q_l}(P_{j_l};M_l)\ne0 .
+\]
+这是因为每个有限前段只能提供有限的维数。将图 $K(M_l,q_l)$ 从开闭块 $P_{j_l}$ 延拓为层 $E_l$，其余部分取终对象。令
+\[
+ F=\colim_{h}\prod_{l\le h}E_l,\qquad
+ \tr m F\simeq\prod_{q_l\le m}E_l,\qquad
+ L=\lim_m\tr m F\simeq\prod_l E_l .                            \tag{6}
+\]
+第一式在层中取余极限，用零截面追加因子。第二式因有限积的截断可逐因子计算，而截断作为到截断子范畴的左伴随保余极限，截断后系统最终恒定。过渡映射是标准投影。
+
+每个有限积在 $\infty$ 的茎是点，取茎保余极限，故 $F_\infty=*$。相反，应先对每个 $W_N$ 求积层的截面，再取茎：
+\[
+ \pi_0(L_\infty)
+  =\colim_N\prod_{j_l>N}\pi_0\G K(M_l,q_l)
+  =\left(\prod_l G_l\right)\!\Big/\!\left(\bigoplus_l G_l\right).
+                                                                    \tag{7}
+\]
+第一个等号用到空间乘积的分支逐项计算；第二个等号用到两列在某尾部相等恰好差有限支撑列。各取一个非零元素即得非零类。故（二）失败。又 $\tr0L$ 与 $F_0=\tr0 F=*$ 的茎不同，故同一塔否定（三）。比较在每个 $P_j$ 上都是等价。\done
+
+\key{例 5（整数列）} 取 $P_j$ 为 $(j+1)$ 维单形的非空真面偏序集，神经是 $S^j$ 的重心细分。用常值 $\Z$ 和 $q_j=j$，每块截面空间为 $\Map(S^j,K(\Z,j))$。按基点评价及常值截面，它分解为 $K(\Z,j)\times\Z$。固定正次数的群只可能来自一块，故 $L_\infty$ 是离散空间，其分支正是整数列模有限支撑列，全 $1$ 列已见失败。
+
+{\small\color{muted}相关思路见 \href{https://peterjhaine.github.io/files/descent_for_sheaves_on_compacta.pdf\#page=13}{Haine，例 2.15} 的球面乘积。本例用开闭的有限偏序集块，且普通层已全部超完备；第 4 节同时给出任意此类分块的充要判据。}
+
+\topic{怎样在有限图上算出这个界？}
+只看 $|NP|$ 的常系数上同调可能低估 $\cd(P)$。对 $x\in P$，记 $P_{<x}$ 为严格下区间，空复形按增广约定有 $\widetilde H^{-1}(\varnothing;A)=A$。
+
+\key{命题 6（有限计算）} 非空有限偏序集满足
+\[
+ \cd(P)=\max\{q\ge0:\ \exists x\in P,\ \exists k=\Q\text{ 或 }\F_p,\
+       \widetilde H^{q-1}(|NP_{<x}|;k)\ne0\}.                   \tag{8}
+\]
+只需确定有限多个增广整数边界矩阵的秩及其非零 Smith 因子的素因子。
+
+\key{证明} 固定阿贝尔群 $A$，令 $S_x(A)$ 仅在 $x$ 处取 $A$，其他顶点都取零。按极大点逐个剥离，每个系数图都有这种单点图组成的有限过滤：当前支撑的极大点及其值定义子图，取商后继续。长正合列说明检查这些单点图就足够。
+
+\src{42-section-truncation/section-truncation.tex\#L80}{正规化上链}的 $q$ 次项只剩以 $x$ 结尾的严格链。删去末点后系数源为零，其他面给出严格下区间的增广微分，故
+\[
+         H^q(P;S_x(A))=\widetilde H^{q-1}(|NP_{<x}|;A).
+\]
+这些有限自由链复形的整数同调有限生成。由通用系数定理，若某次上同调对某个 $A$ 非零，则同次整数同调有自由项或扭元，或低一次整数同调有扭元。前者中的自由项用 $\Q$ 检测，扭元的两种来源均用相应 $\F_p$ 检测。反向显然。若素数不整除任何非零 Smith 因子，则各边界秩与有理数上相同。\done
+
+\focus{\textbf{两个无穷维谱空间的对照}\quad 例 5 的各块 $\cd(P_j)=j$，下界由球面顶次类给出，上界由最长链给出。若改成每块都是有 $j+1$ 个顶点的全序，则截面是始点求值，各块 $\cd=0$。两个底空间都有任意长的特化链，后一空间却对所有层收敛。}
+
+\key{边界} 判据依赖开闭尾部分解，不是任意站点的必要条件。第 2 节否定普通下降足以保证超下降，第 5 节否定超下降足以保证收敛。两例都不涉及纯净覆盖上的导出模下降，也不修改 E12。
+\end{document}

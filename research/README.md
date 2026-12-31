@@ -4,7 +4,7 @@
 
 ## 收录范围
 
-以可单独回答的问题为单位。沿用 [v4 纲领](../reading/v4/RESEARCH.md) 的 42 项和题号，按篇补入已解决的核心问题、反例、后续讨论与原稿 15–48。旧版纲领作为历史记录保留。定义、例题中的引导问句和重复表述归到相应题目，跨篇复核见 [v5 总审计](../reading/v5/AUDIT.md) 和各卷证据表，v4 逐节证明细节见[原审校记录](../reading/v4/AUDIT.md)。讨论中的建议用“讨论”标注，须与正文已经证明的结论区分。
+以可单独回答的问题为单位。沿用 [v4 纲领](../reading/v4/RESEARCH.md) 的 42 项和题号，按篇补入已解决的核心问题、反例、后续讨论与原稿 15–49。旧版纲领作为历史记录保留。定义、例题中的引导问句和重复表述归到相应题目，跨篇复核见 [v5 总审计](../reading/v5/AUDIT.md) 和各卷证据表，v4 逐节证明细节见[原审校记录](../reading/v4/AUDIT.md)。讨论中的建议用“讨论”标注，须与正文已经证明的结论区分。
 
 | 原稿 | 主题与入口 |
 | --- | --- |
@@ -56,6 +56,7 @@
 | 46 | [交换限制](records.md#k17)、[仿射提升](records.md#k18)、[子函子提升](records.md#k19)、[函子性障碍](records.md#k20)、[射影闭提升](records.md#k21)、[同构分类](records.md#k22)、[相容代入](records.md#k23)、[逐阶恢复](records.md#k24)、[层化相容性](records.md#k25) |
 | 47 | [张量对角反例与带标记恢复](records.md#j16)、[仿射可表性](records.md#j17)、[滤过余极限](records.md#j18)、[置换相容性](records.md#j19)、[强下降条件](records.md#j20) |
 | 48 | [仿射可表反例](records.md#j17)、[层条件](records.md#j20)、[有限 étale 恢复](records.md#j21)、[有限表示](records.md#j22)、[代数闭域](records.md#j23)、[底环分类](records.md#j24) |
+| 49 | [普通下降、超下降与截断塔的收敛界限](records.md#e05) |
 
 ## 随研究更新
 
@@ -72,6 +73,10 @@ python3 research/index.py --check
 校验覆盖 v4 题号保留、锚点、状态、关联目标、本地文件、源码行号范围和汇总一致性。移动源码段落后仍须人工复核链接指向的命题。
 
 ## 修订记录
+
+### 2027-01-01　原稿 49 · 超下降与截断塔的收敛界限
+
+[E05](records.md#e05) 从待研究改为已证。[命题 1](../raw/49-postnikov-descent/postnikov-descent.tex#L67) 给出有限截断和有限维情形，[例 2](../raw/49-postnikov-descent/postnikov-descent.tex#L75) 在谱空间上实现已知的普通下降反例。[引理 3](../raw/49-postnikov-descent/postnikov-descent.tex#L107) 和[定理 4](../raw/49-postnikov-descent/postnikov-descent.tex#L119) 处理任意有限偏序集序列加尾部极限点，借 [E04](records.md#e04) 给出必要且充分的统一维数界。[第 5 节](../raw/49-postnikov-descent/postnikov-descent.tex#L145) 在单个茎上算出收敛失败，[命题 6](../raw/49-postnikov-descent/postnikov-descent.tex#L174) 把每块的检验化为严格下区间的有限链复形。范围为小 Zariski 站点上的空间值层。v5 的审计表保留编定时的状态。
 
 ### 2027-01-01　原稿 48 · 仿射可表广义空间的张量对角恢复
 

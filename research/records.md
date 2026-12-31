@@ -926,9 +926,11 @@
 
 ### E05　高阶下降与收敛
 
-**待研究** · 边界 · [02](../raw/02-local-geometry/local-geometry.tex) §7、[10](../raw/10-higher-spaces/higher.tex) §6
+**已证** · 边界 · [原稿 02 §7](../raw/02-local-geometry/local-geometry.tex#L221) · [原稿 10 §6](../raw/10-higher-spaces/higher.tex#L187) · [原稿 49 命题 1](../raw/49-postnikov-descent/postnikov-descent.tex#L67) · [例 2](../raw/49-postnikov-descent/postnikov-descent.tex#L75) · [引理 3](../raw/49-postnikov-descent/postnikov-descent.tex#L107) · [定理 4](../raw/49-postnikov-descent/postnikov-descent.tex#L119) · [逆向与例 5](../raw/49-postnikov-descent/postnikov-descent.tex#L145) · [命题 6](../raw/49-postnikov-descent/postnikov-descent.tex#L174)
 
 对选定覆盖拓扑，区分普通下降、超下降和 Postnikov 塔收敛。先核验有一致截断界的空间，再给出能够推广到无界情形的具体条件。
+
+**结论**　在小 Zariski 站点上，层内 Postnikov 塔收敛推出超下降，超下降推出普通下降；两逆命题在仿射情形均有反例。有一致有限截断界的普通层自动满足其余条件，有限维谱空间上任意普通层均收敛。对可数列非空有限偏序集的开闭分块加一个尾部极限点，所有普通层都超完备；所有层的塔收敛等价于所有相容塔有效，也等价于各块对全部阿贝尔系数图的上同调维数一致有界。无界时可在极限点的茎上检出乘积模直和。该判据不外推到一般站点。
 
 关联　[E04](#e04) · [A06](#a06)
 
