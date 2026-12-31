@@ -4,7 +4,7 @@
 
 ## 收录范围
 
-以可单独回答的问题为单位。沿用 [v4 纲领](../reading/v4/RESEARCH.md) 的 42 项和题号，按篇补入已解决的核心问题、反例、后续讨论与原稿 15–37。旧版纲领作为历史记录保留。定义、例题中的引导问句和重复表述归到相应题目，逐节证明细节仍查 [审校记录](../reading/v4/AUDIT.md)。讨论中的建议用“讨论”标注，须与正文已经证明的结论区分。
+以可单独回答的问题为单位。沿用 [v4 纲领](../reading/v4/RESEARCH.md) 的 42 项和题号，按篇补入已解决的核心问题、反例、后续讨论与原稿 15–38。旧版纲领作为历史记录保留。定义、例题中的引导问句和重复表述归到相应题目，逐节证明细节仍查 [审校记录](../reading/v4/AUDIT.md)。讨论中的建议用“讨论”标注，须与正文已经证明的结论区分。
 
 | 原稿 | 主题与入口 |
 | --- | --- |
@@ -45,6 +45,7 @@
 | 35 | [标记交点的退化方程与投影](records.md#d03) |
 | 36 | [理想恢复与饱和](records.md#a02)、[仿射化的换环](records.md#a03) |
 | 37 | [有限局部测试、最小指数与次数界](records.md#a01) |
+| 38 | [过剩相交、整体分裂与分裂参数](records.md#d06) |
 
 ## 随研究更新
 
@@ -61,6 +62,10 @@ python3 research/index.py --check
 校验覆盖 v4 题号保留、锚点、状态、关联目标、本地文件、源码行号范围和汇总一致性。移动源码段落后仍须人工复核链接指向的命题。
 
 ## 修订记录
+
+### 2026-12-31　原稿 38：过剩相交的外幂公式与整体分裂
+
+[D06](records.md#d06) 从待研究改为已证。[定理 1](../raw/38-excess-intersection/excess-intersection.tex#L68)、[命题 2 与例 3](../raw/38-excess-intersection/excess-intersection.tex#L89) 给出外幂公式及范围。[命题 4 与定理 5](../raw/38-excess-intersection/excess-intersection.tex#L112) 给出头两层和整体 Koszul 情形的判据；[定理 6](../raw/38-excess-intersection/excess-intersection.tex#L149)、[推论 7 与例 8](../raw/38-excess-intersection/excess-intersection.tex#L169) 处理一般复形分裂及高阶障碍。[定理 9](../raw/38-excess-intersection/excess-intersection.tex#L218) 与[三个检验](../raw/38-excess-intersection/excess-intersection.tex#L236) 表明分次同调代数不决定分裂参数。只在一个投影上讨论复形分裂，不变更 [E02](records.md#e02) 的状态。共 160 项。
 
 ### 2026-12-31　原稿 37：有限局部测试与定义理想的恢复
 

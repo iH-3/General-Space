@@ -806,9 +806,11 @@
 
 ### D06　非横截与高阶同调
 
-**待研究** · 边界 · [09](../raw/09-intersection-geometry/intersection.tex) §9
+**已证** · 边界 · [原稿 09 §9](../raw/09-intersection-geometry/intersection.tex#L209) · [原稿 38 定理 1](../raw/38-excess-intersection/excess-intersection.tex#L68) · [命题 2](../raw/38-excess-intersection/excess-intersection.tex#L89) · [定理 5](../raw/38-excess-intersection/excess-intersection.tex#L121) · [定理 6](../raw/38-excess-intersection/excess-intersection.tex#L149) · [定理 9](../raw/38-excess-intersection/excess-intersection.tex#L218)
 
 相切曲线的正次 Tor 可全为零。对正则嵌入的非正常相交，列出何种条件下由过剩法丛的外幂恢复各阶 Tor，区分逐层同构与复形分裂。
+
+**结论**　在诺特概形上，设 $X\hookrightarrow S$ 为正则闭浸入，$Y\to S$ 任意，$W=X\times_S Y$。若 $W\hookrightarrow Y$ 也是正则闭浸入，则分次 Tor 代数典范同构于过剩余法丛的外代数。若普通交在 $Y$ 中的余法层局部自由，第一层比较同构也反推正则性。在 $Y$ 上，头两层分裂等价于过剩余法短正合列分裂；有整体正则截面表示时，这也等价于整个复形及其 Koszul 代数分裂。一般复形的完整判据见式 (7)。固定普通交与全部 Tor 层及乘法，分裂条件仍可实现仿射参数空间中任意有限个方程定义的闭子概形。
 
 关联　[D10](#d10) · [E02](#e02)
 

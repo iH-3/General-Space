@@ -1,0 +1,258 @@
+% !TeX program = xelatex
+% UTF-8. Run XeLaTeX twice. Fonts: Noto Serif CJK SC and Noto Sans CJK SC.
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec,amsmath,amssymb,booktabs,xcolor,fancyhdr,lastpage}
+\usepackage[left=25mm,right=25mm,top=25.5mm,bottom=24mm,headheight=26pt,headsep=8mm,footskip=12mm]{geometry}
+\definecolor{ink}{HTML}{193749}
+\definecolor{accent}{HTML}{006966}
+\definecolor{muted}{HTML}{506477}
+\definecolor{wash}{HTML}{EEF6F5}
+\usepackage[unicode,colorlinks,urlcolor=accent,linkcolor=accent,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={过剩相交的外幂公式与整体分裂},pdfsubject={广义空间研究问题 D06}}
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1.4pt
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}广义空间\quad{\color{accent} / }\quad 过剩相交与整体分裂}
+\fancyhead[R]{\small\sffamily\color{accent}原始笔记\quad 38\enspace / \enspace D06}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}过剩相交与整体分裂}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage\enspace{\color{muted}/\enspace\pageref*{LastPage}}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\linespread{1.23}\raggedbottom\emergencystretch=3em
+\newcommand{\topic}[1]{\clearpage\section[#1]{\color{ink}\sffamily #1}}
+\newcommand{\key}[1]{\par\smallskip{\sffamily\bfseries\color{accent}#1}\quad}
+\newcommand{\focus}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}%
+\noindent\colorbox{wash}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Tor}{Tor}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\rk}{rk}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\Tot}{Tot}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\AAf}{\mathbb A}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\II}{\mathcal I}
+\newcommand{\JJ}{\mathcal J}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\LL}{\mathbf L}
+\newcommand{\DD}{\mathrm D}
+\newcommand{\wedgep}[2]{\textstyle\bigwedge^{#1}#2}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\st}[2]{\href{https://stacks.math.columbia.edu/tag/#1}{#2}}
+\newcommand{\src}[2]{\href{https://github.com/iH-3/General-Space/blob/3606e8fa5d5197028828a6a1dbd45d771fabad3e/raw/#1}{#2}}
+\newcommand{\arx}[3]{\href{https://arxiv.org/pdf/#1\#page=#2}{#3}}
+\begin{document}
+{\sffamily\bfseries\color{ink}\LARGE 过剩相交的外幂公式与整体分裂\par}
+{\sffamily\color{accent}广义空间原始笔记 38\quad 2026 年 12 月 31 日\quad D06}
+
+\section[普通交与过剩余法丛]{\sffamily\color{ink}普通交与过剩余法丛}
+\src{09-intersection-geometry/intersection.tex\#L209}{原稿 09 第 9 节}的两条相切曲线没有正次 $\Tor$，正则自交却给出一整个外代数。这里先找出统一两种计算的条件，再问所得各层能否拼成一个零微分复形。
+
+设 $i:X\hookrightarrow S$ 是正则闭浸入，$f:Y\to S$ 是任意态射。写
+\[
+ W=X\times_S Y,\quad j:W\hookrightarrow Y,\quad p:W\to X,\quad
+ K=\LL f^*(i_*\OO_X).
+\]
+默认概形诺特，不限特征。以 $\DD(Y)$ 表示 $\OO_Y$-模的导出范畴。用上同调分次，$\HH^{-q}K$ 即第 $q$ 个 $\Tor$ 层，视为 $Y$ 上的层。设 $\II,\JJ$ 分别为 $X\subset S,W\subset Y$ 的理想层。由 $\JJ=\II\OO_Y$ 得到 $W$ 上的正合列
+\[
+ 0\longrightarrow U\xrightarrow{a} F=p^*(\II/\II^2)
+ \xrightarrow{\ b\ }Q=\JJ/\JJ^2\longrightarrow0. \tag{1}
+\]
+若 $j$ 也正则，则三项都是向量丛。称 $U$ 为过剩余法丛，过剩法丛为 $U^\vee$。令 $e=\rk U$，秩不恒定时逐块讨论。
+
+\focus{\textbf{定理 1}\quad 若 $i,j$ 正则，则有典范分次代数同构
+\[
+             \bigoplus_{q\ge0}\HH^{-q}K
+                    \simeq j_*\bigoplus_{q\ge0}\bigwedge^q U .
+\]
+在 $Y$ 上局部，拉回的 Koszul 模型作为微分分次代数拟同构于右侧的零微分模型。整体上即使忘掉乘法也未必分裂。}
+
+\key{局部标准形} 在 $W$ 的一点附近，取长度 $r$ 的正则序列定义 $X$，用其 Koszul 复形给出 $i_*\OO_X$ 的局部自由分解，拉回后得到 $Y$ 上 $r$ 个方程的 Koszul 复形。设 $c=\rk Q$。选出 $c$ 个方程 $g_1,\ldots,g_c$ 使其在 $Q$ 的纤维中成基。由 Nakayama 引理它们生成 $\JJ$，与原有正则生成系相差一个可逆矩阵（模极大理想后是换基）。故其 Koszul 复形在负次正合，这组方程仍是正则序列。将其余方程减去这组生成元的线性组合，得到
+\[
+                    (g_1,\ldots,g_c,0,\ldots,0). \tag{2}
+\]
+对前 $c$ 项的 Koszul 复形取增广，后 $e=r-c$ 项保留不动，就给出了局部的代数拟同构。
+
+\topic{典范性与正则性的检验}
+\key{定理 1 的证明续} 为了不依赖式 (2) 的选取，在 $Y$ 上用理想层的正合列写
+\[
+ 0\longrightarrow\HH^{-1}K\longrightarrow f^*\II
+        \longrightarrow\JJ\longrightarrow0.              \tag{3}
+\]
+这里 $f^*$ 是普通拉回。把中项限制到 $W$ 得 $F$，右端限制得 $Q$，于是 $\HH^{-1}K\to j_*F$ 落在 $j_*U$ 中。在 Koszul 模型里，这正是把一次循环的系数模 $\JJ$。由式 (2) 它是同构。一次类的平方为零，这在局部外代数里直接成立，特征 2 也不例外。故乘法给出从 $j_*\bigwedge^\bullet U$ 到同调代数的映射。它在每张图上都是同构，因而整体同构。$W$ 外的复形无同调。\done
+
+\key{命题 2（只需检查第一层）} 保留 $i$ 正则，只假设 $Q$ 局部自由。则 $j$ 正则当且仅当式 (3) 给出的 $\HH^{-1}K\to j_*U$ 是同构。甚至只要求两层局部抽象同构也足够。
+
+\key{证明} 在局部环 $A=\OO_{Y,w}$ 中，令 $J=\JJ_w$，$B=A/J$。选取 $Q$ 的基并消去冗余项，式 (2) 仍成立，只是 $g$ 未必正则。令 $K_A(g)$ 为其 Koszul 复形，则比较映射为
+\[
+       H^{-1}(K_A(g))\oplus B^{r-c}\longrightarrow B^{r-c}
+\]
+的投影。因前 $c$ 项在 $J/J^2$ 成基，相应一次循环模 $J$ 都为零。若两边抽象同构，模极大理想比较维数并用 Nakayama 就知第一项为零。由\st{09CC}{诺特局部环的 Koszul 判据}，$g$ 正则，故 $j$ 正则。反向用定理 1。\done
+
+\key{例 3（两个正则浸入还不够）} 在 $\AAf^2_k$ 中取
+\[
+ X=V(x),\qquad Y=V(z,x^2),\qquad W=V(x,z).
+\]
+$X,Y$ 都正则嵌入环境，但 $W$ 在 $Y$ 中由零因子 $x$ 定义。此时 $F\to Q$ 是一维空间之间的同构，$U=0$，而在 $k[x]/(x^2)$ 上乘 $x$ 的核为 $(x)\ne0$。此例中 $W$ 本身甚至光滑，失败的是 $j$ 的正则性。
+
+\key{回看相切与自交} 在平面内取 $y=0$ 和 $y=x^d$，$d\ge2$。限制方程 $x^d$ 是非零因子，所以 $j$ 正则、$e=0$，即使 $W$ 非既约也没有正次 $\Tor$。反之若 $f=i$，则 $j$ 是恒等，$Q=0$，全部余法方向都留下来。
+
+\topic{第一处分裂障碍与整体 Koszul 表示}
+称 $K$ 在 $Y$ 上作为复形分裂，是指在 $\DD(Y)$ 中有同构
+\[
+ K\simeq\bigoplus_{q=0}^e j_*(\wedgep qU)[q].              \tag{4}
+\]
+除非特别说明，以下均假设 $i,j$ 正则。这里不要求同构与两个投影同时相容。
+
+\key{命题 4（一般情形的头两层）} $\tau_{\ge-1}K$ 在 $Y$ 上分裂当且仅当式 (1) 在 $W$ 上分裂。它的二次扩张由下列正合列表示：
+\[
+ 0\to j_*U\to f^*\II\to\OO_Y\to j_*\OO_W\to0,
+ \qquad f^*\II\simeq\JJ\times_{j_*Q}j_*F .                \tag{5}
+\]
+\key{证明} 对 $\II\to\OO_S\to i_*\OO_X$ 作导出拉回，再截去 $-2$ 次及以下，得两项复形 $[f^*\II\to\OO_Y]$。式 (3) 与沿 $\JJ\to j_*Q$ 拉回的式 (1) 比较，两端同构，故中项同构。若式 (1) 分裂，则 $f^*\II\simeq\JJ\oplus j_*U$，两项复形随之分裂。
+
+反之，若两项复形分裂，它到 $j_*\OO_W$ 的截断映射有右逆。对该映射作 $\LL j^*$ 并取 $\HH^{-1}$，得到的就是 $b:F\to Q$，所以 $b$ 有右逆。事实上源端由两项复形得到 $j^*f^*\II=F$，因为模 $\JJ$ 后微分为零，而左端的高阶导出拉回只落在更低次。目标用 $[\JJ\to\OO_Y]$ 同算，比较由 $f^*\II\to\JJ$ 诱导。\done
+
+\focus{\textbf{定理 5（整体 Koszul 情形）}\quad 若 $X$ 是 $S$ 上向量丛正则截面的零概形，则下列条件等价：式 (1) 分裂；式 (4) 成立；拉回的 Koszul 代数与式 (4) 右侧的零微分外代数作为 $\OO_Y$-微分分次代数拟同构。}
+
+\key{证明} 设向量丛的对偶拉到 $Y$ 后为 $V$。整体 Koszul 模型为 $(\bigwedge^\bullet V,d)$，且 $V|_W=F$。若有收缩 $\rho:F\to U$，先模去 $\JJ$，再施行 $\bigwedge^\bullet\rho$，就得到一个保持乘法的链映射。其一次同调映射为 $\rho a=1$，由定理 1 是拟同构。忘掉乘法得式 (4)，再用命题 4 得必要性。\done
+
+上述论证只要局部有式 (2) 且前段 Koszul 复形正合于负次即可。因此第 6 节的显式模型对任意参数环也适用。
+
+\key{两个等价的简化检验} 在定理 5 的条件下，只问 $K\to j_*\OO_W$ 有无右逆也等价：右逆传到头两层后可用命题 4。还可只问 $\bigwedge^c b:\bigwedge^c F\to\det Q$ 有无右逆。若 $c>0$，将行列式的右逆张量 $\bigwedge^{c-1}Q^\vee$，再沿 $b$ 拉回交替形式并收缩，得到
+\[
+ Q\simeq\det Q\otimes\bigwedge^{c-1}Q^\vee
+ \longrightarrow\bigwedge^c F\otimes\bigwedge^{c-1}F^\vee
+ \longrightarrow F.
+\]
+收缩与 $b$ 相容，故复合到 $Q$ 为恒等。反向取外幂即可，$c=0$ 时显然。
+
+\topic{一般正则浸入：在普通交上检验各层}
+没有整体 Koszul 表示时，式 (1) 只控制第一处障碍。下面把式 (4) 化为 $W$ 上的有限个提升问题。所用的复形来自 $X$ 的自交：
+\[
+ D=\LL j^*K\simeq\LL p^*(\LL i^*i_*\OO_X),\qquad
+ F_q=\bigwedge^q F,\quad U_q=\bigwedge^q U,\quad a_q=\bigwedge^q a.
+\]
+于是 $\HH^{-q}D=F_q$。伴随单位 $K\to j_*D$ 在 $-q$ 次为 $j_*a_q$，因为在式 (2) 中，模去 $\JJ$ 正是把保留下来的外幂方向嵌入全部方向。
+
+记 $D_q=\tau_{\ge-q}D$。对每个 $1\le q\le e$，写出截断三角
+\[
+ F_q[q]\longrightarrow D_q\longrightarrow D_{q-1}
+              \xrightarrow{\ \partial_q\ }F_q[q+1].       \tag{6}
+\]
+
+\focus{\textbf{定理 6（整体复形的充要判据）}\quad 式 (4) 成立当且仅当每个 $q=1,\ldots,e$ 都能找到 $\OO_W$-线性映射 $\rho_q:F_q\to U_q$，满足
+\[
+        \rho_q a_q=1,\qquad \rho_q[q+1]\circ\partial_q=0
+                  \quad\text{于 }\DD(W).                  \tag{7}
+\]
+各次可独立选取。此判据检验复形分裂，不要求相容于乘法。}
+
+\key{证明} 由伴随性和标准截断，
+\[
+ \Hom_{\DD(Y)}(K,j_*U_q[q])
+ \simeq\Hom_{\DD(W)}(D,U_q[q])
+ \simeq\Hom_{\DD(W)}(D_q,U_q[q]).
+\]
+第二步因为 $\tau_{\le-q-1}D$ 及其向左平移一位都没有到 $U_q[q]$ 的映射。由式 (6) 的长正合列，$\rho_q$ 能提升为右端映射当且仅当式 (7) 第二个条件成立。对应的 $Y$ 上映射在 $-q$ 次诱导 $j_*(\rho_qa_q)$。
+
+若有式 (4)，取各项投影，必要时后复合该层同构的逆，即得式 (7)。反之，将提升的映射与第零次的典范截断合在一起，就得到逐层同构，故为导出范畴中的同构。\done
+
+\key{何时只需检查式 (1)} 自交的单位与增广给出 $D\simeq\OO_W\oplus\tau_{\le-1}D$，故 $\partial_1=0$。若 $e\le1$，或 $D$ 本身分裂，则式 (1) 分裂已足够，后者可取 $\rho_q=\bigwedge^q\rho_1$。特别地，若 $W$ 仿射，则向量丛之间的正次 $\Ext$ 消失，式 (1) 和式 (6) 都自动分裂。
+
+\topic{相邻两层上的障碍与自交反例}
+\key{推论 7（低维检验）} 将 $\partial_q$ 限制到 $F_{q-1}[q-1]\to D_{q-1}$，得到相邻两层的连接类
+\[
+ \delta_q\in\Ext^2_W(F_{q-1},F_q).
+\]
+若 $\dim W\le2$，则式 (7) 第二个条件等价于
+\[
+              (\rho_q)_*\delta_q=0\quad
+                       \text{于 }\Ext^2_W(F_{q-1},U_q).      \tag{8}
+\]
+若 $\dim W\le1$，则式 (4) 等价于式 (1) 分裂。即使不限制维数，$q=2$ 时仍可用式 (8) 代替相应条件。
+
+\key{证明} 对 $q\ge2$，限制映射
+\[
+ \Hom(D_{q-1},U_q[q+1])\longrightarrow
+             \Hom(F_{q-1}[q-1],U_q[q+1])
+\]
+的核来自 $\Hom(D_{q-2},U_q[q+1])$。当 $\dim W\le2$ 时，该群为零：沿过滤逐层计算只遇到 $\Ext_W^{q+1-i}(F_i,U_q)$，其中 $0\le i\le q-2$。因 $F_i$ 局部自由，这些是拟凝聚层的三次及以上上同调，由\st{02UZ}{维数消失定理}为零。维数至多 1 时二次群也为零。对任意维数的 $q=2$，$D_1$ 中的 $\OO_W$ 直和项由单位提升到 $D_2$，故 $\partial_2$ 在它上面为零。$q=1$ 在上页已处理。\done
+
+\key{例 8（第一层已分裂仍不够）} 取特征零域上的
+\[
+ X=\PP^1\times\PP^1\hookrightarrow S=\PP^5
+                     \quad\text{由 }\OO_X(1,2)\text{ 嵌入},\qquad f=i.
+\]
+此时 $W=X$，$j$ 为恒等，$a=1$。式 (1) 自动分裂。但 $\delta_2\ne0$，故式 (4) 不成立。这里用的是 \arx{1007.1671}{22}{Arinkin 与 Căldăraru 命题 2.20} 及\arx{1007.1671}{25}{第 2.29–2.33 节}的自交计算：$\delta_2$ 对应余法丛 $F$ 延拓到一阶邻域的障碍。
+
+可直接核对其中的行列式障碍。若 $\det F$ 能延拓到一阶邻域，其第一陈类必来自 $H^1(X,\Omega^1_S|_X)$，因为 $d(\II^2)\subset\II\Omega^1_S$，一阶邻域的微分层限制到 $X$ 就是 $\Omega^1_S|_X$。限制 Euler 序列得
+\[
+ 0\to\Omega^1_S|_X\to\OO_X(-1,-2)^6\to\OO_X\to0.
+\]
+中项上同调全消失，故 $H^1(X,\Omega^1_S|_X)$ 一维。用两个因子的超平面类作 $H^1(X,\Omega^1_X)$ 的基，像由 $(1,2)$ 张成。伴随公式给出
+$\det F=\omega_S|_X\otimes\omega_X^{-1}=\OO_X(-4,-10)$。两类的行列式为 $-2$，故行列式丛不能延拓，$F$ 也不能延拓。
+
+\topic{指定整体分裂的参数闭子概形}
+下面固定普通交和全部 $\Tor$ 层，只改变方程之间的关系。设 $R$ 为任意交换环，给定 $m\ge1$ 个元素 $t_1,\ldots,t_m$。令 $M=\PP^2_R$，坐标为 $[x:y:z]$，$W=V(x)\simeq\PP^1_R$。写
+\[
+ L=\OO_M(-1),\qquad G=\OO_M(-2)^3,\qquad
+ v:G\longrightarrow L,\quad v(a,b,c)=xa+yb+zc .
+\]
+$v$ 满射，记 $P=\ker v$。定义秩 $2m+1$ 的向量丛
+\[
+ V_t=\{(u_1,\ldots,u_m,d)\in G^{\oplus m}\oplus L:
+                       v(u_\ell)=t_\ell d\ (1\le\ell\le m)\}.
+\]
+投影 $\pi:V_t\to L$ 局部有截面，核为 $P^{\oplus m}$。在 $S=\Tot(V_t^\vee)$ 中，取 $X$ 为零截面，$Y$ 为下列截面的图像：
+\[
+ s_t: V_t\xrightarrow{\ \pi\ } L\xrightarrow{\ x\ }\OO_M .
+\]
+二者都与 $M$ 同构，且正则嵌入 $S$。普通交正是 $W$；局部标准形为 $(x,0,\ldots,0)$（取局部标架）。以上构造与任意换环相容。
+
+\focus{\textbf{定理 9（分裂条件的实现）}\quad 对任意 $R$-代数 $A$，以 $Y_A=M_A$ 作底，换环后的复形 $K_A$ 分裂，当且仅当 $t_1,\ldots,t_m$ 在 $A$ 中全为零。此时也有微分分次代数的分裂。分裂参数函子由 $\Spec R/(t_1,\ldots,t_m)$ 表示。}
+
+\key{证明} 式 (1) 是
+\[
+ 0\longrightarrow (P|_W)^{\oplus m}\longrightarrow V_t|_W
+                 \xrightarrow{\pi}L|_W\longrightarrow0 .
+\]
+在 $W_A=\PP^1_A$ 上，从 $L$ 到 $G$ 的映射全为零，因为 $H^0(\PP^1_A,\OO(-1))=0$。故 $\pi$ 的右逆只能是 $d\mapsto(0,\ldots,0,d)$，它存在恰好等价于全部 $t_\ell$ 为零。用定理 5 即得结论。这里 $x$ 是 Cartier 方程，局部两项分解对任意 $A$ 都成立，无须诺特性或平坦性。\done
+
+在 $W$ 上，$v$ 化为 $(0,y,z)$，后两项的关系由 $(-z,y)$ 生成。因此
+\[
+ U\simeq\bigl(\OO_W(-2)\oplus\OO_W(-3)\bigr)^{\oplus m}.
+\]
+所以在同一个 $Y=M$ 上，所有 $\Tor$ 层连同乘法都与参数值无关。
+
+\key{直接读出扩张类} 将 $0\to P|_W\to G|_W\to L|_W\to0$ 张量 $\OO_W(1)$，由\st{01XS}{射影直线的上同调}，连接映射 $R\to H^1(W,P|_W(1))$ 是同构。以 $1$ 的像为基，上述余法扩张的类就是 $(t_1,\ldots,t_m)\in R^m$，因为它是 $m$ 份原扩张沿列向量 $(t_\ell)$ 的拉回。
+
+\topic{同一族的三个检验与适用范围}
+\key{检验一：具体的非分裂交} 取 $R=k$ 为域，$m=1$，$t_1=1$。消去 $d$ 后 $V_t=G$，所以在 $\Tot(\OO_{\PP^2}(2)^3)$ 中取零截面和 $(x^2,xy,xz)$ 的图像即可。两者及其普通交都光滑。将各层视为直线 $W$ 上的层，有
+\[
+\begin{array}{c|ccc}
+ q&0&1&2\\ \midrule
+ \Tor_q & \OO_W & \OO_W(-2)\oplus\OO_W(-3)&\OO_W(-5)
+\end{array}
+\]
+更高次为零。再作一次导出限制可以直接排除式 (4)。实际的 $\HH^{-1}(\LL j^*K)$ 为 $\OO_W(-2)^3$；若分裂，则应为
+\[
+                  \OO_W(-1)\oplus\OO_W(-2)\oplus\OO_W(-3).
+\]
+第一项来自 $j_*\OO_W$ 的自交，后两项来自第一层的普通限制。两边张量 $\OO_W(1)$ 后的整体截面维数分别为 0 和 1，矛盾。
+
+\key{检验二：域值点不够} 取 $R=k[\epsilon]/(\epsilon^2)$，$m=1$，$t_1=\epsilon$。每个几何纤维都分裂，整个复形却不分裂。若取 $R=k[t]$ 且 $t_1=t^n$（$n\ge2$），则分裂条件保留了原点的第 $n-1$ 阶邻域，而非只记录原点。
+
+\key{检验三：固定普通交和余法方向} 在检验一的 $M$ 上把 $t_1=1$ 改为 $0$，便有 $V_0=P\oplus L$，分裂映射直接由投影到 $P|_W$ 给出。两例的环境向量丛可以不同；固定的是 $Y$、$W$ 和分次同调代数，而非整个嵌入图表。
+
+\key{与文献的对照} \arx{2506.21528}{6}{Bozec 与 Grivaux，命题 2.4、定理 2.6} 在复流形上讨论弱正则余截面的 Koszul 复形。第 3 节给出相应的代数证明。关于光滑自交的延拓判据，见 \arx{1007.1671}{3}{Arinkin 与 Căldăraru，定理 0.7}。若 $S,X,Y,W$ 均为特征零域上的光滑拟射影簇且两边均闭嵌入，\arx{1412.5233}{4}{Arinkin、Căldăraru 与 Hablicsek，定理 1.8} 还研究了在 $X\times Y$ 上的形式性，其判据涉及
+\[
+           0\to T_X|_W+T_Y|_W\to T_S|_W\to U^\vee\to0 .
+\]
+这与只在 $Y$ 上分裂是不同要求。本文的微分分次代数结论针对指定的 Koszul 模型，不把任意特征下的严格外代数模型认作所有高阶交换结构，也不据此断言已从提升空间恢复了方程表示。
+\end{document}
