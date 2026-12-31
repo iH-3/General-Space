@@ -1764,21 +1764,21 @@ $JA/JD$ 到旧对象有普遍箭头，等价于 $D$ 在旧范畴有余等化子�
 
 ### J22　有限表示的仿射可表空间能否由张量对角恢复？
 
-**部分** · 专题 · [原稿 48 定理 1](../raw/48-affine-diagonal/affine-diagonal.tex#L70) · [原稿 48 命题 5](../raw/48-affine-diagonal/affine-diagonal.tex#L254) · [原稿 50 引理 1](../raw/50-finite-presentation/finite-presentation.tex#L72) · [定理 1](../raw/50-finite-presentation/finite-presentation.tex#L98) · [定理 2](../raw/50-finite-presentation/finite-presentation.tex#L151) · [定理 3](../raw/50-finite-presentation/finite-presentation.tex#L174) · [定理 4](../raw/50-finite-presentation/finite-presentation.tex#L216) · [原稿 52 定理 1](../raw/52-artin-diagonal/artin-diagonal.tex#L68) · [推论 11](../raw/52-artin-diagonal/artin-diagonal.tex#L364) · [定理 12](../raw/52-artin-diagonal/artin-diagonal.tex#L385) · [定理 13](../raw/52-artin-diagonal/artin-diagonal.tex#L416) · [原稿 53 引理 2](../raw/53-finite-residue/finite-residue.tex#L79) · [推论 10](../raw/53-finite-residue/finite-residue.tex#L344) · [定理 11](../raw/53-finite-residue/finite-residue.tex#L348) · [定理 12](../raw/53-finite-residue/finite-residue.tex#L388)
+**部分** · 专题 · [原稿 48 定理 1](../raw/48-affine-diagonal/affine-diagonal.tex#L70) · [原稿 48 命题 5](../raw/48-affine-diagonal/affine-diagonal.tex#L254) · [原稿 50 引理 1](../raw/50-finite-presentation/finite-presentation.tex#L72) · [定理 1](../raw/50-finite-presentation/finite-presentation.tex#L98) · [定理 2](../raw/50-finite-presentation/finite-presentation.tex#L151) · [定理 3](../raw/50-finite-presentation/finite-presentation.tex#L174) · [定理 4](../raw/50-finite-presentation/finite-presentation.tex#L216) · [原稿 52 定理 1](../raw/52-artin-diagonal/artin-diagonal.tex#L68) · [推论 11](../raw/52-artin-diagonal/artin-diagonal.tex#L364) · [定理 12](../raw/52-artin-diagonal/artin-diagonal.tex#L385) · [定理 13](../raw/52-artin-diagonal/artin-diagonal.tex#L416) · [原稿 53 引理 2](../raw/53-finite-residue/finite-residue.tex#L79) · [推论 10](../raw/53-finite-residue/finite-residue.tex#L344) · [定理 11](../raw/53-finite-residue/finite-residue.tex#L348) · [定理 12](../raw/53-finite-residue/finite-residue.tex#L388) · [原稿 54 定理 1](../raw/54-global-diagonal/global-diagonal.tex#L70) · [定理 7](../raw/54-global-diagonal/global-diagonal.tex#L295) · [原稿 54 定理 9](../raw/54-global-diagonal/global-diagonal.tex#L343)
 
-有限 étale 或底环值点分离元素时可恢复。若有截面，张量对角决定 $n!$ 重直积。若再假设底环为 Jacobson 环且所有极大理想的剩余域代数闭，可恢复整个有限型代数。代数闭域上无须另加截面假设。任意域上有限维代数可恢复，完美域上光滑几何整仿射曲线可恢复。任意底环上，有限表示性本身由张量对角决定。绝对平坦底环上有限纤维的情形见 J32。任意 Artin 环、优秀 Hensel 局部环上只需一边模有限即可恢复。一般 Noether 环上有限代数的完备局部恢复与整体问题见 J37、J38。J17 的反例不满足有限生成，J18 的反例未给出仿射表示。一般底环上的有限表示问题仍未解决。
+有限 étale 或底环值点分离元素时可恢复。若有截面，张量对角决定 $n!$ 重直积。若底环为 Jacobson 环且所有极大理想的剩余域代数闭，有限型代数无需截面即可恢复，见 J43。任意域上有限维代数可恢复，完美域上光滑几何整仿射曲线可恢复。任意底环上，有限表示性本身由张量对角决定。绝对平坦底环上有限纤维的情形见 J32。任意 Artin 环、优秀 Hensel 局部环上只需一边模有限即可恢复。一般 Noether 环上有限代数的完备局部恢复与整体问题见 J37、J38。特别地，有限型 $\mathbb Z$-代数或完美域上的有限型代数作底环时，一边模有限即可整体恢复。J17 的反例不满足有限生成，J18 的反例未给出仿射表示。一般底环上的有限表示问题仍未解决。
 
-关联　[A09](#a09) · [J17](#j17) · [J18](#j18) · [J21](#j21) · [J23](#j23) · [J25](#j25) · [J26](#j26) · [J27](#j27) · [J29](#j29) · [J32](#j32) · [J33](#j33) · [J34](#j34) · [J35](#j35) · [J36](#j36) · [J37](#j37) · [J38](#j38)
+关联　[A09](#a09) · [J17](#j17) · [J18](#j18) · [J21](#j21) · [J23](#j23) · [J25](#j25) · [J26](#j26) · [J27](#j27) · [J29](#j29) · [J32](#j32) · [J33](#j33) · [J34](#j34) · [J35](#j35) · [J36](#j36) · [J37](#j37) · [J38](#j38) · [J41](#j41) · [J43](#j43)
 
 <a id="j23"></a>
 
 ### J23　代数闭域上的任意仿射可表空间能否由张量对角恢复？
 
-**部分** · 专题 · [原稿 48 末节](../raw/48-affine-diagonal/affine-diagonal.tex#L278) · [原稿 50 定理 1](../raw/50-finite-presentation/finite-presentation.tex#L98) · [混合切方向](../raw/50-finite-presentation/finite-presentation.tex#L126) · [引理 2](../raw/50-finite-presentation/finite-presentation.tex#L136)
+**部分** · 专题 · [原稿 48 末节](../raw/48-affine-diagonal/affine-diagonal.tex#L278) · [原稿 50 定理 1](../raw/50-finite-presentation/finite-presentation.tex#L98) · [混合切方向](../raw/50-finite-presentation/finite-presentation.tex#L126) · [引理 2](../raw/50-finite-presentation/finite-presentation.tex#L136) · [原稿 54 定理 9](../raw/54-global-diagonal/global-diagonal.tex#L343)
 
 对任意特征的代数闭域，有限型情形已证，包括含幂零元的坐标代数。用分别自然的多变量双射控制切映射，限制到对角后再由闭点与切空间判据得同构。有限 étale 代数的滤过余极限也能恢复。任意代数情形仍待研究。
 
-关联　[A14](#a14) · [J17](#j17) · [J21](#j21) · [J22](#j22) · [J24](#j24) · [J25](#j25)
+关联　[A14](#a14) · [J17](#j17) · [J21](#j21) · [J22](#j22) · [J24](#j24) · [J25](#j25) · [J43](#j43)
 
 <a id="j24"></a>
 
@@ -1814,11 +1814,11 @@ $JA/JD$ 到旧对象有普遍箭头，等价于 $D$ 在旧范畴有余等化子�
 
 ### J27　混合方向给出的微分模比较映射何时可逆，是否等于诱导同态的微分？
 
-**部分** · 专题 · [原稿 50 定理 4](../raw/50-finite-presentation/finite-presentation.tex#L216) · [有限维分解](../raw/50-finite-presentation/finite-presentation.tex#L257) · [对偶检测](../raw/50-finite-presentation/finite-presentation.tex#L268) · [原稿 51 命题 5](../raw/51-fields-curves/fields-curves.tex#L263)
+**部分** · 专题 · [原稿 50 定理 4](../raw/50-finite-presentation/finite-presentation.tex#L216) · [有限维分解](../raw/50-finite-presentation/finite-presentation.tex#L257) · [对偶检测](../raw/50-finite-presentation/finite-presentation.tex#L268) · [原稿 51 命题 5](../raw/51-fields-curves/fields-curves.tex#L263) · [原稿 54 引理 2](../raw/54-global-diagonal/global-diagonal.tex#L102) · [例 8](../raw/54-global-diagonal/global-diagonal.tex#L317)
 
-一般底环上得到满射，张量任意底环剩余域后是同构。目标微分模有限投射时也可逆。比较映射可以不同于通常微分，见 J31。一般底环上核是否消失仍待研究。
+一般底环上得到满射，张量任意底环剩余域后是同构。目标微分模有限投射时也可逆。比较映射可以不同于通常微分，见 J31。一般底环上核是否消失仍待研究。J39 比较有理点处的通常微分，J42 说明小剩余域处这一微分可以为零。它们不将混合比较等同于通常微分。
 
-关联　[J16](#j16) · [J22](#j22) · [J25](#j25) · [J30](#j30) · [J31](#j31)
+关联　[J16](#j16) · [J22](#j22) · [J25](#j25) · [J30](#j30) · [J31](#j31) · [J39](#j39) · [J42](#j42)
 
 <a id="j28"></a>
 
@@ -1914,21 +1914,71 @@ $JA/JD$ 到旧对象有普遍箭头，等价于 $D$ 在旧范畴有余等化子�
 
 ### J37　Noether 环上一边模有限时，能否恢复模有限性与各点的完备局部代数？
 
-**已证** · 专题 · [原稿 53 定理 12](../raw/53-finite-residue/finite-residue.tex#L388) · [式 (14) 的适用条件](../raw/53-finite-residue/finite-residue.tex#L354) · [局部完备化忠实平坦](https://stacks.math.columbia.edu/tag/00MC)
+**已证** · 专题 · [原稿 53 定理 12](../raw/53-finite-residue/finite-residue.tex#L388) · [式 (14) 的适用条件](../raw/53-finite-residue/finite-residue.tex#L354) · [局部完备化忠实平坦](https://stacks.math.columbia.edu/tag/00MC) · [原稿 54 局部与整体的区别](../raw/54-global-diagonal/global-diagonal.tex#L359)
 
-若 $B$ 模有限且两张量对角自然同构，则 $C$ 模有限，并且对每个素理想 $\mathfrak p$，两代数在 $\widehat{R_{\mathfrak p}}$ 上的标量扩张同构。只沿局部化和商限制张量对角。对完备局部环上的纤维，用相应收缩点处已得到的代数同构作域扩张。
+若 $B$ 模有限且两张量对角自然同构，则 $C$ 模有限，并且对每个素理想 $\mathfrak p$，两代数在 $\widehat{R_{\mathfrak p}}$ 上的标量扩张同构。只沿局部化和商限制张量对角。对完备局部环上的纤维，用相应收缩点处已得到的代数同构作域扩张。仅凭局部完备化同构不能拼合，具体例子见原稿 54 第 14 节。
 
-关联　[J22](#j22) · [J25](#j25) · [J35](#j35) · [J36](#j36) · [J38](#j38)
+关联　[J22](#j22) · [J25](#j25) · [J35](#j35) · [J36](#j36) · [J38](#j38) · [J41](#j41)
 
 <a id="j38"></a>
 
 ### J38　一般 Noether 环上的有限代数能否由张量对角整体恢复？
 
-**待研究** · 专题 · [原稿 53 定理 12](../raw/53-finite-residue/finite-residue.tex#L388) · [整体恢复的缺口](../raw/53-finite-residue/finite-residue.tex#L401)
+**部分** · 专题 · [原稿 53 定理 12](../raw/53-finite-residue/finite-residue.tex#L388) · [原稿 54 定理 1](../raw/54-global-diagonal/global-diagonal.tex#L70) · [纤维上的幂零性](../raw/54-global-diagonal/global-diagonal.tex#L165) · [稳定的商](../raw/54-global-diagonal/global-diagonal.tex#L182) · [定理 6](../raw/54-global-diagonal/global-diagonal.tex#L257) · [有理点稠密性](../raw/54-global-diagonal/global-diagonal.tex#L280) · [适用边界](../raw/54-global-diagonal/global-diagonal.tex#L359)
 
-在原有张量对角自然同构的假设下，能否从 J37 进一步得到 $B\simeq_R C$？各点的完备局部同构尚未给出整体同构。若构造反例，仍须验证对所有测试代数及同时换环的自然性。
+底环是有限型 $\mathbb Z$-代数或完美域上的有限型代数时，只须一边模有限即可整体恢复，不要求截面或平坦性。一般 Noether 底环上，非闭纤维的点均在相应剩余域上有理时也成立。由给定的自然同构和逆得到两个全局同态，使复合与恒等的差在有限个闭点外逐纤维幂零。取稳定商后，用一个 Artin 商上的保图同构拼合。另有 J41 的独立判据。一般情形尚未解决，局部同构本身不足以拼合。
 
-关联　[J22](#j22) · [J36](#j36) · [J37](#j37)
+关联　[J22](#j22) · [J36](#j36) · [J37](#j37) · [J39](#j39) · [J40](#j40) · [J41](#j41) · [J42](#j42)
+
+<a id="j39"></a>
+
+### J39　由第一因子和乘法得到的映射在足够大的有理剩余域点上有可逆微分吗？
+
+**已证** · 专题 · [原稿 54 引理 2](../raw/54-global-diagonal/global-diagonal.tex#L102) · [统一次数界](../raw/54-global-diagonal/global-diagonal.tex#L111) · [分开各位无穷小方向](../raw/54-global-diagonal/global-diagonal.tex#L137)
+
+对任意交换底环和两个有限型代数，有统一的 $N$。若 $k=\kappa(s)$ 满足 $|k|>N$，在任意 $k$-值点处，各个张量位置给出的通常微分相同，且与逆自然变换对应的微分互逆。通用导子给出多项式次数界，再用乘积为零的多个无穷小元分离不同位置。没有假设原自然变换与乘法相容。
+
+关联　[J27](#j27) · [J38](#j38) · [J42](#j42) · [J43](#j43)
+
+<a id="j40"></a>
+
+### J40　Artin 环上的恢复同构能否保留由张量对角指定的分裂商映射？
+
+**已证** · 专题 · [原稿 54 命题 5](../raw/54-global-diagonal/global-diagonal.tex#L203) · [保留正向的图](../raw/54-global-diagonal/global-diagonal.tex#L214) · [消去参数](../raw/54-global-diagonal/global-diagonal.tex#L234) · [纤维积拼合](../raw/54-global-diagonal/global-diagonal.tex#L256)
+
+设两个有限代数到公共代数 $D$ 的满射 $a,a'$ 均分裂，且 $a'=\mu_D\Theta_D(s_{1,D}a)$。则存在同构 $\lambda$ 使 $a\lambda=a'$。先取保图的局部分量同构，反向重选提升只用于比较长度。消去参数时，每个候选态射在指定图上的作用都不变。
+
+关联　[J33](#j33) · [J35](#j35) · [J38](#j38)
+
+<a id="j41"></a>
+
+### J41　一般 Noether 环上，有限代数有截面且自同态集有限时能否整体恢复？
+
+**已证** · 专题 · [原稿 54 定理 7](../raw/54-global-diagonal/global-diagonal.tex#L295) · [原稿 50 引理 1](../raw/50-finite-presentation/finite-presentation.tex#L72)
+
+可以。截面给出 $n!$ 重直积同构。在所有实际出现的像子代数上计数，按包含逐层相减得到满射，再用 J37 排除核。幂零根为有限集合时自同态集自动有限，特别包括有截面的约化有限代数。
+
+关联　[J22](#j22) · [J37](#j37) · [J38](#j38)
+
+<a id="j42"></a>
+
+### J42　第一因子与乘法给出的映射在所有有限剩余域的有理点处是否必有可逆微分？
+
+**反例** · 专题 · [原稿 54 例 8](../raw/54-global-diagonal/global-diagonal.tex#L317) · [引理 2 的假设](../raw/54-global-diagonal/global-diagonal.tex#L102)
+
+在 $k=\mathbb F_q$ 上取 $B=C=k[z]/(z^q)$，$n=2$。令 $N=(F_q\otimes 1)\tau$，其中 $F_q$ 表示 $q$ 次幂同态，$\tau$ 交换张量因子。在 $w^q=0$ 的加法子群上 $N^2=0$，故 $1-N$ 自然可逆。沿第一位嵌入再乘回得到零点常值映射，沿第二位得到恒等。两代数相同，此例不反驳 J38。
+
+关联　[J27](#j27) · [J38](#j38) · [J39](#j39)
+
+<a id="j43"></a>
+
+### J43　极大理想剩余域均代数闭的 Jacobson 环上，能否去掉有限型恢复的截面假设？
+
+**已证** · 专题 · [原稿 54 定理 9](../raw/54-global-diagonal/global-diagonal.tex#L343) · [引理 2](../raw/54-global-diagonal/global-diagonal.tex#L102) · [原稿 50 定理 2](../raw/50-finite-presentation/finite-presentation.tex#L151)
+
+可以。对两个有限型代数，各闭点在其像上有理且剩余域无限。J39 直接给出两复合固定闭点、在相对切空间上为恒等。逐闭纤维用 Nakayama 引理证明满性，再把有限组生成元和原像降到 Noether 子环验证单射性。若一边有限表示，另一边可任意。
+
+关联　[J22](#j22) · [J23](#j23) · [J39](#j39)
 
 ## K　非交换广义空间
 

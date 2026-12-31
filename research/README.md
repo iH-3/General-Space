@@ -4,7 +4,7 @@
 
 ## 收录范围
 
-以可单独回答的问题为单位。沿用 [v4 纲领](../reading/v4/RESEARCH.md) 的 42 项和题号，按篇补入已解决的核心问题、反例、后续讨论与原稿 15–53。旧版纲领作为历史记录保留。定义、例题中的引导问句和重复表述归到相应题目，跨篇复核见 [v5 总审计](../reading/v5/AUDIT.md) 和各卷证据表，v4 逐节证明细节见[原审校记录](../reading/v4/AUDIT.md)。讨论中的建议用“讨论”标注，须与正文已经证明的结论区分。
+以可单独回答的问题为单位。沿用 [v4 纲领](../reading/v4/RESEARCH.md) 的 42 项和题号，按篇补入已解决的核心问题、反例、后续讨论与原稿 15–54。旧版纲领作为历史记录保留。定义、例题中的引导问句和重复表述归到相应题目，跨篇复核见 [v5 总审计](../reading/v5/AUDIT.md) 和各卷证据表，v4 逐节证明细节见[原审校记录](../reading/v4/AUDIT.md)。讨论中的建议用“讨论”标注，须与正文已经证明的结论区分。
 
 | 原稿 | 主题与入口 |
 | --- | --- |
@@ -61,6 +61,7 @@
 | 51 | [可分剩余域](records.md#j28)、[光滑几何整曲线](records.md#j29)、[不可分扩域](records.md#j30)、[微分比较反例](records.md#j31) |
 | 52 | [任意域上有限维](records.md#j25)、[绝对平坦底环](records.md#j32)、[Artin 底环](records.md#j33)、[优秀 Hensel 局部环](records.md#j34)、[有限剩余域](records.md#j35) |
 | 53 | [有限剩余域的 Artin 局部环](records.md#j35)、[优秀 Hensel 局部环](records.md#j36)、[Noether 环上的完备局部恢复](records.md#j37)与[整体问题](records.md#j38) |
+| 54 | [整体恢复](records.md#j38)、[有理点处的微分](records.md#j39)、[保留分裂商](records.md#j40)、[有限自同态集](records.md#j41)、[小剩余域反例](records.md#j42)、[无截面恢复](records.md#j43) |
 
 ## 随研究更新
 
@@ -77,6 +78,14 @@ python3 research/index.py --check
 校验覆盖 v4 题号保留、锚点、状态、关联目标、本地文件、源码行号范围和汇总一致性。移动源码段落后仍须人工复核链接指向的命题。
 
 ## 修订记录
+
+### 2027-01-01　原稿 54 · 有限代数的张量对角与整体恢复
+
+[J38](records.md#j38) 由待研究改为部分。新增 J39–J41、J43 已证，J42 反例。更新 J22、J23、J27、J37 的适用范围或关联。共 212 项。
+
+- [定理 1](../raw/54-global-diagonal/global-diagonal.tex#L70) 处理有限型整数代数、完美域上的有限型底环以及非闭纤维分裂情形。[引理 2](../raw/54-global-diagonal/global-diagonal.tex#L102) 通过[通用导子](../raw/54-global-diagonal/global-diagonal.tex#L111)统一次数界，用[式 (6)](../raw/54-global-diagonal/global-diagonal.tex#L137)逐项核验通常微分。[第 11 节](../raw/54-global-diagonal/global-diagonal.tex#L280) 使用 [Poonen 定理 1](https://www-math.mit.edu/~poonen/papers/residue.pdf)，混合特征另用数域专门化。
+- [引理 3](../raw/54-global-diagonal/global-diagonal.tex#L165) 由可构造性控制例外集。[引理 4](../raw/54-global-diagonal/global-diagonal.tex#L182) 用有限代数的忠实模把误差限制到有限长度子模。[命题 5](../raw/54-global-diagonal/global-diagonal.tex#L203) 核验[正向保图](../raw/54-global-diagonal/global-diagonal.tex#L214)和[消去参数](../raw/54-global-diagonal/global-diagonal.tex#L234)后指定的商映射不变。[定理 6](../raw/54-global-diagonal/global-diagonal.tex#L257) 用 Artin–Rees 引理取得一次相容的纤维积拼合。
+- [定理 7](../raw/54-global-diagonal/global-diagonal.tex#L295) 在有截面及自同态集有限时计数所有实际出现的像。[例 8](../raw/54-global-diagonal/global-diagonal.tex#L317) 说明直接取第一因子可能丢掉切空间。[定理 9](../raw/54-global-diagonal/global-diagonal.tex#L343) 去掉原稿 50 定理 2 的截面假设，核验了非 Noether 底环上的满性和单射性。[第 15 节](../raw/54-global-diagonal/global-diagonal.tex#L359) 区分局部同构、整体同构和张量对角同构。
 
 ### 2027-01-01　原稿 53 · 有限剩余域 Artin 局部环上的张量对角恢复
 

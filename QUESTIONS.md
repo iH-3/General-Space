@@ -158,6 +158,15 @@ flowchart TD
   J35 --> J36
   J36 --> J37["J37 完备局部恢复"]
   J37 -.-> J38["J38 Noether 环上整体恢复"]
+  J39["J39 通常微分"] --> J38
+  J35 --> J40["J40 保留分裂商"]
+  J33 --> J40
+  J40 --> J38
+  J37 --> J41["J41 有限自同态集"]
+  J41 --> J38
+  J39 -.-> J42["J42 小剩余域反例"]
+  J39 --> J43["J43 Jacobson 环上去掉截面"]
+  J43 -.-> J22
 ```
 
 [原稿 47](raw/47-tensor-diagonal/tensor-diagonal.pdf) 区分了反映同构和恢复对象。[J16](research/records.md#j16) 的反例对所有非零交换底环成立。[J18](research/records.md#j18) 的连续映射构造适用于有有限剩余域的底环。
@@ -170,7 +179,9 @@ flowchart TD
 
 [原稿 52](raw/52-artin-diagonal/artin-diagonal.pdf) 解决 [J25](research/records.md#j25)，去掉了剩余域可分的限制。推广见[绝对平坦底环](research/records.md#j32)、[Artin 底环](research/records.md#j33)及[优秀 Hensel 局部环](research/records.md#j34)。
 
-[原稿 53](raw/53-finite-residue/finite-residue.pdf) 解决 [J35](research/records.md#j35)，将有限代数的恢复推广到所有交换 Artin 环和[任意优秀 Hensel 局部环](research/records.md#j36)。对一般 Noether 环，[各素点的完备局部恢复](research/records.md#j37)已证，[整体恢复](research/records.md#j38)仍待研究。
+[原稿 53](raw/53-finite-residue/finite-residue.pdf) 解决 [J35](research/records.md#j35)，将有限代数的恢复推广到所有交换 Artin 环和[任意优秀 Hensel 局部环](research/records.md#j36)。对一般 Noether 环，[各素点的完备局部恢复](research/records.md#j37)已证。
+
+[原稿 54](raw/54-global-diagonal/global-diagonal.pdf) 在有限型 $\mathbb Z$-代数、完美域上的有限型底环等情形证明了[整体恢复](research/records.md#j38)。[通常微分](research/records.md#j39)控制非闭点，[保留分裂商](research/records.md#j40)处理例外闭点。另见[有限自同态集判据](research/records.md#j41)与[小剩余域上的微分反例](research/records.md#j42)。一般 Noether 环仍为部分结果。另见 [J43 的无截面有限型恢复](research/records.md#j43)。
 
 **非交换测试与恢复**
 
@@ -279,7 +290,7 @@ flowchart TD
 
 ## 按状态查找
 
-共 **207** 项，其中 **37** 项仍有待完成的工作。
+共 **212** 项，其中 **37** 项仍有待完成的工作。
 
 | 主题 | 部分 | 待研究 | 已证 | 反例 | 合计 |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -292,11 +303,11 @@ flowchart TD
 | [G　纯净映射与闭浸入](research/records.md#g01) | 1 | 0 | 9 | 1 | 11 |
 | [H　纯净生成性与闭包](research/records.md#h01) | 0 | 2 | 6 | 2 | 10 |
 | [I　纯净参数空间与子模空间](research/records.md#i01) | 2 | 0 | 4 | 0 | 6 |
-| [J　参数化广义空间族](research/records.md#j01) | 7 | 5 | 19 | 7 | 38 |
+| [J　参数化广义空间族](research/records.md#j01) | 8 | 4 | 23 | 8 | 43 |
 | [K　非交换广义空间](research/records.md#k01) | 1 | 8 | 15 | 1 | 25 |
-| **合计** | 14 | 23 | 147 | 23 | 207 |
+| **合计** | 15 | 22 | 151 | 24 | 212 |
 
-### 部分（14）
+### 部分（15）
 
 - [A04](research/records.md#a04)　严格相容的有限检验
 - [A05](research/records.md#a05)　局部闭包的有效计算
@@ -311,9 +322,10 @@ flowchart TD
 - [J24](research/records.md#j24)　哪些交换幺环上的全部仿射可表空间都能由张量对角恢复？
 - [J26](research/records.md#j26)　有限域上的正维有限型仿射空间能否由张量对角恢复？
 - [J27](research/records.md#j27)　混合方向给出的微分模比较映射何时可逆，是否等于诱导同态的微分？
+- [J38](research/records.md#j38)　一般 Noether 环上的有限代数能否由张量对角整体恢复？
 - [K24](research/records.md#k24)　交换子理想的全部逐阶商在什么条件下能恢复原算符化？
 
-### 待研究（23）
+### 待研究（22）
 
 - [C04](research/records.md#c04)　极值构型的轨道
 - [C05](research/records.md#c05)　从关联像恢复见证
@@ -329,7 +341,6 @@ flowchart TD
 - [J07](research/records.md#j07)　参数族问题 C · 哪些分类空间的保关联自同构由环境诱导？
 - [J08](research/records.md#j08)　参数族问题 D · 能否由万有族的关联恢复内蕴交比？
 - [J19](research/records.md#j19)　要求对角同构保持张量因子置换能否恢复原空间？
-- [J38](research/records.md#j38)　一般 Noether 环上的有限代数能否由张量对角整体恢复？
 - [K07](research/records.md#k07)　怎样用模性质刻画任意推出后仍单射的结合代数同态？
 - [K13](research/records.md#k13)　固定万有代表的一次项轨道后，还能有多少个保零态射？
 - [K14](research/records.md#k14)　矩阵点上保持秩与包含关系的双射族何时可延拓为轨道自同构？
@@ -339,7 +350,7 @@ flowchart TD
 - [K23](research/records.md#k23)　哪些包含线性映射的多项式子范畴允许相容的自由算符化？
 - [K25](research/records.md#k25)　交换限制和两种典范算符化何时与层化相容？
 
-### 已证（147）
+### 已证（151）
 
 - [A01](research/records.md#a01)　足够的测试族
 - [A02](research/records.md#a02)　全局理想恢复
@@ -473,6 +484,10 @@ flowchart TD
 - [J35](research/records.md#j35)　剩余域有限的非域 Artin 局部环上，有限代数能否恢复？
 - [J36](research/records.md#j36)　任意优秀 Hensel 局部环上，只假设一边模有限能否恢复？
 - [J37](research/records.md#j37)　Noether 环上一边模有限时，能否恢复模有限性与各点的完备局部代数？
+- [J39](research/records.md#j39)　由第一因子和乘法得到的映射在足够大的有理剩余域点上有可逆微分吗？
+- [J40](research/records.md#j40)　Artin 环上的恢复同构能否保留由张量对角指定的分裂商映射？
+- [J41](research/records.md#j41)　一般 Noether 环上，有限代数有截面且自同态集有限时能否整体恢复？
+- [J43](research/records.md#j43)　极大理想剩余域均代数闭的 Jacobson 环上，能否去掉有限型恢复的截面假设？
 - [K01](research/records.md#k01)　怎样把非交换底代数解释为参数空间，并恢复由自由积升阶的空间？
 - [K02](research/records.md#k02)　双边定义理想如何恢复？哪些系统分类可表闭子空间？
 - [K03](research/records.md#k03)　域上任意底代数的自然双边理想运算有哪些？
@@ -489,7 +504,7 @@ flowchart TD
 - [K20](research/records.md#k20)　自由坐标下，同时保持多项式复合的障碍最早在哪一阶出现？
 - [K21](research/records.md#k21)　交换射影零点函子何时有标准左单位轨道内的可表闭算符化？
 
-### 反例（23）
+### 反例（24）
 
 - [A06](research/records.md#a06)　零元检测与理想下降
 - [A10](research/records.md#a10)　忠实平坦换环总与取全局函数交换吗？
@@ -513,4 +528,5 @@ flowchart TD
 - [J18](research/records.md#j18)　保持滤过余极限能否保证张量对角恢复？
 - [J20](research/records.md#j20)　étale、fppf 或 fpqc 层能否由张量对角恢复？
 - [J31](research/records.md#j31)　混合方向比较映射是否总是通常的微分？
+- [J42](research/records.md#j42)　第一因子与乘法给出的映射在所有有限剩余域的有理点处是否必有可逆微分？
 - [K05](research/records.md#k05)　所有有限阶矩阵值点及其直和、共轭和交织映射能恢复任意结合代数吗？
