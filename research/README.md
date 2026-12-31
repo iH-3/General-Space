@@ -4,7 +4,7 @@
 
 ## 收录范围
 
-以可单独回答的问题为单位。沿用 [v4 纲领](../reading/v4/RESEARCH.md) 的 42 项和题号，按篇补入已解决的核心问题、反例、后续讨论与原稿 15–51。旧版纲领作为历史记录保留。定义、例题中的引导问句和重复表述归到相应题目，跨篇复核见 [v5 总审计](../reading/v5/AUDIT.md) 和各卷证据表，v4 逐节证明细节见[原审校记录](../reading/v4/AUDIT.md)。讨论中的建议用“讨论”标注，须与正文已经证明的结论区分。
+以可单独回答的问题为单位。沿用 [v4 纲领](../reading/v4/RESEARCH.md) 的 42 项和题号，按篇补入已解决的核心问题、反例、后续讨论与原稿 15–52。旧版纲领作为历史记录保留。定义、例题中的引导问句和重复表述归到相应题目，跨篇复核见 [v5 总审计](../reading/v5/AUDIT.md) 和各卷证据表，v4 逐节证明细节见[原审校记录](../reading/v4/AUDIT.md)。讨论中的建议用“讨论”标注，须与正文已经证明的结论区分。
 
 | 原稿 | 主题与入口 |
 | --- | --- |
@@ -59,6 +59,7 @@
 | 49 | [普通下降、超下降与截断塔的收敛界限](records.md#e05) |
 | 50 | [有限表示](records.md#j22)、[代数闭域](records.md#j23)、[域上有限维](records.md#j25)、[有限商](records.md#j26)、[微分模](records.md#j27) |
 | 51 | [可分剩余域](records.md#j28)、[光滑几何整曲线](records.md#j29)、[不可分扩域](records.md#j30)、[微分比较反例](records.md#j31) |
+| 52 | [任意域上有限维](records.md#j25)、[绝对平坦底环](records.md#j32)、[Artin 底环](records.md#j33)、[优秀 Hensel 局部环](records.md#j34)、[有限剩余域](records.md#j35) |
 
 ## 随研究更新
 
@@ -75,6 +76,14 @@ python3 research/index.py --check
 校验覆盖 v4 题号保留、锚点、状态、关联目标、本地文件、源码行号范围和汇总一致性。移动源码段落后仍须人工复核链接指向的命题。
 
 ## 修订记录
+
+### 2027-01-01　原稿 52 · 任意域上有限维代数的张量对角恢复
+
+[J25](records.md#j25) 由部分改为已证。[J22](records.md#j22) 仍为部分。新增 J32–J34 已证，J35 待研究。共 204 项。
+
+- [定理 1](../raw/52-artin-diagonal/artin-diagonal.tex#L68) 允许不可分剩余域及幂零结构。[命题 3](../raw/52-artin-diagonal/artin-diagonal.tex#L128) 用非零的乘法核零化元检验单射性。[引理 4](../raw/52-artin-diagonal/artin-diagonal.tex#L176) 比较约化标记，[引理 5](../raw/52-artin-diagonal/artin-diagonal.tex#L197) 以可分次数及共轭子集大小两次归纳消去其余分量。复核了[重新选取提升后的反向满射](../raw/52-artin-diagonal/artin-diagonal.tex#L229)。
+- [引理 7](../raw/52-artin-diagonal/artin-diagonal.tex#L240) 将矩阵问题约化到有限域，逐个单因子调整后同时实现。[引理 8](../raw/52-artin-diagonal/artin-diagonal.tex#L263) 用[式 (16)](../raw/52-artin-diagonal/artin-diagonal.tex#L306) 的实际态射实现调整。[第 13 节](../raw/52-artin-diagonal/artin-diagonal.tex#L344) 按最小收缩对象逐层恢复重数。
+- [推论 11](../raw/52-artin-diagonal/artin-diagonal.tex#L364) 处理绝对平坦底环。[定理 12](../raw/52-artin-diagonal/artin-diagonal.tex#L385) 核验了混合特征下的可分子域提升、相对切映射和长度比较。[定理 13](../raw/52-artin-diagonal/artin-diagonal.tex#L416) 不假设各阶同构相容，使用[强逼近与逐纤维维数比较](../raw/52-artin-diagonal/artin-diagonal.tex#L441)。
 
 ### 2027-01-01　原稿 51 · 张量对角下的局部代数与仿射曲线
 

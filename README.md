@@ -86,6 +86,7 @@
 | 49 | 超下降与截断塔的收敛界限 | [PDF](raw/49-postnikov-descent/postnikov-descent.pdf) · [TeX](raw/49-postnikov-descent/postnikov-descent.tex) |
 | 50 | 有限表示仿射可表广义空间的张量对角恢复 | [PDF](raw/50-finite-presentation/finite-presentation.pdf) · [TeX](raw/50-finite-presentation/finite-presentation.tex) |
 | 51 | 张量对角下的局部代数与仿射曲线 | [PDF](raw/51-fields-curves/fields-curves.pdf) · [TeX](raw/51-fields-curves/fields-curves.tex) |
+| 52 | 任意域上有限维代数的张量对角恢复 | [PDF](raw/52-artin-diagonal/artin-diagonal.pdf) · [TeX](raw/52-artin-diagonal/artin-diagonal.tex) |
 
 第 01 篇第 1–3 节讨论广义点、仿射化与态射，第 4–5 节讨论零点闭包和理想系统，第 6–7 节讨论基变换与下降，第 8–11 节讨论朴素射影化、齐次理想与射影态射。
 
@@ -189,6 +190,8 @@
 
 第 51 篇证明完美域上[有限维代数](research/records.md#j28)与[光滑几何整仿射曲线](research/records.md#j29)均可恢复。[有限扩域](research/records.md#j30)允许不可分。第 10 节给出区分两条开曲线的单个测试代数和[微分比较的反例](research/records.md#j31)。
 
+第 52 篇解决 [J25](research/records.md#j25)。任意域上，一边有限维、另一边有限型就可恢复，允许多个不可分剩余域及幂零加厚。第 14–18 节给出 [J22](research/records.md#j22) 在绝对平坦底环、Artin 环及优秀 Hensel 局部环上的适用条件。
+
 ## 编译
 
 各篇均使用 XeLaTeX，需安装 Noto Serif CJK SC 和 Noto Sans CJK SC 字体。在仓库根目录运行
@@ -250,4 +253,5 @@
 (cd raw/49-postnikov-descent && latexmk -xelatex postnikov-descent.tex)
 (cd raw/50-finite-presentation && latexmk -xelatex finite-presentation.tex)
 (cd raw/51-fields-curves && latexmk -xelatex fields-curves.tex)
+(cd raw/52-artin-diagonal && latexmk -xelatex artin-diagonal.tex)
 ```
