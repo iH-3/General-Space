@@ -51,6 +51,7 @@
 | 28 | 纯净覆盖上的概形下降 | [PDF](raw/28-scheme-descent/scheme-descent.pdf) · [TeX](raw/28-scheme-descent/scheme-descent.tex) |
 | 29 | 张量幂的自然标量 | [PDF](raw/29-tensor-scalars/tensor-scalars.pdf) · [TeX](raw/29-tensor-scalars/tensor-scalars.tex) |
 | 30 | 幂等迭代与自然单位 | [PDF](raw/30-idempotent-iteration/idempotent-iteration.pdf) · [TeX](raw/30-idempotent-iteration/idempotent-iteration.tex) |
+| 31 | 二阶广义空间、张量升阶与恢复定理 | [PDF](raw/31-tensor-lift/tensor-lift.pdf) · [TeX](raw/31-tensor-lift/tensor-lift.tex) |
 
 第 01 篇第 1–3 节讨论广义点、仿射化与态射，第 4–5 节讨论零点闭包和理想系统，第 6–7 节讨论基变换与下降，第 8–11 节讨论朴素射影化、齐次理想与射影态射。
 
@@ -112,6 +113,8 @@
 
 第 30 篇解决 [B06](research/records.md#b06)，给出指定幂等复合同构的单子单位判据、严格幂等却无单位的 Frobenius 像反例，以及有界 Frobenius 幂零性下的精确稳定指标与自然单位。
 
+第 31 篇讨论 [J11–J16](research/records.md#j11)。张量因子的自然转移刻画升阶的本质像，保持平衡的态射可唯一降阶。纯张量反例说明单位限制和对称性仍不足；仅从对角恢复原空间的问题保留为 [J16](research/records.md#j16)。
+
 ## 编译
 
 各篇均使用 XeLaTeX，需安装 Noto Serif CJK SC 和 Noto Sans CJK SC 字体。在仓库根目录运行
@@ -151,4 +154,5 @@
 (cd raw/28-scheme-descent && latexmk -xelatex scheme-descent.tex)
 (cd raw/29-tensor-scalars && latexmk -xelatex tensor-scalars.tex)
 (cd raw/30-idempotent-iteration && latexmk -xelatex idempotent-iteration.tex)
+(cd raw/31-tensor-lift && latexmk -xelatex tensor-lift.tex)
 ```

@@ -1,0 +1,192 @@
+% !TeX program = xelatex
+% UTF-8. Run XeLaTeX twice. Fonts: Noto Serif CJK SC and Noto Sans CJK SC.
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec,amsmath,amssymb,booktabs,xcolor,fancyhdr,lastpage}
+\usepackage[left=25mm,right=25mm,top=25.5mm,bottom=24mm,headheight=26pt,headsep=8mm,footskip=12mm]{geometry}
+\definecolor{ink}{HTML}{193749}
+\definecolor{accent}{HTML}{006966}
+\definecolor{muted}{HTML}{506477}
+\definecolor{wash}{HTML}{EEF6F5}
+\usepackage[unicode,colorlinks,urlcolor=accent,linkcolor=accent,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={二阶广义空间、张量升阶与恢复定理},pdfsubject={广义空间研究问题 J11–J16}}
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1.4pt
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}广义空间\quad{\color{accent} / }\quad 二阶广义空间与张量升阶}
+\fancyhead[R]{\small\sffamily\color{accent}原始笔记\quad 31\enspace / \enspace J11–J16}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}二阶广义空间与张量升阶}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage\enspace{\color{muted}/\enspace\pageref*{LastPage}}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\linespread{1.23}\raggedbottom\emergencystretch=3em
+\newcommand{\topic}[1]{\clearpage\section[#1]{\color{ink}\sffamily #1}}
+\newcommand{\key}[1]{\par\smallskip{\sffamily\bfseries\color{accent}#1}\quad}
+\newcommand{\focus}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}%
+\noindent\colorbox{wash}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+
+\newcommand{\A}{\mathcal A_R}
+\newcommand{\Sone}{\mathsf{GSp}_R}
+\newcommand{\Stwo}{\mathsf{GSp}_R^{(2)}}
+\newcommand{\V}{\mathbb V}
+\newcommand{\W}{\mathbb W}
+\newcommand{\F}{\mathbb F}
+\newcommand{\G}{\mathbb G}
+\newcommand{\id}{\mathrm{id}}
+\DeclareMathOperator{\Nat}{Nat}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Fun}{Fun}
+\begin{document}
+{\sffamily\bfseries\color{ink}\LARGE 二阶广义空间、张量升阶与恢复定理\par}
+\smallskip
+\focus{给定双函子 $\F$，何时能把两个测试代数合并为一个？第 3 节给出对象判据，第 4 节检验合并映射，第 5 节恢复态射。第 6 节讨论选择的唯一性和多变量情形。}
+\section[两个独立的测试代数]{\sffamily\color{ink}两个独立的测试代数}
+设 $R$ 为交换幺环，$\A$ 为含幺交换 $R$-代数及保幺同态的范畴，允许零环。固定测试对象的宇宙，在更大的宇宙中取集合值函子。沿用原稿 06 的固定取值约定，记 $\Sone=\Fun(\A,\mathbf{Set})$。由柯里化，
+\[
+ \Stwo:=\Fun(\A,\Sone)\simeq\Fun(\A\times\A,\mathbf{Set}).
+\]
+称其对象为二阶广义空间。这里的阶数计独立测试变量，与原稿 10 的高阶截面有别。写 $\F(A,B)=\F(A)(B)$。第一个变量给出的自然变换恰使两种换环交换：
+\[
+ \F(f,B')\F(A,g)=\F(A',g)\F(f,B)
+ \quad(f:A\to A',\ g:B\to B').
+\]
+态射在两变量上自然。逐点计算小极限、余极限、像和等价关系商；单、满、同构分别逐点检测单射、满射、双射。事实上这是乘积范畴之对偶上的预层拓扑斯。
+\key{命题 1（整体可表性，J11）}
+记 $h_C(A)=\Hom_{\A}(C,A)$，外积 $(\V\boxtimes\W)(A,B)=\V(A)\times\W(B)$。整体可表空间恰为 $h_C\boxtimes h_K$。由 Yoneda 引理，
+\[
+ \Nat(h_C\boxtimes h_K,\F)\simeq\F(C,K).
+\]
+对应取恒等同态对处的值，逆映射送 $x$ 到 $(f,g)\mapsto\F(f,g)x$。故表示对逆变全忠实地嵌入。整体可表等价于 $\F(-,0),\F(0,-)$ 均可表，且由到零环的唯一同态诱导的下式逐点为双射：
+\[
+ \F(A,B)\longrightarrow\F(A,0)\times\F(0,B).
+\]
+必要性用 $h_C(0)=*$，充分性由代入两个表示得到。若还要求每个单变量切片都可表，则两条零环限制均为单点，故整体可表者只能是终对象。
+\key{例} 固定普通空间 $\V$，令 $\F(A,B)=\V(B)$，即常值空间族。若 $\V=h_K$，则 $\F=h_R\boxtimes h_K$。另一方面，模 $M$ 给出的空间 $A\mapsto A\otimes M$ 升阶后取值为 $A\otimes B\otimes M$，两个变量都参与换环。
+
+\topic{对角化、伴随与单位限制}
+下文 $\otimes=\otimes_R$，略去典范结合与单位同构。记 $E_1\F(A)=\F(A,R)$，$E_2\F(A)=\F(R,A)$，$D\F(A)=\F(A,A)$。转置 $\tau\F(A,B)=\F(B,A)$ 满足 $\tau^2=1$，$D\tau=D$。对角化将外积变成积，故 $D(h_C\boxtimes h_K)\simeq h_{C\otimes K}$。单凭对角不能恢复双函子：两投影的底层集合函子有相同对角，在 $(R,0)$ 处却可区分它们（$R\ne0$）。
+\key{命题 2（伴随）}
+定义 $L\V(A,B)=\V(A\times B)$，$T\V(A,B)=\V(A\otimes B)$。则
+\[
+ L\dashv D\dashv T,\qquad E_1T\simeq E_2T\simeq\id .
+\]
+后一式来自张量单位。对左伴随，给定 $\V\to D\F$，在 $A\times B$ 求值再沿两投影映入 $\F(A,B)$；逆向在 $(A,A)$ 求值并预合成 $\V$ 作用于对角同态所得的映射。两次复合为恒等，由自然性和积的投影恒等式即得。
+\par 记 $C=A\otimes B$，$i_A,i_B$ 为典范余积同态（未必单射），$\mu_A:A\otimes A\to A$ 为乘法。右伴随
+$\Nat(\F,T\V)\simeq\Nat(D\F,\V)$ 的互逆公式为
+\[
+ \widehat\theta_A=\V(\mu_A)\theta_{A,A},\qquad
+ \theta_{A,B}=\widehat\theta_C\,j_{A,B},\quad j_{A,B}=\F(i_A,i_B).
+\]
+从 $\theta$ 出发用自然性及 $\mu_C(i_A\otimes i_B)=\id_C$；从 $\widehat\theta$ 出发用 $\mu_A$ 与两余积同态复合均为恒等。这也给出单位 $j$ 和余单位 $\V(\mu)$。
+\key{推论 3（张量升阶）}
+$T$ 忠实，反映对象同构，保持并反映单态射、满态射、同构及小极限锥和小余极限锥。保持性来自逐点计算，反映性和忠实性由再施 $E_1$ 即得。因而纤维积、像和商也与升阶相容。
+\par 每个 $\V(\mu_A)$ 均由 $a\mapsto a\otimes1$ 给出自然截面。当 $R\ne0$ 时取 $\V(A)=|A|$ 和 $A=R[x]$，乘法把 $R[x,y]$ 中的 $x,y$ 合并，故余单位并非总同构。由右伴随全忠实判据，$T$ 不全。第 5 节直接给出新增态射。
+\par 例如在 $\mathbb F_p$ 上，$\operatorname{Frob}_A\otimes\id_B$ 给出升阶仿射直线的自然自态射。若它来自普通态射，取 $B=R$ 迫使后者为 Frobenius。再取 $A=R$、$B=R[t]$，原映射固定 $t$，而 Frobenius 的升阶送 $t$ 到 $t^p$。
+\focus{若 $\F\simeq T\V$，则 $\V\simeq E_1\F\simeq E_2\F$。候选普通空间已确定，问题只在于能否自然地恢复所有混合取值。}
+
+\topic{张量因子的转移与对象恢复}
+\key{定理 4（本质像，J12）}
+对于 $\F\in\Stwo$，下列条件等价。所有同构均要求对所列的全部测试变量自然。
+\begin{enumerate}
+\item 存在 $\V\in\Sone$ 使 $\F\simeq T\V$。
+\item 存在三变量自然同构
+\[
+ \beta_{A,C,B}:\F(A\otimes C,B)\xrightarrow{\sim}\F(A,C\otimes B).
+\]
+\item $\F(A,B)\simeq\F(A\otimes B,R)$。
+\item $\F(A,B)\simeq\F(R,A\otimes B)$。
+\item 可以选取满足下列单位律和结合律的同构，称为平衡结构：
+\[
+ \beta_{A,R,B}=\id,\qquad
+ \beta_{A,C\otimes K,B}
+ =\beta_{A,C,K\otimes B}\,\beta_{A\otimes C,K,B}.
+\]
+\end{enumerate}
+\key{证明}
+对 $T\V$ 取张量积结合同构在 $\V$ 下的像。转移两次与一次在纯张量上均给出相同的重括号映射，单位律也成立。沿 $\F\simeq T\V$ 搬回此结构，得 $1\Rightarrow5\Rightarrow2$。
+\par 在条件 2 中分别令末变量、首变量为 $R$，得到
+\[
+ \F(A\otimes B,R)\xrightarrow{\beta_{A,B,R}}\F(A,B)
+ \xrightarrow{\beta_{R,A,B}}\F(R,A\otimes B).
+\]
+这给出条件 3 和 4。反之，条件 3 的右边就是 $TE_1\F(A,B)$，条件 4 的右边就是 $TE_2\F(A,B)$，各自推出条件 1。证毕。
+\focus{判定对象时，可先找不带相容公理的三变量自然同构。证明只保证能重新选取相容结构，不能断言最初给出的同构自动满足单位律与结合律。}
+\key{检验举例}
+升阶空间有交换因子诱导的自然对合 $\F\simeq\tau\F$，且 $\F(A,0)\simeq\F(0,0)$。若 $f\otimes g$ 可逆，$\F(f,g)$ 必可逆。对理想 $I\subseteq R$ 与乘法闭集 $S\subset R$，条件 3 给出
+\[
+ \F(A,R/I)\simeq\F(A/IA,R),\quad
+ \F(A,S^{-1}R)\simeq\F(S^{-1}A,R).
+\]
+
+\topic{用单变量合并映射检验恢复}
+\key{定理 5（合并判据，J12）}
+$\F$ 可由张量升阶得到，当且仅当存在自然变换 $m:D\F\to E_1\F$ 使得对每对 $A,B$，令 $C=A\otimes B$，下列复合是双射：
+\[
+ \F(A,B)\xrightarrow{j_{A,B}}\F(C,C)
+             \xrightarrow{m_C}\F(C,R).
+\]
+可额外要求 $m_A\F(\id_A,u_A)=\id$，其中 $u_A:R\to A$ 为结构同态。
+\key{证明}
+对 $\F=T\V$ 取 $m_A=\V(\mu_A)$。由命题 2 中的乘法恒等式，复合是恒等，附加条件也成立。沿任意空间同构搬回即可。反之，由命题 2，所列复合正是 $m$ 的伴随态射 $\F\to TE_1\F$，逐点双射即为同构。附加条件恰好使这一同构在 $(A,R)$ 处为恒等。证毕。
+\par 因此 $j:\F\to TD\F$ 必为分裂单态射。事实上，若记恢复同构为 $\theta$，则 $\theta^{-1}Tm$ 就是左逆。特别是每个 $j_{A,B}$ 必须单射。
+\key{反例 6（纯张量，J13）}
+设 $R=k=\mathbb F_q$，在 $T\mathbb A^1_k$ 中取子空间
+\[
+ P(A,B)=\{a\otimes b:a\in A,\ b\in B\},\qquad \mathbb A^1_k(A)=|A|.
+\]
+换环保持纯张量。交换因子给出对合，两条单位限制都是仿射直线，零环限制均为单点。每个 $j_{A,B}$ 也是单射，因为在环境张量积上乘法 $\mu_C$ 是左逆。此处未声称乘法在纯张量子空间上给出自然收缩。
+\par 若 $P$ 可降阶，推论 3 强制 $P\simeq T\mathbb A^1_k$。取 $A=B=k\times k$，按标准基将 $A\otimes B$ 识别为二阶方阵空间，纯张量对应秩至多一。非零秩一矩阵写成 $uv^{\mathsf t}$ 时，全部表示为 $(cu,c^{-1}v)$，$c\in k^\times$。所以
+\[
+ |P(A,B)|=1+\frac{(q^2-1)^2}{q-1}<q^4=|A\otimes B|.
+\]
+差值是可逆矩阵数。取 $q=2$ 得 $10$ 与 $16$，连集合双射都不存在。
+\focus{对称性、两条单位限制、零环吸收性及 $j$ 的逐点单性合在一起仍不足以恢复混合取值。}
+
+\topic{态射降阶与平衡范畴}
+\key{命题 7（态射降阶，J14）}
+设 $\theta:T\V\to T\W$。它来自普通态射当且仅当对每个 $A$，其伴随映射 $\widehat\theta_A:\V(A\otimes A)\to\W(A)$ 在 $\V(\mu_A)$ 的每条纤维上为常值。
+\par 事实上，$Tf$ 的伴随是 $f_A\V(\mu_A)$。反之取 $s_A(a)=a\otimes1$，令 $f_A=\widehat\theta_A\V(s_A)$，它自然。因 $s_A\mu_A$ 与恒等映射在合成 $\mu_A$ 后相等，纤维条件给出 $f_A\V(\mu_A)=\widehat\theta_A$，由伴随即得 $Tf=\theta$。忠实性保证唯一。
+\key{例}
+取 $\V(A)=|A|$、$\W(A)=|A\otimes A|$，以 $\widehat\theta_A=\id$ 定义 $\theta$。当 $R\ne0$ 时，$A=R[x]$ 中的变量给出 $x\otimes1\ne1\otimes x$，乘法却把它们送到同一点。这直接见证了不全性。
+\key{定义}
+记 $\mathsf{Bal}_R$ 的对象为带定理 4 中平衡结构的 $(\F,\beta)$，态射 $f:(\F,\beta)\to(\G,\gamma)$ 为满足下式的自然变换：
+\[
+ f_{A,C\otimes B}\,\beta_{A,C,B}
+ =\gamma_{A,C,B}\,f_{A\otimes C,B}.
+\]
+以 $\widehat T$ 表示配备典范平衡的张量升阶。普通态射的自然性使其升阶自动满足上式。
+\key{定理 8（平衡恢复，J14）}
+$\widehat T:\Sone\to\mathsf{Bal}_R$ 与 $E_1$ 互为拟逆。特别地，两个典范升阶之间的自然变换来自普通态射，当且仅当它保持平衡。
+\key{证明}
+已有 $E_1\widehat T\simeq\id$。反向定义
+\[
+ \Phi^\beta_{A,B}:\widehat T E_1\F(A,B)=\F(A\otimes B,R)
+ \xrightarrow{\beta_{A,B,R}}\F(A,B).
+\]
+保持平衡的条件正是 $\beta_{A,C,B}\beta_{A\otimes C,B,R}=\beta_{A,C\otimes B,R}$，由结合律成立。对平衡态射，在定义等式中取末变量为 $R$ 即得 $\Phi$ 对该态射自然。因此 $\widehat T E_1\simeq\id$。证毕。
+\focus{忘掉平衡后得到 $T$。其本质像中的对象可恢复，但若取该像上的所有自然变换，就会纳入不满足命题 7 的态射。}
+
+\topic{恢复同构的选择与多个变量}
+\key{推论 9（归一化选择，J15）}
+固定 $\F$。平衡结构与满足 $E_1\Phi=\id$ 的同构 $\Phi:TE_1\F\to\F$ 一一对应。给定结构取定理 8 的 $\Phi^\beta$；给定 $\Phi$ 则搬运典范结构，略去结合同构后公式为
+\[
+ \beta_{A,C,B}=\Phi_{A,C\otimes B}\,\Phi^{-1}_{A\otimes C,B}.
+\]
+两构造互逆，分别由归一化和定理 8 的结合等式得到。故若存在选择，所有选择构成群 $\{g\in\operatorname{Aut}(\F):E_1g=\id\}$ 后复合作用下的主齐性集。任意两结构间唯一限制为恒等的平衡同构为 $\Phi^\gamma(\Phi^\beta)^{-1}$，唯一性用 $E_1$ 在平衡范畴上忠实。
+\key{例（固定单位限制后仍不唯一）}
+取 $R=\mathbb F_p$，$\V(A)=|A|^2$，$\F=T\V$。令 $d_{A,B}=\id_A\otimes\operatorname{Frob}_B-\id_{A\otimes B}$ 为加法群自同态。则
+\[
+ g_{A,B}(x,y)=(x,y+d_{A,B}(x))
+\]
+自然且可逆，逆映射将加改成减。$B=R$ 时 $d=0$，但取 $A=R$、$B=R[t]$ 时 $d(t)=t^p-t\ne0$。于是恒等与 $g$ 确实给出不同的归一化选择。
+\key{定理 10（多变量恢复，J12）}
+设 $n\ge2$，$\F:\A^n\to\mathbf{Set}$。存在 $\V$ 使 $\F(A_1,\ldots,A_n)\simeq\V(\bigotimes_i A_i)$ 自然成立，当且仅当每对相邻位置都允许对全部变量自然的转移
+\[
+ \F(\ldots,A_i\otimes C,A_{i+1},\ldots)
+ \simeq\F(\ldots,A_i,C\otimes A_{i+1},\ldots).
+\]
+必要性由结合律得到。充分性从最右端起，将右邻写成 $C\otimes R$ 并向左合并，依次得到 $\F(\bigotimes_i A_i,R,\ldots,R)$。取 $\V(A)=\F(A,R,\ldots,R)$ 即可。固定合并次序足以证明存在性。
+\key{后续问题 J16}
+一般双函子的对角不决定原对象。若限于张量升阶，$DT\V\simeq DT\W$ 是否迫使 $\V\simeq\W$？这里不指定同构与乘法、截面的相容性。第 2 节的收缩依赖这些映射，尚未回答此问。
+\end{document}

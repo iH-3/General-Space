@@ -91,6 +91,17 @@ flowchart TD
   J10 -.-> J08["J08 内蕴交比"]
 ```
 
+**二阶广义空间与张量升阶**
+
+```mermaid
+flowchart TD
+  J11["J11 整体可表"] -.-> J12["J12 张量升阶判据"]
+  J12 --> J13["J13 纯张量反例"]
+  J12 --> J14["J14 平衡恢复"]
+  J14 --> J15["J15 归一化选择"]
+  J12 -.-> J16["J16 仅用对角恢复"]
+```
+
 **商的存在与关系的恢复**
 
 ```mermaid
@@ -145,7 +156,7 @@ flowchart TD
 
 ## 按状态查找
 
-共 **154** 项，其中 **38** 项仍有待完成的工作。
+共 **160** 项，其中 **39** 项仍有待完成的工作。
 
 | 主题 | 部分 | 待研究 | 已证 | 反例 | 合计 |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -158,8 +169,8 @@ flowchart TD
 | [G　纯净映射与闭浸入](research/records.md#g01) | 1 | 0 | 9 | 1 | 11 |
 | [H　纯净生成性与闭包](research/records.md#h01) | 0 | 2 | 6 | 2 | 10 |
 | [I　纯净参数空间与子模空间](research/records.md#i01) | 2 | 0 | 4 | 0 | 6 |
-| [J　参数化广义空间族](research/records.md#j01) | 2 | 3 | 4 | 1 | 10 |
-| **合计** | 7 | 31 | 100 | 16 | 154 |
+| [J　参数化广义空间族](research/records.md#j01) | 2 | 4 | 8 | 2 | 16 |
+| **合计** | 7 | 32 | 104 | 17 | 160 |
 
 ### 部分（7）
 
@@ -171,7 +182,7 @@ flowchart TD
 - [J05](research/records.md#j05)　参数族问题 A · 有效参数何时可表？
 - [J09](research/records.md#j09)　参数族问题 E · 多少阶无穷小测试足以判定常值？
 
-### 待研究（31）
+### 待研究（32）
 
 - [A01](research/records.md#a01)　足够的测试族
 - [A02](research/records.md#a02)　全局理想恢复
@@ -204,8 +215,9 @@ flowchart TD
 - [J06](research/records.md#j06)　参数族问题 B · 仅给定抽象纤维同构类时如何分类相容选择？
 - [J07](research/records.md#j07)　参数族问题 C · 哪些分类空间的保关联自同构由环境诱导？
 - [J08](research/records.md#j08)　参数族问题 D · 能否由万有族的关联恢复内蕴交比？
+- [J16](research/records.md#j16)　仅凭张量升阶的对角能否恢复普通空间的同构类？
 
-### 已证（100）
+### 已证（104）
 
 - [A08](research/records.md#a08)　广义点如何恢复空间与态射？
 - [A09](research/records.md#a09)　在全部仿射测试上能恢复定义理想吗？
@@ -307,8 +319,12 @@ flowchart TD
 - [J02](research/records.md#j02)　如何分类嵌入族并消去重复参数？
 - [J03](research/records.md#j03)　有限局部自由源族的包含轨迹是否闭？
 - [J10](research/records.md#j10)　射影参数交比何时下降为嵌入成员交比？
+- [J11](research/records.md#j11)　二阶空间何时整体可表？
+- [J12](research/records.md#j12)　如何刻画张量升阶的本质像？
+- [J14](research/records.md#j14)　哪些升阶空间之间的态射来自普通态射？
+- [J15](research/records.md#j15)　如何分类固定二阶空间上的平衡结构？
 
-### 反例（16）
+### 反例（17）
 
 - [A06](research/records.md#a06)　零元检测与理想下降
 - [A10](research/records.md#a10)　忠实平坦换环总与取全局函数交换吗？
@@ -326,3 +342,4 @@ flowchart TD
 - [H06](research/records.md#h06)　纯净生成性是 Zariski 局部性质吗？
 - [H08](research/records.md#h08)　允许两个生成元后还能自然生成泛理想吗？
 - [J04](research/records.md#j04)　两个平坦有限表示闭子族的重合轨迹总是闭子概形吗？
+- [J13](research/records.md#j13)　对称性、单位限制、零环吸收性和典范单射能否保证张量降阶？
