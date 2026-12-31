@@ -129,6 +129,19 @@ flowchart TD
   J12 -.-> J16["J16 仅用对角恢复"]
 ```
 
+**非交换测试与恢复**
+
+```mermaid
+flowchart TD
+  K01["K01 自由积换底与升阶"] --> K02["K02 双边理想与闭子空间"]
+  K01 --> K07["K07 推出后的零元检测"]
+  K02 -.-> K03["K03 自然双边理想运算"]
+  K02 -.-> K05["K05 矩阵测试反例"]
+  K05 -.-> K06["K06 有限维商的逆极限"]
+  C01["C01 交换测试的齐次代表"] -.-> K04["K04 单位轨道的刚性"]
+  K04 -.-> K08["K08 一般模的线性提升"]
+```
+
 **商的存在与关系的恢复**
 
 ```mermaid
@@ -183,12 +196,14 @@ flowchart TD
 | 参数化广义空间族 | [D02](research/records.md#d02) 构造重合轨迹，[J03](research/records.md#j03) 与 [J04](research/records.md#j04) 区分闭性条件 | 问题 A–E 依次为 [可表性](research/records.md#j05)、[纤维恢复](research/records.md#j06)、[关联自同构](research/records.md#j07)、[内蕴交比](research/records.md#j08)、[高阶刚性](research/records.md#j09)。 |
 | 纤维维数 | [D01](research/records.md#d01) 区分适当族的闭支集与逐点维数条件，给出射影方程的次数界 | [原稿 40 例 7](raw/40-dimension-jumps/dimension-jumps.tex#L166) 在同一族上比较切片、包含关系和分次片秩条件。 |
 | 射影交数 | [D07](research/records.md#d07) 证明长度守恒，给出无穷远全长与阈值判据 | [原稿 41 例 4](raw/41-projective-length/projective-length.tex#L111) 区分实际轨道与层化点；[例 9](raw/41-projective-length/projective-length.tex#L192) 区分超平面截长与整块重数。 |
+| 非交换测试 | [K01](research/records.md#k01) 用融合自由积换底，[K02](research/records.md#k02) 恢复双边定义理想。[K03](research/records.md#k03) 与 [K04](research/records.md#k04) 分别分类理想运算与轨道态射 | [K07](research/records.md#k07) 寻找零元检测的模判据，[K08](research/records.md#k08) 追问一般左模的线性提升。 |
+| 矩阵表示能恢复什么 | [K05](research/records.md#k05) 给出全部有限阶矩阵测试都无法区分的代数 | [K06](research/records.md#k06) 计算有限维模遗忘函子的自然自同态环，区分分离元素与恢复代数。 |
 
 <!-- index -->
 
 ## 按状态查找
 
-共 **160** 项，其中 **25** 项仍有待完成的工作。
+共 **168** 项，其中 **27** 项仍有待完成的工作。
 
 | 主题 | 部分 | 待研究 | 已证 | 反例 | 合计 |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -202,7 +217,8 @@ flowchart TD
 | [H　纯净生成性与闭包](research/records.md#h01) | 0 | 2 | 6 | 2 | 10 |
 | [I　纯净参数空间与子模空间](research/records.md#i01) | 2 | 0 | 4 | 0 | 6 |
 | [J　参数化广义空间族](research/records.md#j01) | 2 | 4 | 8 | 2 | 16 |
-| **合计** | 7 | 18 | 118 | 17 | 160 |
+| [K　非交换广义空间](research/records.md#k01) | 0 | 2 | 5 | 1 | 8 |
+| **合计** | 7 | 20 | 123 | 18 | 168 |
 
 ### 部分（7）
 
@@ -214,7 +230,7 @@ flowchart TD
 - [J05](research/records.md#j05)　参数族问题 A · 有效参数何时可表？
 - [J09](research/records.md#j09)　参数族问题 E · 多少阶无穷小测试足以判定常值？
 
-### 待研究（18）
+### 待研究（20）
 
 - [A04](research/records.md#a04)　严格相容的有限检验
 - [A05](research/records.md#a05)　局部闭包的有效计算
@@ -234,8 +250,10 @@ flowchart TD
 - [J07](research/records.md#j07)　参数族问题 C · 哪些分类空间的保关联自同构由环境诱导？
 - [J08](research/records.md#j08)　参数族问题 D · 能否由万有族的关联恢复内蕴交比？
 - [J16](research/records.md#j16)　仅凭张量升阶的对角能否恢复普通空间的同构类？
+- [K07](research/records.md#k07)　怎样用模性质刻画任意推出后仍单射的结合代数同态？
+- [K08](research/records.md#k08)　非交换底代数上有限生成模的保零轨道态射何时有线性提升？
 
-### 已证（118）
+### 已证（123）
 
 - [A01](research/records.md#a01)　足够的测试族
 - [A02](research/records.md#a02)　全局理想恢复
@@ -355,8 +373,13 @@ flowchart TD
 - [J12](research/records.md#j12)　如何刻画张量升阶的本质像？
 - [J14](research/records.md#j14)　哪些升阶空间之间的态射来自普通态射？
 - [J15](research/records.md#j15)　如何分类固定二阶空间上的平衡结构？
+- [K01](research/records.md#k01)　怎样把非交换底代数解释为参数空间，并恢复由自由积升阶的空间？
+- [K02](research/records.md#k02)　双边定义理想如何恢复？哪些系统分类可表闭子空间？
+- [K03](research/records.md#k03)　域上任意底代数的自然双边理想运算有哪些？
+- [K04](research/records.md#k04)　全部结合代数测试下，域上有限自由模的朴素射影态射有哪些？
+- [K06](research/records.md#k06)　有限维表示及其遗忘函子的自然自同态环能恢复什么？
 
-### 反例（17）
+### 反例（18）
 
 - [A06](research/records.md#a06)　零元检测与理想下降
 - [A10](research/records.md#a10)　忠实平坦换环总与取全局函数交换吗？
@@ -375,3 +398,4 @@ flowchart TD
 - [H08](research/records.md#h08)　允许两个生成元后还能自然生成泛理想吗？
 - [J04](research/records.md#j04)　两个平坦有限表示闭子族的重合轨迹总是闭子概形吗？
 - [J13](research/records.md#j13)　对称性、单位限制、零环吸收性和典范单射能否保证张量降阶？
+- [K05](research/records.md#k05)　所有有限阶矩阵值点及其直和、共轭和交织映射能恢复任意结合代数吗？

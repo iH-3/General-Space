@@ -4,7 +4,7 @@
 
 ## 收录范围
 
-以可单独回答的问题为单位。沿用 [v4 纲领](../reading/v4/RESEARCH.md) 的 42 项和题号，按篇补入已解决的核心问题、反例、后续讨论与原稿 15–43。旧版纲领作为历史记录保留。定义、例题中的引导问句和重复表述归到相应题目，逐节证明细节仍查 [审校记录](../reading/v4/AUDIT.md)。讨论中的建议用“讨论”标注，须与正文已经证明的结论区分。
+以可单独回答的问题为单位。沿用 [v4 纲领](../reading/v4/RESEARCH.md) 的 42 项和题号，按篇补入已解决的核心问题、反例、后续讨论与原稿 15–44。旧版纲领作为历史记录保留。定义、例题中的引导问句和重复表述归到相应题目，逐节证明细节仍查 [审校记录](../reading/v4/AUDIT.md)。讨论中的建议用“讨论”标注，须与正文已经证明的结论区分。
 
 | 原稿 | 主题与入口 |
 | --- | --- |
@@ -51,6 +51,7 @@
 | 41 | [射影交数、去顶层化与无穷远贡献](records.md#d07) |
 | 42 | [截面与截断](records.md#e04)、[可变系数与连接映射](records.md#e07) |
 | 43 | [固定零阶空间、首层实现与相对提升](records.md#e03) |
+| 44 | [非交换换底](records.md#k01)、[可表闭子空间](records.md#k02)、[双边理想运算](records.md#k03)、[单位轨道](records.md#k04)、[矩阵测试](records.md#k05)、[有限维表示](records.md#k06)、[零元检测](records.md#k07)、[线性提升](records.md#k08) |
 
 ## 随研究更新
 
@@ -67,6 +68,10 @@ python3 research/index.py --check
 校验覆盖 v4 题号保留、锚点、状态、关联目标、本地文件、源码行号范围和汇总一致性。移动源码段落后仍须人工复核链接指向的命题。
 
 ## 修订记录
+
+### 2027-01-01　原稿 44：非交换广义 R-空间及其基本性质
+
+新增 [K01–K08](records.md#k01)，总计 168 项。[定理 1](../raw/44-noncommutative/noncommutative.tex#L73)、[自由积升阶](../raw/44-noncommutative/noncommutative.tex#L133) 和[定理 2](../raw/44-noncommutative/noncommutative.tex#L154) 解决 K01、K02。[定理 3](../raw/44-noncommutative/noncommutative.tex#L183) 解决 K03，核对了平方零测试的分量分离、[矩阵换环](../raw/44-noncommutative/noncommutative.tex#L207)与[常数商及双模系数](../raw/44-noncommutative/noncommutative.tex#L219)。[定理 4](../raw/44-noncommutative/noncommutative.tex#L272) 解决 K04，[单位引理](../raw/44-noncommutative/noncommutative.tex#L292) 按变量字验证最高次数可加。[反例 5](../raw/44-noncommutative/noncommutative.tex#L320) 否定 K05，[命题 6](../raw/44-noncommutative/noncommutative.tex#L338) 解决 K06。[K07](records.md#k07)、[K08](records.md#k08) 待研究。交换测试中的 [B02](records.md#b02)、[C01](records.md#c01) 保留原范围和状态。
 
 ### 2026-12-31　原稿 43：固定零阶空间的逐阶提升
 

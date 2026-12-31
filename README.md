@@ -64,6 +64,7 @@
 | 41 | 射影完全交的长度与无穷远贡献 | [PDF](raw/41-projective-length/projective-length.pdf) · [TeX](raw/41-projective-length/projective-length.tex) |
 | 42 | 截面上同调与截断的精确阶差 | [PDF](raw/42-section-truncation/section-truncation.pdf) · [TeX](raw/42-section-truncation/section-truncation.tex) |
 | 43 | 固定零阶空间的逐阶提升 | [PDF](raw/43-postnikov-lifts/postnikov-lifts.pdf) · [TeX](raw/43-postnikov-lifts/postnikov-lifts.tex) |
+| 44 | 非交换广义 R-空间及其基本性质 | [PDF](raw/44-noncommutative/noncommutative.pdf) · [TeX](raw/44-noncommutative/noncommutative.tex) |
 
 第 01 篇第 1–3 节讨论广义点、仿射化与态射，第 4–5 节讨论零点闭包和理想系统，第 6–7 节讨论基变换与下降，第 8–11 节讨论朴素射影化、齐次理想与射影态射。
 
@@ -151,6 +152,8 @@
 
 第 43 篇解决 [E03](research/records.md#e03)。第 1–4 节给出首层实现方程，用群扩张和四十个对象的偏序集检验障碍。第 5–6 节判断各阶系数能否共用同一首层，并分类高阶提升。第 7–8 节区分指定逐点粘合类与指定限制等价，给出整塔的等价判据。
 
+第 44 篇引入[非交换测试与换底](research/records.md#k01)，用[双边理想系统](research/records.md#k02)分类可表闭子空间。第 5–6 节分类域上任意底代数的[自然双边理想运算](research/records.md#k03)，第 8–9 节证明域上有限自由模的[单位轨道态射](research/records.md#k04)只有常值与线性诱导两类。第 10–11 节给出[矩阵测试反例](research/records.md#k05)，并计算[有限维表示的遗忘函子](research/records.md#k06)所恢复的代数。
+
 ## 编译
 
 各篇均使用 XeLaTeX，需安装 Noto Serif CJK SC 和 Noto Sans CJK SC 字体。在仓库根目录运行
@@ -203,4 +206,5 @@
 (cd raw/41-projective-length && latexmk -xelatex projective-length.tex)
 (cd raw/42-section-truncation && latexmk -xelatex section-truncation.tex)
 (cd raw/43-postnikov-lifts && latexmk -xelatex postnikov-lifts.tex)
+(cd raw/44-noncommutative && latexmk -xelatex noncommutative.tex)
 ```
