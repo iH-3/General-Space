@@ -1,0 +1,62 @@
+% !TeX program = xelatex
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec,amsmath,amssymb,amsthm,mathtools,booktabs,array,longtable,enumitem,xcolor,fancyhdr,titlesec}
+\usepackage[left=24mm,right=24mm,top=24mm,bottom=24mm,headheight=16pt]{geometry}
+\definecolor{ink}{HTML}{18364B}
+\definecolor{accent}{HTML}{006961}
+\definecolor{warm}{HTML}{934221}
+\definecolor{muted}{HTML}{466074}
+\usepackage[unicode,colorlinks,urlcolor=accent,linkcolor=accent,bookmarksnumbered,bookmarksopen,bookmarksopenlevel=1]{hyperref}
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1.6pt
+\setlength{\parindent}{0pt}\setlength{\parskip}{4.3pt}
+\linespread{1.26}\raggedbottom\emergencystretch=4em
+\clubpenalty=5000\widowpenalty=5000\displaywidowpenalty=5000
+\setlist{leftmargin=2em,itemsep=1pt,topsep=3pt}
+\allowdisplaybreaks[2]
+\setcounter{tocdepth}{1}
+\titleformat{\section}{\Large\sffamily\bfseries\color{ink}}{\textcolor{accent}{\thesection}}{0.8em}{}
+\titleformat{\subsection}{\large\sffamily\bfseries\color{accent}}{\thesubsection}{0.8em}{}
+\titlespacing*{\section}{0pt}{15pt plus 2pt}{5pt}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+\newcommand{\key}[1]{\par\smallskip{\sffamily\bfseries\color{accent}#1}\quad}
+\def\gsrepo{https://github.com/iH-3/General-Space}
+\def\gssnapshot{c2044d62b7592fd0cd9b72ce4ec1ed42a87cea86}
+\input{catalog.tex}
+\newcommand{\qref}[1]{\href{\gsrepo/blob/main/research/records.md\#\csname gskey#1\endcsname}{\textsf{#1}}}
+\newcommand{\src}[2]{\href{\gsrepo/blob/\gssnapshot/\csname gsraw#1\endcsname\#L#2}{\textsf{原稿\,#1，第\,#2\,行}}}
+\newcommand{\gsrule}{\par{\color{accent}\rule{\linewidth}{1.2pt}}\par}
+\renewcommand{\contentsname}{本卷目录}
+\newcommand{\volume}[4]{%
+ \gdef\gsnum{#1}\gdef\gstitle{#2}
+ \hypersetup{pdftitle={广义空间 · #1 #2},pdfsubject={专题总稿 v5}}
+ \pagestyle{fancy}\fancyhf{}
+ \fancyhead[L]{\small\sffamily\hyperlink{home}{广义空间}\quad /\quad \textcolor{ink}{#2}}
+ \fancyhead[R]{\small\sffamily\color{accent}专题总稿\quad #1}
+ \fancyfoot[L]{\footnotesize\sffamily\hyperlink{home}{目录}\quad /\quad\hyperlink{issues}{本卷问题}}
+ \fancyfoot[C]{\small\thepage}
+ \fancyfoot[R]{\footnotesize\sffamily\color{muted}GENERAL SPACE\quad v5}
+ \thispagestyle{empty}\hypertarget{home}{}\pdfbookmark[0]{#2}{vol}
+ \vspace*{4mm}
+ {\sffamily\bfseries\color{accent}广义空间\quad /\quad 专题总稿\hfill GENERAL SPACE\quad #1}\gsrule
+ \vspace{6mm}
+ {\sffamily\bfseries\color{ink}\fontsize{22}{30}\selectfont #2\par}
+ \vspace{4mm}{\large #3\par}
+ \vspace{3mm}
+ \tableofcontents
+ \vfill
+ {\small\sffamily\color{muted}主要原稿\quad #4\par
+  \href{\gsrepo/tree/\gssnapshot/raw}{原稿快照\quad c2044d6}\quad /\quad
+  \href{\gsrepo/blob/main/reading/v5/audit-#1.md}{本卷审计}\quad /\quad
+  \href{\gsrepo/tree/main/reading/v5}{全九卷}\hfill v5\quad 2027 年 1 月 1 日\par}
+ \gsrule\clearpage}
+\newcommand{\gsentry}[3]{\par\noindent\hangindent=6.6em\hangafter=1
+ \makebox[2.6em][l]{\qref{#1}}\makebox[4em][l]{\sffamily\small\textcolor{\csname gscolor#2\endcsname}{#2}}#3\par}
+\def\gscolor已证{muted}\def\gscolor反例{ink}\def\gscolor部分{warm}\def\gscolor待研究{warm}
+\newcommand{\gsindex}{\clearpage\hypertarget{issues}{}\phantomsection
+ \addcontentsline{toc}{section}{本卷问题与证据索引}\section*{本卷问题与证据索引}
+ {\small 题号链接到仓库逐题记录，含原题、证明位置与关联条目。下列为本版快照，已证限于题述假设，反例指原命题被否定。跨卷问题按主线列一次。\par}
+ \begingroup\small\setlength{\parskip}{3pt}\csname gslist\gsnum\endcsname\par\endgroup}
+\AtEndDocument{\gsindex}

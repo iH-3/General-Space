@@ -1,0 +1,238 @@
+\input{style.tex}
+\begin{document}
+\volume{08}{高阶截面与导出零点}{一条方程的解可以携带一条到零的路径。把这些路径放回整个测试范畴，何时可以拼成截面，又能从中认出哪些方程？}{10、39、42、43}
+\newcommand{\Indx}{\mathcal I}
+\newcommand{\Spac}{\mathcal S}
+\newcommand{\Funct}{\operatorname{Fun}}
+\newcommand{\Maps}{\operatorname{Map}}
+\newcommand{\Fibred}{\operatorname{fib}}
+\newcommand{\Secat}{\operatorname{Sect}}
+\newcommand{\codi}{\operatorname{cd}}
+\newcommand{\trun}[1]{\tau_{\le #1}}
+\newcommand{\imgof}{\operatorname{im}}
+
+\newcommand{\onto}{\twoheadrightarrow}
+\newcommand{\cokof}{\operatorname{coker}}
+\newcommand{\Elt}[1]{\mathcal D_{#1}}
+\newcommand{\Abel}{\mathbf{Ab}}
+\newcommand{\Adop}{\operatorname{Ad}}
+\newcommand{\Hommod}{\operatorname{Hom}}
+
+\section{哪一种截面，哪一种截断}
+取小 $\infty$-范畴 $\Indx$，记 $\Spac$ 为同伦类型范畴。本卷的极限、纤维和拉回取同伦意义。给定 $p:\mathcal E\to\Indx$，截面范畴为
+\[
+ \Secat(p)=\Funct(\Indx,\mathcal E)
+              \times_{\Funct(\Indx,\Indx)}\{1_{\Indx}\}.
+\]
+截面是 $x$ 及指定等价 $px\simeq 1_{\Indx}$。若 $\Indx$ 为两个互相唯一同构的对象组成的群胚，从单点选一个对象的函子是等价，有这样的截面，却无严格右逆。投影为乘积系统时，截面就是到第二因子的函子。
+
+\key{与卷 01 的联系}若系统由范畴值图 $\mathcal C$ 给出，任意截面沿 $u:i\to j$ 带有比较 $u_!x_i\to x_j$。只有这些比较都是等价的余笛卡尔截面才直接给出 $\lim\mathcal C$。在以松保点比较为约定的高阶环境 $\mathcal K$ 中，从 $(P,x)$ 到 $(Q,y)$ 的态射范畴写作
+\[
+       \mathcal K(P,Q)\times_{\mathcal K(1,Q)}
+                          \mathcal K(1,Q)_{/y}.
+\]
+两腿分别为 $f\mapsto fx$ 与取源。固定 $f$ 后，纤维为从 $fx$ 到 $y$ 的映射空间。这说明比较的方向及其同伦相容性，尚未给出一般加权极限理论。见 \qref{E10}、\qref{E06}。
+
+对空间值图 $X:\Indx\to\Spac$，全部比较可逆，写 $\Gamma X=\lim_\Indx X$。逐点截断为 $X_n=\trun n X$。第一条主线比较
+\[
+      c_{m,n}:\trun m\Gamma X\longrightarrow\trun m\Gamma X_n
+              \qquad(0\le m\le n).
+\]
+第二条主线从 $X_0$ 和同伦群构造一座能实现这些数据的塔。第三条主线只让测试代数取截断对象。这三种操作的判据不同。
+
+\section{截面上同调与恰好的阶差}
+对阿贝尔群图 $M:\Indx\to\Abel$，箭头允许一般群同态。记 $HM$ 为相应的 Eilenberg--Mac Lane 谱图。定义
+\[
+ H^j(\Indx;M)=\pi_{-j}\lim_\Indx HM,\qquad
+ \codi(\Indx)\le d\iff H^j(\Indx;M)=0\quad(\forall M,\ j>d).
+\]
+谱的移位与取零空间都保极限，故
+\[
+ \Gamma K(M,r)\simeq\Omega^\infty\big((\lim_\Indx HM)[r]\big),\qquad
+ \pi_i\Gamma K(M,r)=H^{r-i}(\Indx;M)\quad(0\le i\le r).
+\]
+更高阶为零。短正合系数列给出谱纤维列，取极限后所得边界即连接同态，故对系数列映射与指标限制自然，见 \qref{E07}。
+
+\key{两个小计算}取 $\Indx=BC_2$ 和平凡系数 $\mathbb F_2$。周期自由分解的微分交替为 $1-t,1+t$，取等变同态后都为零。因此 $\Gamma K(\mathbb F_2,2)$ 在第 $0,1,2$ 阶均给出 $\mathbb F_2$，而先截到一阶得到可缩空间。这是 \qref{E08}。若改为符号作用的 $\mathbb Z$，上链微分交替为 $-2,0$，只有奇数阶上同调非零。再看普通小范畴 $0\to2\leftarrow1$，系数图 $A\xrightarrow u C\xleftarrow v B$ 的极限谱是 $HA\oplus HB\to HC$ 的纤维，故 $H^1=\cokof(u-v)$。指标的神经虽可缩，取 $A=B=0,C=\mathbb Z$ 仍损失一阶。
+
+\key{定理}\qref{E04} 固定 $n\ge1$ 和 $0\le m\le n$。对所有 $X$，$c_{m,n}$ 均为等价，当且仅当
+\[
+                         \codi(\Indx)\le n-m .
+\]
+
+\key{必要性}若 $j>n-m$，取 $X=K(M,m+j)$。其逐点 $n$ 阶截断为终图，截面的第 $m$ 阶却是 $H^j(\Indx;M)$。$m=0$ 时直接读分支集。
+
+\key{充分性}记 $d=n-m$。对 $r>n$，沿实际截面 $s:1\to X_{r-1}$ 拉回 $X_r$。所得图 $P_s$ 逐点是 $(r-1)$-连通的 $r$ 型。由于 $r\ge2$，第 $r$ 同伦群不依赖基点间的路径选择，得系数图 $M_s$。由预层 $\infty$-拓扑斯中带指定系数的高阶 gerbe 分类定理（见 \src{42}{118}），$P_s$ 是 $K(M_s,r+1)$ 的某个截面与零截面的同伦拉回。于是提升的障碍位于 $H^{r+1}(\Indx;M_s)$，此群为零。选一提升后，路径平移给出
+\[
+       \Fibred_s(\Gamma X_r\to\Gamma X_{r-1})
+                    \simeq\Gamma K(M_s,r).
+\]
+右端至少 $(r-d-1)$-连通，首层已经 $m$-连通。
+
+固定 $X_n$ 的截面后，逐层可选相容提升。有限段的复合纤维均 $m$-连通，且每个固定阶的群最终稳定，因为后续纤维的连通度趋于无穷。逆极限的 Milnor 正合列中 $\lim^1\pi_{i+1}$ 因此为零，分支集情形同理。由空间的 Postnikov 收敛性，$\Gamma X=\lim_r\Gamma X_r$，其在原截面上方的纤维仍 $m$-连通。若目标为空，源也为空，证毕。
+
+\subsection{少保留一阶时的两种纤维}
+取 $\codi(\Indx)\le d$，$d\ge1$，$n=m+d-1\ge1$。置 $Y=\Gamma X_n$。给定 $s\in Y$，用第一层被略去的系数记 $A_s=H^d(\Indx;M_s)$。由上面的提升计算，$m\ge1$ 时选定提升后有
+\[
+ \trun m\Fibred_s(\Gamma X\to Y)\simeq K(A_s,m),\qquad
+ \Fibred_{\bar s}(c_{m,n})\simeq K(\cokof\partial_s,m).
+\]
+这里 $\bar s$ 是截断后的点，$\partial_s:\pi_{m+1}(Y,s)\to A_s$ 为原纤维列的边界。确实，第一层的第 $m$ 群为 $A_s$，更高各层的纤维至少 $m$-连通。截断前的长正合列为
+\[
+ \pi_{m+1}Y\xrightarrow{\partial_s}A_s\to
+              \pi_m\Gamma X\to\pi_mY\to0.
+\]
+截断后左端消失，故实际纤维的第 $m$ 群是中间映射的像。若 $m=0$，提升分支是 $A_s$ 的主齐性集，截断后纤维为这个集合按 $\pi_1(Y,s)$ 的作用取轨道。
+
+这个差别能实现任意阿贝尔群同态 $b:P\to A$。取 $d\ge2$，在 $S^d\times K(P,m+1)$ 上用定向类与 $b$ 推前的泛类作外杯积，得映射到 $K(A,m+d+1)$。取其零点同伦纤维并投向 $S^d$。逐点截到 $n$ 后留下原乘积，$Y=\Maps(S^d,K(P,m+1))$。在截面的 $(m+1)$ 维球族上沿球因子取斜积，外杯积诱导 $P=H^0(S^d;P)\to H^d(S^d;A)=A$，即 $b$，定向决定符号。故提升空间的首群固定为 $A$ 时，比较纤维仍可从 $A$ 变到零。
+
+\section{同阶交换与零阶端点}
+若 $\Indx$ 为 CW 复形的基本 $\infty$-群胚，对固定 $n\ge0$ 普遍有 $c_{n,n}$ 等价，恰要求每个连通分量可缩。必要性仍用上节的测试。对一个分量令 $G=\pi_1$，取增广核 $J$。由 $H^1(-;J)=0$ 知 $\mathbb Z[G]^G\to\mathbb Z$ 满射。无限群的不变量为零，有限群的像为 $|G|\mathbb Z$，故 $G=1$。取常系数 $\mathbb Q/\mathbb Z$ 得正次整同调为零，再用 Hurewicz 与 Whitehead 定理。反向在各分量选一点取值即可。
+
+\key{普通小范畴}对应条件为每个连通分量的幂等完备化有始对象。说明必要性中从整数权重到始对象的一步。对连通指标，正次上同调消失使阿贝尔群图的极限正合。对增广
+\[
+ \bigoplus_i\mathbb Z[\operatorname{Hom}(i,-)]
+                      \longrightarrow\underline{\mathbb Z}
+\]
+取极限，得总和为 $1$ 的相容权重。每个直和项的总权沿箭头不变，故某项 $i$ 到处非零，$i$ 有箭头到每个对象。选 $i\to j$，在第 $j$ 项上预合成，将全部权重搬到第 $i$ 项。
+
+在 $i$ 处，任意自同态左乘都把有限支集 $S$ 置换到自身。因为推前后仍以 $S$ 为支集，有限性排除了遗漏与碰撞。所得置换群作用自由，若 $us=vs$，则二者在 $sS=S$ 上相同。故群阶整除总权 $1$。任取 $e\in S$，即有 $ue=e$，特别地 $e^2=e$。对 $a,b:i\to j$，推前权重相同，取支集中 $as=bt$，右乘 $e$ 得 $ae=be$。故 $(i,e)$ 到每个对象及每个收缩对象都有唯一箭头。反向，空间中幂等元分裂，延拓到幂等完备化不改变极限，截断也保持收缩，故可在始对象上计算。见 \src{42}{226}。
+
+\key{一般高阶指标}当 $m=n=0$，除 $\codi(\Indx)\le0$，还须每个逐点非空连通的群胚图都有非空连通的截面空间。前项允许先把图截到一阶，后项应用于任一给定零阶截面上的连通分支。这也证明了充分性。
+
+取两对象的空间富集范畴，除恒等外仅有从 $0$ 到 $1$ 的映射空间 $K$。取 $K$ 为连通无正次整同调而 $\pi_1K\ne1$ 的表示复形，两个关系为 $x^2=y^3,\ y^3=(xy^{-1})^5$。二胞腔边界列为 $(2,-3),(-5,8)$，行列式为 $1$，而 $x\mapsto(12)(34),y\mapsto(135)$ 给出非平凡置换表示。图由 $U\to\Maps(K,V)$ 给出，截面为
+\[
+                         U\times_{\Maps(K,V)} V ,
+\]
+右腿取常值。此式可把终图写成两个可表图沿 $K$ 份第二可表图的同伦推出，再用 Yoneda 得到。若 $V=K(M,j)$，常值比较为等价，故上同调维数至多为零。取 $U=*$ 与 $V=B\pi_1K$，指定分类映射则截面为空。由此看出为何不能用指标的同伦范畴代替它。
+
+\section{给定零阶空间后怎样建立首层}
+固定集合值图 $X_0$。记 $\Elt Y=\int_{\Indx}Y$ 为图 $Y$ 对应的左纤维化的总范畴。逐点取同伦纤维给出
+\[
+ \Funct(\Indx,\Spac)_{/Y}\simeq\Funct(\Elt Y,\Spac).
+\]
+逆向在每个 $Y_i$ 上取纤维的同伦和，即复合左纤维化。取 $Y=X_0$，问题变成在 $\Elt{X_0}$ 上构造逐点连通的图。若 $\Indx=BG$，这个指标是各轨道稳定子的分类空间之并。这里要先实现群作用，再谈更高的类，见 \qref{E03}。
+
+\key{首层方程}在 $\Elt{X_0}$ 的单纯模型中给每个顶点群 $K_i$，每条边给同态 $\alpha_{ij}:K_i\to K_j$ 的目标共轭类。取代表，退化边取恒等。实现首层等价于同时选取三角形上的 $f_{012}\in K_2$，退化时为单位，并满足
+\[
+ \alpha_{12}\alpha_{01}=\Adop_{f_{012}}\alpha_{02},\qquad
+ \alpha_{23}(f_{012})f_{023}=f_{123}f_{013}.
+\]
+第一式给比较，第二式要求四面体的两个比较复合相同。理由是连通 $1$ 型由单对象群胚表示，映射群胚由群同态和目标共轭构成。这个严格 $(2,1)$-范畴的 Duskin 神经由前三维决定。若先按顶点同构搬运，边上重选 $t_{ij}\in K_j$ 引起的等价为
+\[
+ \alpha'_{ij}=\Adop_{t_{ij}}\alpha_{ij},\qquad
+ f'_{012}=t_{12}\alpha_{12}(t_{01})f_{012}t_{02}^{-1}.
+\]
+这由将比较三角形的三条边同时换代表得到。一般边同态未必满，三角形选择之差落在像的中心化子中，不能一律改用群中心。
+
+\key{群基的障碍}在 $BH$ 上，首层给出扩张 $1\to K\to E\to H\to1$。若固定外作用，用 $\alpha_g\alpha_h=\Adop_{f(g,h)}\alpha_{gh}$ 选因子，则
+\[
+       c(g,h,l)=\alpha_g(f(h,l))f(g,hl)f(gh,l)^{-1}f(g,h)^{-1}
+\]
+是中心值三余循环。两种结合顺序诱导相同共轭，给出中心性。比较四项复合得到余循环式，改选因子使 $c$ 乘以中心值余边界。故 $[c]=0$ 恰能令因子满足结合律，此时 $(a,g)(b,h)=(a\alpha_g(b)f(g,h),gh)$ 即所求扩张。保留核与商标识时，解类受 $H^2(H;Z(K))$ 自由传递作用。
+
+令 $K=D_{16}=\langle r,s\mid r^8=s^2=1,srs=r^{-1}\rangle$，$\alpha(r)=r^3,\alpha(s)=rs$。有 $\alpha^2=\Adop_{r^2}$。若相应 $C_2$ 外作用有实现，可调生成元提升 $u$ 使其共轭为 $\alpha$。则 $u^2\in\{r^2,r^6\}$，但 $\alpha$ 交换这两者，与 $u$ 固定自己的平方矛盾。
+
+\key{无自同构的反例}在偏序集每点放 $D_{16}\times S_3$，严格边用 $(a,b)\mapsto(\alpha^{x_{ij}}a,1)$，其中 $x$ 为模二一余循环。第一因子的三角形比较为 $r^{2x_{12}x_{01}+4z_{012}}$。代入四面体方程得 $\delta z=x\smile x\smile x$，反向可令第二因子全为单位。取四元集非空带符号子集，模整体反号并按限制排序。取最小元为正的代表，限制时需反号记 $1$。共有 $40$ 个对象，全部 $192$ 条极大链之和模二为循环，每个二维面恰有两种补全。三次连续反号仅发生在按 $4,3,2,1$ 加入元素且符号交替的一条链上，故立方类取值 $1$，首层无解。详见 \src{43}{122}。
+
+\section{同一首层上的高阶提升与相对障碍}
+给定首层 $Y_1$，系数应是实际函子 $A:\Elt{Y_1}\to\Abel$。若顶点作用为 $\beta_i:K_i\to\operatorname{Aut}(A_i)$，边同态为 $T_{ij}:A_i\to A_j$，则关系为
+\[
+ T_{ij}\beta_i(a)=\beta_j(\alpha_{ij}(a))T_{ij},\qquad
+ T_{12}T_{01}=\beta_2(f_{012})T_{02}.
+\]
+前者交换一条边与源群元，后者比较复合与直边。这些生成关系已经足够，因为阿贝尔群值函子只依赖元素范畴的同伦范畴。各阶系数必须对同一批 $f_{012}$ 同时成立。
+
+例如 $K=H=C_2$，核生成元 $a$ 在 $\mathbb Z/5$ 上按取负作用。商生成元的提升 $u$ 满足 $u^2=1$ 或 $a$。若两阶分别要求 $u$ 的作用模 $\{\pm1\}$ 为 $[1]$ 和 $[2]$，由于两类代表的平方分别为 $1,-1$，单独可以实现，却分别要求分裂及不分裂两种不同首层。
+
+\key{固定前层的分类}设 $r\ge2$，固定前层 $Y=Y_{r-1}$ 与实际系数标识 $A$。系数可从首层拉回，因为截到一阶保持路径空间的分支，故 $\Elt Y\to\Elt{Y_1}$ 在同伦范畴上给出等价。由第四节的切片等价，待构造的数据成为 $\Elt Y$ 上逐点 $(r-1)$-连通的 $r$ 型图。应用第二节所用的分类定理，带标识的提升空间为
+\[
+          \mathcal L_r(Y,A)\simeq\lim_{\Elt Y} K(A,r+1),
+    \qquad \pi_i\mathcal L_r=H^{r+1-i}(\Elt Y;A)
+                \quad(0\le i\le r+1).
+\]
+代表类 $k$ 与零截面的同伦拉回给出所求图。若未指定局部粘合类，零类始终可选，故各阶系数在首层同时可行已经足够。注意这里对整个前层的元素范畴取上同调，单用 $\Indx$ 会遗漏前层内部路径的作用。
+
+\key{指定限制的两种问题}给定 $j:\mathcal D'\to\mathcal D=\Elt Y$，例如把各顶点的前层纤维作不交并。相对上同调用谱
+\[
+       C_{\rm rel}=\Fibred\left(\lim_{\mathcal D}HA\to
+                           \lim_{\mathcal D'}Hj^*A\right)
+\]
+的 $\pi_{-q}$ 定义。指定的限制类 $k'\in H^{r+1}(\mathcal D';j^*A)$ 可以延拓，当且仅当 $\partial k'=0$ 于相对 $H^{r+2}$。只固定限制类，非空解类是限制同态之核的主齐性集。还指定一条限制等价时则取同伦纤维，选一解后，平移为 $\Omega^\infty(C_{\rm rel}[r+1])$，解类受相对 $H^{r+1}$ 自由传递作用。两种分类相差的项为 $H^r(\mathcal D;A)\to H^r(\mathcal D';j^*A)$ 的余核。
+
+取 $BC_2\to BC_4$ 为子群包含，系数为平凡 $\mathbb F_2$。写 $C_4=\langle u\rangle$，$v=u^2$。在周期分解之间，偶次取 $1$，奇次取 $1+u$。由 $(u-1)(1+u)=v-1$ 及 $(1+u)(1+v)=1+u+u^2+u^3$ 验证链映射。取模二等变同态，限制奇次为零、偶次为同构。指定非零 $k'$ 时，偶数层无解，奇数层有唯一全局类，奇数层若再指定限制等价则有两个类。见 \src{43}{191}。
+
+\key{整塔判等}给定前层等价 $u$ 与系数同构 $b$，本层须有 $b_*[k]=u^*[\widetilde k]$，且比较本身是一条路径。未固定标识时要允许各前层和系数自等价。取 $V=\lim_rY_r$，各固定阶最终稳定，$\trun r V\simeq Y_r$。截断伴随给出
+\[
+               \Maps(V,\widetilde V)\simeq
+                         \lim_r\Maps(Y_r,\widetilde Y_r).
+\]
+因此需保留逐阶相容的比较，单取等价类的集合极限会丢失信息。
+
+\section{导出射影化的零轨道}
+令 $R$ 为普通交换环，$A$ 为连通交换 $R$-代数谱，$X$ 为连通 $R$-模谱。置 $U=\Omega^\infty(A\otimes_R^{\mathbf L}X)$，$G=\mathrm{GL}_1(A)$。含零向量的同伦商 $P=U_{hG}$ 尚未叠化。对普通 $A,X$，分支集是通常的 $(A\otimes_R X)/A^\times$。零向量给 $U\to P\to BG$ 的投影一个截面，故零点处的同伦长正合列分裂。记 $M=A\otimes_R^{\mathbf L}X$，有
+\[
+ \pi_1(P,0)=\pi_1 M\rtimes(\pi_0A)^\times,\qquad
+ \pi_i(P,0)=\pi_iM\oplus\pi_{i-1}A\quad(i\ge2).
+\]
+其中半直积由标量作用给出。对于 $i>0$，$G$ 在单位处分支的同伦群与 $\Omega^\infty A$ 在零处的同伦群一致，因而得到第二式。
+
+令 $R=k[\epsilon]/(\epsilon^2)$，$A=X=k$ 为域。用反复乘 $\epsilon$ 的自由分解，张量 $k$ 后微分全零，故 $\pi_i M=k$ 对所有 $i\ge0$ 成立。于是只有两条零阶轨道，零点处却有无穷多非零层。以上是 \qref{E09}。群列分裂不能推出整个同伦商分裂，也没有指定所有轨道上的搬运与粘合类，所以 \qref{E01} 仍待研究。
+
+\section{从零同伦到方程表示的等价}
+对带零点的空间值图 $\mathbb W$ 与方程 $f:\mathbb V\to\mathbb W$，保留到环境的投影
+\[
+ Z_f=\mathbb V\times^h_{\mathbb W}*\longrightarrow\mathbb V.
+\]
+在 $x$ 上的纤维是从 $f(x)$ 到零的路径空间。支集 $P$ 由 $f(x)$ 与零同分支的点给出。选一条路径作原点，其他路径由末端拼接环路得到。故 $Z_f\to P$ 是 $\Omega_0\mathbb W$ 的主丛。保留作用并固定带点目标，取同伦商即可恢复 $P\to B\Omega_0\mathbb W\simeq\mathbb W_0$，其中 $\mathbb W_0$ 是零分支。若遗忘作用，$K(\mathbb Z,n)$ 上恒等和取负的路径族等价，但两映射在第 $n$ 群上不同。若额外加一条恒零方程，目标为 $\mathbb U$，则零点族增加因子 $\Omega_0\mathbb U$。见 \qref{E11}、\src{39}{61}。
+
+\subsection{投射模方程的完整判据}
+固定普通交换环 $A$，以投射 $A$-模及线性映射 $f:F\to A$ 给出方程。写 $I=\imgof f,C=A/I$。分别在单纯交换代数与连通交换代数谱中取自由 $A$-代数 $P_F$ 和同伦推出
+\[
+ D_f=A_f\otimes^{\mathbf L}_{P_F}A_0,\qquad
+ Z_f(T)\simeq\Maps_{\mathrm{Alg}_A}(D_f,T)
+ \simeq\operatorname{Path}_{\Maps_{\mathrm{Mod}_A}(F,T)}(f_T,0).
+\]
+$A_f,A_0$ 表示分别按 $f,0$ 求值。谱中自由代数须按 $E_\infty$ 约定取，只有 $\pi_0P_F=\operatorname{Sym}_A F$ 是两者共同的普通代数公式。
+
+\key{定理}\qref{E02} 在以上任一种约定中，固定环境 $A$。两组投射模方程 $f:F\to A,\ g:G\to A$ 的下列条件等价。
+\begin{enumerate}
+\item 零点函子在环境上等价。
+\item 只用满足 $\pi_iT=0$ 对 $i>1$ 成立的导出测试代数，零点函子等价。
+\item 像理想同为 $I$，且存在 $C$-模同构 $\rho:F/IF\to G/IG$，使
+\[
+ q_g\rho=q_f,\qquad q_f:F/IF\onto I/I^2,\quad
+               \bar u\mapsto f(u)\bmod I^2 .
+\]
+\end{enumerate}
+
+\key{从截断测试读出满射}第二项由截断伴随及 Yoneda 确定 $\trun1D_f$。在底层模中记 $L_f=\pi_0\Fibred(A\to D_f)$，带自然箭头 $d_f:L_f\to A$。此箭头只依赖一阶截断，因为比较纤维列中的 $\pi_1$ 与 $\pi_0$ 即得同构。令
+\[
+                  B_f=\langle f(u)v-f(v)u : u,v\in F\rangle.
+\]
+有 $(L_f,d_f)=(F/B_f,\bar f)$。确实，取增广纤维 $J=\Fibred(P_F\to A_0)$，增广有截面故 $J$ 连通。由底层模的导出张量公式，
+\[
+   \Fibred(A\to D_f)\simeq A_f\otimes^{\mathbf L}_{P_F}J,\qquad
+        L_f=A_f\otimes_{\operatorname{Sym}_A F}\pi_0J .
+\]
+第二式只用连通张量的零阶公式。写 $S=\operatorname{Sym}_A F$，则增广理想 $\pi_0J$ 有表示
+\[
+  S\otimes_A\bigwedge\nolimits^2F\longrightarrow S\otimes_A F
+          \longrightarrow\pi_0J\longrightarrow0,
+  \qquad u\wedge v\longmapsto u\otimes v-v\otimes u.
+\]
+自由模用变量的 Koszul 正合性，无限基取有限子集的滤过余极限，投射模取收缩。沿 $f$ 张量得所称表示。于是 $\imgof d_f=I$ 且 $B_f\subseteq IF$，再模 $I$ 就得到 $q_f$。故第二项推出第三项。
+
+\key{从满射构造等价}由投射性将 $\rho$ 提为 $h_0:F\to G$。差 $f-gh_0$ 落在 $I^2$，再沿 $g:IG\onto I^2$ 提为 $h_1:F\to IG$。令 $h=h_0+h_1$，得 $gh=f$ 与 $\bar h=\rho$。若 $I$ 在 $\pi_0T$ 中像非零，两族零同伦皆空。否则 $\pi_iT$ 都是 $C$-模，预合成 $h$ 在
+$\Hommod_A(G,\pi_iT)\to\Hommod_A(F,\pi_iT)$
+上给出同构。由投射性这些正是底层模映射空间的同伦群，故端点之间的路径空间自然等价。第三项推出第一项，第一项限制即得第二项。
+
+\subsection{三个不能抹去的区别}
+\key{局部可换基与整体等价}取 $A=k[x,z,y]/(y(xz-1))$，比较 $y$ 与 $xy$。二者都生成 $I=(y)$。在 $D(x)$ 上相差单位，在 $D(xz-1)$ 上同为零。但 $C=k[x,z]$，$I/I^2=C/(xz-1)$，两满射分别把 $1$ 送到 $1,x$。$C$ 中单位只有非零常数，无法在 $k[x,x^{-1}]$ 上实现所需换基，故整体不等价。
+
+\key{内在同伦模与具体关系模}由纤维列知 $\pi_1D_f=\ker f/B_f$。它到 $F/IF$ 的核为 $(\ker f\cap IF)/B_f$，例如环 $k[x]/(x^3)$ 的单方程 $x^2$ 就有非零核 $(x^2)$，所以不能用 $\ker q_f$ 取代它。原始的 $\ker f$ 也不能恢复。例如取实单位球面坐标环，令 $h=1-z$，比较 $(h,0,0)$ 与 $h(x,y,z)$。以前者为列，第一列为 $(x,y,z)^{\mathsf t}$、其余两列为前两个标准基向量的矩阵给出后者，行列式 $z$ 模 $h$ 为 $1$。由定理两表示等价。但前者关系模自由，后者为球面切模。若后者自由，就有处处非零的连续切向量场，单位化后可沿它把恒等映射同伦到对径映射，与两者的度相反矛盾。见 \src{39}{208}。
+
+\key{判等价与保留所有高阶结构}一阶导出测试与普通环的平方零测试不同。取 $T=C\oplus M[1]$，有限自由的 $r$ 条方程取值为离散的 $M^r$。当 $C\ne0$，添加零方程后改由 $C^{r+1}$ 表示，故可以检测。仅限这些分裂测试却看不到 $q_f$ 的具体方式。代数约定也会改变高阶群。在 $\mathbb F_2$ 上一条零方程，单纯情形由 Koszul 复形得 $\pi_2=0$。谱情形为一次悬挂模上的自由交换代数，权二项的二次同伦是符号作用的余不变量 $\mathbb F_2$，故 $\pi_2\ne0$。
+
+\key{范围}本卷的逐点塔收敛用于空间值预层。选定拓扑后，层内截断、超下降与无界塔的收敛仍是 \qref{E05}。纯净覆盖上无界导出模的有效下降 \qref{E12} 有指定的模范畴和比较函子，不能直接据此推出一般空间值层的结论。
+\end{document}

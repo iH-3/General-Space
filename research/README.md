@@ -1,10 +1,10 @@
 # 研究问题的维护与修订
 
-[问题总表](../QUESTIONS.md) · [逐题记录](records.md) · [原稿目录](../README.md) · [v4 阅读稿](../reading/v4/general-space.pdf) · [研究结果与修复方案](REPAIRS.md)
+[问题总表](../QUESTIONS.md) · [逐题记录](records.md) · [原稿目录](../README.md) · [v5 分卷](../reading/v5/README.md) · [v5 总审计](../reading/v5/AUDIT.md) · [v4 阅读稿](../reading/v4/general-space.pdf) · [研究结果与修复方案](REPAIRS.md)
 
 ## 收录范围
 
-以可单独回答的问题为单位。沿用 [v4 纲领](../reading/v4/RESEARCH.md) 的 42 项和题号，按篇补入已解决的核心问题、反例、后续讨论与原稿 15–46。旧版纲领作为历史记录保留。定义、例题中的引导问句和重复表述归到相应题目，逐节证明细节仍查 [审校记录](../reading/v4/AUDIT.md)。讨论中的建议用“讨论”标注，须与正文已经证明的结论区分。
+以可单独回答的问题为单位。沿用 [v4 纲领](../reading/v4/RESEARCH.md) 的 42 项和题号，按篇补入已解决的核心问题、反例、后续讨论与原稿 15–46。旧版纲领作为历史记录保留。定义、例题中的引导问句和重复表述归到相应题目，跨篇复核见 [v5 总审计](../reading/v5/AUDIT.md) 和各卷证据表，v4 逐节证明细节见[原审校记录](../reading/v4/AUDIT.md)。讨论中的建议用“讨论”标注，须与正文已经证明的结论区分。
 
 | 原稿 | 主题与入口 |
 | --- | --- |
@@ -70,6 +70,14 @@ python3 research/index.py --check
 校验覆盖 v4 题号保留、锚点、状态、关联目标、本地文件、源码行号范围和汇总一致性。移动源码段落后仍须人工复核链接指向的命题。
 
 ## 修订记录
+
+### 2027-01-01　九卷专题总稿 v5 与全库审计
+
+以 [c2044d6](https://github.com/iH-3/General-Space/commit/c2044d62b7592fd0cd9b72ce4ec1ed42a87cea86) 为底本。[分卷目录](../reading/v5/README.md)按研究方向覆盖原稿 01–46，[总审计](../reading/v5/AUDIT.md)列出状态变动、证明边界和余题。保留 185 个题号，其中已证 135、反例 18、部分 9、待研究 23。
+
+- [A07](records.md#a07) 由部分改为已证。[卷 02](../reading/v5/02-tests.tex#L73)以全局生成和共同核为零的族分别判别两对闭包，给出常用拓扑下的分类。[A04](records.md#a04)、[A05](records.md#a05) 由待研究改为部分，分别补入[生成图检验与严格降链](../reading/v5/02-tests.tex#L61)和[有限局部见证](../reading/v5/02-tests.tex#L56)。
+- [F05](records.md#f05) 由待研究改为已证。[卷 01](../reading/v5/01-indexed.tex#L62)证明总格分配判据，并分开处理基包含和一般基箭头的互反。[B07](records.md#b07) 补上指定箭头的阈值公式，保留部分状态。
+- [C11](records.md#c11) 维持已证，补记[卷 06 的双数环反例](../reading/v5/06-families.tex#L46)，标明外积判据的域值范围。[K24](records.md#k24) 由待研究改为部分，[卷 09](../reading/v5/09-noncommutative.tex#L159)补入恢复条件及有限表示、分离仍不足的例子。
 
 ### 2027-01-01　原稿 46：交换空间的非交换化（算符化）
 

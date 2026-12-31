@@ -9,7 +9,21 @@
 - [原始笔记](raw/) 按讨论主题保存定义、推导、反例与待核问题，便于追加和修订。每篇保留同名 TeX 源文件与 PDF。
 - [阅读笔记](reading/) 按版本存放综合阅读稿，标明所依据的原稿与精修状态。
 
-## 综合阅读稿
+## 九卷专题总稿 v5
+
+[分卷目录、TeX 与编译说明](reading/v5/README.md) · [总审计与 32 项未决问题](reading/v5/AUDIT.md) · [修订记录](research/README.md)
+
+2027 年 1 月 1 日版。依据原稿 01–46 编为九册，共 73 页。每卷末页按题号链接到证据和后续问题。下表可直接打开各卷 PDF。
+
+| 基础与运算 | 下降与几何 | 相交与推广 |
+| --- | --- | --- |
+| [01　索引系统、正则商与正合完备化](reading/v5/01-indexed.pdf) | [04　纯净映射、局部生成与下降](reading/v5/04-descent.pdf) | [07　相交、重数与过剩相交](reading/v5/07-intersection.pdf) |
+| [02　仿射测试、闭包与定义理想的恢复](reading/v5/02-tests.pdf) | [05　朴素射影化与模恢复](reading/v5/05-orbits.pdf) | [08　高阶截面与导出零点](reading/v5/08-higher.pdf) |
+| [03　自然理想运算、代数值空间与张量升阶](reading/v5/03-operations.pdf) | [06　关联几何与参数族](reading/v5/06-families.pdf) | [09　非交换测试与算符化](reading/v5/09-noncommutative.pdf) |
+
+本版补证了 [A07 的统一闭包判据与概形分类](reading/v5/02-tests.tex#L73)、[F05 的总子对象格分配律及互反判据](reading/v5/01-indexed.tex#L75)，并给出 [K24 的逐阶恢复反例](reading/v5/09-noncommutative.tex#L168)。问题进度以[动态总表](QUESTIONS.md)为准。
+
+## 历史综合阅读稿
 
 **《广义空间：从索引系统到射影与相交几何》v4 · 精修阅读稿**　[PDF](reading/v4/general-space.pdf) · [TeX](reading/v4/general-space.tex) · [章节对照](reading/v4/) · [逐节审校](reading/v4/AUDIT.md) · [v4 问题快照](reading/v4/RESEARCH.md)
 
@@ -165,6 +179,7 @@
 各篇均使用 XeLaTeX，需安装 Noto Serif CJK SC 和 Noto Sans CJK SC 字体。在仓库根目录运行
 
 ```sh
+(cd reading/v5 && for f in [0-9][0-9]-*.tex; do latexmk -xelatex -halt-on-error "$f" || exit 1; done)
 (cd reading/v4 && latexmk -xelatex general-space.tex)
 (cd reading/v3 && latexmk -xelatex general-space.tex)
 (cd reading/v2 && latexmk -xelatex general-space.tex)

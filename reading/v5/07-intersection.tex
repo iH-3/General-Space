@@ -1,0 +1,244 @@
+\input{style.tex}
+\newcommand{\gvTor}{\operatorname{Tor}}
+\newcommand{\gvFitt}{\operatorname{Fitt}}
+\newcommand{\gvSpec}{\operatorname{Spec}}
+\newcommand{\gvProj}{\operatorname{Proj}}
+\newcommand{\gvLL}{\mathbf L}
+\newcommand{\gvOO}{\mathcal O}
+\newcommand{\gvH}{\mathcal H}
+\newcommand{\gvmm}{\mathfrak m}
+\begin{document}
+\volume{07}{相交、重数与过剩相交}{两条曲线相切时，交代数的长度可以任意大，正次同调却可以全部消失。怎样分别读取这两种信息？}{09、34、35、38、41，另用 25、40}
+
+\section{从普通相交到局部代数}
+
+\key{相交的对象 \qref{D08}}
+设 $X\xrightarrow f M\xleftarrow g Y$ 位于有拉回的范畴，交为 $P=X\times_M Y$。对每个测试对象 $T$，给出 $T\to P$ 等价于给出 $T\to X$ 与 $T\to Y$ 使到 $M$ 的两个复合相等。当两腿都是单态射时才可直接视为子对象的交。交换幺环 $R$ 上的集合值广义空间是协变函子 $\mathrm{CAlg}_R\to\mathbf{Set}$，拉回逐环计算。令 $h_B(A)=\operatorname{Hom}_{R\text{-alg}}(B,A)$，则
+\[
+ h_B\times_{h_C}h_D=h_{B\otimes_C D},\qquad
+ h_{C/I}\times_{h_C}h_{C/J}=h_{C/(I+J)}
+\]
+均为自然同构。第一个交有某个非零测试环上的点，当且仅当 $B\otimes_C D\ne0$。此时取极大理想的剩余域再取代数闭包即得几何点。允许零环时，$h_0$ 在零环上仍有一点，须与空函子区别。
+
+严格理想系统给每个 $x\in M(A)$ 一个理想 $I_x\subseteq A$，换环满足 $I_{x_B}=I_xB$。将 $x$ 送入 $A/L$ 后同时落在 $I,J$ 的零点空间，当且仅当 $I_x+J_x\subseteq L$。由此最小商核就是二者之和。对于任意子空间，局部闭包由成员筛覆盖定义，两个覆盖筛之交仍覆盖，故保持有限交。方程闭包则可能失败。在仿射直线上单位与零的交为 $h_0$，但单位的方程闭包为整条直线，因为 $k[x]\to k[x,x^{-1}]$ 单射。见 \src{09}{90}。
+
+\key{相切和自交 \qref{D09}、\qref{D10}}
+取域 $k$，在平面中以 $y=0$ 和 $y=x^b$ 作交，$b\ge1$。普通交代数 $k[x]/(x^b)$ 长度为 $b$，只有原点。对 $b\ge2$，两个切空间相等。用第一条直线的两项自由分解与第二条曲线的环张量，得到
+\[
+ k[x]\xrightarrow{\cdot x^b} k[x].
+\]
+微分单射，所有正次 $\gvTor$ 消失。对照 $B=C/I$ 的自交，普通张量积为 $B$，而由 $0\to I\to C\to B\to0$ 得 $\gvTor^C_1(B,B)=I/I^2$。若 $I$ 由正则序列生成，Koszul 分解张量到 $B$ 后所有微分为零，更高层为该余法模的外幂。
+
+把第一条直线移到 $y=t$，所得代数 $k[t,x]/(x^b-t)$ 在参数环上自由秩 $b$。若特征 $p>0$，写 $b=p^a m$ 且 $p\nmid m$，非零几何纤维有 $m$ 个点，每点长度 $p^a$。移动时保持的是长度，几何点数可以改变。见 \src{09}{186}、\src{09}{224}。
+
+\section{已知单参数喷射，能恢复多少重数}
+
+\key{数据与最优逐阶界 \qref{D04}}
+设 $k$ 代数闭，$C=k[[x_1,\ldots,x_d]]$，$d\ge1$，极大理想 $\gvmm$。在光滑环境的形式坐标中，孤立完全交由参数理想 $I=(f_1,\ldots,f_d)$ 给出，长度 $a=\ell(C/I)$。记 $D_n=k[t]/t^{n+1}$。数据是在同一坐标下的集合
+\[
+ J_n(I)=\{\xi\in(tD_n)^d:f_i(\xi)=0\ (\forall i)\},
+ \qquad
+ K_N=\bigcap_{0\le n\le N}\ \bigcap_{\xi\in J_n(I)}
+ \ker(C\xrightarrow{x\mapsto\xi}D_n).
+\]
+若 $a\le L$，则 $K_{L-1}=\overline I$ 为整闭包，由此能恢复 $a$。$L\ge2$ 时逐阶读到 $L-1$ 的统一界最优。证明的核心是控制一条弧上的理想阶数，而非假定每个交内喷射都能提升。详见 \src{34}{71}、\src{34}{104}。
+
+\key{第一步，有限平坦参数映射}
+令 $S=k[[u_1,\ldots,u_d]]$，$\mathfrak n=(u_1,\ldots,u_d)$，$u_i\mapsto f_i$。取 $C/I$ 的一组 $k$-基，在 $C$ 中提升并逐次按 $I$ 的幂展开，完备性说明它们在 $S$ 上生成 $C$。因 $f_i$ 在正则局部环中为参数系，构成正则序列。故 $C$ 是正则局部环 $S$ 上的有限极大 Cohen--Macaulay 模，即自由模，秩为 $a$。特别地
+\[
+ \ell(C/I^q)=a\binom{q+d-1}{d}.
+\]
+
+\key{第二步，检测每个方向}
+沿 $u_i=\lambda_i z$ 换到 $F=k((z))$，其中 $0\ne\lambda\in k^d$。对秩 $a$ 的 $F$-代数 $C\otimes_S F$ 到 $\overline F$ 的每个 $F$-同态 $\sigma$，像域的次数至多为 $a$。将 $z$ 进赋值 $v(z)=1$ 延拓，像域的分歧指数 $e\le a$，剩余域为 $k$。取一致化元 $t$，赋值环完备化为 $k[[t]]$。$C$ 在 $S$ 上整，故像落在赋值环中。又 $\gvmm^a\subseteq I$，所得弧 $\gamma$ 以原点为中心，满足
+\[
+ \operatorname{ord}_t\gamma(I)=e,\qquad
+ \operatorname{ord}_t\gamma(g)=e\,v(\sigma(g\otimes1)).
+\]
+截到 $e-1$ 阶正给出 $J_{e-1}(I)$ 的一个元素。故 $g\in K_{L-1}$ 时，每个 $\sigma(g\otimes1)$ 的赋值至少为一。
+
+\key{第三步，整方程}
+在自由 $S$-模 $C$ 上取乘 $g$ 的特征多项式
+$T^a+\sum_{i=1}^a c_i(u)T^{a-i}$。换到 $\overline F$ 后有限维代数为局部 Artin 代数之积，每个因子上乘 $g$ 是剩余标量加幂零算子。故全部特征根已由上一步控制，计重时无须假设可分。基本对称式给 $\operatorname{ord}_z c_i(\lambda z)\ge i$。无限域上若有更低次非零齐次项，总有方向使其不消失，故 $c_i\in\mathfrak n^i$。Cayley--Hamilton 给出 $g$ 对 $I$ 的整方程。反过来，若 $g$ 对 $I$ 整，任一 $\xi\in J_n(I)$ 提升到环境弧后 $I$ 的阶至少为 $n+1$。倘若 $g$ 的阶更小，整方程最高幂项具有唯一最低阶，不可能抵消。故 $g$ 在 $\xi$ 上消失。
+
+\key{第四步，从理想读长度}
+写 $K=\overline I$。次数一生成元的整方程使 $C[Kw]$ 在 $C[Iw]$ 上有限，故存在 $r$ 使 $I^q\subseteq K^q\subseteq I^{q-r}$ 对 $q\ge r$ 成立。利用第一步得
+\[
+ a=\lim_{q\to\infty}\frac{d!\,\ell(C/K^q)}{q^d}.
+\]
+也可直接作有限维计算。令 $V=C/\gvmm^L$，$W=K/\gvmm^L$，则
+\[
+ a=\dim_k V-
+ \max_{g_1,\ldots,g_d\in W}
+ \operatorname{rank}\bigl(V^d\to V,\ (b_i)\mapsto\textstyle\sum_i b_i g_i\bigr).
+\]
+取原方程即可达到余维 $a$。若某组提升生成的 $J$ 给更小余维 $b<a$，则 $\gvmm^b\subseteq J+\gvmm^L\subseteq J+\gvmm^{b+1}$，由 Nakayama 引理得 $\gvmm^b\subseteq J$，故 $J$ 是长度 $b$ 的参数理想。由 $J^q\subseteq K^q$ 比较上式首项却得 $b\ge a$，矛盾。见 \src{34}{124}。
+
+\key{只有方程次数界时}
+若局部方程是多项式，$\deg f_i\le\delta_i$ 且 $\delta_i\ge1$，则 $L=\prod_i\delta_i$ 可用，即便标记点之外还有正维分支。为此引入 $s$，令 $G_i=(1-s)f_i+sx_i^{\delta_i}$ 并取
+\[
+ H=k[[s,x_1,\ldots,x_d]]/(G_1,\ldots,G_d).
+\]
+因 $G_1,\ldots,G_d,s$ 为参数系，$s$ 在 $H$ 中为非零因子。逐次按 $s$ 展开，得 $H$ 是 $k[[s]]$ 上秩 $a$ 的有限自由模。取充分大的 $m$，次数至多 $m$ 的多项式在 $k((s))$ 上满射到 $H[1/s]$，因为模 $s$ 的一组单项式基可直接提升。核包含全部 $x^\alpha G_i$，$|\alpha|\le m-\delta_i$。这些多项式的系数矩阵在分式域上的秩不低于 $s=1$ 时的秩，后者所给余维至多为 $\prod_i\delta_i$。故 $a\le L$。代入 $s=1$ 只对多项式矩阵进行。见 \src{34}{136}。
+
+\key{哪些阶可以省去}
+取 $I_b=(x_1^b,x_2,\ldots,x_d)$，允许的第一坐标为 $(t^{\lfloor n/b\rfloor+1})$。比较 $b=L-1,L$ 即知逐阶上界最佳。若只给阶集 $E$，对所有长度至多 $L$ 的完全交足以恢复长度的充要条件为
+\[
+ \forall\,1\le b<L,\quad \exists n\in E,\qquad
+ \lfloor n/b\rfloor>\lfloor n/(b+1)\rfloor.
+\]
+必要性仍看相邻 $I_b$。充分性取 $s=\lfloor n/b\rfloor$，由 $sb\le n<s(b+1)$，得嵌入 $D_b\hookrightarrow D_n$，$t\mapsto t^s$，将已知集合沿嵌入取逆像就恢复 $J_b$。例如 $L=4$ 时单测第 6 阶足够，单测第 8 阶却不足。只知一方长度有界时需要把 $b=L$ 也列入，证明还需额外一阶检测恰好等于 $e$ 的阶数，见 \src{34}{149}、\src{34}{178}。
+
+\key{为何单边界要多一阶}
+设另一参数理想为 $J$，其长度未知，且两者到第 $L$ 阶的集合均相同。由前述整闭包判据，$J\subseteq K$。第二步中每条弧在 $e-1$ 阶消去 $J$ 而在 $e$ 阶不再消去，故 $\operatorname{ord}_t\gamma(J)=e$。固定 $\lambda$，只有有限个 $\sigma$，可取 $J$ 的生成元的一个线性组合 $h$，使其在这些弧上首项都不抵消。于是乘 $h$ 的特征多项式常数项 $c_a$ 满足 $\operatorname{ord}_z c_a(\lambda z)=a$。
+
+考察 $B=C[Kw]/(\gvmm,Jw)$。若有 $k$-点在某个一次元上非零，记各 $f_iw$ 的值组成向量 $\lambda$。对任意 $g\in K$，将乘 $g$ 的特征方程乘 $w^a$，在 $B$ 中得到
+\[
+ (gw)^a+\sum_{i=1}^a c_i^{[i]}(f_1w,\ldots,f_dw)(gw)^{a-i}=0,
+\]
+其中 $c_i^{[i]}$ 是次数 $i$ 的齐次部分，更高项落入 $\gvmm K^i$。若 $\lambda=0$，一切一次元只能取零。若 $\lambda\ne0$，对应该方向选上段的 $h$，因 $hw=0$ 得 $c_a^{[a]}(\lambda)=0$，亦矛盾。由零点定理，$B$ 的各一次生成元幂零，故高次分量终为零。于是对充分大的 $q$ 有 $K^q=JK^{q-1}+\gvmm K^q$，以 Nakayama 引理删去末项，再经幂次长度夹逼得 $\ell(C/J)=a$。比较 $I_L,I_{L+1}$ 可知这一阶不可省。
+
+\key{边界}
+$I=(x^2,y^2)$ 与 $(x^2+xy,y^2)$ 对每条弧的理想阶都为两坐标最小阶的两倍，故给出相同的全部喷射集合，原理想却不同。再改为 $(x,y)^2$，各阶集合依旧相同，长度从四变三，因而不可删去完全交假设。若只测实有理喷射，$(x^2+y^2,x^3)$ 与 $(x^2+y^2,x^4)$ 因实平方和首项不抵消也无法区分，长度却为六与八。见 \src{34}{209}。
+
+\section{已知方程，怎样写出接触条件}
+
+\key{多变量的主部 \qref{D03}}
+令 $W\to S$ 光滑分离，相对维数 $n\ge2$，$F,G$ 为线丛截面，$Z=V(F,G)$ 同时记录参数和标记点。相对对角线的 $r-1$ 阶加厚沿第一投影推前并限制到 $Z$，在相对 étale 坐标中为
+\[
+ P_r=\gvOO_Z[u_1,\ldots,u_n]/(u)^r,\qquad N_r=\binom{n+r-1}{n}.
+\]
+形式 étale 提升唯一性使第二点由增量 $u$ 唯一确定。展开 $F(x+u),G(x+u)$ 取 Hasse 系数，无须除阶乘。将二者在 $P_r$ 上的乘法矩阵并排为 $M_r$，取 $N_r-r+1$ 阶子式。这个理想是余核的 $\gvFitt_{r-1}$，故与基、局部平凡化无关且随任意换基延拓。
+
+在几何纤维的标记闭点 $z$ 处，令 $B=\gvOO_{Z_s,z}$，$\gvmm$ 为其极大理想。子式全为零等价于 $\dim_k B/\gvmm^r\ge r$，又等价于 $\ell B\ge r$，非 Artin 时约定长度为无穷。确实，前 $r$ 层若都非零便已足够，某层为零则由 Nakayama 引理知此处幂链已经归零。$n=2$ 且交点孤立时，这给出局部交重数的精确阈值。见 \src{35}{83}。
+
+\key{高维切片}
+若 $d=n-2>0$，正维交的长度恒无穷。改以 $d$ 个过标记点的切片将维数降至零。若 $\dim B>d$，任何切片都留有正维分量，约定该点阈值为无穷。若 $\dim B=d$，则 $B$ 为完全交，且
+\[
+ e(\gvmm,B)=\min_{h_1,\ldots,h_d\in\gvmm}
+              \ell\bigl(B/(h_1,\ldots,h_d)\bigr).
+\]
+对任一参数理想 $Q$，比较 $Q^j\subseteq\gvmm^j$ 的长度首项得下界。几何域无限，可在伴随分次环中取 $d$ 个一次型使商的高次部分为零。提升后得 $\gvmm^j=Q\gvmm^{j-1}+\gvmm^{j+1}$，用 Nakayama 引理去掉末项，故 $Q$ 达到该下界。
+
+在 $P_r$ 中加入 $d$ 个系数独立、无常数项的通用截断式的乘法矩阵，取上述大小的子式关于所有新系数的系数理想。它恰好检测每个切片长度都至少为 $r$。坐标变换在增广理想上为可逆线性换基，因此系数理想粘合。$r=2$ 时恢复两个梯度组成矩阵的二阶子式。两支都光滑时它们检测切超平面相同，一支奇异时只表示秩降。见 \src{35}{116}。
+
+\key{光滑一支上的简化}
+若 $V(F)$ 相对光滑且为超曲面，可消去一个增量，余下 $d+1$ 个变量 $v_0,\ldots,v_d$，记 $G$ 的像为 $g$。上述系数理想恰等于 $g$ 的次数小于 $r$ 的系数所生理想 $J$。一方面模 $J$ 后仅剩 $d$ 个切片，其对应子式恒为零。为确保该论证覆盖非既约参数，先对整数上独立系数的通用切片在分式域使用高度定理与长度判据，得整数多项式恒等式后再专门化。另一方面取切片 $v_i=a_i v_0$，商只剩 $v_0^r=0$ 与 $g(v_0,a_1v_0,\ldots,a_dv_0)=0$。其 $\gvFitt_{r-1}$ 为乘法矩阵所有条目生成的理想，比较 $v_0^j a^\beta$ 即收回各个系数。见 \src{35}{144}。
+
+\key{遗忘标记}
+若标记条件到参数底的投影适当，几何见证的存在集闭。概形像取结构层映射的核，有限见证代数还可取第零 Fitting 理想。两种闭结构未必相等。在特征零下让 $x^3+ax+b$ 有重根，联立方程及其导数得 $a=-3x^2,b=2x^3$，像理想为 $(27b^2+4a^3)$。换到 $a=0$ 后得到 $(b^2)$，先换基再取像则在 $k[x]/(x^2)$ 中 $b=0$，只得 $(b)$。正特征下 $x^p-a$ 在几何根处的展开为 $u^p$，普通导数看不到第 $p$ 次，且 $\mathbb F_p(a)$ 上无根。域值见证、几何见证和闭结构的区别由此可见。见 \src{35}{171}。
+
+\section{从局部长度到射影总交数}
+
+\key{锥顶与去顶 \qref{D11}}
+同一单位作用下两个稳定子集的交取轨道等于各自轨道的交，因为同轨道的两个代表可用单位互换。含零的两个锥却总有公共零轨道。逐环要求向量非零又不经取商保持。为计算通常射影交，应取坐标生成单位理想的向量，再对单位轨道作 Zariski 层化。事实上在标准开集上可将可逆坐标归一，局部代表之比为单位，由此得到一般的线子丛。只取实际轨道会遗漏非平凡线子丛。见 \src{41}{107}。
+
+\key{长度守恒 \qref{D07}}
+任取交换幺环 $R$。以 $N$ 个正次数 $d_i$ 的齐次式在 $\mathbb P_R^N$ 中定义 $X=\gvProj B$，其中 $B=R[x_0,\ldots,x_N]/(F_1,\ldots,F_N)$。假设每个几何纤维非空且零维。置
+\[
+ D=\prod_i d_i,\qquad \rho=\sum_i(d_i-1).
+\]
+则 $p:X\to\gvSpec R$ 有限局部自由，秩为 $D$，且 $B_j\simeq\Gamma(X,\gvOO_X(j))$ 对 $j\ge\rho$ 成立。以上结论均允许任意换基。卷 06 的切片方程可检验是否有维数至少为一的纤维，参见 \src{40}{121}。
+
+在每个几何纤维上，齐次锥维数为一，方程在齐次极大理想处成为正则序列，按分次得到 Hilbert 级数
+\[
+ \frac{\prod_i(1+T+\cdots+T^{d_i-1})}{1-T}.
+\]
+相对 Koszul 复形的每个分次片是有限自由模的有界复形。逐纤维正次正合，故在每个底点附近从最高次起取可逆满列子式，逐对消去恒等微分。最后留下局部自由的 $B_j$，其秩从 $\rho$ 起恒为 $D$。标准仿射图的坐标环是分次局部化的零次直和项，故 $X$ 平坦。射影、纤维有限及有限表示推出有限局部自由。在几何纤维上选不经过交点的超平面，其线性式为齐次商的非零因子，从 $\rho$ 次起乘法为同构，局部化遂给所称截面同构。有限态射下线丛直像局部自由并与换基相容，故纤维同构推出全局同构。于是任意域值纤维都有
+\[
+ \sum_{x\in X_k}\ell(\gvOO_{X_k,x})[\kappa(x):k]=D .
+\]
+见 \src{41}{58}、\src{41}{73}。这个数不含锥顶项。
+
+\key{无穷远处的完整贡献}
+现在只要求 $p$ 有限局部自由、秩为 $D$。取线丛 $L$ 的截面 $h$。对域值纤维，以 $\lambda$ 记支承在 $h=0$ 处的全部局部因子的算术长度之和。设
+\[
+ M_e=\operatorname{coker}(p_*L^{-e}\xrightarrow{h^e}p_*\gvOO_X),
+ \qquad b_e=\dim_k(M_e\otimes k).
+\]
+在 $h$ 可逆的因子上余核为零。无穷远因子上逐次乘 $h$，幂链在归零前严格递降，因此
+\[
+ \min(e,\lambda)\le b_e\le\lambda,\qquad
+ b_D=\lambda,\qquad
+ \lambda\ge q\ \Longleftrightarrow\ b_q\ge q\quad(1\le q\le D).
+\]
+$k[u]/u^D$ 配 $h=u$ 得 $b_e=\min(e,D)$，说明此类检验中两个指数分别最优。对每个 $e\ge q$ 可取 $\gvFitt_{q-1}(M_e)$ 作为参数方程。逐点数值相同仍能对应不同厚度，见 \src{41}{139}。
+
+\key{何时仿射部分也有限}
+$X\setminus V(h)$ 在底上有限，当且仅当它在 $X$ 中开闭，又当且仅当 $\lambda$ 局部常值。有限蕴含到 $X$ 的映射适当，故像闭。开闭分解给有限局部自由直和项，故秩局部常值。反向局部设 $\lambda=q$，在底的局部环上有限代数半局部，故可缩小底平凡化 $L$。先取既约底，乘 $h$ 的特征多项式逐纤维有零根重数 $q$，因而为 $T^q Q(T)$，$Q(0)$ 可逆。于是 $h^qQ(h)=0$，$V(h)$ 恰为开集 $D(Q(h))$。恢复原底不改变拓扑。见 \src{41}{167}。
+
+\key{移动的多重点}
+取 $(u-t)^D=0$ 且 $h=u$，令 $e=q$。可改在秩 $q$ 的 $k[t,u]/u^q$ 上取乘 $(u-t)^D$ 的矩阵，其余核仍为 $M_q$。因此
+\[
+ \gvFitt_{q-1}(M_q)=(t^{D-j_*}),
+ \quad
+ j_*=\max\{0\le j<q:\tbinom Dj\ne0\text{ 于 }k\}.
+\]
+因这时只须取全部矩阵条目，正好是二项式展开的前 $q$ 个系数。$D=3,q=2$ 时特征零给 $(t^2)$，特征三给 $(t^3)$。对任意 $e\ge q$ 则需取 $e-q+1$ 阶子式，特征零中所得指数为 $(D-q+1)(e-q+1)$，其不消去证明见 \src{41}{221}。
+
+\section{过剩相交的外幂与整体分裂}
+
+\key{过剩余法丛 \qref{D06}}
+设概形诺特，$i:X\hookrightarrow S$ 为正则闭浸入，$f:Y\to S$ 任意，令 $W=X\times_S Y$，投影为 $p:W\to X$ 和 $j:W\hookrightarrow Y$。设 $i,j$ 的理想层为 $\mathcal I,\mathcal J$。取上同调分次，在 $Y$ 的导出范畴中记 $K=\gvLL f^*(i_*\gvOO_X)$。有正合列
+\[
+ 0\to U\xrightarrow a F=p^*(\mathcal I/\mathcal I^2)
+ \xrightarrow b Q=\mathcal J/\mathcal J^2\to0 .
+\]
+若 $j$ 也正则，则 $U$ 为向量丛，且有典范分次代数同构
+\[
+ \bigoplus_{q\ge0}\gvH^{-q}K\simeq
+ j_*\bigoplus_{q\ge0}\bigwedge^q U.
+\]
+在 $W$ 附近拉回定义 $X$ 的局部 Koszul 分解。选出模 $\mathcal J^2$ 成基的方程，由 Nakayama 引理它们生成 $\mathcal J$，与正则生成系相差可逆矩阵。其余项减去线性组合后化为零。正则部分取增广，零部分留下外代数。为见典范性，取
+$0\to\gvH^{-1}K\to f^*\mathcal I\to\mathcal J\to0$
+并将循环系数模 $\mathcal J$，得到到 $j_*U$ 的自然同构。乘法生成其余各层，特征二时一次类的平方在局部模型中也确为零。见 \src{38}{68}。
+
+若只知 $Q$ 局部自由，上述一次比较为同构也足以推出 $j$ 正则。局部消去冗余项后，比较就是从一个自由模与精简方程的一次 Koszul 同调之和投向该自由模。一次同调为零，由诺特局部环的 Koszul 判据得到正则性。特别要检查的是 $W$ 在 $Y$ 中的浸入。例如 $S=\mathbb A^2_k$，$X=V(x)$、$Y=V(z,x^2)$ 都正则嵌入 $S$，但在 $k[x]/x^2$ 中乘 $x$ 有非零核，虽 $U=0$，一次同调仍非零。见 \src{38}{89}。
+
+\key{何时各层能直接相加}
+以下仍假设 $i,j$ 正则。$\tau_{\ge-1}K$ 由两项 $[f^*\mathcal I\to\gvOO_Y]$ 表示。其首项是 $\mathcal J$ 与 $j_*F$ 在 $j_*Q$ 上的纤维积，故 $b$ 分裂推出两层分裂。若这两层分裂，则投到 $j_*\gvOO_W$ 的截断映射有右逆；作 $\gvLL j^*$ 后取 $-1$ 次同调就给出 $b$ 的右逆。若 $X$ 是整体向量丛正则截面的零概形，选 $F\to U$ 的收缩，先模 $\mathcal J$ 再取收缩的外幂，就得到从整体 Koszul 代数到零微分外代数的拟同构。此时第一处检验已经充分。见 \src{38}{112}。
+
+\key{一般情形的逐层判据}
+令 $D=\gvLL j^*K$，$D_q=\tau_{\ge-q}D$，$F_q=\bigwedge^q F$，$U_q=\bigwedge^q U$。局部标准形给出 $\gvH^{-q}D=F_q$，伴随单位在同调上为 $\bigwedge^q a$ 的直像。截断三角为
+\[
+ F_q[q]\to D_q\to D_{q-1}\xrightarrow{\partial_q}F_q[q+1].
+\]
+则 $K\simeq\bigoplus_q j_*U_q[q]$ 作为 $Y$ 上的复形分裂，当且仅当对每个 $1\le q\le\operatorname{rank}U$，存在 $\rho_q:F_q\to U_q$ 满足
+\[
+ \rho_q\bigl(\textstyle\bigwedge^q a\bigr)=1,
+ \qquad \rho_q[q+1]\partial_q=0 .
+\]
+秩可逐块取。事实上由伴随与标准截断，$K\to j_*U_q[q]$ 相当于 $D_q\to U_q[q]$。三角的长正合列说明 $\rho_q$ 可延拓正好等价于第二式，第一式使诱导的同调映射为恒等。将这些映射和零次投影合并即得分裂。反向从分裂的各层投影并归一化即可。它只检验复形，未要求乘法。见 \src{38}{149}。
+
+\key{第一处障碍为零仍可能失败}
+在特征零下取 $\mathbb P^1\times\mathbb P^1$ 由 $\gvOO(1,2)$ 嵌入 $\mathbb P^5$，并作自交。此时 $j$ 为恒等，$U=F$，第一处余法列自动分裂。由 Arinkin--Căldăraru 的自交判据，余法丛延拓到一阶邻域的障碍给出一次、二次同调之间的连接类。若余法丛能延拓，则其行列式丛也能延拓，第一陈类必来自环境微分层限制的 $H^1$，因为 $d(\mathcal I^2)\subseteq\mathcal I\Omega^1_S$。限制 Euler 序列后中间项 $\gvOO(-1,-2)^6$ 的上同调全为零，该像由 $(1,2)$ 张成。但由伴随公式 $\det F=\gvOO(-4,-10)$，两个向量行列式为 $-2$，即得矛盾。故这里的第二处障碍非零。关于所用自交定理与记号，见 \src{38}{187} 及本卷审计。
+
+\key{分次代数相同，分裂条件仍可变化}
+在 $M=\mathbb P_R^2$ 取 $W=V(x)$、$L=\gvOO_M(-1)$、$G=\gvOO_M(-2)^3$ 及满射 $v=(x,y,z):G\to L$。对 $t\in R$ 令
+\[
+ V_t=\{(u,d)\in G\oplus L:v(u)=td\},\qquad
+ \pi:V_t\to L,\quad (u,d)\mapsto d .
+\]
+在 $V_t^\vee$ 的总空间内交零截面和截面 $x\pi$ 的图像。普通交恒为 $W$，余法列是 $\pi|_W$ 给出的扩张，核恒为 $\gvOO_W(-2)\oplus\gvOO_W(-3)$。在 $W=\mathbb P_R^1$ 上从 $L$ 到 $G$ 的映射全为零，故分裂只能取 $d\mapsto(0,d)$，其存在恰当且仅当 $t=0$。局部方程为 $(x,0,0)$，故该计算对任意参数环及换基成立。取双数上的 $t=\varepsilon$，几何纤维全部分裂而全族不分裂。并列多组 $v(u_i)=t_i d$ 即可实现任意有限生成理想的零点条件。固定的是 $Y=M$、普通交和分次同调代数，环境向量丛允许变化。见 \src{38}{201}。
+
+\section{更换取值后，哪一种交被保留}
+
+\key{轨道与分支 \qref{D05}}
+同一个群 $G$ 等变地作用于 $X\to Z\leftarrow Y$。轨道比较
+\[
+ (X\times_Z Y)/G\longrightarrow(X/G)\times_{Z/G}(Y/G)
+\]
+总满。把一对代表的像调成同一 $z$ 后，固定第一坐标的提升都写成 $(x,gy)$，$g\in G_z$，故纤维为 $G_x\backslash G_z/G_y$。固定左腿时，对所有右腿保交当且仅当 $G_x=G_{f(x)}$，必要性可取映到 $z$ 所在轨道的自由轨道作右腿。等变单射满足此条件。两个自由二点轨道都映到固定点时，源有两个轨道，靶只有一个。
+
+对群胚的同伦拉回取分支，同样选一条识别，将两端自同构群的像搬到中间自同构群内，得相应双陪集。故 $*\to B(\mathbb Z/2)\leftarrow *$ 的同伦拉回有两个分支。若保留同一结构群及恒等群同态的商栈，两个挠子在靶上的识别可把两支搬到同一个挠子，便恢复等变拉回的商栈。见 \src{25}{314}、\src{25}{340}。
+
+\key{层化与换标量}
+集合预层的层化保持有限极限，因局部代表和相等见证可共同加细。点函子限制到新底上的代数是预合成，逐点保交。对模值函子，沿 $R\to S$ 作张量则需检验正合性。写 $d=(f,-g):X\oplus Y\to Z$，$K=\ker d$，$C=\operatorname{im}d$，用撇表示张量到 $S$。有正合列
+\[
+ \gvTor_1^R(S,C)\longrightarrow K'\longrightarrow
+ \ker d'\longrightarrow\ker(C'\to Z')\longrightarrow0 .
+\]
+它来自先张量到像的短正合列，再将到 $C'$ 的满射限制到 $\ker d'$。故单次比较同构要求首箭头为零且末个核为零。保持一切拉回等价于平坦性，必要性只需沿零映射检验有限生成理想到 $R$ 的包含。在 $\mathbb Z/4\to\mathbb Z/2$ 上取乘二的核，其张量到新核的比较是两个一维空间间的零映射。参见 \src{25}{351}。
+
+本卷所列 D03–D11 按各自范围已有证明或反例。单参数喷射恢复原理想、无额外假设从分次同调恢复整体分裂，这两种加强均被前面的例子否定。若改问高阶零点函子能否恢复方程表示，需先指定所保留的同伦数据，见卷 08 的 \qref{E02}。
+\end{document}

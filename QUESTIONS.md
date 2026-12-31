@@ -1,6 +1,6 @@
 # 广义空间研究问题总表
 
-[逐题记录](research/records.md) · [修订记录与维护方法](research/README.md) · [v4 历史纲领](reading/v4/RESEARCH.md) · [v4 逐节审校](reading/v4/AUDIT.md) · [研究结果与修复方案](research/REPAIRS.md)
+[v5 分卷](reading/v5/README.md) · [本轮审计](reading/v5/AUDIT.md) · [逐题记录](research/records.md) · [修订记录与维护方法](research/README.md) · [v4 历史纲领](reading/v4/RESEARCH.md) · [v4 逐节审校](reading/v4/AUDIT.md) · [研究结果与修复方案](research/REPAIRS.md)
 
 这里跟踪项目内的研究结论与尚未完成的任务。点击题号可查看问题范围、证明或反例出处、剩余工作与相关题。旧版 A01–F07 保留原编号。纯净映射讨论中的 **A、B、C、D** 分别对应 [G04](research/records.md#g04)、[H01](research/records.md#h01)、[I01](research/records.md#i01)、[I05](research/records.md#i05)。
 
@@ -9,6 +9,12 @@
 ## 问题之间的关系
 
 以下各图只画出主要推导和应用。虚线表示启发或继续追问，不表示已推出结论。
+
+**本次总稿中的判据与边界**
+
+- [A04](research/records.md#a04) 在有限生成图上求最大严格系统，[A05](research/records.md#a05) 在生成点上检验商环点的局部隶属。[A07](research/records.md#a07) 量化所有子函子，以共同核为零的族和严格系统的全局生成性给出统一判据。
+- [F05](research/records.md#f05) 使用 [F08](research/records.md#f08) 的跨纤维比较。总格分配律要检验额外的底项，单独要求基和纤维都分配还不够。改变整个系统时的像分解仍见 [F07](research/records.md#f07)。
+- [B07](research/records.md#b07) 补足指定降秩箭头的例子。[C11](research/records.md#c11) 以双数环区分外积方程与公共点。[K24](research/records.md#k24) 用保交换化的中心局部化排除“有限表示加分离就足够”的猜想。
 
 **理想运算与轨道态射**
 
@@ -236,37 +242,37 @@ flowchart TD
 
 ## 按状态查找
 
-共 **185** 项，其中 **34** 项仍有待完成的工作。
+共 **185** 项，其中 **32** 项仍有待完成的工作。
 
 | 主题 | 部分 | 待研究 | 已证 | 反例 | 合计 |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| [A　测试代数、消失理想与局部化](research/records.md#a01) | 1 | 2 | 13 | 5 | 21 |
+| [A　测试代数、消失理想与局部化](research/records.md#a01) | 2 | 0 | 14 | 5 | 21 |
 | [B　理想运算、代数值与截面](research/records.md#b01) | 1 | 0 | 19 | 0 | 20 |
 | [C　朴素射影化与关联几何](research/records.md#c01) | 0 | 5 | 22 | 2 | 29 |
 | [D　相交、退化与取值变化](research/records.md#d01) | 0 | 0 | 10 | 1 | 11 |
 | [E　高阶截面与导出零点](research/records.md#e01) | 0 | 3 | 8 | 1 | 12 |
-| [F　索引系统、正则性与正合性](research/records.md#f01) | 0 | 2 | 19 | 3 | 24 |
+| [F　索引系统、正则性与正合性](research/records.md#f01) | 0 | 1 | 20 | 3 | 24 |
 | [G　纯净映射与闭浸入](research/records.md#g01) | 1 | 0 | 9 | 1 | 11 |
 | [H　纯净生成性与闭包](research/records.md#h01) | 0 | 2 | 6 | 2 | 10 |
 | [I　纯净参数空间与子模空间](research/records.md#i01) | 2 | 0 | 4 | 0 | 6 |
 | [J　参数化广义空间族](research/records.md#j01) | 2 | 4 | 8 | 2 | 16 |
-| [K　非交换广义空间](research/records.md#k01) | 0 | 9 | 15 | 1 | 25 |
-| **合计** | 7 | 27 | 133 | 18 | 185 |
+| [K　非交换广义空间](research/records.md#k01) | 1 | 8 | 15 | 1 | 25 |
+| **合计** | 9 | 23 | 135 | 18 | 185 |
 
-### 部分（7）
+### 部分（9）
 
-- [A07](research/records.md#a07)　统一的闭包比较
+- [A04](research/records.md#a04)　严格相容的有限检验
+- [A05](research/records.md#a05)　局部闭包的有效计算
 - [B07](research/records.md#b07)　从少量基箭头恢复截面
 - [G02](research/records.md#g02)　原初性与完全纯净性何时能从纤维提升到自然态射？
 - [I05](research/records.md#i05)　纯净映射问题 D · 如何分类两个子模空间间的逐点纯净自然变换？
 - [I06](research/records.md#i06)　何时可由一个模同态或线丛扭转诱导这些变换？
 - [J05](research/records.md#j05)　参数族问题 A · 有效参数何时可表？
 - [J09](research/records.md#j09)　参数族问题 E · 多少阶无穷小测试足以判定常值？
+- [K24](research/records.md#k24)　交换子理想的全部逐阶商在什么条件下能恢复原算符化？
 
-### 待研究（27）
+### 待研究（23）
 
-- [A04](research/records.md#a04)　严格相容的有限检验
-- [A05](research/records.md#a05)　局部闭包的有效计算
 - [C04](research/records.md#c04)　极值构型的轨道
 - [C05](research/records.md#c05)　从关联像恢复见证
 - [C06](research/records.md#c06)　线性作图的最少辅助对象
@@ -275,7 +281,6 @@ flowchart TD
 - [E01](research/records.md#e01)　导出射影化的重构
 - [E05](research/records.md#e05)　高阶下降与收敛
 - [E06](research/records.md#e06)　高阶松比较的选择
-- [F05](research/records.md#f05)　子对象格的逻辑结构
 - [F07](research/records.md#f07)　系统改变与像分解
 - [H09](research/records.md#h09)　非概形函子能否用局部覆盖有效检验纯净生成性？
 - [H10](research/records.md#h10)　可约或非既约拟紧概形上的逆命题是否成立？
@@ -290,14 +295,14 @@ flowchart TD
 - [K16](research/records.md#k16)　单侧单位轨道的集合层化何时由局部循环子模描述？
 - [K22](research/records.md#k22)　固定交换化后，如何分类有限表示的仿射算符化？
 - [K23](research/records.md#k23)　哪些包含线性映射的多项式子范畴允许相容的自由算符化？
-- [K24](research/records.md#k24)　交换子理想的全部逐阶商在什么条件下能恢复原算符化？
 - [K25](research/records.md#k25)　交换限制和两种典范算符化何时与层化相容？
 
-### 已证（133）
+### 已证（135）
 
 - [A01](research/records.md#a01)　足够的测试族
 - [A02](research/records.md#a02)　全局理想恢复
 - [A03](research/records.md#a03)　换环与仿射化
+- [A07](research/records.md#a07)　统一的闭包比较
 - [A08](research/records.md#a08)　广义点如何恢复空间与态射？
 - [A09](research/records.md#a09)　在全部仿射测试上能恢复定义理想吗？
 - [A11](research/records.md#a11)　局部成员关系何时给出可表闭包？
@@ -371,6 +376,7 @@ flowchart TD
 - [F02](research/records.md#f02)　有效商与下降
 - [F03](research/records.md#f03)　余等化子的存在
 - [F04](research/records.md#f04)　正合完备化
+- [F05](research/records.md#f05)　子对象格的逻辑结构
 - [F06](research/records.md#f06)　总范畴的拓扑斯条件
 - [F08](research/records.md#f08)　一般索引系统的单满态射和子对象偏序如何计算？
 - [F10](research/records.md#f10)　总范畴正则性与正合性有哪些纤维判据？
