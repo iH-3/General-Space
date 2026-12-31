@@ -133,13 +133,20 @@ flowchart TD
   J12 --> J14["J14 平衡恢复"]
   J14 --> J15["J15 归一化选择"]
   J12 -.-> J16["J16 张量对角反例"]
-  J16 -.-> J17["J17 仿射可表性"]
+  J16 -.-> J17["J17 仿射可表反例"]
   J16 --> J18["J18 保持滤过余极限的反例"]
   J16 -.-> J19["J19 因子置换"]
-  J16 -.-> J20["J20 更强的层条件"]
+  J17 --> J20["J20 三种层条件下的反例"]
+  J17 -.-> J21["J21 有限 étale 恢复"]
+  J17 -.-> J24["J24 底环分类"]
+  J21 --> J22["J22 有限表示"]
+  J18 -.-> J22
+  J22 -.-> J23["J23 代数闭域"]
 ```
 
-[原稿 47](raw/47-tensor-diagonal/tensor-diagonal.pdf) 区分了反映同构和恢复对象。[J16](research/records.md#j16) 的反例对所有非零交换底环成立。[J18](research/records.md#j18) 的连续映射构造适用于有有限剩余域的底环。[J17](research/records.md#j17) 已在域上的有限 étale 代数情形得到肯定答案。
+[原稿 47](raw/47-tensor-diagonal/tensor-diagonal.pdf) 区分了反映同构和恢复对象。[J16](research/records.md#j16) 的反例对所有非零交换底环成立。[J18](research/records.md#j18) 的连续映射构造适用于有有限剩余域的底环。
+
+[原稿 48](raw/48-affine-diagonal/affine-diagonal.pdf) 在任意底环上证明[有限 étale 恢复](research/records.md#j21)。在有限域上，放宽到有限 étale 代数的滤过余极限就出现[仿射可表反例](research/records.md#j17)，同时回答了[层条件问题](research/records.md#j20)。[有限表示](research/records.md#j22)、[代数闭域](research/records.md#j23)和[底环分类](research/records.md#j24)已有部分结果。
 
 **非交换测试与恢复**
 
@@ -248,7 +255,7 @@ flowchart TD
 
 ## 按状态查找
 
-共 **189** 项，其中 **34** 项仍有待完成的工作。
+共 **193** 项，其中 **35** 项仍有待完成的工作。
 
 | 主题 | 部分 | 待研究 | 已证 | 反例 | 合计 |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -261,11 +268,11 @@ flowchart TD
 | [G　纯净映射与闭浸入](research/records.md#g01) | 1 | 0 | 9 | 1 | 11 |
 | [H　纯净生成性与闭包](research/records.md#h01) | 0 | 2 | 6 | 2 | 10 |
 | [I　纯净参数空间与子模空间](research/records.md#i01) | 2 | 0 | 4 | 0 | 6 |
-| [J　参数化广义空间族](research/records.md#j01) | 3 | 5 | 8 | 4 | 20 |
+| [J　参数化广义空间族](research/records.md#j01) | 5 | 4 | 9 | 6 | 24 |
 | [K　非交换广义空间](research/records.md#k01) | 1 | 8 | 15 | 1 | 25 |
-| **合计** | 10 | 24 | 135 | 20 | 189 |
+| **合计** | 12 | 23 | 136 | 22 | 193 |
 
-### 部分（10）
+### 部分（12）
 
 - [A04](research/records.md#a04)　严格相容的有限检验
 - [A05](research/records.md#a05)　局部闭包的有效计算
@@ -275,10 +282,12 @@ flowchart TD
 - [I06](research/records.md#i06)　何时可由一个模同态或线丛扭转诱导这些变换？
 - [J05](research/records.md#j05)　参数族问题 A · 有效参数何时可表？
 - [J09](research/records.md#j09)　参数族问题 E · 多少阶无穷小测试足以判定常值？
-- [J17](research/records.md#j17)　张量对角能否恢复仿射可表空间？
+- [J22](research/records.md#j22)　有限表示的仿射可表空间能否由张量对角恢复？
+- [J23](research/records.md#j23)　代数闭域上的任意仿射可表空间能否由张量对角恢复？
+- [J24](research/records.md#j24)　哪些交换幺环上的全部仿射可表空间都能由张量对角恢复？
 - [K24](research/records.md#k24)　交换子理想的全部逐阶商在什么条件下能恢复原算符化？
 
-### 待研究（24）
+### 待研究（23）
 
 - [C04](research/records.md#c04)　极值构型的轨道
 - [C05](research/records.md#c05)　从关联像恢复见证
@@ -295,7 +304,6 @@ flowchart TD
 - [J07](research/records.md#j07)　参数族问题 C · 哪些分类空间的保关联自同构由环境诱导？
 - [J08](research/records.md#j08)　参数族问题 D · 能否由万有族的关联恢复内蕴交比？
 - [J19](research/records.md#j19)　要求对角同构保持张量因子置换能否恢复原空间？
-- [J20](research/records.md#j20)　étale、fppf 或 fpqc 层能否由张量对角恢复？
 - [K07](research/records.md#k07)　怎样用模性质刻画任意推出后仍单射的结合代数同态？
 - [K13](research/records.md#k13)　固定万有代表的一次项轨道后，还能有多少个保零态射？
 - [K14](research/records.md#k14)　矩阵点上保持秩与包含关系的双射族何时可延拓为轨道自同构？
@@ -305,7 +313,7 @@ flowchart TD
 - [K23](research/records.md#k23)　哪些包含线性映射的多项式子范畴允许相容的自由算符化？
 - [K25](research/records.md#k25)　交换限制和两种典范算符化何时与层化相容？
 
-### 已证（135）
+### 已证（136）
 
 - [A01](research/records.md#a01)　足够的测试族
 - [A02](research/records.md#a02)　全局理想恢复
@@ -427,6 +435,7 @@ flowchart TD
 - [J12](research/records.md#j12)　如何刻画张量升阶的本质像？
 - [J14](research/records.md#j14)　哪些升阶空间之间的态射来自普通态射？
 - [J15](research/records.md#j15)　如何分类固定二阶空间上的平衡结构？
+- [J21](research/records.md#j21)　任意交换底环上的有限 étale 代数能否由张量对角恢复？
 - [K01](research/records.md#k01)　怎样把非交换底代数解释为参数空间，并恢复由自由积升阶的空间？
 - [K02](research/records.md#k02)　双边定义理想如何恢复？哪些系统分类可表闭子空间？
 - [K03](research/records.md#k03)　域上任意底代数的自然双边理想运算有哪些？
@@ -443,7 +452,7 @@ flowchart TD
 - [K20](research/records.md#k20)　自由坐标下，同时保持多项式复合的障碍最早在哪一阶出现？
 - [K21](research/records.md#k21)　交换射影零点函子何时有标准左单位轨道内的可表闭算符化？
 
-### 反例（20）
+### 反例（22）
 
 - [A06](research/records.md#a06)　零元检测与理想下降
 - [A10](research/records.md#a10)　忠实平坦换环总与取全局函数交换吗？
@@ -463,5 +472,7 @@ flowchart TD
 - [J04](research/records.md#j04)　两个平坦有限表示闭子族的重合轨迹总是闭子概形吗？
 - [J13](research/records.md#j13)　对称性、单位限制、零环吸收性和典范单射能否保证张量降阶？
 - [J16](research/records.md#j16)　仅凭张量升阶的对角能否恢复普通空间的同构类？
+- [J17](research/records.md#j17)　张量对角能否恢复仿射可表空间？
 - [J18](research/records.md#j18)　保持滤过余极限能否保证张量对角恢复？
+- [J20](research/records.md#j20)　étale、fppf 或 fpqc 层能否由张量对角恢复？
 - [K05](research/records.md#k05)　所有有限阶矩阵值点及其直和、共轭和交织映射能恢复任意结合代数吗？

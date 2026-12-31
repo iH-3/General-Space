@@ -82,6 +82,7 @@
 | 45 | 非交换朴素射影空间 | [PDF](raw/45-nc-projective/nc-projective.pdf) · [TeX](raw/45-nc-projective/nc-projective.tex) |
 | 46 | 交换空间的非交换化（算符化） | [PDF](raw/46-operatorization/operatorization.pdf) · [TeX](raw/46-operatorization/operatorization.tex) |
 | 47 | 张量对角函子及其恢复问题 | [PDF](raw/47-tensor-diagonal/tensor-diagonal.pdf) · [TeX](raw/47-tensor-diagonal/tensor-diagonal.tex) |
+| 48 | 仿射可表广义空间的张量对角恢复 | [PDF](raw/48-affine-diagonal/affine-diagonal.pdf) · [TeX](raw/48-affine-diagonal/affine-diagonal.tex) |
 
 第 01 篇第 1–3 节讨论广义点、仿射化与态射，第 4–5 节讨论零点闭包和理想系统，第 6–7 节讨论基变换与下降，第 8–11 节讨论朴素射影化、齐次理想与射影态射。
 
@@ -177,6 +178,8 @@
 
 第 47 篇给出 [J16 的反例](research/records.md#j16)。在任意非零交换底环上，存在两两不同构的 Zariski 层，对每个固定的 $n\ge 2$，它们的 $n$ 阶张量对角都自然同构。保留乘法的纤维关系即可恢复原空间。第 8–9 节分别讨论[保持滤过余极限的反例](research/records.md#j18)和[域上有限 étale 代数的恢复](research/records.md#j17)。
 
+第 48 篇证明[有限 étale 代数可由任一固定高阶张量对角恢复](research/records.md#j21)，适用于任意交换幺环。在有限域上取有限 étale 代数的滤过余极限，得到 [J17 的仿射可表反例](research/records.md#j17)，同时否定 [J20 的层恢复命题](research/records.md#j20)。第 8–9 节讨论[商环传递](research/records.md#j24)、[有限表示](research/records.md#j22)和[代数闭域](research/records.md#j23)。
+
 ## 编译
 
 各篇均使用 XeLaTeX，需安装 Noto Serif CJK SC 和 Noto Sans CJK SC 字体。在仓库根目录运行
@@ -234,4 +237,5 @@
 (cd raw/45-nc-projective && latexmk -xelatex nc-projective.tex)
 (cd raw/46-operatorization && latexmk -xelatex operatorization.tex)
 (cd raw/47-tensor-diagonal && latexmk -xelatex tensor-diagonal.tex)
+(cd raw/48-affine-diagonal && latexmk -xelatex affine-diagonal.tex)
 ```

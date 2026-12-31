@@ -4,7 +4,7 @@
 
 ## 收录范围
 
-以可单独回答的问题为单位。沿用 [v4 纲领](../reading/v4/RESEARCH.md) 的 42 项和题号，按篇补入已解决的核心问题、反例、后续讨论与原稿 15–47。旧版纲领作为历史记录保留。定义、例题中的引导问句和重复表述归到相应题目，跨篇复核见 [v5 总审计](../reading/v5/AUDIT.md) 和各卷证据表，v4 逐节证明细节见[原审校记录](../reading/v4/AUDIT.md)。讨论中的建议用“讨论”标注，须与正文已经证明的结论区分。
+以可单独回答的问题为单位。沿用 [v4 纲领](../reading/v4/RESEARCH.md) 的 42 项和题号，按篇补入已解决的核心问题、反例、后续讨论与原稿 15–48。旧版纲领作为历史记录保留。定义、例题中的引导问句和重复表述归到相应题目，跨篇复核见 [v5 总审计](../reading/v5/AUDIT.md) 和各卷证据表，v4 逐节证明细节见[原审校记录](../reading/v4/AUDIT.md)。讨论中的建议用“讨论”标注，须与正文已经证明的结论区分。
 
 | 原稿 | 主题与入口 |
 | --- | --- |
@@ -55,6 +55,7 @@
 | 45 | [线性提升](records.md#k08)、[矩阵点](records.md#k09)、[闭子空间](records.md#k10)、[直接有限性](records.md#k11)、[任意模恢复](records.md#k12)、[固定一次项](records.md#k13)、[矩阵关联](records.md#k14)、[中心缩放](records.md#k15)、[轨道层化](records.md#k16) |
 | 46 | [交换限制](records.md#k17)、[仿射提升](records.md#k18)、[子函子提升](records.md#k19)、[函子性障碍](records.md#k20)、[射影闭提升](records.md#k21)、[同构分类](records.md#k22)、[相容代入](records.md#k23)、[逐阶恢复](records.md#k24)、[层化相容性](records.md#k25) |
 | 47 | [张量对角反例与带标记恢复](records.md#j16)、[仿射可表性](records.md#j17)、[滤过余极限](records.md#j18)、[置换相容性](records.md#j19)、[强下降条件](records.md#j20) |
+| 48 | [仿射可表反例](records.md#j17)、[层条件](records.md#j20)、[有限 étale 恢复](records.md#j21)、[有限表示](records.md#j22)、[代数闭域](records.md#j23)、[底环分类](records.md#j24) |
 
 ## 随研究更新
 
@@ -71,6 +72,14 @@ python3 research/index.py --check
 校验覆盖 v4 题号保留、锚点、状态、关联目标、本地文件、源码行号范围和汇总一致性。移动源码段落后仍须人工复核链接指向的命题。
 
 ## 修订记录
+
+### 2027-01-01　原稿 48 · 仿射可表广义空间的张量对角恢复
+
+[J17](records.md#j17) 由部分改为反例，[J20](records.md#j20) 由待研究改为反例。新增 J21–J24，总计 193 项。原稿 47 及 v5 的历史记录保持原样。
+
+- [定理 1](../raw/48-affine-diagonal/affine-diagonal.tex#L70) 解决 [J21](records.md#j21)。核对了[右平移与不动点计数](../raw/48-affine-diagonal/affine-diagonal.tex#L82)、[连通商与幂等元提升](../raw/48-affine-diagonal/affine-diagonal.tex#L109)以及[双向同态和复合恒等式的下降](../raw/48-affine-diagonal/affine-diagonal.tex#L115)，无需连通分支为开集。
+- [定理 2](../raw/48-affine-diagonal/affine-diagonal.tex#L147) 给出二次扩域上的分解。[式 (8)](../raw/48-affine-diagonal/affine-diagonal.tex#L177) 明写同态集上的逆，[换环检验](../raw/48-affine-diagonal/affine-diagonal.tex#L196) 和[双数环例子](../raw/48-affine-diagonal/affine-diagonal.tex#L202) 处理含幂零元的测试代数。[定理 3](../raw/48-affine-diagonal/affine-diagonal.tex#L209) 利用[张量平方同构](../raw/48-affine-diagonal/affine-diagonal.tex#L133) 构造一列仿射可表反例，以[满同态计数](../raw/48-affine-diagonal/affine-diagonal.tex#L228) 区分原代数。第 8 节说明[三种层条件](../raw/48-affine-diagonal/affine-diagonal.tex#L249)均不足以恢复。
+- [定理 4](../raw/48-affine-diagonal/affine-diagonal.tex#L237) 把反例从商环传到原环，为 [J24](records.md#j24) 提供排除条件。[命题 5](../raw/48-affine-diagonal/affine-diagonal.tex#L254) 证明对角决定底环值点的共同核所给出的商，给出 [J22](records.md#j22)、[J23](records.md#j23) 的部分结果。三题均保留一般情形。
 
 ### 2027-01-01　原稿 47 · 张量对角函子及其恢复问题
 
