@@ -764,11 +764,13 @@
 
 ### D03　奇异与高阶接触
 
-**待研究** · 原题 · [09](../raw/09-intersection-geometry/intersection.tex) §5–7
+**已证** · 原题 · [原稿 09 §5–7](../raw/09-intersection-geometry/intersection.tex#L139) · [原稿 35 命题 1](../raw/35-contact-loci/contact-loci.tex#L67) · [定理 2](../raw/35-contact-loci/contact-loci.tex#L83) · [定理 5](../raw/35-contact-loci/contact-loci.tex#L127) · [定理 6](../raw/35-contact-loci/contact-loci.tex#L144) · [命题 7 与例 8–10](../raw/35-contact-loci/contact-loci.tex#L162)
 
 对两个变动超曲面，区分指定交点处与存在某交点处的退化。用喷射和行列式理想写出参数方程，检验正特征下普通导数失效时的替代式。
 
-关联　[D09](#d09) · [B04](#b04)
+**结论**　在光滑分离环境中，标记点处用相对微分的二阶子式检测非横截，用 Hasse 展开及截断乘法矩阵检测平面孤立交数。对预期维数的高维交，通用切片的子式系数理想检测 Hilbert–Samuel 重数阈值；超额维数另按无穷计。一支光滑时，该理想等于另一方限制后的主部系数理想。标记方程与任意换基相容。适当投影给出闭的几何存在集；概形像未必与任意换基相容，几何交点也未必是有理交点。
+
+关联　[D09](#d09) · [D04](#d04) · [B04](#b04) · [D01](#d01)
 
 <a id="d04"></a>
 

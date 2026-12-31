@@ -1,0 +1,210 @@
+% !TeX program = xelatex
+% UTF-8. Run XeLaTeX twice. Fonts: Noto Serif CJK SC and Noto Sans CJK SC.
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec,amsmath,amssymb,booktabs,xcolor,fancyhdr,lastpage}
+\usepackage[left=25mm,right=25mm,top=25.5mm,bottom=24mm,headheight=26pt,headsep=8mm,footskip=12mm]{geometry}
+\definecolor{ink}{HTML}{193749}
+\definecolor{accent}{HTML}{006966}
+\definecolor{muted}{HTML}{506477}
+\definecolor{wash}{HTML}{EEF6F5}
+\usepackage[unicode,colorlinks,urlcolor=accent,linkcolor=accent,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={变动超曲面的奇异与高阶接触},pdfsubject={广义空间研究问题 D03}}
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1.4pt
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}广义空间\quad{\color{accent} / }\quad 奇异与高阶接触}
+\fancyhead[R]{\small\sffamily\color{accent}原始笔记\quad 35\enspace / \enspace D03}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}奇异与高阶接触}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage\enspace{\color{muted}/\enspace\pageref*{LastPage}}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\linespread{1.23}\raggedbottom\emergencystretch=3em
+\newcommand{\topic}[1]{\clearpage\section[#1]{\color{ink}\sffamily #1}}
+\newcommand{\key}[1]{\par\smallskip{\sffamily\bfseries\color{accent}#1}\quad}
+\newcommand{\focus}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}%
+\noindent\colorbox{wash}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+
+\DeclareMathOperator{\Fitt}{Fitt}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\gr}{gr}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\coker}{coker}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\pp}{\mathcal P}
+\newcommand{\cc}{\mathfrak c}
+\newcommand{\len}{\ell}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\st}[2]{\href{https://stacks.math.columbia.edu/tag/#1}{#2}}
+\newcommand{\src}[2]{\href{https://github.com/iH-3/General-Space/blob/76e3189ef40cb77a8075f1a7feceb85bc2ea8c4d/raw/#1}{#2}}
+\begin{document}
+{\sffamily\bfseries\color{ink}\LARGE 变动超曲面的奇异与高阶接触\par}
+{\sffamily\color{accent}广义空间原始笔记 35\quad 2026 年 12 月 31 日\quad D03}
+
+\section[先标出交点]{\sffamily\color{ink}先标出交点}
+设 $W\to S$ 是光滑分离态射，相对维数为 $n\ge2$。两个参数空间可先取积作为 $S$。设 $F,G$ 是 $W$ 上两个线丛的截面，记
+\[
+ X=V(F),\qquad Y=V(G),\qquad Z=X\times_W Y,\qquad \pi:Z\to S .
+\]
+$Z$ 同时记录参数和交点。固定的标记由截面或任意 $T\to Z$ 给出；问是否存在某个这样的点，则要研究退化子空间在 $\pi$ 下的像。
+
+\focus{沿用 \src{09-intersection-geometry/intersection.tex\#L179}{原稿 09 第 7 节}。先在 $Z$ 上写出可任意换基的方程，再遗忘交点。第二步未必产生闭集；即使像是闭集，其概形结构也未必由几何点唯一决定。}
+
+\key{相对喷射} 令 $\mathcal I_\Delta$ 为 $W\times_S W$ 上对角线的理想，$p_1,p_2$ 为两投影。对整数 $r\ge1$，记
+\[
+ \pp_r=(p_1)_*(\mathcal O_{W\times_S W}/\mathcal I_\Delta^r)|_Z,
+ \qquad N_r=\binom{n+r-1}{n}.
+\]
+这里下标 $r$ 表示截去总次数 $\ge r$ 的项，故喷射阶数为 $r-1$。在\st{039P}{相对 étale 坐标} $x_1,\ldots,x_n$ 中，置 $u_i=p_2^*x_i-p_1^*x_i$。由\st{00UP}{形式 étale 的唯一提升性}，给定第一点后，第二点在此加厚中由坐标增量唯一确定。于是
+\[
+ \pp_r\simeq\mathcal O_Z[u_1,\ldots,u_n]/(u)^r,\qquad
+ F(x+u)=\sum_{|\alpha|<r} F^{[\alpha]}(x)u^\alpha .
+ \tag{1}
+\]
+这是秩 $N_r$ 的局部自由代数，构造与任意换基相容。截面在第二因子上取局部平凡化。式 (1) 的 Hasse 系数由展开定义，完全不用除以阶乘。
+
+\key{命题 1（一阶）} 在各几何纤维中，若 $F$ 在该点定义真正的超曲面，则奇异条件为 $F=0$ 且所有 $F^{[e_i]}=0$。在 $Z$ 上，两行相对微分的秩小于 2 由
+\[
+ F^{[e_i]}G^{[e_j]}-F^{[e_j]}G^{[e_i]}=0\qquad(i<j)
+ \tag{2}
+\]
+切出。事实上这两行正是切空间的线性约束。两超曲面都光滑时，式 (2) 等价于切超平面相同；若有一行是零，秩也下降，此时不能照搬切超平面相同的解释。换坐标或平凡化只作可逆变换，因为 $F,G$ 在 $Z$ 上为零。
+
+\topic{平面交数：奇异分支也可直接计算}
+在式 (1) 的单项式基中，对截断多项式 $H$ 记乘法矩阵为 $M_r(H)$。行列分别以 $\alpha,\beta$ 编号，条目是 $H$ 的 $u^{\alpha-\beta}$ 系数，负下标作零。并排放置两块，令
+\[
+ P_r=[\,M_r(F(x+u))\mid M_r(G(x+u))\,],\qquad
+ \mathfrak l_r=I_{N_r-r+1}(P_r)=\Fitt_{r-1}(\coker P_r).
+ \tag{3}
+\]
+$I_j$ 表示全体 $j$ 阶子式生成的理想。全局上，两块的源分别是对角加厚上第二因子拉回的对偶线丛，沿第一因子推前并限制到 $Z$；靶为 $\pp_r$。余核是截去两个方程后的代数，故\st{07Z6}{Fitting 理想}与平凡化、基的选取无关，且与任意换基相容。
+
+\key{定理 2（长度阈值）} 在几何纤维上取代数闭域 $k$ 上的有理标记点 $z\in Z_s(k)$，记 $B=\mathcal O_{W_s,z}/(F,G)$，$\mm=\mm_B$。约定非 Artin 时长度为无穷。则
+\[
+ z\in V(\mathfrak l_r)
+ \iff \dim_k(B/\mm^r)\ge r
+ \iff \len B\ge r.
+ \tag{4}
+\]
+当 $n=2$ 且交点孤立，最后一项就是局部相交重数至少 $r$，不需要任一曲线在此光滑。
+
+\key{证明} 矩阵余核在该点的纤维是 $B/\mm^r$，故第一步等价来自秩。若 $\mm^i/\mm^{i+1}$ 在 $0\le i<r$ 内均非零，前 $r$ 层已贡献至少 $r$。若有一层为零，Nakayama 引理给出 $\mm^i=0$，截断就保留了全部长度。平面孤立交由正则局部环的参数系给出，交数等于商长。\done
+
+\key{例 3（同一参数点的不同加厚）} 在 $k[b]$ 上取
+\[
+ F=y^2-x^3,\qquad G=F+bx^3-x^4,
+\]
+沿标记 $x=y=0$ 计算。两曲线均奇异。由 $y^2=x^3$，截断后以 $x^i$（$i<r$）、$x^iy$（$i+1<r$）为基；代换 $y^2$ 只会升高总次数。再用 $x^4=bx^3$ 依次消元。当 $r\ge5$ 时，不含 $y$ 与含 $y$ 的两组幂分别以 $x^r=0$、$x^{r-1}y=0$ 截止，余核为
+\[
+ k[b]^6\oplus k[b]/(b^{r-3})\oplus k[b]/(b^{r-4}).
+\]
+前六项来自 $1,x,x^2$ 及其 $y$ 倍。故 $\mathfrak l_7=(b^7)$ 而 $\mathfrak l_8=(b^4)$。两者支集同为 $b=0$；局部长度从通常的 6 跳到 8。不能由支集反推方程的幂次。
+
+\focus{本文输入是两条方程，使用的是多变量的对角加厚。与之不同，\src{34-jet-multiplicity/jet-multiplicity.tex\#L55}{原稿 34} 只从嵌入单参数喷射集合反推孤立完全交的重数。这里不假设能由那批集合恢复原方程。}
+
+\topic{高维：先切至零维，再检验重数}
+当 $n>2$，式 (4) 在交点自动成立，不能测量正维交的重数。令 $d=n-2$，在上述几何标记点定义
+\[
+ E_z=\begin{cases}
+ e(\mm,B),&\dim B=d,\\
+ +\infty,&\dim B>d .
+ \end{cases}
+\]
+这里 $e$ 是 Hilbert–Samuel 重数。第二行是单独标记超额维数的约定，不是把正维局部环本身的重数说成无穷。高度定理排除 $\dim B<d$。
+
+\key{引理 4（最小切片长）} 在几何纤维上有
+\[
+ E_z=\min_{h_1,\ldots,h_d\in\mm}\len B/(h_1,\ldots,h_d).
+ \tag{5}
+\]
+$d=0$ 时取空列。若 $\dim B>d$，任何这样的切片都不是零维。若 $\dim B=d$，则 $F,G$ 是正则序列，$B$ 是 Cohen–Macaulay 环。对参数理想 $Q=(h_1,\ldots,h_d)$，由\st{00N7}{参数系的正则性}及\st{00LN}{正则序列的伴随分次公式}，
+\[
+ \len(B/Q^j)=\len(B/Q)\binom{j+d-1}{d}.
+\]
+因 $Q^j\subseteq\mm^j$，比较首项得 $\len(B/Q)\ge e(\mm,B)$。当 $d>0$，$\gr_\mm B$ 是维数 $d$ 的标准分次 $k$-代数。依次取一次式避开当前最高维正维分支的极小素理想，因 $k$ 无限而可行。用 $d$ 个一次式即可使商为零维，故高次分量为零。提升为 $h_i$，得到 $\mm^j=Q\mm^{j-1}+\mm^{j+1}$（$j$ 充分大）。由 Nakayama 引理可删去末项。于是某个 $c$ 使 $Q^j\subseteq\mm^j\subseteq Q^{j-c}$ 对大 $j$ 成立，比较首项即取到等号。这是\href{https://www.math.purdue.edu/~iswanso/book/SwansonHuneke.pdf\#page=187}{Huneke–Swanson 定理 8.6.6} 在极大理想上的约化论证。\done
+
+\key{定理 5（全体切片的系数理想）} 在 $\pp_r$ 内引入 $d$ 个通用切片
+\[
+ H_j=\sum_{1\le|\alpha|<r} T_{j,\alpha}u^\alpha,\quad
+ P_r^+=[\,P_r\mid M_r(H_1)\mid\cdots\mid M_r(H_d)\,].
+\]
+令 $\cc_r$ 由 $I_{N_r-r+1}(P_r^+)$ 各子式关于 $T$ 的全部系数生成。则
+\[
+                         z\in V(\cc_r)\iff E_z\ge r .
+ \tag{6}
+\]
+事实上每个切片模 $\mm^r$ 都可这样表示，反向也都能提升。由式 (4) 的长度判据和式 (5)，要求每组切片的子式都消失。因几何剩余域无限，这恰好是全部系数消失。$n=2$ 时 $\cc_r=\mathfrak l_r$。\done
+
+\topic{方程的内蕴性与光滑分支上的简化}
+\key{为何取全部切片喷射} 通用切片取值于增广理想 $\ker(\pp_r\to\mathcal O_Z)$，这是秩 $N_r-1$ 的向量丛。换一组坐标，其单项式基之间是可逆线性变换，低次单项式换坐标后可带上高次项。矩阵换基不改 Fitting 理想，变量可逆线性代换也不改系数理想：新系数由旧系数线性组合而得，逆代换给出反向包含。即使换一组理想生成元，乘以任意多项式也不产生系数理想以外的元素。故 $\cc_r$ 在 $Z$ 上粘合，并与任意换基相容。这是明确选定的概形结构，式 (6) 本身只说明几何点。
+
+\key{低阶核对} $\cc_1=0$。当 $r=2$ 时，$P_r^+$ 每块只有对应 $1$ 的列可能非零，删去其余列和常数行后得到由两条梯度和 $n-2$ 个通用向量组成的方阵。沿通用向量展开行列式，各系数恰给出式 (2) 的所有二阶子式，差一个符号。
+
+\key{定理 6（光滑方程消元）} 在 $X\to S$ 相对光滑且由 $F$ 定义为超曲面的开集上，$\cc_r$ 等于 $G|_X$ 的 $(r-1)$ 阶相对主部为零的系数理想，限制到 $Z$。因此在几何纤维上，条件是
+\[
+                 G|_{X_s}\in\mm_{X_s,z}^{\,r}.
+ \tag{7}
+\]
+等式是理想的等式，非约化底上也成立。
+
+\key{证明} $r=1$ 显然。局部设 $\partial F/\partial x_n$ 可逆，按总次数递推解出 $u_n$：每次未知齐次项的系数都是这个单位。于是在 $\pp_r$ 中除去 $F(x+u)$，得到 $A[v_0,\ldots,v_d]/(v)^r$，$A$ 为标记空间的局部坐标环。记 $G$ 的像为 $g(v)$，系数理想为 $J$。所有通用切片在此商中仍可任意取值。
+
+模 $J$ 后只余 $d$ 个切片。对 $d+1$ 个变量中无常数项的 $d$ 个通用截断多项式，相应的 $\Fitt_{r-1}$ 恒为零：先在 $\mathbb Z$ 上取独立系数，再到其多项式环的分式域。由高度定理，未截断的商维数至少为 1，截断长度至少为 $r$。故所需子式在分式域为零，原多项式即为零，专门化到任意环仍然成立。于是 $\cc_r\subseteq J$。
+
+反向把切片专门化为 $v_i-a_i v_0$（$1\le i\le d$），其中 $a_i$ 是新不定元。余核化为 $A[a][v_0]/(v_0^r,g(v_0,a_1v_0,\ldots,a_dv_0))$。其 $\Fitt_{r-1}$ 由乘法矩阵的所有条目生成，即代入后各次系数。由于 Fitting 理想与专门化相容，它们属于 $\cc_r A[a]$。逐项比较 $v_0^j a^\beta$，便得到 $g$ 的每个系数都在 $\cc_r$ 中。\done
+
+\key{例：沿一条方向接触更深} 在三维空间原点取 $F=z$、$G=z+x^2+y^3$。在第一曲面上限制得 $x^2+y^3$，阶恰为 2；沿 $x=0$ 的直线却达到 3。式 (7) 检验全部低次系数，不等于存在一条接触较深的方向。若 $n=2$，第一支光滑时限制只剩一个局部参数，阶就等于局部交数，恒零时按无穷计。
+
+\topic{遗忘交点：参数方程的三种含义}
+令 $H\subseteq Z$ 为前面任一闭标记条件，如 $V(\cc_r)$，记 $f:H\to S$。在参数代数 $A$ 上，实际见证要求参数点能提升为 $H(A)$ 中的点。对几何点则问纤维是否非空。最后还可问哪些方程在整个 $H$ 上恒为零。
+
+\key{命题 7（投影与消元）} 若 $f$ 为\st{01W0}{适当态射}，几何见证的存在集合是闭集。特别地，若 $W\to S$ 适当且标记条件在 $W$ 中闭，则可应用此结论。概形像由 $\ker(\mathcal O_S\to f_*\mathcal O_H)$ 定义，支集正是上述闭集。若 $S=\Spec A$，$H\subseteq\mathbb P_A^m$ 由齐次理想 $K$ 给出，令 $B_+=(X_0,\ldots,X_m)$，则像理想是
+\[
+                    (K:B_+^\infty)\cap A .
+ \tag{8}
+\]
+\key{证明} 适当态射普遍闭；其像上的点与几何纤维非空等价。像外开集的逆像为空，核理想在其上为单位理想；像上的点使核理想在该点剩余域中为零。射影情形，$a\in A$ 在每张 $D_+(X_i)$ 上为零当且仅当有 $e_i$ 使 $X_i^{e_i}a\in K$。由于变量有限，这等价于存在 $e$ 使 $B_+^e a\subseteq K$，即得式 (8)。\done
+
+\key{有限见证空间} 若 $H=\Spec B\to\Spec A$ 有限，几何存在等价于 $\Fitt_0^A(B)$ 在参数点上消失，因为取剩余域后，零阶 Fitting 理想为零恰当且仅当纤维代数非零。这给出了与任意换基相容的闭结构；它与概形像理想 $\ker(A\to B)$ 的根相同，未必是同一理想。概形像与\st{081I}{平坦换基}相容，但一般不能换成任意换基。
+
+\key{例 8（固定一条线，移动三次曲线）} 在特征零域上取 $A=k[a,b]$，方程为 $y=0$ 和 $y+x^3+ax+b=0$。交数至少为 2 的标记空间由 $x^3+ax+b=3x^2+a=0$ 切出，故
+\[
+ B=k[x],\qquad a=-3x^2,\quad b=2x^3 .
+\]
+在 $A[x]/(x^2+a/3)$ 中余下的关系为 $b+(2a/3)x$。于是 $B$ 作为 $A$-模的表示矩阵和行列式为
+\[
+ \begin{pmatrix} b&-2a^2/9\\2a/3&b\end{pmatrix},
+ \qquad b^2+4a^3/27 .
+\]
+此处概形像也由该行列式定义：模它后每个元素写作 $P(a)+bQ(a)$，代入后偶次与奇次分别为零。换基到 $a=0$，原像方程变成 $b^2=0$，但新见证环是 $k[x]/(x^2)$ 且 $b=0$，重新取概形像只得 $(b)$。Fitting 理想仍为 $(b^2)$。
+
+\topic{正特征和非适当投影的检验}
+\key{例 9（几何交点不是有理交点）} 在 $\mathbb F_p$ 上，以 $a$ 为参数，在坐标 $[X:Y:Z]$ 的射影平面中取
+\[
+                   Y=0,\qquad YZ^{p-1}+X^p-aZ^p=0 .
+\]
+交点处必有 $Z\ne0$。取仿射坐标 $x=X/Z$，$y=Y/Z$。两支在交点都光滑。沿第一条直线，第二个方程限制为 $x^p-a$。在标记交点处展开为
+\[
+                 (x+u)^p-a=(x^p-a)+u^p=u^p .
+\]
+故每个几何纤维都有交数恰为 $p$ 的点。所有正阶普通迭代导数都为零，Hasse 系数却在第 $p$ 阶等于 1，因而能排除交数 $\ge p+1$。
+
+标记空间的环是 $\mathbb F_p[a,x]/(x^p-a)$，在参数环上自由秩 $p$。概形像是整条参数线，但在 $\mathbb F_p(a)$ 上没有有理交点：$a$ 在零处的赋值为 1，不是 $p$ 的倍数。加入 $a$ 的 $p$ 次根后即有交点，这是有限忠实平坦扩张。所以覆盖后能找到交点，不能推出在原域上有交点。
+
+\key{加厚的差别} 设 $p$ 为奇素数，参数环为 $A=\mathbb F_p[a,b]$，仿射曲线改为 $y=0$ 和 $y+(x^p-a)^2+b=0$。记 $c=x^p-a$，限制后展开为
+\[
+                         c^2+b+2cu^p+u^{2p}.
+\]
+由定理 6，交数至少 $p+1$ 的标记条件是 $c=b=0$。见证环 $A[x]/(x^p-a,b)$ 作为 $A$-模是 $(A/(b))^p$，故 $\Fitt_0=(b^p)$，而概形像理想为 $(b)$。例如令 $b$ 等于对偶数环中的非零元 $\varepsilon$，$\varepsilon^2=0$，则所有几何点都满足条件，$b^p=0$ 也成立，但 $b=0$ 失败，忠实平坦换环后仍不能得到所需交点。
+
+\key{例 10（交点逃向无穷远）} 在任意特征下考虑仿射平面中的光滑曲线
+\[
+                  y=0,\qquad y+(ax-1)^2=0 .
+\]
+$a\ne0$ 时在 $(1/a,0)$ 有二重交；$a=0$ 时没有交点。因此存在二重交的参数集为 $D(a)$，不是闭集。消元至参数环只能得到零理想，记录的是闭包。
+
+在射影平面中改用 $Y=0$ 和 $YZ+(aX-Z)^2=0$，标记交点在 $a=0$ 时补为 $[1:0:0]$，仍有交数 2。在该点第二个方程的一阶微分为零。若要求两条曲线在标记点都光滑再相切，即使环境是射影的，投影仍为 $D(a)$，因为删去了退化的标记点。
+
+\focus{实际计算时，先选定是检验哪一个标记点，还是寻找某个几何点。前者直接代入式 (2)、(3) 或 (6)；后者还须投影。若用了光滑等开条件，或希望得到原域上的点，不能只从消元理想读取答案。}
+\end{document}
