@@ -57,6 +57,7 @@
 | 34 | 单参数喷射恢复孤立完全交的重数 | [PDF](raw/34-jet-multiplicity/jet-multiplicity.pdf) · [TeX](raw/34-jet-multiplicity/jet-multiplicity.tex) |
 | 35 | 变动超曲面的奇异与高阶接触 | [PDF](raw/35-contact-loci/contact-loci.pdf) · [TeX](raw/35-contact-loci/contact-loci.tex) |
 | 36 | 全局理想恢复与仿射化的换环 | [PDF](raw/36-global-recovery/global-recovery.pdf) · [TeX](raw/36-global-recovery/global-recovery.tex) |
+| 37 | 有限局部测试与定义理想的恢复 | [PDF](raw/37-local-tests/local-tests.pdf) · [TeX](raw/37-local-tests/local-tests.tex) |
 
 第 01 篇第 1–3 节讨论广义点、仿射化与态射，第 4–5 节讨论零点闭包和理想系统，第 6–7 节讨论基变换与下降，第 8–11 节讨论朴素射影化、齐次理想与射影态射。
 
@@ -130,6 +131,8 @@
 
 第 36 篇解决 [A02](research/records.md#a02)、[A03](research/records.md#a03)。第 1–2 节处理拟仿射概形的理想饱和，第 3–4 节分解换环比较的核与余核，第 5–6 节用射影直线的平方零加厚检验固定换环，区分有限表示对象与任意对象。
 
+第 37 篇解决 [A01](research/records.md#a01)。第 1–3 节计算固定指数的交核，并从伴随素点处的底层读出最小恢复指数。第 4–5 节给出长度界和次数界，第 6–7 节区分指数、测试环维数、单参数喷射与几何测试。
+
 ## 编译
 
 各篇均使用 XeLaTeX，需安装 Noto Serif CJK SC 和 Noto Sans CJK SC 字体。在仓库根目录运行
@@ -175,4 +178,5 @@
 (cd raw/34-jet-multiplicity && latexmk -xelatex jet-multiplicity.tex)
 (cd raw/35-contact-loci && latexmk -xelatex contact-loci.tex)
 (cd raw/36-global-recovery && latexmk -xelatex global-recovery.tex)
+(cd raw/37-local-tests && latexmk -xelatex local-tests.tex)
 ```

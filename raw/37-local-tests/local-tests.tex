@@ -1,0 +1,234 @@
+% !TeX program = xelatex
+% UTF-8. Run XeLaTeX twice. Fonts: Noto Serif CJK SC and Noto Sans CJK SC.
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec,amsmath,amssymb,booktabs,xcolor,fancyhdr,lastpage}
+\usepackage[left=25mm,right=25mm,top=25.5mm,bottom=24mm,headheight=26pt,headsep=8mm,footskip=12mm]{geometry}
+\definecolor{ink}{HTML}{193749}
+\definecolor{accent}{HTML}{006966}
+\definecolor{muted}{HTML}{506477}
+\definecolor{wash}{HTML}{EEF6F5}
+\usepackage[unicode,colorlinks,urlcolor=accent,linkcolor=accent,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={有限局部测试与定义理想的恢复},pdfsubject={广义空间研究问题 A01}}
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1.4pt
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}广义空间\quad{\color{accent} / }\quad 有限局部测试与理想恢复}
+\fancyhead[R]{\small\sffamily\color{accent}原始笔记\quad 37\enspace / \enspace A01}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}有限局部测试与理想恢复}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage\enspace{\color{muted}/\enspace\pageref*{LastPage}}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\linespread{1.23}\raggedbottom\emergencystretch=3em
+\newcommand{\topic}[1]{\clearpage\section[#1]{\color{ink}\sffamily #1}}
+\newcommand{\key}[1]{\par\smallskip{\sffamily\bfseries\color{accent}#1}\quad}
+\newcommand{\focus}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}%
+\noindent\colorbox{wash}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Max}{Max}
+\DeclareMathOperator{\Ass}{Ass}
+\DeclareMathOperator{\Soc}{Soc}
+\DeclareMathOperator{\Ann}{Ann}
+\DeclareMathOperator{\rank}{rank}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\nn}{\mathfrak n}
+\newcommand{\pp}{\mathfrak p}
+\newcommand{\qq}{\mathfrak q}
+\newcommand{\kk}{\overline{k}}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\st}[2]{\href{https://stacks.math.columbia.edu/tag/#1}{#2}}
+\newcommand{\src}[2]{\href{https://github.com/iH-3/General-Space/blob/166e4e4872f01e1e0cb6f07c2da25f0c0b3cf1c6/raw/#1}{#2}}
+\newcommand{\EH}{\href{https://doi.org/10.1016/0021-8693(79)90196-0}{Eisenbud 与 Hochster}}
+\begin{document}
+{\sffamily\bfseries\color{ink}\LARGE 有限局部测试与定义理想的恢复\par}
+{\sffamily\color{accent}广义空间原始笔记 37\quad 2026 年 12 月 31 日\quad A01}
+
+\section[截断到同一阶，哪些方程会消失？]{\sffamily\color{ink}截断到同一阶，哪些方程会消失？}
+设 $k$ 为任意域，$B$ 为有限型交换 $k$-代数，$I\triangleleft B$，$C=B/I\ne0$。按\src{01-foundations/general-spaces.tex\#L109}{原稿 01 第 4–5 节}，由商环点可恢复 $I$。若只用有限维局部 $k$-代数 $(T,\nn)$，还能否检出每个非零元？
+
+取 $N\ge1$。若 $\nn^N=0$，称 $T$ 的指数至多为 $N$。按无穷小邻域的习惯，这是测到第 $N-1$ 阶。剩余域不必等于 $k$。记所有这类 $k$-代数同态 $C\to T$ 的交核为 $K_N(C)$。
+
+\focus{全部有限维局部测试能恢复 $I$。更强的是，每个 $C$ 都有最小的统一指数 $\nu(C)$。第 3 节用有限多个局部环算出它；第 4–5 节给出只用方程次数和变量数的界。}
+
+\key{命题 1（固定指数的交核）} 设 $\pi:B\to C$ 为商映射。则
+\[
+ K_N(C)=\bigcap_{\mm\in\Max C}\mm^N,\qquad
+ \pi^{-1}K_N(C)=\bigcap_{\substack{\qq\in\Max B\\I\subseteq\qq}}(I+\qq^N).
+ \tag{1}
+\]
+特别地，$N=1$ 时在 $B$ 中得到 $\sqrt I$；不限制指数时得到 $I$。
+
+\key{证明} 映入 $T/\nn$ 的像是有限维整域，故为域。因此 $\nn$ 的逆像 $\mm$ 是极大理想，且 $\mm^N$ 落在核中。反过来，$C/\mm^N$ 本身就是允许的测试：由\st{00FV}{零点定理}，$\kappa(\mm)/k$ 有限，各层 $\mm^i/\mm^{i+1}$ 在该剩余域上有限维。故有式 (1) 和根理想结论。对 $0\ne c\in C$，取包含 $\Ann(c)$ 的极大理想 $\mm$，则 $c/1\ne0$ 于 $C_\mm$。由\st{00IP}{Krull 交定理}，它不可能属于所有 $\mm^NC_\mm$。\done
+
+\key{指数恰好等于 $N$} 交核不变。若 $F=T/\nn$，则 $T$ 嵌入
+$T\times_F F[t]/(t^N)$，第二坐标取剩余类作常数。此局部环的极大理想指数恰为 $N$。允许有限多个局部因子的直积也不改变式 (1)。
+
+\key{有限阶不等于有限次} 若 $\dim C>0$，不可能预先选好有限个到有限维代数的同态检测所有非零元，否则 $C$ 会嵌入一个有限维空间。统一的是允许的最高阶，并不限定取多少个点。
+
+\topic{从一般点移到闭点}
+令 $\pp^{(N)}$ 表示 $\pp^NC_\pp$ 在 $C$ 中的逆像。下述引理是 \EH{} 的带幂零元零点定理中用到的一般点原理。这里给出有限过滤的证明，避免对 $k$ 作完美性假设。
+
+\key{引理 2（闭点检测）} 对任意素理想 $\pp$，若 $c\notin\pp^{(N)}$，则 $V(\pp)$ 的某个非空开集内每个闭点 $\mm$ 都满足 $c\notin\mm^N$。
+
+\key{证明} 令 $A=C/\pp$。在 $C_\pp$ 中取 $c$ 的 $\pp$-进阶 $r<N$。取 $s\notin\pp$，在 $C_s$ 中计算。适当选取 $s$ 可使 $c\in\pp^r C_s$，且使下列各模在 $A_s$ 上自由：
+\[
+ G_i=\pp^i/\pp^{i+1}\quad(0\le i<N)
+\]
+这里及下文省略已取的局部化。还可使 $c$ 在 $G_r$ 的像是一组基中的一员。先在分式域上选基，再清去有限多个分母，使基映射的核与余核消失。还可要求 $A$ 在此开集处处\st{07R5}{正则}。这只用到整域的一般点正则，不要求在 $k$ 上光滑。
+
+在该开集的闭点 $\mm$，令 $H=C_\mm/\pp^NC_\mm$，取 $A_{\mm/\pp}$ 的一组正则参数，提升为 $y_1,\ldots,y_s\in H$。对 $H$ 的 $\pp$-幂过滤，逐次模去这些提升，有
+\[
+ \frac{\pp^i H'}{\pp^{i+1}H'}\simeq G_i\otimes_A\kappa(\mm),
+ \qquad H'=H/(y_1,\ldots,y_s).
+ \tag{2}
+\]
+理由是参数在每个非零自由分层上构成\st{00NQ}{正则序列}。若 $y$ 在各层上乘法单射，则非零元乘 $y$ 不改变过滤阶，故 $yH\cap\pp^iH=y\pp^iH$。这说明模去 $y$ 后的各层正是原层模 $y$，可逐个重复。
+
+式 (2) 保证 $c$ 在 $H'$ 中非零。又 $\mm H'=\pp H'$，故 $\mm^N H'=0$，得证。\done
+
+\key{推论 3（把交核化成有限交）} 对每个不可约闭集 $V(\pp)$，取 $s\notin\pp$ 使 $s\pp^{(N)}\subseteq\pp^N$，这只需为有限个生成元通分。则
+\[
+ \bigcap_{\substack{\mm\in\Max C,\ \mm\supseteq\pp\\s\notin\mm}}\mm^N
+ =\pp^{(N)}.
+ \tag{3}
+\]
+从右到左用 $s$ 在 $C/\mm^N$ 中可逆，反向用引理 2 和闭点稠密性。从 $\Spec C$ 的各不可约分量开始，对剩下的 $V(\pp+(s))$ 分解后递归。维数严格下降，故只需有限多个符号幂。
+
+\key{余下的闭集不能省略} 取 $C=k[t,x,y]/(x^2-ty,xy,y^2)$，$\pp=(x,y)$。它在 $k[t]$ 上以 $1,x,y$ 为基：按给定乘法在自由模上定义代数即可验证。$\pp$ 幂零，$\pp$ 外的元素乘法行列式是其 $1$ 坐标在 $k[t]$ 中的立方，非零，故 $\Ass C=\{\pp\}$。在 $t\ne0$ 处 $y=x^2/t$，故 $y\in\pp^{(2)}$；但在原点 $y\notin(t,x,y)^2$。所以求整个交核时，仅取伴随素理想的符号幂一般不够。
+
+\topic{最小指数：伴随素点处的底层}
+对 $\pp\in\Ass C$，写 $R=C_\pp$，$\mathfrak a=\pp R$。局部环的底层
+$\Soc R=0:_R\mathfrak a$ 是有限维 $\kappa(\pp)$-空间。定义
+\[
+ b_\pp=\min\{n\ge1:\ \Soc R\cap\mathfrak a^n=0\}.
+\]
+由 Krull 交定理及有限维性，此数存在。它记录的是底层嵌在 $R$ 的过滤中有多深，不是底层本身的长度。
+
+\focus{\textbf{定理 4（最小统一指数）}\quad
+$\displaystyle \nu(C):=\min\{N\ge1:K_N(C)=0\}
+       =\max_{\pp\in\Ass C} b_\pp.$}
+
+\key{证明} 若 $K_N(C)\ne0$，在其非零元中取 $c$ 使 $\pp=\Ann(c)$ 极大（按包含关系）。若 $ab\in\pp$ 且 $b\notin\pp$，则 $\Ann(bc)=\pp$，故 $a\in\pp$。于是 $\pp\in\Ass C$。由引理 2，$c\in\pp^{(N)}$。于是 $c/1$ 是 $C_\pp$ 的底层中落在 $\mathfrak a^N$ 内的非零元，故 $N<b_\pp$。
+
+反过来，若 $N<b_\pp$，取上述交中的非零元。由于它属于 $\pp^NC_\pp$，可用 $c\in\pp^N$ 作分子。对 $\pp$ 的每个生成元 $u_i$，有 $u_ic/1=0$，故某个 $v_i\notin\pp$ 使 $v_iu_ic=0$。以 $(\prod_i v_i)c$ 代替 $c$ 就得到
+\[
+ 0\ne c\in\pp^N,\qquad \pp c=0.
+\]
+若 $\mm\supseteq\pp$，则 $c\in\mm^N$。否则取 $u\in\pp\setminus\mm$，它在 $C/\mm^N$ 中可逆，而 $uc=0$。故 $c$ 属于式 (1) 的交核。\done
+
+\key{如何计算} 对有限个\st{00L9}{伴随素理想}，依次检验
+$((0:_C\pp)\cap\pp^n)_\pp=0$，即该有限模的零化理想是否含有 $\pp$ 外元素。在能计算伴随素理想和理想运算的底域上，这给出终止算法。
+
+\key{一个等价的准素分解判据} $N\ge\nu(C)$ 当且仅当
+$\bigcap_{\pp\in\Ass C}\pp^{(N)}=0$。若交非零，照上面的方法在交中取零化理想为素理想 $\pp$ 的元，就有 $N<b_\pp$；反向用引理 2。因 $\pp^{(N)}$ 是 $\pp$-准素理想，这还给出零理想的准素分解。对任何其他分解 $0=\bigcap Q_i$，若 $Q_i$ 为 $\pp_i$-准素且含 $\pp_i^N$，则也含 $\pp_i^{(N)}$，故 $K_N(C)=0$。注意第 2 节末例子：判零只看伴随素点足够，求非零的交核却未必足够。
+
+\key{例 5（嵌入点）} 令 $C=k[x,y]/(x^2,xy^m)$，$m\ge1$。幂零根为 $(x)$，平方为零。但 $\nu(C)=m+1$。确实，$K_1=(x)$，每个元素唯一写成 $xg(y)$，这里 $g=0$ 或 $\deg g<m$。在原点以外的闭点处 $y$ 可逆，$x$ 局部为零；在原点按总次数检测，故
+\[
+ K_N(C)=(xy^{N-1})\quad(N\ge1).
+\]
+在极小素点 $(x)$ 处 $x$ 已为零，漏掉嵌入点 $(x,y)$ 就会误判。该点的底层含 $xy^{m-1}$，其阶为 $m$。
+
+\topic{长度界与无嵌入分量时的最优次数界}
+\key{推论 6（零维）} 设 $C$ 有限维，写成局部因子 $C_j$ 的直积，记 $\nn_j$ 为各自的极大理想。则
+\[
+ K_N(C)=\prod_j\nn_j^N,\qquad
+ \nu(C)=\max_j\min\{n\ge1:\nn_j^n=0\}.
+\]
+这就是最大 Loewy 长度。它不超过任一给定的局部长度共同上界 $L$，因为幂过滤到零之前逐次严格下降。$k[t]/(t^L)$ 表明界 $L$ 最优。式 (1) 也说明不设长度界时，任何固定指数 $N$ 都不能区分 $(t^N)$ 与 $(t^{N+1})$。
+
+\key{定理 7（无嵌入分量）} 设 $C=k[x_1,\ldots,x_d]/(F_1,\ldots,F_m)$，所有方程的总次数至多 $D\ge1$，且每个伴随素理想都是极小素理想。若分量的最大余维为 $h$，则
+\[
+                         \nu(C)\le D^h.                    \tag{4}
+\]
+特别地，零维时指数 $D^d$ 足够。这里次数限制包括给出 $B$ 的方程。
+
+\key{证明} 取余维为 $a$ 的极小素点 $\pp$。从坐标中选出 $d-a$ 个在 $\kappa(\pp)$ 中构成超越基的坐标，以它们的有理函数域 $K$ 为新底域。此时 $\pp$ 对应 $a$ 个剩余变量的方程组的孤立闭点：仍为极小素点，且剩余域在 $K$ 上有限。局部环仍为 $C_\pp$。若 $a=0$ 则该环是域。
+
+扩到 $\overline K$ 后取其上任一闭点。该点依然孤立，因为此次扩域给出整扩张，同一素点上的素理想互不可比。新局部环在旧局部环上忠实平坦，所以只需证新环的极大理想的 $D^a$ 次幂为零。
+
+在该点依次选 $a$ 个原方程的常系数线性组合。每一步都避开上一步过此点的所有正维不可约分量：没有这样的分量能使全部原方程恒为零，每个只排除一个真线性子空间，且 $\overline K$ 无限。维数逐次下降，故得到孤立完全交。平移至原点并完备化，由\src{34-jet-multiplicity/jet-multiplicity.tex\#L136}{原稿 34 命题 6}，其长度至多 $D^a$。原局部交是它的商，结合推论 6 与定理 4 即得式 (4)。\done
+
+\key{等号族} 对 $1\le h\le d$，取 $x_{i+1}=x_i^D$（$1\le i<h$），$x_h^D=0$，其余坐标自由。消元后为多项式环上添加一个满足 $t^{D^h}=0$ 的变量。零理想准素，且在唯一极小素点处指数恰为 $D^h$。固定 $D\ge2$ 而放开变量数也无统一界。
+
+\topic{任意维数、允许嵌入分量的显式界}
+不作等维或无嵌入分量的假设。给出一个较粗的递推，只用矩阵子式和首一除法，不需要准素分解的次数估计。
+
+\focus{\textbf{定理 8}\quad 沿用定理 7 的多项式表示，去掉伴随素点限制。置
+\[
+ s_0=1,\quad D_0=D,\qquad
+ s_{i+1}=s_i^2D_i,\qquad D_{i+1}=(s_i+1)D_i-1 .
+\]
+则 $\nu(C)\le s_d$。更具体地，在任意无限域上，每个非零元都能在某个维数至多 $s_d$ 的局部商中保持非零。该商可随元素改变。}
+
+\key{证明} 先设 $k$ 无限。第 $i$ 步保留一个含指定非零元 $c$ 的商代数 $M$，它作为 $A=k[z_1,\ldots,z_{d-i}]$ 上的模，至多用 $s=s_i$ 个生成元给出，关系矩阵 $P$ 的项次数至多 $E=D_i$。初始取 $M=C$。若已没有变量，则 $\dim_k M\le s_d$，取 $c$ 非零的局部因子即可。
+
+令 $r$ 是 $P$ 在分式域上的秩，取非零 $r$ 阶子式 $h$（$r=0$ 取 $1$）。在 $A_h$ 上主元消去使 $M_h$ 自由，秩至多 $s$。若 $c$ 在此非零，取 $h$ 与该元某个非零坐标的分子均不消失的 $k$-有理点（$k$ 无限）。该点的纤维代数维数至多 $s\le s_d$，再取局部因子。
+
+\key{关键一步：不能直接模去任意分母} 若 $c$ 在 $M_h$ 中为零，它属于 $A$-挠子模 $U$。所选子式满足 $hU=0$：挠元的列向量代表在分式域上是所选 $r$ 列的线性组合，限制到主元行用 Cramer 法则，乘 $h$ 就清去了全部系数的分母。因此 $U\cap hM=0$，因为 $hv\in U$ 推出 $v\in U$。所以 $c$ 在代数商 $M/hM$ 中仍非零，且 $\delta=\deg h$ 满足 $1\le\delta\le sE$。
+
+线性换元并缩放使 $h$ 对末变量 $z$ 首一、$z$-次数为 $\delta$。令 $A'$ 为其余变量的多项式环。$A/(h)$ 以 $1,z,\ldots,z^{\delta-1}$ 为 $A'$-基。故 $M/hM$ 作为 $A'$-模只需至多 $s\delta$ 个生成元，关系模由 $P$ 各列乘 $z^j$（$0\le j<\delta$）模 $h$ 后的余式列生成。首一除法不增加总次数，因 $z^j$ 的对应系数在 $h$ 中次数至多 $\delta-j$。新项次数至多 $E+\delta-1$，正好满足下一步的两个界。
+
+对任意 $k$，把 $c$ 扩到 $\kk$ 做上述检验。所得局部代数的结构常数、单位及有限个坐标的像只涉及一个有限扩域 $F/k$。故 $C$ 的像是有限维 $k$-代数，且为局部环：模去与目标极大理想的交后是有限维整域，交理想的 $s_d$ 次幂为零。这保留了指数界，不保证保留 $k$-维数界。\done
+
+\key{数值对照} 当 $d=D=2$ 时，$(s_0,D_0)=(1,2)$，$(s_1,D_1)=(2,3)$，$s_2=12$。若另知交是零维的，则定理 7 将指数降到 $4$。
+
+\topic{限制测试环的维数，答案如何改变？}
+指数界只控制极大理想有多少层，不控制每一层的维数，也不控制剩余域的次数。以下改问所有 $\dim_k T\le L$ 的局部测试的交核 $J_L$。
+
+\key{命题 9（对偶秩判据）} 对每个极大理想 $\mm$，记 $H=C/\mm^L$，$\rho_\mm:C\to H$。对 $\lambda\in H^\vee$ 令 $B_\lambda(u,v)=\lambda(uv)$。则
+\[
+ J_L=\bigcap_{\mm\in\Max C}\ \bigcap_{\substack{\lambda\in H^\vee\\
+                \rank B_\lambda\le L}}\ker(\lambda\circ\rho_\mm).
+ \tag{5}
+\]
+若只允许 $\dim_k T=L$，式 (5) 的外层交只取 $[\kappa(\mm):k]\mid L$ 的点。
+
+\key{证明} 任一允许的测试经过某个 $H$ 分解。在 $T$ 上用线性泛函检出一个非零像，拉回的双线性型秩至多 $\dim_k T$。反过来，非零 $\lambda$ 的配对根空间
+\[
+ U_\lambda=\{u:\lambda(uH)=0\}
+\]
+是理想，$H/U_\lambda$ 是维数等于该秩的局部商。被 $\lambda$ 检出的元在此仍非零。
+
+当维数必须恰等于 $L$ 时，$T$ 作为 $H$-模的每个单因子均同构于 $\kappa(\mm)$，故有整除条件。反之若满足整除条件，给 $H/U_\lambda$ 添一个经剩余域作用的平方零直和项，就能将维数补到 $L$，且不丢失原商中的非零元。\done
+
+\key{例 10（有限域直线的精确答案）} 取 $C=\mathbb F_q[x]$。此时 $\nu(C)=1$，而
+\[
+ J_L=\left(\prod_{\substack{f\ \text{首一不可约}\\\deg f\le L}}
+                    f^{\lfloor L/\deg f\rfloor}\right)\ne0.
+ \tag{6}
+\]
+事实上测试的像是有限维局部商，必为 $C/(f^a)$，其中 $a\deg f\le L$；这些商又都允许。取交即得式 (6)。
+
+\key{一般判别} 存在 $L$ 使 $J_L=0$ 当且仅当 $k$ 无限或 $C$ 有限维。充分性用定理 8 或直接取局部因子。若 $k$ 有限，给定维数界后，乘法表和有限组生成元的像只有有限种选择。此时 $J_L=0$ 将给出到有限维代数的嵌入。
+
+\key{与单参数喷射的区别} $C=k[x,y]/(x^2,y^2)$ 中 $xy\ne0$，且 $\nu(C)=3$。但是到任何 $F[t]/(t^n)$ 的同态都杀掉 $xy$，因为两个平方零元都被 $t^{\lceil n/2\rceil}$ 整除。此处 $F/k$ 可为任意扩域。参见\src{34-jet-multiplicity/jet-multiplicity.tex\#L208}{原稿 34 第 7 节}。
+
+\topic{几何测试与底环的边界}
+\key{几何点上的矩阵检验} 若 $k$ 代数闭，取第 4 节的表示。在每个公共零点 $a$，令 $V=k[u_1,\ldots,u_d]/(u_1,\ldots,u_d)^N$，用次数小于 $N$ 的单项式作基。取矩阵 $P(a)$，各列为
+\[
+ u^\alpha F_j(a+u)\bmod (u)^N,\qquad |\alpha|<N,\quad 1\le j\le m.
+\]
+由式 (1)，$f$ 的类属于 $K_N(C)$ 当且仅当对所有 $a$，
+\[
+       \rank [P(a)\mid f(a+u)]=\rank P(a).
+\]
+因为列空间正是方程在 $V$ 中生成的理想。逐秩用子式检验有无反例即可，无需除以阶乘。
+
+\key{例 11（非完美域）} 几何测试给出的充分指数可按第 5 节降回 $k$，但未必最小。若 $\operatorname{char}k=p>0$ 且 $a\notin k^p$，令 $g=x^p-a$，
+\[
+ C=k[x]/(g^2),\qquad C\otimes_k\kk\simeq\kk[u]/(u^{2p}).
+\]
+因 $g$ 不可约，左边极大理想为 $(g)$，$\nu(C)=2$；右边 $g$ 变成 $u^p$，连指数 2 的全部几何测试也看不见它，扩域后的最小指数为 $2p$。
+
+\key{完美域的对照} 若 $k$ 完美，则 $K_N(C)\otimes_k\kk=K_N(C\otimes_k\kk)$。从左到右，把任一有限维几何测试限制在 $C$ 上，其像由第 5 节末的论证仍是允许的测试。反之，$(C/\mm^N)\otimes_k\kk$ 的局部因子指数均至多为 $N$，因为模去 $\mm$ 后剩余域的可分性给出域的直积。故右边的元模每个 $\mm^N$ 都为零。把它沿一组 $k$-线性无关的扩域系数展开，各项系数都属于 $K_N(C)$。
+
+\key{一般底环上的 Artin 测试} 若 $C$ 只是诺特环，允许任意局部 Artin 目标且不限制剩余域，则固定指数的交核恰为
+$\bigcap_{\pp\in\Spec C}\pp^{(N)}$。确实，若 $\pp$ 是目标极大理想的逆像，则同态经过 $C_\pp/\pp^NC_\pp$，后者本身就是允许的目标。对域上有限型代数，引理 2 表明此式与式 (1) 相同。
+
+\key{非诺特反例} 即使在底环上有限表示，也不能无条件省去诺特性。取 $B=R=k\oplus\bigoplus_{i\ge1}ke_i\oplus kz$，$I=0$，其中 $e_ie_j=\delta_{ij}z$，$ze_i=z^2=0$。任意到 Artin 环的映射都杀掉 $z$。否则，由 $e_i,e_{i+1},\ldots$ 的像生成的理想随 $i$ 严格下降：若第 $i$ 项可删，乘 $e_i$ 的像即得 $z$ 的像为零。
+
+{\small\color{muted}文献说明：统一指数的存在及符号幂的闭点检测见 \EH{}，
+A Nullstellensatz with nilpotents and Zariski's main lemma on holomorphic functions，J. Algebra 58 (1979), 157–161，推论 1–2。另见正文所引 Stacks Project 条目。}
+\end{document}

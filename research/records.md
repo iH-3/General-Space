@@ -10,9 +10,11 @@
 
 ### A01　足够的测试族
 
-**待研究** · 边界 · [01](../raw/01-foundations/general-spaces.tex) §4–5
+**已证** · 边界 · [原稿 01 §4–5](../raw/01-foundations/general-spaces.tex#L109) · [原稿 37 命题 1](../raw/37-local-tests/local-tests.tex#L55) · [推论 3](../raw/37-local-tests/local-tests.tex#L91) · [定理 4](../raw/37-local-tests/local-tests.tex#L109) · [定理 7](../raw/37-local-tests/local-tests.tex#L141) · [定理 8](../raw/37-local-tests/local-tests.tex#L158) · [命题 9](../raw/37-local-tests/local-tests.tex#L180)
 
 对有限表示的 $B$ 和有限生成 $I$，商环测试可直接恢复 $I$。若只准有限维局部代数或固定阶 Artin 代数，分别计算交核。给出次数或长度有界时的有效阶数和超界反例。
+
+**结论**　设 $C=B/I$ 是域 $k$ 上的非零有限型代数。有限维局部测试能恢复 $I$。限制目标极大理想的 $N$ 次幂为零时，在 $C$ 中的交核为所有极大理想的 $N$ 次幂之交。交核为零当且仅当每个伴随素点处的局部环底层与其极大理想的 $N$ 次幂交为零。零维时最小指数为最大局部 Loewy 长度。若方程次数至多 $D$、无嵌入分量且最大余维为 $h$，最优通界为 $D^h$；一般情形有变量数与次数的显式递推界。可统一限制测试环的 $k$-维数当且仅当 $k$ 无限或 $C$ 有限维。
 
 关联　[A09](#a09) · [C07](#c07) · [D04](#d04)
 

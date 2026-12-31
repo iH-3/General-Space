@@ -63,6 +63,8 @@ flowchart TD
 ```mermaid
 flowchart TD
   A09["A09 商环恢复与闭子空间"] --> G05["G05 交核严格相容判据"]
+  A09 -.-> A01["A01 有限局部测试"]
+  D04["D04 单参数喷射"] -->|孤立交次数界| A01
   A09 -.-> A02["A02 全局理想与饱和"]
   A10["A10 无限余积反例"] -.-> A03["A03 仿射化与换环"]
   A02 -.-> A03
@@ -143,6 +145,7 @@ flowchart TD
 | 研究线索 | 已有依据 | 接下来要区分的情形 |
 | --- | --- | --- |
 | 理想运算与有限测试 | [B02](research/records.md#b02) 给出分拆系数表，[B15](research/records.md#b15) 确定必要的素数幂，[B16](research/records.md#b16) 刻画有限性 | [B03](research/records.md#b03) 判定唯一恢复，[B17](research/records.md#b17) 保证受限运算能延拓。[H07](research/records.md#h07) 与 [H08](research/records.md#h08) 另行判定纯净生成性。 |
+| 恢复定义理想 | [A01](research/records.md#a01) 给出有限局部测试的最小指数和次数界 | [原稿 37 例 5](raw/37-local-tests/local-tests.tex#L127) 说明幂零根平方为零时仍可需要任意高阶；[D04](research/records.md#d04) 的单参数测试一般不能恢复定义理想。 |
 | 全局函数与理想 | [A02](research/records.md#a02) 用开覆盖的饱和计算全局理想恢复，[A03](research/records.md#a03) 分别刻画换环单射和满射 | [A10](research/records.md#a10) 说明平坦性不足以处理任意余积；[原稿 36 例 8](raw/36-global-recovery/global-recovery.tex#L143) 区分函数换环与理想饱和换环。 |
 | 理想空间的高阶邻域 | [B10](research/records.md#b10) 给出平方零图描述，[B04](research/records.md#b04) 以延拓障碍刻画任意阶提升 | 固定各层垂直核与只要求有提升不同。理想幂零也要与 [B06](research/records.md#b06) 的逐元 Frobenius 幂零区分。 |
 | 轨道态射的分类 | [C01](research/records.md#c01) 从缩放中选出分片齐次代表，[C22](research/records.md#c22) 处理一般有限生成源模 | [C23](research/records.md#c23) 判定能否全局提升。[C24](research/records.md#c24) 对任意有次数界的态射给出截断检测，与 [C14](research/records.md#c14) 对同构的一阶检测分开。 |
@@ -164,11 +167,11 @@ flowchart TD
 
 ## 按状态查找
 
-共 **160** 项，其中 **33** 项仍有待完成的工作。
+共 **160** 项，其中 **32** 项仍有待完成的工作。
 
 | 主题 | 部分 | 待研究 | 已证 | 反例 | 合计 |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| [A　测试代数、消失理想与局部化](research/records.md#a01) | 1 | 3 | 12 | 5 | 21 |
+| [A　测试代数、消失理想与局部化](research/records.md#a01) | 1 | 2 | 13 | 5 | 21 |
 | [B　理想运算、代数值与截面](research/records.md#b01) | 1 | 0 | 19 | 0 | 20 |
 | [C　朴素射影化与关联几何](research/records.md#c01) | 0 | 5 | 22 | 2 | 29 |
 | [D　相交、退化与取值变化](research/records.md#d01) | 0 | 3 | 7 | 1 | 11 |
@@ -178,7 +181,7 @@ flowchart TD
 | [H　纯净生成性与闭包](research/records.md#h01) | 0 | 2 | 6 | 2 | 10 |
 | [I　纯净参数空间与子模空间](research/records.md#i01) | 2 | 0 | 4 | 0 | 6 |
 | [J　参数化广义空间族](research/records.md#j01) | 2 | 4 | 8 | 2 | 16 |
-| **合计** | 7 | 26 | 110 | 17 | 160 |
+| **合计** | 7 | 25 | 111 | 17 | 160 |
 
 ### 部分（7）
 
@@ -190,9 +193,8 @@ flowchart TD
 - [J05](research/records.md#j05)　参数族问题 A · 有效参数何时可表？
 - [J09](research/records.md#j09)　参数族问题 E · 多少阶无穷小测试足以判定常值？
 
-### 待研究（26）
+### 待研究（25）
 
-- [A01](research/records.md#a01)　足够的测试族
 - [A04](research/records.md#a04)　严格相容的有限检验
 - [A05](research/records.md#a05)　局部闭包的有效计算
 - [C04](research/records.md#c04)　极值构型的轨道
@@ -219,8 +221,9 @@ flowchart TD
 - [J08](research/records.md#j08)　参数族问题 D · 能否由万有族的关联恢复内蕴交比？
 - [J16](research/records.md#j16)　仅凭张量升阶的对角能否恢复普通空间的同构类？
 
-### 已证（110）
+### 已证（111）
 
+- [A01](research/records.md#a01)　足够的测试族
 - [A02](research/records.md#a02)　全局理想恢复
 - [A03](research/records.md#a03)　换环与仿射化
 - [A08](research/records.md#a08)　广义点如何恢复空间与态射？
