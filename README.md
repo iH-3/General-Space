@@ -89,6 +89,7 @@
 | 52 | 任意域上有限维代数的张量对角恢复 | [PDF](raw/52-artin-diagonal/artin-diagonal.pdf) · [TeX](raw/52-artin-diagonal/artin-diagonal.tex) |
 | 53 | 有限剩余域 Artin 局部环上的张量对角恢复 | [PDF](raw/53-finite-residue/finite-residue.pdf) · [TeX](raw/53-finite-residue/finite-residue.tex) |
 | 54 | 有限代数的张量对角与整体恢复 | [PDF](raw/54-global-diagonal/global-diagonal.pdf) · [TeX](raw/54-global-diagonal/global-diagonal.tex) |
+| 55 | 非闭纤维与张量对角的整体恢复 | [PDF](raw/55-nonclosed-fibers/nonclosed-fibers.pdf) · [TeX](raw/55-nonclosed-fibers/nonclosed-fibers.tex) |
 
 第 01 篇第 1–3 节讨论广义点、仿射化与态射，第 4–5 节讨论零点闭包和理想系统，第 6–7 节讨论基变换与下降，第 8–11 节讨论朴素射影化、齐次理想与射影态射。
 
@@ -198,6 +199,8 @@
 
 第 54 篇推进 [J38](research/records.md#j38)。当底环是有限型 $\mathbb Z$-代数或完美域上的有限型代数时，一边模有限即可整体恢复。证明通过[通常微分](research/records.md#j39)控制非闭点，再用[保留指定商映射的同构](research/records.md#j40)修正有限个闭点。一般 Noether 环上另有[截面与有限自同态集判据](research/records.md#j41)。第 14 节还去掉了[原稿 50 定理 2 的截面假设](research/records.md#j43)。
 
+第 55 篇同时推进 [J22](research/records.md#j22) 和 [J38](research/records.md#j38)。在第 54 篇的两类有限型底环上，[正维纤维判据](research/records.md#j45)只对关联素理想收缩得到的闭点要求纤维有限，覆盖一切无整数挠元的有限型 $\mathbb Z$-代数。对 Noether 环上的有限代数，分别用[可分点处的微分](research/records.md#j46)处理连通情形，用[闭纤维几何点判据](research/records.md#j47)处理半局部情形。
+
 ## 编译
 
 各篇均使用 XeLaTeX，需安装 Noto Serif CJK SC 和 Noto Sans CJK SC 字体。在仓库根目录运行
@@ -262,4 +265,5 @@
 (cd raw/52-artin-diagonal && latexmk -xelatex artin-diagonal.tex)
 (cd raw/53-finite-residue && latexmk -xelatex finite-residue.tex)
 (cd raw/54-global-diagonal && latexmk -xelatex global-diagonal.tex)
+(cd raw/55-nonclosed-fibers && latexmk -xelatex nonclosed-fibers.tex)
 ```

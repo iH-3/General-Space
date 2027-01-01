@@ -1,0 +1,343 @@
+% !TeX program = xelatex
+% UTF-8. Run XeLaTeX twice. Fonts: Noto Serif CJK SC and Noto Sans CJK SC.
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec,mathrsfs,amsmath,amssymb,booktabs,xcolor,fancyhdr,lastpage}
+\usepackage[left=25mm,right=25mm,top=25.5mm,bottom=24mm,headheight=26pt,headsep=8mm,footskip=12mm]{geometry}
+\definecolor{ink}{HTML}{193749}
+\definecolor{accent}{HTML}{006966}
+\definecolor{muted}{HTML}{506477}
+\definecolor{wash}{HTML}{EEF6F5}
+\usepackage[unicode,colorlinks,urlcolor=accent,linkcolor=accent,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={非闭纤维与张量对角的整体恢复},pdfsubject={广义空间研究问题 J22、J38、J44–J48}}
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1.4pt
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}广义空间\quad{\color{accent} / }\quad 非闭纤维与整体恢复}
+\fancyhead[R]{\small\sffamily\color{accent}原始笔记\quad 55\enspace / \enspace J22、J38、J44–J48}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}非闭纤维与张量对角的整体恢复}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage\enspace{\color{muted}/\enspace\pageref*{LastPage}}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\linespread{1.27}\raggedbottom\emergencystretch=3em
+\newcommand{\topic}[1]{\clearpage\section[#1]{\color{ink}\sffamily #1}}
+\newcommand{\key}[1]{\par\smallskip{\sffamily\bfseries\color{accent}#1}\quad}
+\newcommand{\focus}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}%
+\noindent\colorbox{wash}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Map}{Map}
+\DeclareMathOperator{\LC}{LC}
+\DeclareMathOperator{\Sur}{Sur}
+\newcommand{\D}{\mathscr D}
+\newcommand{\A}{\mathcal A_R}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\fr}{\mathrm{Fr}}
+\newcommand{\fm}{\mathfrak m}
+\newcommand{\fp}{\mathfrak p}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\stacks}[2]{\href{https://stacks.math.columbia.edu/tag/#1}{#2}}
+\newcommand{\prev}[2]{\href{https://github.com/iH-3/General-Space/blob/0b98d3d56b6def705a151b08db093b39944c05b1/raw/54-global-diagonal/global-diagonal.tex\#L#1}{#2}}
+\newcommand{\earlier}[2]{\href{https://github.com/iH-3/General-Space/blob/0b98d3d56b6def705a151b08db093b39944c05b1/raw/53-finite-residue/finite-residue.tex\#L#1}{#2}}
+\DeclareMathOperator{\End}{End}
+\newcommand{\fq}{\mathfrak q}
+\newcommand{\fn}{\mathfrak n}
+\newcommand{\red}{\mathrm{red}}
+\newcommand{\alg}{\mathrm{alg}}
+\DeclareMathOperator{\Der}{Der}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Om}{\Omega}
+\newcommand{\ot}{\otimes}
+\newcommand{\Z}{\mathbb Z}
+\begin{document}
+{\sffamily\bfseries\color{ink}\LARGE 非闭纤维与张量对角的整体恢复\par}
+{\sffamily\color{accent}广义空间原始笔记 55\quad 2027 年 1 月 1 日\quad J22、J38、J44–J48}
+
+\section[两项整体恢复定理]{\color{ink}\sffamily 两项整体恢复定理}
+设 $R$ 为交换 Noether 环，$B$ 为有限型 $R$-代数，$C$ 为任意 $R$-代数。代数交换含幺，同态保幺，允许零环。以 $X=\Spec B,Y=\Spec C$ 兼记点函子。固定 $n\ge2$，置
+\[
+ P(A)=A^{\ot_R n},\qquad
+ (\D_n^R X)(A)=\Hom_{R\text{-alg}}(B,P(A)).
+\]
+全文假设有集合值函子同构
+\[
+ \Theta:\D_n^R X\xrightarrow{\sim}\D_n^R Y .\tag{1}
+\]
+只要求对所有 $h^{\ot n}$ 自然。由\earlier{79}{原稿 53 引理 2}，$C$ 自动有限表示。
+
+\key{定理 1（J22）} 设 $R$ 是有限型 $\Z$-代数或完美域上的有限型代数。若对每个 $\fq\in\operatorname{Ass}_B B$，只要 $\fm=\fq\cap R$ 是极大理想，就有 $\dim_{\kappa(\fm)}B/\fm B<\infty$，则
+\[
+ \boxed{B\simeq_R C.}\tag{2}
+\]
+这里 $\operatorname{Ass}_B B$ 是 $B$ 作为自身的模的关联素理想集。条件检验的是指定闭点处的整个纤维。它允许其他纤维为正维，也允许嵌入素理想及幂零元。特别地，有限生成且无整数挠元的 $\Z$-代数均可恢复。
+
+\key{定理 2（J38）} 设 $B$ 模有限。以下两种情形均有 $B\simeq_R C$。
+\begin{enumerate}
+\item 底环所有极大理想的剩余域均无限，$X$ 非空连通，且其每个闭点在像点上有可分剩余域扩张。
+\item 底环半局部，且 $X$ 在每个闭纤维上至多有一个闭点。这里允许不可分扩张及有限剩余域。
+\end{enumerate}
+
+\focus{定理 1 允许正维纤维和非平坦代数。定理 2 的第二项不要求连通性，特别适用于非 Hensel 局部底环上的有限局部代数。第 10、11 节给出更一般的判据。一般的 J22、J38 仍为部分结果。}
+
+\topic{整体映射与三个不同的障碍}
+记 $s_i:A\to P(A)$ 为第 $i$ 位的因子同态，$\mu_A:P(A)\to A$ 为乘法。由
+\[
+ f_A(z)=\mu_A\Theta_A(s_1z),\qquad
+ g_A(y)=\mu_A\Theta_A^{-1}(s_1y)
+\]
+得到态射 $f:X\to Y$、$g:Y\to X$。置
+\[
+ \alpha=f^*:C\to B,\qquad \beta=g^*:B\to C,\qquad
+ u=\alpha\beta=(gf)^*:B\to B .\tag{3}
+\]
+例如 $\alpha=\mu_B\Theta_B(s_1)$。沿局部化与商可直接限制式 (1)，因为所有张量因子中被逆转的元素有同一逆。辅助扩域始终作为测试代数使用。
+
+\key{正维纤维} \prev{257}{原稿 54 定理 6}对有限模使用稳定分解。本稿的 $B$ 可以只作为代数有限生成。第 3–8 节先证明一个满射判据，在非闭点处控制幂零根的各次幂，再处理只支撑在闭纤维上的理想。所有有限性条件都在需要使用的那一边验证。
+
+\key{非有理闭点} \prev{102}{原稿 54 引理 2}比较有理点处的通常微分。第 9–10 节处理无限剩余域的有限可分扩张。困难是 $\Theta_K(s_1x)$ 在 $K^{\ot n}$ 上的各个因子可以不同。反向微分必须在这个完整的点处计算。
+
+\key{有限或不可分的剩余域} \prev{317}{原稿 54 例 8}表明 $df$ 可以为零。第 11–16 节构造二元态射 $H:X\times_R X\to Y$，使 $H(x,x)=f(x)$，但只在第二个位置改变 $x$ 时给出可控的切映射。随后仅用实际态射的复合，使通常微分在全部闭点同时可逆。
+
+\focus{从单个位的无穷小元直接改为全部位置无穷小元的乘积，通常会改变所计算的映射。后面明确区分通常微分、乘法投影后的一次项和带参数态射的偏微分。}
+
+\topic{一个闭浸入何时已经是同构}
+\key{引理 3（J44）} 在式 (1) 下，若底环是域 $k$，则任意满射 $C\to B$ 均为同构。对一般交换底环和有限型 $B,C$，任意有代数截面的满射 $C\to B$ 均为同构。
+
+\key{域上的证明} 若 $B=0$，则 $C=0$，因为 $s_1:C\to P(C)$ 可用 $\Theta_C^{-1}$ 和乘法送成 $B\to C$。否则取有限扩域 $K/k$ 及 $x\in X(K)$。只用闭点存在性，不要求扩张可分。置 $d=n!$。对所有 $K$-代数 $A$ 有自然双射
+\[
+ X(A\ot_k K^{\ot_k(n-1)})^d
+ \simeq Y(A\ot_k K^{\ot_k(n-1)})^d .\tag{4}
+\]
+确实，取 $A_1=A$，其余 $A_i=K$，在 $P(\prod_i A_i)$ 上用 $s_1x$ 的延拓固定沿每个删去一个直积因子的投影所得的像。自然性将此要求传到用 $\Theta_K(s_1x)$ 给出的要求。只剩用遍全部字母的置换坐标可自由取值，见\earlier{105}{原稿 53 第 3 节}。
+
+两边均由有限型仿射 $K$-概形表示。固定 $K^{\ot_k(n-1)}$ 的一组 $k$-基，给每个生成元的像引入一组坐标，再按基展开所有关系即可。给定满射 $\lambda:C\to B$ 所诱导的左到右的态射是闭浸入，因为只需添加 $\ker\lambda$ 的关系。
+
+与式 (4) 的逆同构复合得到闭自浸入。有限型 $K$-代数的满自同态由核升链稳定而可逆，故上述闭浸入本身是同构。取 $A=K\ot_k C$，将 $C$ 在 $A\ot_k K^{\ot_k(n-1)}$ 中的标准包含重复 $d$ 次。由满性，这个包含经 $\lambda$ 分解，故 $\ker\lambda=0$。
+
+\key{一般底环} 设满射分裂，核为 $J$。在每个剩余域上应用域的情形，由分裂性得 $J\ot_R\kappa(\fp)=0$。$J$ 作为 $C$-理想有限生成，因为若截面为 $s$，生成元 $z$ 与 $s\lambda(z)$ 的差就生成 $J$。在 $C$ 每个极大理想处用 Nakayama 引理得 $J=0$。\done
+
+\topic{只在闭纤维出现的部分}
+记 $\Sigma=\Spec R\setminus\operatorname{MaxSpec} R$，其中 $\operatorname{MaxSpec} R$ 为极大理想集。这里仅使用这组点，不假设它是开集。记 $B_\fp=B\ot_R R_\fp$，置
+\[
+ H=\ker\left(B\longrightarrow\prod_{\fp\in\Sigma} B_\fp\right).
+ \tag{5}
+\]
+$H$ 是 $B$ 的理想，而且每个 $B$ 的 $R$-代数自同态都保持它。
+
+\key{引理 4} $H$ 的支撑在底环上的像是有限闭点集 $T$。它由 $\operatorname{Ass}_B B$ 中各素理想收缩到 $R$ 后得到的极大理想组成。若这些点的 $B$-纤维均有限维，则 $H$ 作为 $R$-模长度有限。
+
+\key{证明} $B$ 为 Noether 环。$H$ 的支撑为有限个 $V(\fq)$ 的并，$\fq$ 取遍 $\operatorname{Ass}_B H\subseteq\operatorname{Ass}_B B$。这些素理想的收缩均为极大理想，因为 $H_\fp=0$ 对每个非闭点成立。反之若 $\fq$ 是某个 $b\ne0$ 的零化理想且收缩为极大理想 $\fm$，那么 $b$ 被 $\fm$ 杀死，故属于 $H$。
+
+若 $T$ 非空，置 $\mathfrak a=\bigcap_{\fm\in T}\fm$。由支撑及有限生成性，某个 $\mathfrak a^l$ 杀死 $H$。$B/\mathfrak a B$ 是指定的有限维纤维的直积，因而 $R$-长度有限。各 $\mathfrak a^jB/\mathfrak a^{j+1}B$ 都是该环的有限模，故 $B/\mathfrak a^lB$ 及其有限模 $H$ 长度有限。$T$ 空时 $H=0$。\done
+
+\key{定理 5（J45）} 在式 (1) 下，假设引理 4 中 $T$ 上的 $B$-纤维有限维。再假设对 $B$ 的所有收缩到非闭点的素理想 $\fq$ 及所有 $b\in B$ 都有
+\[
+ u(b)-b=0\ \text{于 }\kappa(\fq),\qquad
+ d(u(b)-b)=0\ \text{于 }\Om_{B/R}\ot_B\kappa(\fq).\tag{6}
+\]
+则 $B\simeq_R C$。这里未对 $C$ 的纤维维数或关联素理想另加假设。
+
+\topic{在非闭点统一控制幂零层}
+\key{定理 5 的证明，第一步} 写 $E=B/H$，$I$ 为 $E$ 的幂零根，$D=E/I$。在 $E$ 上仍记诱导同态为 $u$。由式 (6)，对每个 $\fp\in\Sigma$，$B_\fp$ 中各素理想在底环上均收缩到非闭点，故 $u(b)-b$ 在 $B_\fp$ 中幂零。幂零指数可取 $B$ 的幂零根的幂零指数，因为幂零根与局部化交换。该统一幂次使差在 $E$ 中消失，故 $u$ 在 $D$ 上为恒等。
+
+令 $M=\Om_{E/R}\ot_E D$，$F=du-1$ 为其 $D$-线性自同态。对 $D$ 中收缩到非闭点的任一素理想，$F$ 在其剩余域上为零。这由式 (6) 及微分模的商映射得到。
+
+\key{统一指数} 有 $m$ 使 $(F^m)_\fp=0$ 对所有 $\fp\in\Sigma$ 成立。若 $M=0$ 可取 $m=1$。否则取 $L=D[F]\subseteq\End_D(M)$，这是有限 $D$-代数，$M$ 是忠实有限 $L$-模。$L$ 中位于上述点之上的每个素理想都包含 $F$，因为在对应的非零剩余模上 $F$ 是零标量。于是 $F$ 在每个 $L_\fp$ 中幂零。$L$ 的幂零根本身幂零，且与局部化交换，给出统一的 $m$。
+
+\key{从微分到代数} 记 $d_0:I/I^2\to M$ 为微分。模 $I^2$ 看 $u-1$ 是取值于 $I/I^2$ 的导子，故诱导 $\psi:M\to I/I^2$。于是
+\[
+ F=d_0\psi,\qquad (u-1)|_{I/I^2}=\psi d_0 .
+\]
+所以在所有 $R_\fp$（$\fp\in\Sigma$）上，$u-1$ 在 $I/I^2$ 上的幂零指数至多为 $m+1$。在第 $j$ 个张量幂上，$u^{\ot j}-1$ 展开为各位置上 $u-1$ 的非空乘积之和，各位置交换，故其 $jm+1$ 次幂为零。乘法满映到 $I^j/I^{j+1}$，结论随之传递。
+
+\topic{稳定商与另一边的核}
+在 $E/I$ 上 $u-1=0$。沿有限的幂零滤过相加各层指数，有同一个 $r$ 使 $(u-1)^r E_\fp=0$ 对所有 $\fp\in\Sigma$ 成立。$E$ 嵌入这些局部化之积，故
+\[
+ (u-1)^r E=0,\qquad u:E\xrightarrow{\sim}E .\tag{7}
+\]
+这里在局部化后逐层计算，最后只用 $E$ 本身的单射性，未要求任一 $I^j/I^{j+1}$ 无挠。若 $\Sigma$ 为空，$E=0$，结论同样成立。
+
+\key{第二步} $H$ 长度有限而 $u$ 在 $B/H$ 可逆。故 $\ker u^j$ 都在 $H$ 内，升链稳定。$u^jB$ 均满映到 $B/H$，它们与 $H$ 的交降链稳定，故像本身也稳定。取充分大的 $l$，得到
+\[
+ B=\ker u^l\oplus u^l B \quad\text{作为 }R\text{-模}.
+\]
+事实上像稳定给出和，核稳定给出交为零。令 $D_0=B/\ker u^l$，$b:B\to D_0$ 为商映射。限制 $b$ 到子代数 $u^l B$ 得到同构，故有代数截面 $s$。记 $\bar u$ 为 $D_0$ 上的诱导自同构。则
+\[
+ c=b\alpha:C\to D_0,\qquad c\,\beta s\bar u^{-1}=1_{D_0}.\tag{8}
+\]
+
+\key{第三步} 记 $J=\ker c$。在 $T$ 外的每个底环点处，$b$ 局部化后是同构，故 $\alpha$ 局部化后为分裂满射。由引理 3 或其局部化版本，$J$ 在该处为零。
+
+对 $\fm\in T$，将式 (1) 限制到 $\kappa(\fm)$。因 $B/\fm B$ 有限维，由\earlier{344}{原稿 53 推论 10}，$C/\fm C$ 也有限维。对 $J$ 重复引理 4 的支撑与滤过论证，得到 $J$ 为有限长度 $R$-模。此处没有使用 $C$ 模有限。
+
+\topic{一次拼合与正维纤维}
+\key{定理 5 的证明完结} 若 $T$ 为空，式 (8) 中两商映射均可逆。否则沿用 $\mathfrak a=\bigcap_{\fm\in T}\fm$。取充分大的 $a$ 使
+\[
+ \ker b\cap\mathfrak a^aB=0,\qquad
+ \ker c\cap\mathfrak a^aC=0 .\tag{9}
+\]
+这里分别在 Noether 环 $B,C$ 上对理想 $\mathfrak aB,\mathfrak aC$ 用\stacks{00IN}{Artin--Rees 引理}，并使用 $\mathfrak a$ 的高次幂杀死两个核。不能把 $B,C$ 直接当作有限 $R$-模。
+
+令 $S=R/\mathfrak a^a$，以下横线表示张量 $S$。由第 4 节的滤过论证，$\bar B,\bar C,\bar D_0$ 都是有限 $S$-代数。由式 (9)，自然同态给出
+\[
+ B\simeq D_0\times_{\bar D_0}\bar B,\qquad
+ C\simeq D_0\times_{\bar D_0}\bar C.
+\]
+满性可先提升第二坐标，再用 $\mathfrak a^aB\to\mathfrak a^aD_0$ 或 $\mathfrak a^a C\to\mathfrak a^aD_0$ 调整第一坐标。单射性就是式 (9)。
+
+两条分裂满射约化后仍分裂。特别重要的是，由 $c=b\alpha$ 及自然性，
+\[
+ \bar c=\mu_{\bar D_0}\Theta_{\bar D_0}(s_1\bar b).
+\]
+因此\prev{203}{原稿 54 命题 5}给出 $S$-同构 $\lambda:\bar C\to\bar B$，满足 $\bar b\lambda=\bar c$。在两个纤维积之间取 $(1_{D_0},\lambda)$ 即得整体同构。\done
+
+\focus{如果 $H=0$，只须式 (7) 和引理 3。只有 $H$ 非零时，才对其支撑所及的闭纤维要求有限维。特别地，某个闭纤维有正维并不自动妨碍恢复。}
+
+\topic{验证定理 1 的底环条件}
+\key{定理 1 的证明} 只需建立式 (6)。取 $X$ 的任一点 $\fq$，其收缩为非闭点。赋予 $W=\overline{\{\fq\}}$ 约化结构。它在 $\Spec R$ 中的像的闭包正维。在 $W$ 的任一非空开子集中，都可以找到一点 $z$，使之在其像上有理且剩余域大小超过\prev{102}{原稿 54 引理 2} 的统一界 $N$。
+
+若 $R$ 是完美域上的有限型代数，用
+\href{https://math.mit.edu/~poonen/papers/residue.pdf}{B. Poonen，Points having the same residue field as their image under a morphism，定理 1}。它只要求像的闭包正维，给出剩余域扩张纯不可分的闭点。因底域完美，闭点的剩余域扩张必平凡。底域有限时预先删去剩余域大小不超过 $N$ 的有限多个闭点即可。
+
+若 $R$ 是有限型 $\Z$-代数且 $W$ 的函数域特征为正，用上一段。特征零时，取所给开集内的非空仿射开集，在其有理数纤维取闭点，得到到某数域的同态。像落在 $\Z[\gamma,1/a]$ 中，其中 $\gamma$ 是整本原元。其最小多项式模任意大的某些素数有根，取 $p>N$ 且 $p\nmid a$，即得 $\F_p$-值点。素因子的初等论证见\prev{288}{原稿 54 第 11 节}。
+
+在上述 $z$ 处，式 (3) 的复合固定该点，由原稿 54 引理 2 在相对切空间上为恒等，故式 (6) 成立。只需检验有限个代数生成元。式 (6) 的第一项为闭条件，第二项把微分模的有限表示矩阵添加代表列后比较秩，是可构造条件。它们在 $W$ 的稠密集成立，故也在泛点成立。应用定理 5 即得结论。\done
+
+\key{例} 取 $R=\Z$，$B=\Z[x,y]/((xy-2)^2)$。关系关于适当单项式序的首项系数为一，故标准单项式给出自由 $\Z$-模基。没有关联素理想收缩到闭点。此例有正维纤维、非零幂零根，且模不有限。定理 1 仍适用。
+
+\topic{无限底域上的非有理点}
+\key{引理 6（J46）} 在式 (1) 中令底环为无限域 $k$，$K/k$ 为有限可分扩张。则在每个 $x\in X(K)$ 处，$df_x$ 单射。对 $g$ 同样成立。
+
+\key{证明} 令 $T=K^{\ot_k n}$，固定任意 $a\in X(T)$，记 $c=\Theta_K(a)$。置 $A=K[\eps]/(\eps^2)$，$\eps_i=s_i(\eps)$。对 $v\in V=\Der_k(B,T;a)$ 写
+\[
+ \mu_A\Theta_A(a+\eps_i v)=\mu_K c+\eps M_i(v).
+\]
+用双生成元平方零扩张的两个投影及求和可知 $M_i$ 可加，缩放 $\eps$ 给出关于第 $i$ 位的 $K$-线性。
+
+再取 $j\ne i$，在 $A[t]$ 上把输入改为 $a+\eps_i s_j(t)v$。逐个代入 $t=\lambda\in k$，由 $k$ 无限，乘回后的输出为 $\mu_K c+\eps t M_i(v)$。代入 $t\in K$ 得各位的线性，即 $M_i(zv)=\mu_K(z)M_i(v)$。再代入独立平方零元 $t=\eta$，按两种次序比较 $\eps\eta$ 系数，得所有 $M_i$ 相同，记为 $M_a$。
+
+若 $b\in X(P(A))$ 还原为 $a$，一次项为 $\sum_i\eps_i v_i$，则
+\[
+ \mu_A\Theta_A(b)=\mu_K c+\eps M_a\Big(\sum_i v_i\Big).\tag{10}
+\]
+确实，把第 $i$ 位的 $\eps$ 改为 $K\oplus\bigoplus_l K e_l$ 中的 $e_i$，其中所有 $e_l e_j=0$。这个逐位映射只用来构造输入。再用同时换环分别保留一个 $e_i$ 或将所有 $e_i$ 送到 $\eps$，即得式 (10)。
+
+可分性使 $T$ 的乘法为直积投影，设其幂等元为 $e$。若 $\mu_A b=\mu_K a$，则 $e\sum_i v_i=0$，故 $M_a(\sum_i v_i)=0$。逆变换在 $c$ 处同理。取 $a=s_1x$，$b=s_1(x+\eps h)$。若 $df_x(h)=0$，在 $c$ 处应用逆结论得 $h=0$。\done
+
+\topic{非分歧自映射和连通性}
+\key{命题 7} 设 $B$ 模有限，$X$ 非空连通。若 $gf:X\to X$ 在每个闭点处的相对切映射单射，则 $B\simeq_R C$。
+
+\key{证明} 记 $p=gf$。由微分正合列，$\Om_{X/X}$（结构态射为 $p$）在各闭点的剩余模为零，故为零。于是 $p$ 及各正次幂的对角都是开闭浸入。具体地，对相应的乘法核 $J$，有 $J/J^2=0$，且 $J$ 有限生成，故 $J$ 由幂等元生成。这也说明只需检查闭点。
+
+$B$ 可由 $d$ 个 $R$-模生成元生成。每个几何纤维至多有 $d$ 个点。取 $l=d!$，则 $p^{2l}=p^l$ 在每个几何纤维的点集上成立，因为任一自映射在至多 $d$ 步后进入周期，周期长度整除 $l$。因此在 $X_{\red}$ 上，$1$ 与 $p^l$ 经 $p^l$ 后相同。这里用到两个到仿射概形的态射若在所有几何点上相同，则在约化源上相同。
+
+于是 $X_{\red}$ 上 $1$ 与 $p^l$ 的相等处，是 $p^l$ 的相对对角的拉回，开且闭。它非空，因为在任一非空几何纤维上都有周期点。由连通性它是全体，$p^l$ 在约化概形上为恒等。
+
+对任一几何纤维，$p^l$ 固定每个点且切映射单射。对应的有限维局部因子上余切满，故各次极大理想商上满，从而整个代数上满。由 Nakayama 引理，$u^l:B\to B$ 满，Noether 性给出可逆。于是 $\alpha$ 有代数截面 $\beta u^{-1}$，引理 3 完成证明。\done
+
+\key{定理 2 第一项} $X$ 的闭点在底环闭点之上。取其有限可分剩余域 $K$，在 $x$ 和 $f(x)$ 两处分别用引理 6，得到 $d(gf)_x$ 单射。由命题 7 得证。它不要求 $R$ 的非闭纤维分裂。\par\key{放宽条件} 只需在相对切空间非零的闭点对像点剩余域要求无限、对剩余域扩张要求可分，其他点的单射性自动成立。若每个连通分支均含有 $p$ 的一个几何周期点，还可去掉连通性假设。事实上上述开闭子集此时与每个分支相交。例如每个分支各有一点在其像上有理时，$p$ 固定这些点，因为在底环的剩余域上乘法和第一因子互逆。又如各分支在底环上的像两两互不包含时，$p$ 必保持各分支，在每个分支内任取一条非空几何纤维即可找到周期点。
+
+\topic{半局部底环上的几何点判据}
+\key{定理 8（J47）} 设 $R$ 为半局部 Noether 环，$B$ 模有限。若 $p=gf$ 在每条闭纤维的几何点集上为置换，则 $B\simeq_R C$。不要求 $X$ 连通，允许任意剩余域。本节至第 16 节证明该定理。
+
+由\earlier{388}{原稿 53 定理 12}，$C$ 模有限，且闭纤维代数逐个同构。因此 $f,g$ 在相应几何点集上都是双射。取一个 $l\ge1$ 使 $p^l$ 在所有这些有限点集上为恒等。若 $B=0$ 则 $C=0$，以下设非零。
+
+\key{引理 9} 存在 $R$-态射
+\[
+ H:X\times_R X\to Y,\qquad H(x,x)=f(x),
+\]
+使在 $X$ 的每个闭点 $x$ 的剩余域上，$d_2H_{(x,x)}$ 单射。交换 $X,Y$ 也有 $H':Y\times_R Y\to X$ 满足相同结论。下标 $2$ 指固定第一变量时的微分。
+
+\key{分别自然的双射} 对 $R$-代数 $A$ 和 $x\in X(A)$，取 $a=s_1x$、$c=\Theta_A(a)$。使用\earlier{105}{原稿 53 第 3 节}的构造，以 $A$ 为参数环。对 $A$-代数 $A_i$，$T_A=A_1\ot_R\cdots\ot_R A_n$，有分别自然的双射
+\[
+ \Psi^x:X(T_A)^{S_n}\xrightarrow{\sim}Y(T_A)^{S_n},
+ \qquad(\rho_w a)_w\longmapsto(\rho_w c)_w .\tag{11}
+\]
+$\rho_w$ 将第 $j$ 位移至第 $w(j)$ 位，点经结构同态延拓。构造与第 3 节一样，先在 $P(\prod_i A_i)$ 中固定所有遗漏字母的坐标。此说明还给出对 $(A,x)$ 换环的自然性，以及重编号时对坐标左乘与位置换的相容性。参数环无须是域或 Artin 环。
+
+\focus{关键是同时在所有闭点上实现同一个态射。为处理有限剩余域，下面只扩大测试代数。在底环本身不提升任意指定的闭纤维幂等元。}
+
+\topic{一个同时适用的有限自由扩张}
+\key{选取次数} 对底环有限剩余域 $k=\F_q$ 上的每个闭点 $x$，置 $K=\kappa(x)$。将式 (11) 限制到经 $x$ 取参数的 $K$-代数。它仅依赖 $s_1x$ 及 $\Theta_K(s_1x)$。原稿 53 的\earlier{147}{引理 3}和\earlier{162}{引理 4}适用。取 $r$ 为所有 $[K:k]$ 的正公倍数，并使之大于其中出现的全部 Frobenius 指标。对 $Y$ 和逆变换也同时这样取。半局部性和模有限性使选择只涉及有限多个点。若无有限剩余域可取 $r=1$。
+
+由中国剩余定理选首一 $r$ 次多项式 $F\in R[t]$，在每个有限剩余域上不可约，在每个无限剩余域上分裂且根互异。判别式不落在任何极大理想中，故为单位。记 $E$ 为有序根的分裂代数。逐次添加一个根并除去对应一次因子，得到有限自由扩张，秩依次为 $r,r-1,\ldots,1$，所得基包含一。
+
+以 $G=S_r$ 置换根。由于根的两两之差为单位，逐次用中国剩余定理给出
+\[
+ E\ot_R E\simeq\prod_{\sigma\in G} E,\qquad
+ a\ot b\longmapsto(a\sigma(b))_\sigma .
+\]
+因此在 $P(E)$ 中有乘法投影对应的幂等元 $e$，它选出所有有序根列表相同的因子，同时置换根保持 $e$。
+
+\key{构造与下降} 对 $E$-代数 $A$，以 $e$ 同记它在 $P(A)$ 中的像。在式 (11) 各位均取 $A$，给定 $x,z\in X(A)$，取
+\[
+ z_w=e\,s_{w(1)}z+(1-e)s_{w(1)}x,\qquad
+ H_A(x,z)=\mu_A\big(\Psi^x((z_w)_w)_{\id}\big).\tag{12}
+\]
+两项沿正交因子拼合。对任意 $R$-代数 $A$，先到 $A\ot_R E$ 计算。输入来自 $A$ 时输出为 $G$ 固定，因为式 (11) 对参数也自然。上面的直积分解把固定条件化为两次插入相等，用含一的自由基比较系数即得 $(A\ot_R E)^G=A$。于是式 (12) 降到 $R$，在 $E$-代数上用乘法收缩即返回原式。代入 $z=x$ 得 $H(x,x)=f(x)$。
+
+\topic{检验第二变量的微分}
+\key{引理 9 的证明续} 设 $x$ 在 $k$ 上，$K=\kappa(x)$。若 $k$ 无限，在 $K$ 中选一个根列表，若 $k=\F_q$，在 $L=\F_{q^r}\supset K$ 中选一个根列表。由此得到从 $E$ 到相应测试域的同态。
+
+\key{无限剩余域} 记 $T=K^{\ot_k n}$，$c=\Theta_K(s_1x)$。由\href{https://github.com/iH-3/General-Space/blob/0b98d3d56b6def705a151b08db093b39944c05b1/raw/52-artin-diagonal/artin-diagonal.tex\#L113}{原稿 52 引理 2}，式 (11) 在基点的各单独无穷小方向给出同一个 $T$-线性同构 $M$，源和靶是各置换坐标在 $\rho_w s_1x,\rho_w c$ 处取值于 $T$ 的导子模的直和。该证明只用有限表示和 $k$ 无限，未用 $K/k$ 可分。
+
+对 $h\in T_xX$，式 (12) 在第二变量的一次输入之和为
+\[
+ v=(e\,s_{w(1)}h)_w .
+\]
+这里 $e$ 为在 $T$ 中的像，$\mu_K(e)=1$。将各槽的无穷小元依次单独保留即可读出各一次项。经乘法后混合项消失，结果为 $M(v)$ 的恒等坐标再经 $\mu_K$。输入在同时重编号下不变，故输出也不变。若所得切向量为零，则 $M(v)$ 的每一坐标都取值于 $\ker\mu_K$。
+
+在 $T$ 的乘法局部因子中取非零的 $t$ 杀死 $\ker\mu_K$，可用极大理想最后一个非零幂，域时用该因子的单位。于是 $tM(v)=0$，故 $tv=0$。因 $te=t$ 且非零域元素在任一槽中为单位，得 $h=0$。
+
+\key{有限剩余域} 所选有序根生成 $L/k$，故 $e$ 在 $L^{\ot_k n}$ 中恰好选出乘法分量。事实上不同的 Frobenius 嵌入不可能在整份根列表上相同。原稿 53 的\earlier{184}{引理 5}和\earlier{228}{式 (9)}逐式适用。先将输入和输出投影到乘法分量，非零 Frobenius 项消失。再限制共同一次项到不动子空间，取恒等坐标，得到 $L$ 上的同构。域扩张忠实，所需单射成立。对逆变换相同。\done
+
+\topic{只在有限个切空间上同时选择}
+把每条闭纤维的所有几何点放在相应代数闭包上。引理 9 由标量扩张给出沿 $f,g$ 的第二偏微分单射。沿每个交替的有限轨道，维数循环不减，故全部是同构。
+
+\key{统一返回原点} 记 $g_*=p^{l-1}g$。构造 $G:Y\times_R Y\to X$，使 $G(y,y)=g_*(y)$ 且第二偏微分在上述点处可逆。具体地，以两个输入 $y,z$ 起步，第一步分别更新为 $g(y),H'(y,z)$，下一步在 $X$ 上用 $f,H$ 作相同更新，交替 $2l-1$ 次，取最后的第二坐标。固定第一个输入时用链式法则即知结论。
+
+在每个几何点 $x$ 和 $y=f(x)$ 处，$g_*(y)=x$。用 $M=d_2H_{(x,x)}$ 将 $T_yY$ 识别为 $T_xX$，置
+\[
+ a=M^{-1}df_x,\qquad b=(dg_*)_y M,\qquad c=(d_2G)_{(y,y)}M .
+\]
+$c$ 可逆。对角限制的微分为两个偏微分之和，故在上述坐标中，$H,G$ 的微分运算分别为
+\[
+ (U,V)\longmapsto(a-1)U+V,\qquad
+ (P,Q)\longmapsto(b-c)P+cQ .\tag{13}
+\]
+
+从 $1_X$ 这个态射起步，对已有的两个 $X$ 值态射施以 $H$，对已有的两个 $Y$ 值态射施以 $G$。在任意选定的 $x$ 处，所有 $X$ 值结果仍取值 $x$，所有 $Y$ 值结果取值 $y$。其微分由式 (13) 给出。我们需要同一个有限复合使所有 $Y$ 值目标微分同时可逆。
+
+\key{约化到有限域} 每个几何点只涉及三个同阶方阵。取其条目及 $\det(c)^{-1}$ 生成的有限型 $\Z$-子代数，模去任一极大理想，得到有限域。若某个复合在各自约化后都可逆，行列式的非零性即传回各原域。只约化矩阵，不改变概形，也不需要提升有限域中的任意标量操作。
+
+\topic{同时实现可逆微分}
+\key{引理 10（J48）} 给定有限多组有限域上的矩阵 $a,b,c$，每组同阶且 $c$ 可逆。由第一类初值 $1$ 开始，按式 (13) 交替从两项第一类产生第二类、从两项第二类产生第一类，允许重用已有项。能得到一项在所有组上都可逆的第二类矩阵。
+
+\key{证明} 在全部矩阵环的直积中，记可实现的两类集合为 $S,T$。二者均有限，$1,ba\in S$，$a\in T$。固定 $U\in S,P\in T$，则
+\[
+ (a-1)U+S\subseteq T,\qquad (b-c)P+cT\subseteq S .
+\]
+两映射均单射，故 $|S|=|T|$，两包含都是等号。第一式说明 $T$ 是 $S$ 的平移。记两者共同的平移稳定子为 $D$，这是加法子群。第二式给出 $cD=D$。改变 $U,P$ 分别得到
+\[
+ (a-1)(S-S)\subseteq D,\qquad (b-c)(T-T)\subseteq D .
+\]
+由 $D\subseteq S-S,T-T$ 知 $aD,bD\subseteq D$。特别地 $d=(1-a)(1-ba)\in D$。于是对 $\Lambda=\Z[a,b]$ 中的每个元素 $z$，都有 $a+zd\in T$，这里 $\Lambda$ 是由 $a,b$ 生成的含幺子环，未假定二者交换。
+
+有 $1=d+(1+(1-a)b)a$。将各组列空间的直和看成有限左 $\Lambda$-模，取一条合成列。对互不同构的单因子代表 $V_i$，置 $\Delta_i=\End_\Lambda(V_i)$，它是除环。$a$ 在 $\ker d$ 上单射，故可在左 $\Delta_i$-空间上把此限制延拓成自同构 $U_i$。$U_i-a$ 经 $d$ 分解，延拓得 $U_i=a+z_i d$。
+
+每个 $V_i$ 取一组 $\Delta_i$-基 $v_{ij}$。向量 $(v_{ij})$ 生成 $\bigoplus_{i,j}V_i$ 作为 $\Lambda$-模，否则可取非零单商到某个 $V_i$，得到这些基向量的非平凡线性关系。因此有同一 $z\in\Lambda$ 将各 $v_{ij}$ 送到 $z_i(v_{ij})$。于是 $a+zd$ 在每个单因子上可逆，故在每组矩阵上都可逆。若所有空间均为零直接取 $a$。\done
+
+\topic{半局部恢复与未决边界}
+\key{定理 8 的证明完结} 按引理 10 取得同一个有限复合，回到实际态射得到 $h:X\to Y$。在每个闭几何纤维上，$h$ 的点集映射等于 $f$，且切映射处处可逆。有限维代数在代数闭域上的局部因子按这些点一一配对。对应的环同态在余切空间上满，因此各次极大理想商上都满，沿有限滤过得到局部因子上的满射。
+
+故 $h^*:C\to B$ 在每个闭纤维上满。由\earlier{388}{原稿 53 定理 12}，这些纤维两边的维数相同，且每个局部完备化上两代数同构。由 Nakayama 引理，$h^*$ 满。在每个极大理想的完备局部环上与一个已有同构复合，得到有限模的满自同态，必可逆。由\stacks{00MC}{完备化忠实平坦}知原核为零。\done
+
+\key{定理 2 第二项} 若非空闭纤维只有一个闭点，$p$ 在该点的剩余域上诱导固定底域的自同态，因扩张有限而为自同构，故在全部几何点上为置换。空纤维无需检验。由定理 8 即得结论。只要 $B$ 为有限局部代数就自动满足此条件，即使 $R$ 只是假设半局部。
+
+\key{两个例子} 取 $R=\Z_{(3)}$，$B=R[t,e]/(t^2+1,e^3,3e)$。闭纤维只有一个闭点，剩余域为 $\F_9$。它既无 $R$-值点，又有挠元和幂零元，定理 8 适用。取 $R=\mathbb R[t]_{(t)}$，$B=R[z]/(z^2-1-t)$。泛纤维为域，且代数自由，故 $B$ 是整环。闭纤维有两个点，定理 2 第一项适用。
+
+\focus{J38 的一般情形尚缺少在多个非有理闭点间控制点集映射的方法。J22 中，若支撑在闭点上的部分落在正维纤维上，第 7 节不能直接使用有限代数的保图恢复。这里没有给出这两个一般问题的反例。}
+\end{document}

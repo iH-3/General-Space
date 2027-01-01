@@ -4,7 +4,7 @@
 
 ## 收录范围
 
-以可单独回答的问题为单位。沿用 [v4 纲领](../reading/v4/RESEARCH.md) 的 42 项和题号，按篇补入已解决的核心问题、反例、后续讨论与原稿 15–54。旧版纲领作为历史记录保留。定义、例题中的引导问句和重复表述归到相应题目，跨篇复核见 [v5 总审计](../reading/v5/AUDIT.md) 和各卷证据表，v4 逐节证明细节见[原审校记录](../reading/v4/AUDIT.md)。讨论中的建议用“讨论”标注，须与正文已经证明的结论区分。
+以可单独回答的问题为单位。沿用 [v4 纲领](../reading/v4/RESEARCH.md) 的 42 项和题号，按篇补入已解决的核心问题、反例、后续讨论与原稿 15–55。旧版纲领作为历史记录保留。定义、例题中的引导问句和重复表述归到相应题目，跨篇复核见 [v5 总审计](../reading/v5/AUDIT.md) 和各卷证据表，v4 逐节证明细节见[原审校记录](../reading/v4/AUDIT.md)。讨论中的建议用“讨论”标注，须与正文已经证明的结论区分。
 
 | 原稿 | 主题与入口 |
 | --- | --- |
@@ -62,6 +62,7 @@
 | 52 | [任意域上有限维](records.md#j25)、[绝对平坦底环](records.md#j32)、[Artin 底环](records.md#j33)、[优秀 Hensel 局部环](records.md#j34)、[有限剩余域](records.md#j35) |
 | 53 | [有限剩余域的 Artin 局部环](records.md#j35)、[优秀 Hensel 局部环](records.md#j36)、[Noether 环上的完备局部恢复](records.md#j37)与[整体问题](records.md#j38) |
 | 54 | [整体恢复](records.md#j38)、[有理点处的微分](records.md#j39)、[保留分裂商](records.md#j40)、[有限自同态集](records.md#j41)、[小剩余域反例](records.md#j42)、[无截面恢复](records.md#j43) |
+| 55 | [正维纤维](records.md#j22)、[有限代数整体恢复](records.md#j38)、[分裂满射](records.md#j44)、[非闭点判据](records.md#j45)、[可分扩张点的微分](records.md#j46)、[半局部恢复](records.md#j47)、[同时可逆](records.md#j48) |
 
 ## 随研究更新
 
@@ -78,6 +79,14 @@ python3 research/index.py --check
 校验覆盖 v4 题号保留、锚点、状态、关联目标、本地文件、源码行号范围和汇总一致性。移动源码段落后仍须人工复核链接指向的命题。
 
 ## 修订记录
+
+### 2027-01-01　原稿 55 · 非闭纤维与张量对角的整体恢复
+
+[J22](records.md#j22)、[J38](records.md#j38) 扩大已证范围，均保留为部分。补充 J39 与可分扩张的关系。新增 J44–J48 已证。共 217 项。
+
+- [定理 1](../raw/55-nonclosed-fibers/nonclosed-fibers.tex#L71) 允许正维纤维。[引理 3](../raw/55-nonclosed-fibers/nonclosed-fibers.tex#L107) 消去分裂满射的核。[定理 5](../raw/55-nonclosed-fibers/nonclosed-fibers.tex#L136) 在非闭点处取得[统一幂零指数](../raw/55-nonclosed-fibers/nonclosed-fibers.tex#L148)，再对两个有限长度的核使用 [Artin–Rees 引理与纤维积](../raw/55-nonclosed-fibers/nonclosed-fibers.tex#L177)。[第 8 节](../raw/55-nonclosed-fibers/nonclosed-fibers.tex#L199) 检验稠密性和可构造性。
+- [定理 2 第一项](../raw/55-nonclosed-fibers/nonclosed-fibers.tex#L241) 用[引理 6](../raw/55-nonclosed-fibers/nonclosed-fibers.tex#L212)比较有限可分扩张点的通常微分，再由[命题 7](../raw/55-nonclosed-fibers/nonclosed-fibers.tex#L231)的开闭性排除不同几何点被合并。
+- [定理 8](../raw/55-nonclosed-fibers/nonclosed-fibers.tex#L244) 只需半局部底环各闭纤维的几何点置换。[引理 9](../raw/55-nonclosed-fibers/nonclosed-fibers.tex#L248) 通过[有序根的分裂代数](../raw/55-nonclosed-fibers/nonclosed-fibers.tex#L263)给出二元态射，分别核验[无限和有限剩余域处的偏微分](../raw/55-nonclosed-fibers/nonclosed-fibers.tex#L282)。[引理 10](../raw/55-nonclosed-fibers/nonclosed-fibers.tex#L317) 保证同一复合在各点的切映射同时可逆。[第 16 节](../raw/55-nonclosed-fibers/nonclosed-fibers.tex#L333) 给出应用与边界。
 
 ### 2027-01-01　原稿 54 · 有限代数的张量对角与整体恢复
 

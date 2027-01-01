@@ -167,6 +167,13 @@ flowchart TD
   J39 -.-> J42["J42 小剩余域反例"]
   J39 --> J43["J43 Jacobson 环上去掉截面"]
   J43 -.-> J22
+  J44["J44 分裂满射"] --> J45["J45 非闭点判据"]
+  J40 --> J45
+  J45 --> J22
+  J39 -.-> J46["J46 可分扩张点的微分"]
+  J46 --> J38
+  J48["J48 同时可逆"] --> J47["J47 半局部恢复"]
+  J47 --> J38
 ```
 
 [原稿 47](raw/47-tensor-diagonal/tensor-diagonal.pdf) 区分了反映同构和恢复对象。[J16](research/records.md#j16) 的反例对所有非零交换底环成立。[J18](research/records.md#j18) 的连续映射构造适用于有有限剩余域的底环。
@@ -182,6 +189,8 @@ flowchart TD
 [原稿 53](raw/53-finite-residue/finite-residue.pdf) 解决 [J35](research/records.md#j35)，将有限代数的恢复推广到所有交换 Artin 环和[任意优秀 Hensel 局部环](research/records.md#j36)。对一般 Noether 环，[各素点的完备局部恢复](research/records.md#j37)已证。
 
 [原稿 54](raw/54-global-diagonal/global-diagonal.pdf) 在有限型 $\mathbb Z$-代数、完美域上的有限型底环等情形证明了[整体恢复](research/records.md#j38)。[通常微分](research/records.md#j39)控制非闭点，[保留分裂商](research/records.md#j40)处理例外闭点。另见[有限自同态集判据](research/records.md#j41)与[小剩余域上的微分反例](research/records.md#j42)。一般 Noether 环仍为部分结果。另见 [J43 的无截面有限型恢复](research/records.md#j43)。
+
+[原稿 55](raw/55-nonclosed-fibers/nonclosed-fibers.pdf) 对 [J22](research/records.md#j22) 给出允许正维纤维的[恢复判据](research/records.md#j45)，特别解决无整数挠元的有限型 $\mathbb Z$-代数。对 [J38](research/records.md#j38)，一条路线用[可分扩张点处的微分](research/records.md#j46)和连通性，另一条路线在[半局部底环](research/records.md#j47)上用[同一复合](research/records.md#j48)调整所有闭点处的切映射。两题的一般情形仍待解决。
 
 **非交换测试与恢复**
 
@@ -290,7 +299,7 @@ flowchart TD
 
 ## 按状态查找
 
-共 **212** 项，其中 **37** 项仍有待完成的工作。
+共 **217** 项，其中 **37** 项仍有待完成的工作。
 
 | 主题 | 部分 | 待研究 | 已证 | 反例 | 合计 |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -303,9 +312,9 @@ flowchart TD
 | [G　纯净映射与闭浸入](research/records.md#g01) | 1 | 0 | 9 | 1 | 11 |
 | [H　纯净生成性与闭包](research/records.md#h01) | 0 | 2 | 6 | 2 | 10 |
 | [I　纯净参数空间与子模空间](research/records.md#i01) | 2 | 0 | 4 | 0 | 6 |
-| [J　参数化广义空间族](research/records.md#j01) | 8 | 4 | 23 | 8 | 43 |
+| [J　参数化广义空间族](research/records.md#j01) | 8 | 4 | 28 | 8 | 48 |
 | [K　非交换广义空间](research/records.md#k01) | 1 | 8 | 15 | 1 | 25 |
-| **合计** | 15 | 22 | 151 | 24 | 212 |
+| **合计** | 15 | 22 | 156 | 24 | 217 |
 
 ### 部分（15）
 
@@ -350,7 +359,7 @@ flowchart TD
 - [K23](research/records.md#k23)　哪些包含线性映射的多项式子范畴允许相容的自由算符化？
 - [K25](research/records.md#k25)　交换限制和两种典范算符化何时与层化相容？
 
-### 已证（151）
+### 已证（156）
 
 - [A01](research/records.md#a01)　足够的测试族
 - [A02](research/records.md#a02)　全局理想恢复
@@ -488,6 +497,11 @@ flowchart TD
 - [J40](research/records.md#j40)　Artin 环上的恢复同构能否保留由张量对角指定的分裂商映射？
 - [J41](research/records.md#j41)　一般 Noether 环上，有限代数有截面且自同态集有限时能否整体恢复？
 - [J43](research/records.md#j43)　极大理想剩余域均代数闭的 Jacobson 环上，能否去掉有限型恢复的截面假设？
+- [J44](research/records.md#j44)　两有限型代数的张量对角同构时，分裂满射是否必为同构？
+- [J45](research/records.md#j45)　有正维纤维时，能否仍用非闭点处的值与微分恢复有限型代数？
+- [J46](research/records.md#j46)　无限底域上的有限可分扩张点处，第一因子给出的通常微分是否单射？
+- [J47](research/records.md#j47)　半局部 Noether 环上，闭纤维的几何点置换能否保证有限代数整体恢复？
+- [J48](research/records.md#j48)　两个方向的偏微分运算能否用同一复合同时得到可逆矩阵？
 - [K01](research/records.md#k01)　怎样把非交换底代数解释为参数空间，并恢复由自由积升阶的空间？
 - [K02](research/records.md#k02)　双边定义理想如何恢复？哪些系统分类可表闭子空间？
 - [K03](research/records.md#k03)　域上任意底代数的自然双边理想运算有哪些？
