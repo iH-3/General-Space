@@ -110,6 +110,7 @@ flowchart TD
   E11["E11 指定零同伦"] --> E02
   J02 -.-> D06
   C11["C11 保留关联对象"] --> C05["C05 恢复见证"]
+  C11 -->|超平面束| C06["C06 线性作图复杂度"]
   J02 --> J05["J05 有效参数可表性"]
   C05 -->|分离概形投影的截面| J05
   J02 --> J09["J09 判定嵌入族常值"]
@@ -130,6 +131,8 @@ flowchart TD
 [原稿 59](raw/59-finite-detection/finite-detection.pdf) 回答 [C07](research/records.md#c07)。比较实际像时，所有有限环都可能不够；比较闭方程组与齐次式取值时，分别见第 5 节和第 6–8 节。
 
 [原稿 60](raw/60-pencils/pencils.pdf) 回答 [J08](research/records.md#j08)：一般成员函子的两图判据见第 12 节，完整与不完整截线的区别见第 6、11 节。同秩邻接恢复射影束后，第 7–10 节处理 [J07](research/records.md#j07) 的射影情形。
+
+[原稿 62](raw/62-linear-constructions/linear-constructions.pdf) 给出 [C06](research/records.md#c06) 的作图上下界。从第 1 页的五步作图读起；第 4–6 节计算公式步数与并行深度，第 7–9 节讨论复用中间结果能节省多少步。
 
 **截面、系数与截断**
 
@@ -323,13 +326,13 @@ flowchart TD
 
 ## 按状态查找
 
-共 **217** 项，其中 **31** 项仍有待完成的工作。
+共 **217** 项，其中 **30** 项仍有待完成的工作。
 
 | 主题 | 部分 | 待研究 | 已证 | 反例 | 合计 |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | [A　测试代数、消失理想与局部化](research/records.md#a01) | 2 | 0 | 14 | 5 | 21 |
 | [B　理想运算、代数值与截面](research/records.md#b01) | 1 | 0 | 19 | 0 | 20 |
-| [C　朴素射影化与关联几何](research/records.md#c01) | 0 | 3 | 24 | 2 | 29 |
+| [C　朴素射影化与关联几何](research/records.md#c01) | 0 | 2 | 25 | 2 | 29 |
 | [D　相交、退化与取值变化](research/records.md#d01) | 0 | 0 | 10 | 1 | 11 |
 | [E　高阶截面与导出零点](research/records.md#e01) | 0 | 2 | 9 | 1 | 12 |
 | [F　索引系统、正则性与正合性](research/records.md#f01) | 0 | 1 | 20 | 3 | 24 |
@@ -338,7 +341,7 @@ flowchart TD
 | [I　纯净参数空间与子模空间](research/records.md#i01) | 2 | 0 | 4 | 0 | 6 |
 | [J　参数化广义空间族](research/records.md#j01) | 7 | 2 | 31 | 8 | 48 |
 | [K　非交换广义空间](research/records.md#k01) | 2 | 6 | 16 | 1 | 25 |
-| **合计** | 15 | 16 | 162 | 24 | 217 |
+| **合计** | 15 | 15 | 163 | 24 | 217 |
 
 ### 部分（15）
 
@@ -358,10 +361,9 @@ flowchart TD
 - [K22](research/records.md#k22)　固定交换化后，如何分类有限表示的仿射算符化？
 - [K24](research/records.md#k24)　交换子理想的全部逐阶商在什么条件下能恢复原算符化？
 
-### 待研究（16）
+### 待研究（15）
 
 - [C04](research/records.md#c04)　极值构型的轨道
-- [C06](research/records.md#c06)　线性作图的最少辅助对象
 - [C21](research/records.md#c21)　固定生成元数为 $\aleph_1$ 时，能否出现中间的实现数？
 - [E01](research/records.md#e01)　导出射影化的重构
 - [E06](research/records.md#e06)　高阶松比较的选择
@@ -377,7 +379,7 @@ flowchart TD
 - [K23](research/records.md#k23)　哪些包含线性映射的多项式子范畴允许相容的自由算符化？
 - [K25](research/records.md#k25)　交换限制和两种典范算符化何时与层化相容？
 
-### 已证（162）
+### 已证（163）
 
 - [A01](research/records.md#a01)　足够的测试族
 - [A02](research/records.md#a02)　全局理想恢复
@@ -416,6 +418,7 @@ flowchart TD
 - [C02](research/records.md#c02)　由轨道恢复模
 - [C03](research/records.md#c03)　局部生成元与层化
 - [C05](research/records.md#c05)　从关联像恢复见证
+- [C06](research/records.md#c06)　线性作图的最少辅助对象
 - [C07](research/records.md#c07)　有限域上的检测层次
 - [C08](research/records.md#c08)　轨道商如何处理函数与闭子空间？
 - [C10](research/records.md#c10)　域上有限维朴素射影空间的态射如何提升？

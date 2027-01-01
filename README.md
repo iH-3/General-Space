@@ -96,6 +96,7 @@
 | 59 | 有限域上的关联像与检测阶数 | [PDF](raw/59-finite-detection/finite-detection.pdf) · [TeX](raw/59-finite-detection/finite-detection.tex) |
 | 60 | 从关联恢复射影束与交比 | [PDF](raw/60-pencils/pencils.pdf) · [TeX](raw/60-pencils/pencils.tex) |
 | 61 | 交换子截断、矩阵表示与代数化 | [PDF](raw/61-commutator-towers/commutator-towers.pdf) · [TeX](raw/61-commutator-towers/commutator-towers.tex) |
+| 62 | 有理正规曲线的线性作图复杂度 | [PDF](raw/62-linear-constructions/linear-constructions.pdf) · [TeX](raw/62-linear-constructions/linear-constructions.tex) |
 
 第 01 篇第 1–3 节讨论广义点、仿射化与态射，第 4–5 节讨论零点闭包和理想系统，第 6–7 节讨论基变换与下降，第 8–11 节讨论朴素射影化、齐次理想与射影态射。
 
@@ -219,6 +220,8 @@
 
 第 61 篇给出一族两两不同构的两生成元代数：所有有限维表示能分开同一代数内的元素，却不能区分这些代数。第 3–4 节分别分类带标记的原代数与交换子截断塔（[K22](research/records.md#k22)、[K24](research/records.md#k24)）。第 6 节求出检测给定阶所需的最小矩阵维数，第 7–9 节给出双向字长判据。
 
+第 62 篇回答 [C06](research/records.md#c06) 的同模型上下界问题。只给一个动点，固定子空间免费，二元交与联结各算一步。圆锥曲线最少五步，扭三次曲线最少六步。一般有理正规曲线不复用中间结果时恰需 $2n+1$ 步，允许复用后只需对数阶。另给出最少并行轮数与任意换环下的作图。
+
 ## 编译
 
 各篇均使用 XeLaTeX，需安装 Noto Serif CJK SC 和 Noto Sans CJK SC 字体。在仓库根目录运行
@@ -290,4 +293,5 @@
 (cd raw/59-finite-detection && latexmk -xelatex finite-detection.tex)
 (cd raw/60-pencils && latexmk -xelatex pencils.tex)
 (cd raw/61-commutator-towers && latexmk -xelatex commutator-towers.tex)
+(cd raw/62-linear-constructions && latexmk -xelatex linear-constructions.tex)
 ```

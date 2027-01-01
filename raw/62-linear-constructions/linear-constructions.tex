@@ -1,0 +1,297 @@
+% !TeX program = xelatex
+% UTF-8. Run XeLaTeX twice. Fonts: Noto Serif CJK SC and Noto Sans CJK SC.
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec,mathrsfs,amsmath,amssymb,mathtools,booktabs,tikz,xcolor,fancyhdr,lastpage}
+\usepackage[left=25mm,right=25mm,top=25.5mm,bottom=24mm,headheight=26pt,headsep=8mm,footskip=12mm]{geometry}
+\definecolor{ink}{HTML}{193749}
+\definecolor{accent}{HTML}{006966}
+\definecolor{muted}{HTML}{506477}
+\definecolor{wash}{HTML}{EEF6F5}
+\usepackage[unicode,colorlinks,urlcolor=accent,linkcolor=accent,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={有理正规曲线的线性作图复杂度},pdfsubject={广义空间研究问题 C06}}
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1.4pt
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}广义空间\quad{\color{accent} / }\quad 关联几何与线性作图}
+\fancyhead[R]{\small\sffamily\color{accent}原始笔记\quad 62\enspace / \enspace C06}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}有理正规曲线的线性作图复杂度}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage\enspace{\color{muted}/\enspace\pageref*{LastPage}}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\linespread{1.24}\raggedbottom\emergencystretch=3em
+\newcommand{\topic}[1]{\clearpage\section[#1]{\color{ink}\sffamily #1}}
+\newcommand{\key}[1]{\par\smallskip{\sffamily\bfseries\color{accent}#1}\quad}
+\newcommand{\focus}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}%
+\noindent\colorbox{wash}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+
+\newcommand{\PP}{\mathbf P}
+\newcommand{\FF}{\mathbf F}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\src}[2]{\href{https://github.com/iH-3/General-Space/blob/6a155747d6d1290a99f8deaad9115e2690dc38c1/#1}{#2}}
+\newcommand{\where}[1]{\par\smallskip{\small\color{muted}#1\par}}
+\definecolor{ochre}{HTML}{AC4827}
+\begin{document}
+{\sffamily\bfseries\color{ink}\LARGE 有理正规曲线的线性作图复杂度\par}
+{\sffamily\color{accent}广义空间原始笔记 62\quad 2027 年 1 月 1 日\quad C06}
+
+\section[从一条数轴到一条抛物线]{\sffamily\color{ink}从一条数轴到一条抛物线}
+横轴上给一个动点 $T=(s,0)$。怎样只用联结与相交，作出 $Q=(s,s(s-1))$？假定图中固定直线 $J$、原点 $O$ 与两个指定方向的无穷远点已给出。每过一点作指定方向的平行线算一次联结。
+
+\begin{center}
+\begin{tikzpicture}[x=2.24cm,y=1.86cm,font=\small,>=stealth]
+\draw[muted,->] (-.26,0)--(2.68,0) node[right] {$x$};
+\draw[muted,->] (0,-.24)--(0,1.93) node[above] {$y$};
+\draw[muted,densely dashed] (1,-.24)--(1,1.93) node[above] {$J:\ x=1$};
+\draw[accent!60,very thick,domain=-.24:1.96,samples=80] plot(\x,{\x*(\x-1)});
+\draw[ink,thick] (1.8,-.23)--(1.8,1.90) node[above] {$L$};
+\draw[ink,thick] (-.1,1.9)--(2.02,-.22) node[below right] {$N$};
+\draw[ink,thick] (-.23,-.184)--(2.36,1.888) node[right] {$M$};
+\fill[ink] (0,0) circle(1.7pt) node[below=3pt,fill=white,inner sep=1pt] {$O$};
+\fill[ink] (1.8,0) circle(1.7pt) node[below left] {$T$};
+\fill[ochre] (1,.8) circle(2pt) node[above=4pt,fill=white,inner sep=1pt] {$P$};
+\fill[ochre] (1.8,1.44) circle(2.1pt) node[below right=2pt,fill=white,inner sep=1pt] {$Q$};
+\node[muted,below right] at (1,0) {$1$};
+\node[anchor=west,align=left,ink] at (3,1.44) {过 $T$ 作竖线 $L$，\\再作斜率 $-1$ 的 $N$。};
+\node[anchor=west,align=left,ink] at (3,.65) {$P=N\cap J$，作 $M=OP$。\\所求点为 $L\cap M$。};
+\node[anchor=west,accent] at (3,.04) {浅绿色曲线只示意轨迹。};
+\end{tikzpicture}
+\end{center}
+
+\key{不必删掉无穷远参数}
+用齐次坐标 $[X:Y:Z]$，令 $T=[s:0:w]$，竖直方向为 $V=[0:1:0]$，另一方向为 $D=[1:-1:0]$。以 $L=TV,\ N=TD$ 开始，五步给出
+\[
+           P=[w:s-w:w],\qquad Q=[sw:s(s-w):w^2].
+\]
+故 $X^2-XZ-YZ=0$。这只是 $[s^2:sw:w^2]$ 的可逆线性换坐标，特征二也成立。$w=0$ 时 $L=N$ 为无穷远线，但不需要把这两条线相交。此时 $P=Q=V$，最后相交的 $L,M$ 仍不同。$w\ne0$ 时 $P$ 的横坐标为一，直线 $OP$ 不竖直。
+
+\focus{这个五步方案不能再短。允许并行时最少四轮。高维有理正规曲线则出现另一种现象：若每个中间结果只能用一次，总步数恰为 $2n+1$；允许复用后，最少总步数降到对数阶。}
+
+\where{承接\src{raw/05-incidence-geometry/incidence.tex\#L176}{原稿 05 的 Steiner 构造}和\src{raw/05-incidence-geometry/incidence.tex\#L297}{最少辅助对象问题}。这里从一个动点出发，不把已配好参数的两束直线当作免费输入。}
+
+\topic{模型与结论}
+在任意域 $k$ 上，固定 $E=k^{n+1}$、$n\ge2$。输入和目标分别是
+\[
+ T=[s:w:0:\cdots:0],\qquad
+ Q_n=[s^n:s^{n-1}w:\cdots:sw^{n-1}:w^n].
+\]
+第 1 节在输入处交换了两坐标，输出也取了适于画图的基；第 5 节会直接作出上述标准坐标的 $Q_n$。
+
+\key{规则}
+在固定标架下，任意预先指定的有限组 $k$-线性子空间均可免费使用。每步只许对两个已有子空间取联结 $X+Y$ 或交 $X\cap Y$。一律按向量子空间计算，点的秩为一，超平面秩为 $n$。零与全空间也是常量。不准分支、不准另选动点，也不把坐标变换或对偶当作一步操作。计数包括输出，不含制备固定标架和常量的费用。
+
+下界只要求在 $k(w/s)$ 的泛点上成功，故不是比较有限域上的一张值表。上界程序在整个参数直线上有效，且允许任意换环（第 10 节）。
+
+\key{三种成本}
+电路允许任意复用，最少步数记 $S_n$。公式是树，除原始输入与常量外，任何计算结果再次使用都须重算，最少步数记 $F_n$。输入与常量深度为零，每步深度为两输入深度的最大值加一，最小输出深度记 $D_n$。把电路展开为树不改深度。
+
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+成本 & 结论 & 证明\\
+\midrule
+公式步数 & $F_n=2n+1$ & 第 4–5 节\\
+并行深度 & $D_n=\max\{4,1+\lceil\log_2(n+2)\rceil\}$ & 第 3–6 节\\
+电路步数 & $S_2=5,\quad S_3=6,\quad S_n=\Theta(\log n)$ & 第 3、7–9 节\\
+辅助对象 & 最少 $S_n-1$ 个不同的非常量中间对象 & 见下\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\key{辅助对象不等于同时占用的空间}
+电路中重复出现的对象可只算第一次；反之，任一程序按第一次出现的次序复用，便得到等量的门。这里不计输入、常量与最终答案，也不计算峰值存储。公式中按出现次数计的中间门有 $F_n-1$ 个，不一定互不相同。
+
+\topic{平面：五步下界与等号构型}
+平面中删去常量、重复与无用的门以后，每个新对象只能是两点的联线或两线的交点。以下证明只用到目标点不落在任何固定直线上。若某步在泛点上得到常量，就直接使用该常量；若返回已有对象，就直接复用。
+
+\key{定理 1}
+从固定直线上的一个动点 $T$ 出发，构造非退化圆锥曲线的动点至少需五步、四轮。五步达到时，除独立操作的顺序外，必有图示形式：
+\[
+     N=TD,\qquad P=N\cap J,\qquad L=TV,\qquad M=PO,\qquad Q=L\cap M ,
+\]
+其中 $J$ 固定，$D,V,O$ 是三个不同的固定点。
+
+\key{末步之前至少要有三条动线}
+输出是两条不同动线的交点。若此前只有这两条动线，第一条必过 $T$。第二条出现以前，所有新动点都是第一条线与定线的交点。第二条线必须经过某个已有动点，故它与第一条的交点正是那个动点，落在定线上，不可能是所求。另一方面，若没有除 $T$ 以外的中间动点，所有动线都过 $T$，也不行。故三条动线、一个中间动点和最后一次相交缺一不可。
+
+\key{为什么两条末线各取一个动点}
+恰好五步时，唯一中间动点 $P$ 不能由两条过 $T$ 的线相交产生。因此 $P$ 来自某条过 $T$ 的动线 $N$ 与定线 $J$ 的交。若末线之一为 $N$，另一条必经过 $T$ 或 $P$，交点仍是旧点。故两条末线都不是 $N$，且必须分别经过 $T,P$。联结 $T,P$ 只会重得 $N$，所以各需要一个固定中心。中心等于 $D$ 会重得 $N$，两末线共用中心则只给出固定点。\done
+
+\key{并行下界}
+第一轮只能得到通过 $T$ 的动线，第二轮以前没有新动点。故深度至多二的所有动线都过 $T$，第三轮相交不能得到目标。第 1 节的 $N,L$ 同时作，随后作 $P,M,Q$，正好四轮。
+
+\where{等号构型是必要形状，不表示任意选取三中心和截线都会给出非退化圆锥曲线。即使在无穷远处某些非相邻步骤产生同一对象，也不影响逐步作图。}
+
+\topic{次数与树的叶子：两个不同的下界}
+令 $z=w/s$，在 $k(z)$ 上计算。取子空间 $X$ 的 Plücker 坐标，通分并除去公因子后，记各坐标的最高次数为 $h(X)$。常量高度为零，$h(T)=1$，$h(Q_n)=n$。另称 $X$ 有满张成，若它不包含在任何固定真子空间内。因 $1,z,\ldots,z^n$ 线性无关，$Q_n$ 有满张成。
+
+\key{引理 2（门的高度）}
+\[
+           h(X+Y),\ h(X\cap Y)\ \le\ h(X)+h(Y).
+\]
+证明时不能只考虑两空间直和的情形。设交的维数为 $r$，取 $r$ 个固定坐标泛函，在交上限制为一组基的对偶坐标。用它们依次收缩 $X$ 的最高外积，所得非零外积代表 $X$ 与这些泛函的共同核之交。这个交是 $X\cap Y$ 在 $X$ 中的补空间。再与 $Y$ 的 Plücker 向量作外积就代表 $X+Y$。收缩不增次数，外积至多把次数相加，约去公因子只会降低次数。取零化子只置换坐标并改变符号，于是交也满足同一估计。\done
+
+\key{定理 3（公式下界）}
+去掉冗余门后，树中至少出现 $n$ 次输入，且常量叶至少比输入叶多两片，故 $F_n\ge2n+1$。
+
+\key{证明}
+由引理 2，根的高度不超过输入叶数。把常量子树缩为叶，删去返回某一操作数的门。对任一子树记
+\[
+                 b=\#\{\text{常量叶}\}-\#\{\text{输入叶}\}.
+\]
+常量叶的 $b=1$，输入叶的 $b=-1$。归纳证明每个内节点满足：含 $T$ 时 $b\ge0$；不含 $T$ 时 $b\ge1$，若还满张成则 $b\ge2$。
+
+直接使用输入叶只能作联结（与点取交只能给出零空间或该点本身），另一侧不含 $T$，故 $b\ge0$。其余门的两侧贡献非负。联结不含 $T$ 时，两侧都不含 $T$，故 $b\ge2$。交不含 $T$ 时至少一侧不含 $T$；若交还满张成，该侧也满张成，不能是常量叶，由归纳已贡献至少二。根是满张成且不同于 $T$ 的点。二叉树的内节点数比叶数少一，结论成立。\done
+
+\topic{逐条产生方程，同时达到公式步数和深度上界}
+记 $x=(x_0,\ldots,x_n)$，$H_i$ 为线性式 $w x_i-s x_{i+1}$。要得到 $Q_n$，只须取 $H_0,\ldots,H_{n-1}$ 的共同核。凡固定形式 $a,b$ 满足 $(a(T),b(T))=(s,w)$（用所给列代表计算），一步联结
+\[
+                     T+(\ker a\cap\ker b)=\ker(wa-sb)                 \tag{1}
+\]
+就能给出一个动超平面。括号内是一整个预置常量。
+
+\key{只有第二条方程不能直接照抄}
+用 (1) 分别作出 $H_0$ 和 $H_i+H_0$（$2\le i<n$）的核，共 $n-1$ 步。另令
+\[
+       P=(T+\langle e_1-e_2\rangle)\cap\ker x_1
+                 =[s:0:w:0:\cdots:0].
+\]
+此处 $e_i$ 从零编号。对 $P$ 用 $(x_0+x_1,x_1+x_2)$ 作 (1)，给出 $H_0+H_1$ 的核，三步完成。最后 $n-1$ 次二元交得到目标，总计 $2n+1$ 步。配合定理 3，公式步数已精确。$n=2$ 时也给出标准坐标的五步作图。
+
+\key{定理 4（深度下界）}
+深度不超过 $d\ge1$ 的子式，高度至多 $2^{d-1}$。若结果不含 $T$ 且满张成，则高度至多 $2^{d-1}-2$。
+
+第一句由第一轮高度至多一和引理 2 归纳。再同时证明：不含 $T$ 时上界至少减一；不含 $T$ 且满张成时至少减二。在 $d=1$ 时，不含 $T$ 的只能是固定真子空间。联结不含 $T$ 时两侧各减一；交不含 $T$ 时至少一侧减一，若还满张成则该侧也满张成，按归纳减二。故
+\[
+                         D_n\ge 1+\lceil\log_2(n+2)\rceil .
+\]
+
+\key{排布上界}
+上述公式中，$n-1$ 个核第一轮就绪，一个核第三轮就绪。深度 $d$ 的二叉交树在第一层以上有 $2^{d-1}$ 个位置，第三轮的核占同一子树内四个位置。故当 $n+3\le2^{d-1}$ 时可排下（空位删去，单支直接上提）。取 $d=1+\lceil\log_2(n+2)\rceil$，唯一差一格的情形是 $n+2$ 为二的幂。$n=2$ 已单独解决，其余见下节。
+
+\topic{把两条约束打包，补足最后一格}
+设 $n\ge4$。以下构造把两条约束合成一个深度三的子式，而不是分别占用一个和四个位置。其余 $n-2$ 条各占一个位置，总数恰是 $n+2$。
+
+\key{两组坐标}
+取两个固定的二分量线性映射
+\[
+ A(x)=(x_1,x_2),\qquad B(x)=(x_0+x_3,x_1+x_4),\qquad J(a,b)=(b,0).
+\]
+$(A,B)$ 满射。在输入代表上，$B(T)=l=(s,w)$，$A(T)=Jl$。用两条并行支路，各作一次联结、一次交：
+\[
+ \begin{split}
+ X&=\big(T+\ker(A-(J-I)B)\big)\cap\ker B,\\
+ Y&=\big(T+\ker B\big)\cap\ker A .
+ \end{split}
+\]
+两者都含 $K=\ker A\cap\ker B$。在商空间 $E/K$ 的 $(A,B)$ 坐标中，第一条先要求 $A-(J-I)B$ 落在 $\langle l\rangle$，再令 $B=0$。第二条先要求 $B$ 落在 $\langle l\rangle$，再令 $A=0$。因此
+\[
+        X/K=\langle(l,0)\rangle,\qquad Y/K=\langle(0,l)\rangle .
+\]
+第三轮作 $X+Y$，一次给出两对坐标的比例约束，即
+\[
+                         X+Y=\ker H_1\cap\ker(H_0+H_3).
+\]
+
+\key{其余工作}
+将它与 $\ker H_0$ 以及所有 $\ker(H_i+H_0)$（$2\le i<n,\ i\ne3$）相交。共有 $n-1$ 个待交对象，合计 $5+(n-2)+(n-2)=2n+1$ 步。按上一节的排布法，深度达到下界。$n=3$ 由第 5 节直接达到四轮，故第 2 节的深度公式全部成立。
+
+\focus{例如 $n=6$，首轮作其余四个超平面，第二、三轮两两相交。与此同时，本节两条支路在第三轮得到 $X+Y$。第四轮只需把两边相交。若仍用上一节的一条慢支路，四轮会缺一个位置。}
+
+\topic{复用的第一次节省：扭三次曲线}
+\key{上界：$n\ge3$ 时只用 $2n$ 步}
+复用第 5 节已经作出的 $\ker H_0$。与固定直线
+\[
+        F=\{(a,b,a-b,2b-a,0,\ldots,0):a,b\in k\}
+\]
+相交，得到 $P=[s:w:s-w:2w-s:0:\cdots:0]$。由于
+$(x_1+x_2,x_2+x_3)(P)=(s,w)$，一步联结便得到 $\ker(H_1+H_2)$。取代原来的三步支路，只增加两步。即使在特征二，上述两个和也仍是 $s,w$。
+
+\key{定理 5}
+在任意维数中，若输出为满张成的动点，且至多用五步，则其高度至多二。因此扭三次曲线恰需六步。
+
+\key{证明}
+删去无用、重复和常量门。末步必为交，两个操作数均满张成，不能有包含关系。它们都不可能是 $T$，至少一个不含 $T$。末步前至多四门。称不含 $T$ 的对象为脱离对象，考虑其中最早满张成的脱离对象 $Z$。
+
+第一次脱离只能把某个含 $T$ 的动空间 $L$ 与固定真子空间相交，所得记 $P$，不满张成。$Z$ 必由联结得到，否则已有更早的满张成脱离对象。故 $Z$ 最早在第三门出现。注意前两门各自高度至多一，因为第一门含 $T$，再与 $T$ 操作只会重复。
+
+\key{若 $Z$ 为第三门}
+前三门必为 $L,P,Z$，其中 $P\subset L$ 且 $Z=P+C$，$C$ 固定。它们全都含 $P$。末步前若再用一门，必须产生一个不含 $P$ 的满张成对象，否则输出含 $P$，不可能是满张成的点。交不行：满张成的交要求两侧满张成，而已有的此类对象都含 $P$。联结只能用 $T$ 和常量，故高度至多一。前三门也是依次与常量运算，高度均为一。由引理 2，输出高度至多二。
+
+\key{若 $Z$ 为第四门}
+前三门若有两个脱离对象，则只有第一门含 $T$，排除此情形的细节见下页。若只有一个脱离对象，它就是 $P$，则 $Z$ 必由 $P$ 与常量联结得到。
+
+\topic{小步数的下界与一般电路的增长率}
+\key{续证：第四门之前有两个脱离对象}
+此时前三门为 $L,P,R$，只有 $L$ 含 $T$。由于 $Z$ 是第一个满张成的脱离对象，末步只能交 $Z$ 和 $L$。若 $R$ 由交得到，它包含于 $L$（能参与交的动输入只有 $L,P,T$）。若 $R$ 由联结得到，它必含 $P$。不论哪种情形，$Z$ 的联结至少使用 $P,R$ 之一，故 $Z\cap L$ 包含 $P$ 或包含一个非零的 $R\subset L$。这些都不是满张成的点，矛盾。
+
+\key{续证：第四门之前只有一个脱离对象}
+该 $P$ 的高度至多一：产生它的含 $T$ 动空间最迟在第二门作出，之后与常量相交。故 $Z$ 高度至多一。另一末操作数若高度大于一，只能在第三门产生，此前是 $L,P$。两者可比，又有 $T\subset L$，所以唯一可能的增高运算为 $T+P$。这使末交包含 $P$，仍然矛盾。至此两个末操作数的高度都至多一。\done
+
+\key{定理 6（逐门上界）}
+置 $b_0=b_1=b_2=1$，$b_j=b_{j-1}+b_{j-3}$（$j\ge3$）。按拓扑顺序编号，任意删去重复和冗余门的电路在第 $j$ 门产生的高度至多 $b_j$。特别地
+\[
+                    S_n\ge\min\{j:b_j\ge n\}.
+\]
+证明：把 $T$ 编为零号。前三个指标已核验，$j=3$ 时高度至多二。对 $j\ge4$，只用一个动操作数时显然。若两动输入并非恰为前两门，则较早者至多为第 $j-3$ 门。若恰为前两门，第 $j-1$ 门必未直接使用第 $j-2$ 门，否则两者可比。故其高度至多 $b_{j-3}+b_{j-4}$。再加 $b_{j-2}$ 恰得 $b_j$。\done
+
+\where{若 $\alpha>1$ 是 $\alpha^3=\alpha^2+1$ 的实根，归纳有 $b_j\le\alpha^j$，故也有 $S_n\ge\lceil\log_\alpha n\rceil$。这是总步数下界，不是第 5 节的并行深度下界。}
+
+\key{具体读数}
+递推的开头为 $1,1,1,2,3,4,6,9,13,19,28,41,60,88$，从零号输入算起。例如高度 $64$ 至少需要十三门。第 9 节给出的二十三门方案还没有达到这个下界。第 7 节对高度三的结论则比只看递推多利用了末步的几何位置。
+
+\topic{不用逐条列方程：成块复制}
+设 $n=4h+r$，$h\ge1$，$0\le r\le3$。用 $A_j$ 表示前 $2j$ 个坐标内分别在每对 $(0,1),(2,3),\ldots$ 上取 $\langle(s,w)\rangle$ 所得的直和，其余坐标为零。起点是 $A_1=T$。
+
+\key{复制引理}
+设 $U,W$ 为不相交的固定坐标块（向量交为零），$f:U\to W$ 为固定同构。对已作出的 $X\subset U$，两步即得
+\[
+              f(X)=\bigl(X+\{u-f(u):u\in U\}\bigr)\cap W .
+\]
+消去 $U$ 分量即证。图空间是预置常量，不把施加 $f$ 当作免费运算。
+
+\key{定理 7（对数规模上界）}
+令 $\ell(h)$ 为从一出发的最短加法链长度，每一步可把已有两数相加，允许相同，$\ell(1)=0$。则
+\[
+                    S_n\le \min\{2n,\ 3\ell(h)+11+2r\}.
+\]
+
+\key{证明}
+若已有 $A_i,A_j$，把 $A_j$ 复制到从坐标 $2i$ 开始的下一块，再与 $A_i$ 联结，即得 $A_{i+j}$。取严格递增加法链，得到 $A_h$ 共需 $3\ell(h)$ 步。剩余费用如下：
+\begin{center}\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+动作（坐标区间含两端） & 步数\\
+\midrule
+将 $A_h$ 复制到 $[2h,4h-1]$，与原件联结 & 3\\
+将 $A_h$ 复制到 $[2h+1,4h]$，再从此块复制到 $[1,2h]$ & 4\\
+把后两块联结，得到从奇数位置开始的配对 & 1\\
+两组配对各补齐未使用的坐标空间，再取交 & 3\\
+对 $4h\le i<n$，用 (1) 加入 $H_i+H_0$ 再相交 & $2r$\\
+\bottomrule
+\end{tabular}
+\end{center}
+前两组配对恰好强制 $H_0,\ldots,H_{4h-1}$ 同时为零，其余约束补完目标。整个过程只用原来的 $n+1$ 个坐标。二进制逐位倍增与加一给出 $\ell(h)\le2\lfloor\log_2 h\rfloor$，与第 8 节合得对数阶。\done
+
+\focus{例如 $n=64$ 时 $h=16$。公式最少 $129$ 步，复用时至多 $23$ 步。这里只给出电路上界，不声称 $23$ 步最优，也不要求这套省步程序同时达到最小深度。}
+
+\topic{哪些改动会改变答案？}
+\key{整条参数线与任意换环}
+固定线性空间换成相应的自由模。通常射影点取线子丛；对任意交换环，在底上局部取可生成单位理想的 $(s,w)$。参数列乘以单位后给出同一子丛。各构造可在 $s$ 可逆与 $w$ 可逆两图检查。
+
+\begin{itemize}\setlength{\itemsep}{3pt}
+\item 共同核的约束行 $H_i$ 在任一图上都有单位最大子式（分别删去首列或末列）。完整行组及其可逆常系数换行后的任意子组都是分裂满射，故按任意二叉树逐步取交都与换环相容。
+\item 式 (1) 是沿固定满射取一条线的逆像。第 5、7 节的中间点由所列坐标直接消元，参数投影保留一对 $(s,w)$。第 6 节在固定商中恰为两个互补坐标块内的线，第 9 节的复制在两个坐标块内分量消元。这些操作给出的和与交都逐图分裂。
+\item 因此各步定义直和因子，且可沿任意环同态换底。这里不能把“各剩余域上秩相等”本身当作充分条件；也没有把含零轨道的朴素射影化替换进来。
+\end{itemize}
+
+\key{若给定的输入线位置另有规定}
+保持高维坐标不变，任意两条参数直线之间指定的射影对应都可额外用至多六步实现。先看同平面内的不同直线 $L,M$。若对应固定交点，则是一次透视：用交点向量 $e$ 和 $a\in L$ 为基，取线性代表使 $e\mapsto e,\ a\mapsto b\in M$，中心为 $\langle a-b\rangle$，联结再截取即可。
+
+否则取 $A\in L,B\in M$ 均异于交点且 $B\ne\phi(A)$，即使在二元域也能选择。中间线 $AB$ 上，先作固定 $A$ 且送 $\phi^{-1}(B)$ 到 $B$ 的射影对应，再作到 $M$ 的剩余对应，后者固定 $B$。共两次透视。若两线相同，先透视到另一条共面直线，故至多三次。异面时直接用第 9 节的复制引理。
+
+\where{这里的最少步数针对指定标准输入与输出，不宣称任意预设相对位置都有同一精确值。若改为每个高秩子空间必须逐点张成、计入固定标架制作费用，或仅要求在有限个有理点上正确，均须重新计数。}
+\end{document}

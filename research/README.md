@@ -4,7 +4,7 @@
 
 ## 收录范围
 
-以可单独回答的问题为单位。沿用 [v4 纲领](../reading/v4/RESEARCH.md) 的 42 项和题号，按篇补入已解决的核心问题、反例、后续讨论与原稿 15–61。旧版纲领作为历史记录保留。定义、例题中的引导问句和重复表述归到相应题目，跨篇复核见 [v5 总审计](../reading/v5/AUDIT.md) 和各卷证据表，v4 逐节证明细节见[原审校记录](../reading/v4/AUDIT.md)。讨论中的建议用“讨论”标注，须与正文已经证明的结论区分。
+以可单独回答的问题为单位。沿用 [v4 纲领](../reading/v4/RESEARCH.md) 的 42 项和题号，按篇补入已解决的核心问题、反例、后续讨论与原稿 15–62。旧版纲领作为历史记录保留。定义、例题中的引导问句和重复表述归到相应题目，跨篇复核见 [v5 总审计](../reading/v5/AUDIT.md) 和各卷证据表，v4 逐节证明细节见[原审校记录](../reading/v4/AUDIT.md)。讨论中的建议用“讨论”标注，须与正文已经证明的结论区分。
 
 | 原稿 | 主题与入口 |
 | --- | --- |
@@ -69,6 +69,7 @@
 | 59 | [有限域上的关联像、有限测试与射影重数](records.md#c07) |
 | 60 | [射影束与内蕴交比](records.md#j08)、[保关联自同构](records.md#j07) |
 | 61 | [原代数分类](records.md#k22)、[截断塔与代数化](records.md#k24)、[矩阵点](records.md#k05)与[检测维数](records.md#k06) |
+| 62 | [圆锥曲线与有理正规曲线的作图步数、深度及辅助对象](records.md#c06) |
 
 ## 随研究更新
 
@@ -85,6 +86,14 @@ python3 research/index.py --check
 校验覆盖 v4 题号保留、锚点、状态、关联目标、本地文件、源码行号范围和汇总一致性。移动源码段落后仍须人工复核链接指向的命题。
 
 ## 修订记录
+
+### 2027-01-01　原稿 62 · 有理正规曲线的线性作图复杂度
+
+[C06](records.md#c06) 从待研究改为已证。按原条目要求固定模型，并给出同模型的构造上、下界；不把高维电路的同阶界称为逐维精确最小值。保留 v5 编定时的状态。
+
+- [计数规则](../raw/62-linear-constructions/linear-constructions.tex#L75) 区分不同的活动辅助对象、公式步数和电路深度。[定理 1](../raw/62-linear-constructions/linear-constructions.tex#L110) 给出平面五步作图的必要形状，[定理 5](../raw/62-linear-constructions/linear-constructions.tex#L213) 与其[续证](../raw/62-linear-constructions/linear-constructions.tex#L227) 给出扭三次曲线的六步下界。
+- [高度与叶数](../raw/62-linear-constructions/linear-constructions.tex#L128) 和[超平面构造](../raw/62-linear-constructions/linear-constructions.tex#L149) 给出精确公式步数。[定理 4](../raw/62-linear-constructions/linear-constructions.tex#L164) 与[两组比例约束](../raw/62-linear-constructions/linear-constructions.tex#L175) 给出精确并行深度，涵盖二叉树刚好差一个位置的情形。
+- [定理 6](../raw/62-linear-constructions/linear-constructions.tex#L234) 与[定理 7](../raw/62-linear-constructions/linear-constructions.tex#L256) 对可复用电路给出对数阶的双边界。[第 10 节](../raw/62-linear-constructions/linear-constructions.tex#L281) 核验换环，并区分更换输入位置与固定输入的费用。
 
 ### 2027-01-01　原稿 61 · 交换子截断、矩阵表示与代数化
 
