@@ -4,7 +4,7 @@
 
 ## 收录范围
 
-以可单独回答的问题为单位。沿用 [v4 纲领](../reading/v4/RESEARCH.md) 的 42 项和题号，按篇补入已解决的核心问题、反例、后续讨论与原稿 15–55。旧版纲领作为历史记录保留。定义、例题中的引导问句和重复表述归到相应题目，跨篇复核见 [v5 总审计](../reading/v5/AUDIT.md) 和各卷证据表，v4 逐节证明细节见[原审校记录](../reading/v4/AUDIT.md)。讨论中的建议用“讨论”标注，须与正文已经证明的结论区分。
+以可单独回答的问题为单位。沿用 [v4 纲领](../reading/v4/RESEARCH.md) 的 42 项和题号，按篇补入已解决的核心问题、反例、后续讨论与原稿 15–56。旧版纲领作为历史记录保留。定义、例题中的引导问句和重复表述归到相应题目，跨篇复核见 [v5 总审计](../reading/v5/AUDIT.md) 和各卷证据表，v4 逐节证明细节见[原审校记录](../reading/v4/AUDIT.md)。讨论中的建议用“讨论”标注，须与正文已经证明的结论区分。
 
 | 原稿 | 主题与入口 |
 | --- | --- |
@@ -63,6 +63,7 @@
 | 53 | [有限剩余域的 Artin 局部环](records.md#j35)、[优秀 Hensel 局部环](records.md#j36)、[Noether 环上的完备局部恢复](records.md#j37)与[整体问题](records.md#j38) |
 | 54 | [整体恢复](records.md#j38)、[有理点处的微分](records.md#j39)、[保留分裂商](records.md#j40)、[有限自同态集](records.md#j41)、[小剩余域反例](records.md#j42)、[无截面恢复](records.md#j43) |
 | 55 | [正维纤维](records.md#j22)、[有限代数整体恢复](records.md#j38)、[分裂满射](records.md#j44)、[非闭点判据](records.md#j45)、[可分扩张点的微分](records.md#j46)、[半局部恢复](records.md#j47)、[同时可逆](records.md#j48) |
+| 56 | [融合自由积中的零元检测与模判据](records.md#k07) |
 
 ## 随研究更新
 
@@ -79,6 +80,14 @@ python3 research/index.py --check
 校验覆盖 v4 题号保留、锚点、状态、关联目标、本地文件、源码行号范围和汇总一致性。移动源码段落后仍须人工复核链接指向的命题。
 
 ## 修订记录
+
+### 2027-01-01　原稿 56 · 融合自由积中的零元检测与模判据
+
+[K07](records.md#k07) 从待研究改为已证，保留原题与原稿 44 的入口。v5 保留编定时的审计状态。
+
+- [引理 2](../raw/56-pushout-tests/pushout-tests.tex#L63) 通过无限重复直和及[共同模型](../raw/56-pushout-tests/pushout-tests.tex#L89)把两个模在底代数上的线性蕴含匹配转成相容作用，同时保留零化子。[定理 3](../raw/56-pushout-tests/pushout-tests.tex#L93) 给出任意交换幺环上的模判据。[引理 4](../raw/56-pushout-tests/pushout-tests.tex#L104) 和[定理 5](../raw/56-pushout-tests/pushout-tests.tex#L110) 给出域上的简式。
+- [命题 6](../raw/56-pushout-tests/pushout-tests.tex#L119) 确定平方零扩张测试的效力。[反例 7](../raw/56-pushout-tests/pushout-tests.tex#L133) 表明，即使再加上全部双边理想收缩也不充分。[定理 8](../raw/56-pushout-tests/pushout-tests.tex#L163) 用两侧线性蕴含闭包的最小公共不动点计算核。
+- [定理 9](../raw/56-pushout-tests/pushout-tests.tex#L185) 在 von Neumann 正则底代数上将判据化为双边理想收缩。[推论 10](../raw/56-pushout-tests/pushout-tests.tex#L206) 给出半单 Artin 情形的有限检验；[例 11](../raw/56-pushout-tests/pushout-tests.tex#L214) 说明单次推出中的理想迭代可能需要可数并。
 
 ### 2027-01-01　原稿 55 · 非闭纤维与张量对角的整体恢复
 

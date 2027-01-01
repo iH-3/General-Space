@@ -1,0 +1,225 @@
+% !TeX program = xelatex
+% UTF-8. Run XeLaTeX twice. Fonts: Noto Serif CJK SC and Noto Sans CJK SC.
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec,mathrsfs,amsmath,amssymb,booktabs,xcolor,fancyhdr,lastpage}
+\usepackage[left=25mm,right=25mm,top=25.5mm,bottom=24mm,headheight=26pt,headsep=8mm,footskip=12mm]{geometry}
+\definecolor{ink}{HTML}{193749}
+\definecolor{accent}{HTML}{006966}
+\definecolor{muted}{HTML}{506477}
+\definecolor{wash}{HTML}{EEF6F5}
+\usepackage[unicode,colorlinks,urlcolor=accent,linkcolor=accent,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={融合自由积中的零元检测与模判据},pdfsubject={广义空间研究问题 K07}}
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1.4pt
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}广义空间\quad{\color{accent} / }\quad 融合自由积与零元检测}
+\fancyhead[R]{\small\sffamily\color{accent}原始笔记\quad 56\enspace / \enspace K07}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}融合自由积中的零元检测与模判据}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage\enspace{\color{muted}/\enspace\pageref*{LastPage}}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\linespread{1.27}\raggedbottom\emergencystretch=3em
+\newcommand{\topic}[1]{\clearpage\section[#1]{\color{ink}\sffamily #1}}
+\newcommand{\key}[1]{\par\smallskip{\sffamily\bfseries\color{accent}#1}\quad}
+\newcommand{\focus}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}%
+\noindent\colorbox{wash}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\ann}{Ann}
+\DeclareMathOperator{\im}{im}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Mod}{\mathrm{Mod}}
+\newcommand{\pr}{\Theta}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\prev}[2]{\href{https://github.com/iH-3/General-Space/blob/d527841863e32b121dcfb748d4f54295e351d32c/raw/44-noncommutative/noncommutative.tex\#L#1}{#2}}
+\newcommand{\where}[1]{\par\smallskip{\small\color{muted}#1\par}}
+\begin{document}
+{\sffamily\bfseries\color{ink}\LARGE 融合自由积中的零元检测与模判据\par}
+{\sffamily\color{accent}广义空间原始笔记 56\quad 2027 年 1 月 1 日\quad K07}
+
+\section[从一个被消掉的幂等元开始]{\sffamily\color{ink}从一个被消掉的幂等元开始}
+沿用\prev{62}{原稿 44} 的约定。$k$ 是交换幺环，代数结合有幺，$k$ 在中心作用，允许零环。同态保幺并保持 $k$ 的作用。模均为幺模，双模的两种 $k$ 作用一致。固定集合宇宙，按需放大。对 $f:A\to B$ 考察
+\[
+  \text{对每个 }g:A\to C,\qquad C\longrightarrow C*_A B
+       \quad\text{单射。}                                             \tag{U}
+\]
+这里 $*_A$ 是结合代数的推出，不要求两像相互交换。这是\prev{351}{问题 K07}。
+
+\key{例 1}在域上将 $A=k\times k$ 对角嵌入 $B=M_2(k)$。取 $C=k$，让 $g$ 只留第一坐标。第二个幂等元在 $C$ 中为零，在 $B$ 中却是 $E_{22}$，生成整个双边理想。故推出为零。尽管对角投影给出 $A$ 双模收缩，换底后仍丢失了单位元。
+
+\focus{\textbf{答案。}一般 $k$ 上，定理 3 用模的子商与有限线性方程组刻画 (U)。当 $k$ 是域时，条件特别简单：任意左 $A$ 模上有限多个线性蕴含的真假组合，都要能在某个左 $B$ 模限制标量后同时重现。这里不要求原模本身能延拓。}
+
+\key{什么是线性蕴含？}在左 $A$ 模 $M$ 上，取有限齐次线性方程组并投影到一部分坐标，得到正原始公式（pp 公式）的解群
+\[
+          \varphi(M)=\{x\in M^r:\exists y,\ P x+Q y=0\}.
+\]
+矩阵系数在 $A$ 中，从左作用。解群是加法子群，未必是 $A$ 子模。以 $\pr(M)$ 表示所有真蕴含 $\varphi(M)\subseteq\psi(M)$ 的集合，两边自由变量相同。环作用经同态限制到 $A$ 时，也用此记号。
+
+\key{阅读顺序}第 2–4 节给出一般判据与域上简式。第 5 节否定“左右纯净加全部理想收缩已经足够”。第 6–8 节计算单次推出两条腿的核，并给出正则底代数的显式公式。
+
+\topic{两个模不必同构，只须线性蕴含相同}
+\key{引理 2（共同作用）}设 $V$ 为左 $B$ 模，$W$ 为左 $C$ 模。若限制到 $A$ 后 $\pr(V)=\pr(W)$，则存在左 $C*_A B$ 模 $L$，使
+\[
+     \ann_B L=\ann_B V,\qquad \ann_C L=\ann_C W.
+\]
+还可使 $\pr(L)=\pr(V)$。反过来，推出上的一个模自然给出两种作用，其 $A$ 模相同。
+
+\key{第一步：消去有限重数}令 $V'=V^{(\mathbb N)}, W'=W^{(\mathbb N)}$。pp 解群与直和交换：只须在元组的有限支撑上取见证，其余处填零。故这一步既不改 $\pr$ 也不改零化子。说明两个直和在 $A$ 模语言下初等等价，即所有一阶句子都同真同假。
+
+在这两个直和上同时对公式归纳，把任意公式化成同一组 pp 公式的布尔组合。原子公式是齐次线性等式。对存在量词只须处理析取范式的一项
+\[
+        \exists y\,\bigl(\varphi(x,y)\land
+                          \textstyle\bigwedge_i\neg\psi_i(x,y)\bigr), \tag{1}
+\]
+其中有限个肯定项已经合并；没有肯定项则取恒真。设 $H=\{y:\varphi(0,y)\}$，$H_i=\{y:\psi_i(0,y)\}$。式 (1) 等价于
+\[
+  (\exists y\,\varphi(x,y))\ \land\
+  \bigwedge_{i:\,H\subseteq H_i}
+     \neg\exists y\,(\varphi(x,y)\land\psi_i(x,y)).                   \tag{2}
+\]
+若 $H\subseteq H_i$，相交的陪集必使整个允许纤维落入禁止纤维。反向先取一个允许的 $y$。对每个 $H\not\subseteq H_i$，在 $x,y$ 支撑以外各选一个不同的新直和分量，加上原模中 $\varphi(0,-)$ 成立而 $\psi_i(0,-)$ 不成立的元组。这样不破坏允许条件，且每个需排除的公式都在专属分量上失败。对 $H\subseteq H_i$ 者，式 (2) 已经排除相交。
+
+决定式 (2) 中下标的恰是 $\pr$，所以两边用相同的布尔组合。无自由变量的 pp 公式总有零解，归纳完成。
+
+\where{这一步是模的 Baur–Monk 消去在无限重复直和上的特例。参阅 T. G. Kucera，\href{https://server.math.umanitoba.ca/~tkucera/ModelTheoryModules.pdf}{Introduction to the Model Theory of Modules}，pp elimination of quantifiers。}
+
+\topic{一般交换底环上的充要条件}
+\key{引理 2 的第二步}保留共同的 $A$ 模语言，各自另加互不重名的 $B$、$C$ 作用符号，把限制标量的等式写进理论。$V'$ 和 $W'$ 各自的完全理论限制到公共语言后相同。由 \href{https://staff.fnwi.uva.nl/b.vandenberg3/Onderwijs/Model_theory_2015/modeltheory_notes.pdf}{Robinson 联合相容定理（第 3 章 §1）}，两套理论有共同模型 $L$。两作用在 $A$ 上一致，故诱导推出作用。每个标量是否杀死全模由一阶句子判定，故零化子和所需的 $\pr$ 均保留。\done
+
+\key{测试资料}任取左 $A$ 模 $M$，写 $E=\End_k(M)$。在直积 $M^I$ 中取两个 $k$ 子模 $U\subseteq V$，要求它们在每个 $k$ 线性自同态（不要求可逆）逐坐标同时作用下稳定，故 $V/U$ 也是左 $A$ 模。$I$ 可以是任意集合。
+
+\focus{\textbf{定理 3（一般模判据）。}性质 (U) 等价于以下条件。对每个 $M$、每个非零 $t\in\End_k(M)$ 和每份有限的 $A$ 线性蕴含清单，存在上述 $I,U,V$ 及一个左 $B$ 模 $N$，使 $tV\not\subseteq U$，且 $V/U$ 和 $N$ 限制到 $A$ 后，在清单上逐项同真同假。}
+
+\textbf{证明。}允许的子商恰给出全部左 $E$ 模。事实上 $E\hookrightarrow M^M$，$u\mapsto(u(x))_{x\in M}$ 是左 $E$ 线性单射。自由左 $E$ 模嵌入相应直积，任意模又是自由模的商。反向由稳定性即得。
+
+必要性对 $A\to E$ 应用 (U)。取 $E*_A B$ 的左正则模，分别限制到 $E$、$B$，则 $t$ 作用非零，全部蕴含相同。充分性先固定 $M,t$。在两个相互独立的模论域上，分别写出 $E$ 模、$B$ 模公理，要求前者不被 $t$ 杀死，并逐条写出两边蕴含真值相同的句子。由假设每个有限部分有模型，由一阶紧致性可同时满足全部。引理 2 给出一个 $E*_A B$ 模，$t$ 在其上仍非零。
+
+最后给定 $A\to C$ 和 $0\ne c\in C$，取 $M=C$ 为限制标量的左正则模，$t$ 为左乘 $c$，它不杀死 1。沿 $C\to E$ 限制刚才的作用，就得到一个 $C*_A B$ 模，其上 $c$ 非零。\done
+
+\where{两侧可独立选模。右边的 $N$ 也可以只用子商来写：取左正则模 $B$ 的直和，模掉在所有左乘下稳定的子模。判据不需要先给同一个群装上两种相容作用。清单有限不表示只测有限维模。}
+
+\topic{域上只须直接比较两类左模}
+\key{引理 4}设 $R$ 为 von Neumann 正则环，即每个 $r$ 均有 $r=rsr$。两个左 $R$ 模若零化子相同，则它们满足相同的 $R$ 线性蕴含。
+
+\textbf{证明。}先说明每个矩形矩阵 $P$ 有内逆 $P^-$，即 $PP^-P=P$。把 $P$ 看作自由右模之间的映射。有限生成右理想是直和项：主右理想由幂等元 $rs$ 生成；若已有 $eR$，$e^2=e$，再加 $aR$ 就是 $eR\oplus(1-e)aR$，后项是 $(1-e)R$ 的直和项。对 $R^n$ 的有限生成子模投影到首坐标，像为直和项，故投影到像可分裂，核仍有限生成。按 $n$ 归纳，核在其余坐标中分裂；将像的截面写成图并用剪切变换拉直，即得子模在 $R^n$ 中分裂。于是 $P$ 到其像的满射以及像的包含都可分裂，得到内逆。
+
+在任意左模上，$\exists y,\ P x+Qy=0$ 等价于 $(1-QQ^-)P x=0$。故只须比较 $\ker H\subseteq\ker J$。因 $\ker H=\im(1-H^-H)$，这恰好要求 $J(1-H^-H)$ 的所有条目都在零化子中。\done
+
+\focus{\textbf{定理 5（域上判据）。}若 $k$ 是域，则 (U) 当且仅当每个左 $A$ 模 $M$ 都有左 $B$ 模 $N$ 满足 $\pr(M)=\pr(N)$，右边先限制到 $A$。也可以每次只要求一份任给的有限清单相符，并允许 $N$ 随清单而变。}
+
+\textbf{证明。}若 (U) 成立，则 $E=\End_k(M)$ 嵌入 $E*_A B$。域上线性映射可以选取核与像的补空间，所以 $E$ 正则。$M$ 和推出的左正则模都是忠实左 $E$ 模，故由引理 4 它们满足相同的 $E$ 线性蕴含，特别是 $A$ 上的蕴含。反向在定理 3 中直接取 $V=M,U=0$。有限清单版也如此。\done
+
+\key{重现不等于延拓}取 $A=k$、$B=M_2(k)$。任意非零向量空间与 $k^2$ 都忠实于 $k$，引理 4 说明它们有相同的线性蕴含。零模用零模重现，故 (U) 成立。但是一维空间不能延拓成 $M_2(k)$ 模，否则会有单射 $M_2(k)\to k$。
+
+\key{适用范围}充分性不需要 $k$ 是域。必要性这里用了 $\End_k M$ 的正则性；对一般 $k$ 使用定理 3，而不直接假定线性分裂。全部结论均可对相反环改写为右模版本。
+
+\topic{左右纯净与理想收缩合起来仍然不够}
+\key{命题 6}只让 $C$ 取平凡平方零扩张 $A\ltimes M$，$M$ 遍历 $A$ 双模，所得的检测条件等价于 $A\to B$ 作为左模和右模的映射都纯净。这对任意 $k$ 成立。
+
+\textbf{证明。}令 $Q=B\otimes_A M\otimes_A B$，$\iota(m)=1\otimes m\otimes1$。由张量代数的泛性质，推出为
+\[
+          T_B(Q)\big/\big\langle\iota(m)\iota(m'):m,m'\in M\big\rangle .
+\]
+给出到任意代数的同态，恰好是给出 $B$ 的同态和一个从 $M$ 出发的 $A$ 双模映射，其像两两相乘为零。关系齐次且在二次，故零次与一次不受影响，只须 $f$ 与每个 $\iota$ 单射。两侧纯净时，依次在两端扩张即得单射。反向，对任意左模 $L$ 取 $M=L\otimes_k A$，则 $\ell\mapsto\ell\otimes1$ 有 $k$ 线性左逆 $\ell\otimes a\mapsto a\ell$。复合 $\iota$ 后它经过 $L\to B\otimes_A L$，故后者单射。对右模取 $A\otimes_k L'$ 同理。\done
+
+另一必要条件是对每个双边理想 $I$ 有
+\[
+                    f^{-1}(B f(I) B)=I .                           \tag{3}
+\]
+这是因为与 $C=A/I$ 的推出正是 $B/Bf(I)B$。
+
+\key{反例 7（两类测试同时通过）}在任意域上取
+\[
+ A=k[\eps]/(\eps^2),\quad B=M_3(k)\times k,\quad C=M_2(k),
+ \qquad f(\eps)=(E_{12},0),\quad g(\eps)=E_{12}.
+\]
+两映射均保幺。$A$ 的唯一非零真理想 $(\eps)$ 在 $B$ 中生成 $M_3(k)\times0$，故 (3) 成立。分别取
+\[
+ (T,a)\longmapsto T_{22}+T_{12}\eps,\qquad
+ (T,a)\longmapsto T_{11}+T_{12}\eps .
+\]
+直接左乘和右乘 $E_{12}$ 核对，二者分别是左、右 $A$ 模收缩。
+
+然而在 $C$ 中 $\eps E_{21}+E_{21}\eps=1$；在 $B$ 中 $e=(E_{33},1)$ 满足 $e\eps=\eps e=0$。把等式左右同乘 $e$ 得 $e=0$。由 $E_{i3} E_{33} E_{3j}=E_{ij}$，此幂等元生成 $B$ 的单位理想，故推出是零环。两条腿起初都单射。
+
+\where{线性蕴含也能直接看见失败：在左正则模 $A$ 上 $\ker\eps\subseteq\im\eps$ 且模非零。在任何满足该蕴含的 $B$ 模上，$eM\subseteq\ker\eps\subseteq\im\eps$，再乘 $e$ 得 $eM=0$，于是只能是零模。}
+
+\topic{对任意两条腿算出推出的核}
+仍取一般交换底环 $k$。只使用 $A$ 的线性蕴含。给定它们的集合 $T$，定义
+\[
+    \mathcal L_B(T)=\bigcap_{N\in B\text{-}\Mod,\ T\subseteq\pr(N)}
+                              \pr(N),
+\]
+即在 $B$ 模中由 $T$ 强制成立的全部 $A$ 线性蕴含。对 $C$ 同样定义。每个交都有零模参加。这两个运算均保序、扩张、幂等。取
+\[
+ T_0=\varnothing,\qquad
+ T_{n+1}=\mathcal L_B(T_n)\cup\mathcal L_C(T_n),\qquad
+ T_\infty=\bigcup_{n\ge0}T_n .                                      \tag{4}
+\]
+由一阶紧致性，每个推论仅用到有限多条前提，故两运算保持递增并。于是 $T_\infty$ 正是最小公共不动点。
+
+\key{定理 8}令 $P=C*_A B$。则
+\[
+ \ker(C\to P)=
+ \bigcap_{W\in C\text{-}\Mod,\ T_\infty\subseteq\pr(W)}
+                  \ann_C W.                                       \tag{5}
+\]
+交换 $B,C$ 得另一条腿的核。对 $c\in C$，它在推出中为零当且仅当某一有限阶段 $T_n$ 中有有限个前提，在 $C$ 模中已强制 $cx=0$ 对所有 $x$ 成立。
+
+\textbf{证明。}任一 $P$ 模限制所得的 $A$ 模都满足 $T_\infty$，逐步归纳即可。因此式 (5) 右边的元素杀死 $P$ 的左正则模。
+
+反之，若 $c$ 不在右边，选取这样一个 $W$ 使 $cW\ne0$。对每个不属 $T_\infty$ 的蕴含，各取一个满足 $T_\infty$ 而使该蕴含为假的 $C$ 模；因 $\mathcal L_C(T_\infty)=T_\infty$，必可选取。把它们与 $W$ 一起取直和，得到 $W_*$。因为 pp 解群与直和交换，$\pr(W_*)$ 恰为 $T_\infty$。同样从 $B$ 模得到 $V_*$，没有反例要选时可取零模。由引理 2 得一个 $P$ 模，$c$ 在其上作用非零。最后对式 (5) 再用一次紧致性即得有限前提断言。\done
+
+\focus{式 (4) 只在两侧各自的模范畴中推理，式 (5) 则只在目标侧取零化子。有限证据的存在并不意味着对任意环都有可停机的判定算法。}
+
+\topic{正则底代数上只需迭代理想}
+对双边理想 $I\trianglelefteq A$ 写
+\[
+ \beta(I)=f^{-1}(B f(I) B),\qquad
+ \gamma(I)=g^{-1}(C g(I) C).
+\]
+从 $I_0=0$ 开始，置 $I_{n+1}=\beta(I_n)+\gamma(I_n)$，$I_\infty=\bigcup_n I_n$。双边理想的生成只用有限和，所以两运算保持递增并。它们均保序且扩张，故 $I_\infty$ 是最小公共不动点。
+
+\key{定理 9}若 $A$ 为 von Neumann 正则环，则
+\[
+ \begin{aligned}
+   \ker(C\to P)&=C g(I_\infty)C,\qquad
+   \ker(B\to P)=B f(I_\infty)B,\\
+   \ker(A\to P)&=I_\infty .
+ \end{aligned}                                                      \tag{6}
+\]
+特别地，(U) 等价于式 (3) 对所有双边理想成立。
+
+\textbf{证明。}任何从 $B,C$ 出发的相容同态对必杀死 $I_\infty$ 在两侧生成的理想：若其共同复合杀死 $I_n$，则它也杀死 $\beta(I_n)$ 和 $\gamma(I_n)$。因此可把三环换成
+\[
+   A'=A/I_\infty,\qquad B'=B/Bf(I_\infty)B,\qquad C'=C/Cg(I_\infty)C
+\]
+而不改推出。两条新腿均单射，因为达到了公共不动点。$A'$ 仍正则，故 $B',C'$ 的左正则模限制到 $A'$ 后都忠实，由引理 4 满足相同的线性蕴含。对这两个模用引理 2，得到推出上一个同时忠实于两侧商环的模。这证明式 (6)，也包括商为零的情形。
+
+若 (3) 成立，则 $\beta$ 为恒等，而 $\ker g$ 既是 $\gamma(0)$ 又是 $\gamma$ 的不动点，故 $I_\infty=\ker g$。式 (6) 给出 $C$ 一侧的核为零。必要性见第 5 节。\done
+
+\where{正则环上的单侧模均平坦。两条腿单射时，也可用 Chuang–Lazarev 的\href{https://www.degruyterbrill.com/document/doi/10.1515/forum-2019-0249/html}{引理 2.1、注 2.2}，将两环各作一次过滤的第一项，得到两侧嵌入。本文的证明改用线性蕴含。}
+
+\topic{有限个检验与不能有限停止的例子}
+\key{推论 10}若 $A=\prod_{i=1}^m A_i$ 是半单 Artin 环，$A_i$ 为单环，$e_i$ 为对应的中心幂等元，则 (U) 等价于
+\[
+             B/B f(1-e_i) B\ne0\qquad (1\le i\le m).                \tag{7}
+\]
+必要性取 $C=A_i$。反向，若双边理想 $I$ 不含第 $i$ 个因子，它在该分量上的投影为零，故 $B/Bf(I)B$ 满射到式 (7) 的商。$A_i$ 到后一个商是到非零环的保幺同态，必单射。遍历未被 $I$ 包含的因子就得到式 (3)。半单 Artin 环正则，适用定理 9。
+
+\key{交换正则情形}也只需检验 $B/Bf(\mathfrak m)B\ne0$ 对各极大理想成立。每个理想 $I$ 都等于包含它的极大理想之交：商仍正则，因而既约，且每个素商为正则整环，即域。逐个映入非零的相应商即可。
+
+\key{例 11（恰需可数并）}在域 $k$ 上取
+\[
+       A=\prod_{i\ge1} k,\qquad B=C=\prod_{j\ge1} M_2(k).
+\]
+$A$ 逐坐标取内逆，故正则。令 $f$ 将 $(1,2),(3,4),\ldots$ 的坐标成对送到对角线上，$g$ 则用 $(2,3),(4,5),\ldots$，丢掉第一个坐标。
+
+记 $J_n$ 为支撑包含在 $\{1,\ldots,n\}$ 的元素组成的理想。则 $I_n=J_n$。事实上 $\beta(J_n)$ 在奇数 $n$ 时多纳入下一坐标，偶数时不变；$\gamma(J_n)$ 在偶数 $n$ 时多纳入下一坐标（包括 $n=0$），奇数时不变。因为被前缀碰到的每个矩阵块中，一个对角矩阵单位就生成整个块；此前缀有限，未碰到的块始终为零。
+
+因此 $I_\infty=\bigoplus_{i\ge1} k$，每个有限阶段都还没有稳定。$C$ 一侧的核恰为 $\bigoplus_{j\ge1}M_2(k)$：每个单块都能生成，但有限和不能生成无限支撑。这是非零真理想，推出并没有变成零环。
+
+\focus{正则情形可把测试压缩到双边理想。一般情形中，反例 7 已说明只补上左右纯净仍有遗漏；漏掉的条件可以短到只有一条 $\ker\eps\subseteq\im\eps$。}
+\end{document}

@@ -197,13 +197,15 @@ flowchart TD
 ```mermaid
 flowchart TD
   K01["K01 自由积换底与升阶"] --> K02["K02 双边理想与闭子空间"]
-  K01 --> K07["K07 推出后的零元检测"]
+  K01 --> K07["K07 推出单射的模判据"]
   K02 -.-> K03["K03 自然双边理想运算"]
   K02 -.-> K05["K05 矩阵测试反例"]
   K05 -.-> K06["K06 有限维商的逆极限"]
   C01["C01 交换测试的齐次代表"] -.-> K04["K04 单位轨道的刚性"]
   K04 -.-> K08["K08 有限生成源模的线性提升"]
 ```
+
+[原稿 56](raw/56-pushout-tests/pushout-tests.pdf) 用有限线性蕴含给出 [K07](research/records.md#k07) 的一般判据。域上直接比较两类左模；von Neumann 正则底代数上，双边理想扩张后收缩不变即为充要条件。
 
 **非交换朴素射影空间**
 
@@ -288,7 +290,7 @@ flowchart TD
 | 参数化广义空间族 | [D02](research/records.md#d02) 构造重合轨迹，[J03](research/records.md#j03) 与 [J04](research/records.md#j04) 区分闭性条件 | 问题 A–E 依次为 [可表性](research/records.md#j05)、[纤维恢复](research/records.md#j06)、[关联自同构](research/records.md#j07)、[内蕴交比](research/records.md#j08)、[高阶刚性](research/records.md#j09)。 |
 | 纤维维数 | [D01](research/records.md#d01) 区分适当族的闭支集与逐点维数条件，给出射影方程的次数界 | [原稿 40 例 7](raw/40-dimension-jumps/dimension-jumps.tex#L166) 在同一族上比较切片、包含关系和分次片秩条件。 |
 | 射影交数 | [D07](research/records.md#d07) 证明长度守恒，给出无穷远全长与阈值判据 | [原稿 41 例 4](raw/41-projective-length/projective-length.tex#L111) 区分实际轨道与层化点；[例 9](raw/41-projective-length/projective-length.tex#L192) 区分超平面截长与整块重数。 |
-| 非交换测试 | [K01](research/records.md#k01) 用融合自由积换底，[K02](research/records.md#k02) 恢复双边定义理想。[K03](research/records.md#k03) 与 [K04](research/records.md#k04) 分别分类理想运算与轨道态射 | [K07](research/records.md#k07) 寻找零元检测的模判据。[K10](research/records.md#k10) 分类全部单位作用下的射影闭子空间，[K15](research/records.md#k15) 考察中心缩放下的高次方程。 |
+| 非交换测试 | [K01](research/records.md#k01) 用融合自由积换底，[K02](research/records.md#k02) 恢复双边定义理想。[K03](research/records.md#k03) 与 [K04](research/records.md#k04) 分别分类理想运算与轨道态射 | [K07](research/records.md#k07) 已由模判据解决；只验左右纯净和双边理想收缩仍不够。[K10](research/records.md#k10) 分类全部单位作用下的射影闭子空间，[K15](research/records.md#k15) 考察中心缩放下的高次方程。 |
 | 非交换轨道的线性提升 | [K08](research/records.md#k08) 给出有限生成源模的判据。[K11](research/records.md#k11) 刻画何时所有保零态射都能提升，[K12](research/records.md#k12) 在域上从轨道同构恢复任意模 | [K13](research/records.md#k13) 追问给定一次项后的歧义，[K16](research/records.md#k16) 考察轨道的集合层化。 |
 | 矩阵环上的射影几何 | [K09](research/records.md#k09) 用行空间描述每个秩层，最高秩对应幺模行 | [K14](research/records.md#k14) 追问保持秩和包含关系的双射何时能延拓到所有测试代数。 |
 | 矩阵表示能恢复什么 | [K05](research/records.md#k05) 给出全部有限阶矩阵测试都无法区分的代数 | [K06](research/records.md#k06) 计算有限维模遗忘函子的自然自同态环，区分分离元素与恢复代数。 |
@@ -299,7 +301,7 @@ flowchart TD
 
 ## 按状态查找
 
-共 **217** 项，其中 **37** 项仍有待完成的工作。
+共 **217** 项，其中 **36** 项仍有待完成的工作。
 
 | 主题 | 部分 | 待研究 | 已证 | 反例 | 合计 |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -313,8 +315,8 @@ flowchart TD
 | [H　纯净生成性与闭包](research/records.md#h01) | 0 | 2 | 6 | 2 | 10 |
 | [I　纯净参数空间与子模空间](research/records.md#i01) | 2 | 0 | 4 | 0 | 6 |
 | [J　参数化广义空间族](research/records.md#j01) | 8 | 4 | 28 | 8 | 48 |
-| [K　非交换广义空间](research/records.md#k01) | 1 | 8 | 15 | 1 | 25 |
-| **合计** | 15 | 22 | 156 | 24 | 217 |
+| [K　非交换广义空间](research/records.md#k01) | 1 | 7 | 16 | 1 | 25 |
+| **合计** | 15 | 21 | 157 | 24 | 217 |
 
 ### 部分（15）
 
@@ -334,7 +336,7 @@ flowchart TD
 - [J38](research/records.md#j38)　一般 Noether 环上的有限代数能否由张量对角整体恢复？
 - [K24](research/records.md#k24)　交换子理想的全部逐阶商在什么条件下能恢复原算符化？
 
-### 待研究（22）
+### 待研究（21）
 
 - [C04](research/records.md#c04)　极值构型的轨道
 - [C05](research/records.md#c05)　从关联像恢复见证
@@ -350,7 +352,6 @@ flowchart TD
 - [J07](research/records.md#j07)　参数族问题 C · 哪些分类空间的保关联自同构由环境诱导？
 - [J08](research/records.md#j08)　参数族问题 D · 能否由万有族的关联恢复内蕴交比？
 - [J19](research/records.md#j19)　要求对角同构保持张量因子置换能否恢复原空间？
-- [K07](research/records.md#k07)　怎样用模性质刻画任意推出后仍单射的结合代数同态？
 - [K13](research/records.md#k13)　固定万有代表的一次项轨道后，还能有多少个保零态射？
 - [K14](research/records.md#k14)　矩阵点上保持秩与包含关系的双射族何时可延拓为轨道自同构？
 - [K15](research/records.md#k15)　只按指定中心子环的单位缩放时，能否从射影零点函子恢复高次方程？
@@ -359,7 +360,7 @@ flowchart TD
 - [K23](research/records.md#k23)　哪些包含线性映射的多项式子范畴允许相容的自由算符化？
 - [K25](research/records.md#k25)　交换限制和两种典范算符化何时与层化相容？
 
-### 已证（156）
+### 已证（157）
 
 - [A01](research/records.md#a01)　足够的测试族
 - [A02](research/records.md#a02)　全局理想恢复
@@ -507,6 +508,7 @@ flowchart TD
 - [K03](research/records.md#k03)　域上任意底代数的自然双边理想运算有哪些？
 - [K04](research/records.md#k04)　全部结合代数测试下，域上有限自由模的朴素射影态射有哪些？
 - [K06](research/records.md#k06)　有限维表示及其遗忘函子的自然自同态环能恢复什么？
+- [K07](research/records.md#k07)　怎样用模性质刻画任意推出后仍单射的结合代数同态？
 - [K08](research/records.md#k08)　非交换底代数上有限生成模的保零轨道态射何时有线性提升？
 - [K09](research/records.md#k09)　矩阵环上的左单位轨道怎样按秩分层？
 - [K10](research/records.md#k10)　全部左单位作用下，有限生成模的射影可表闭子空间由哪些方程定义？

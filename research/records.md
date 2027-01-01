@@ -2098,9 +2098,13 @@ $JA/JD$ 到旧对象有普遍箭头，等价于 $D$ 在旧范畴有余等化子�
 
 ### K07　怎样用模性质刻画任意推出后仍单射的结合代数同态？
 
-**待研究** · 讨论 · [原稿 44 第 11 节末](../raw/44-noncommutative/noncommutative.tex#L351)
+**已证** · 专题 · [原稿 44 第 11 节末](../raw/44-noncommutative/noncommutative.tex#L351) · [原稿 56 引理 2](../raw/56-pushout-tests/pushout-tests.tex#L63) · [一般判据](../raw/56-pushout-tests/pushout-tests.tex#L93) · [域上判据](../raw/56-pushout-tests/pushout-tests.tex#L110) · [反例 7](../raw/56-pushout-tests/pushout-tests.tex#L133) · [核公式](../raw/56-pushout-tests/pushout-tests.tex#L163) · [正则情形](../raw/56-pushout-tests/pushout-tests.tex#L185) · [例 11](../raw/56-pushout-tests/pushout-tests.tex#L214)
 
 给定 $A\to B$，要求对每个 $A\to C$，从 $C$ 到融合自由积 $C*_A B$ 的同态都单射。寻求左右模或双模上的充要条件，以判别单箭头生成的筛在每次换底后能否检测零元。交换测试中关于张量积的判据不能直接用于该推出。
+
+**结论**　线性蕴含指同一组自由变量上两个有限齐次线性方程组的投影解群之间的包含。若 $k$ 是域，充要条件是：每份有限清单在任意左 $A$ 模上实现的真假组合，都能在某个左 $B$ 模限制到 $A$ 后同时实现。一般交换幺环 $k$ 上，对每个左 $A$ 模 $M$、非零 $t\in\mathrm{End}_k(M)$ 及每份清单，改为要求 $M$ 某直积中有在全部逐坐标对角 $k$ 线性自同态下稳定的两个子模 $U\subseteq V$，使 $tV\not\subseteq U$，且 $V/U$ 在清单上的真假组合能由左 $B$ 模重现。两侧的模可分别选取。有限清单不意味着有限维测试，也不主张算法可判定性。
+
+单个推出两侧的核由线性蕴含闭包的最小公共不动点给出。当 $A$ 为 von Neumann 正则环时，普遍单射等价于每个双边理想 $I$ 在 $B$ 中扩张后收缩仍得 $I$。一般情形下，这个条件与左右模纯净即使同时成立也不够。
 
 关联　[A12](#a12) · [A15](#a15) · [K01](#k01)
 
