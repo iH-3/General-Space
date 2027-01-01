@@ -2105,21 +2105,25 @@ $JA/JD$ 到旧对象有普遍箭头，等价于 $D$ 在旧范畴有余等化子�
 
 ### K05　所有有限阶矩阵值点及其直和、共轭和交织映射能恢复任意结合代数吗？
 
-**反例** · 专题 · [原稿 44 反例 5](../raw/44-noncommutative/noncommutative.tex#L320)
+**反例** · 专题 · [原稿 44 反例 5](../raw/44-noncommutative/noncommutative.tex#L320) · [原稿 61 定理 5](../raw/61-commutator-towers/commutator-towers.tex#L181) · [非既约参数](../raw/61-commutator-towers/commutator-towers.tex#L193) · [逐表示检验](../raw/61-commutator-towers/commutator-towers.tex#L292)
 
 域上的 $k\langle x,y\rangle/(xy-1)$ 与它的 Laurent 商具有相同的全部有限阶矩阵表示，允许所有交换参数代数。方阵的单侧逆必为双侧逆，无穷维移位却检测到 $yx-1$ 非零。两个代数甚至在交换性上有别。
 
-关联　[A01](#a01) · [K02](#k02) · [K06](#k06) · [K09](#k09)
+**加强**　即使两边都是两生成元、有限表示、左右 Noether 的无零因子代数，且各自的有限维表示都能分离元素，全部矩阵表示仍未必能区分代数。原稿 61 的对应保留任意交换参数、直和、换基和交织映射。若有限生成代数的域值表示分离元素，保持底空间与直和的表示对应来自原代数同构，当且仅当双向逐表示能用一致有界字长表示各生成元的像。
+
+关联　[A01](#a01) · [K02](#k02) · [K06](#k06) · [K09](#k09) · [K24](#k24)
 
 <a id="k06"></a>
 
 ### K06　有限维表示及其遗忘函子的自然自同态环能恢复什么？
 
-**已证** · 专题 · [原稿 44 命题 6](../raw/44-noncommutative/noncommutative.tex#L338) · [多项式环的例子](../raw/44-noncommutative/noncommutative.tex#L349)
+**已证** · 专题 · [原稿 44 命题 6](../raw/44-noncommutative/noncommutative.tex#L338) · [多项式环的例子](../raw/44-noncommutative/noncommutative.tex#L349) · [原稿 61 定理 6](../raw/61-commutator-towers/commutator-towers.tex#L201) · [共同字长](../raw/61-commutator-towers/commutator-towers.tex#L304)
 
 域上保留有限维左模、全部交织映射和到底层向量空间的遗忘函子，其自然自同态代数是所有有限维商代数的逆极限。作用映射的核是有限维表示的交核，有限维底代数可恢复。即使交核为零，典范映射也可能不满。这里仅取域值表示，未把任意交换参数上的表示数据等同于此极限。
 
-关联　[A01](#a01) · [A08](#a08) · [K05](#k05)
+**检测阶数**　对原稿 61 的 $H_p$，域值表示若使 $t$ 有幂零指数 $m$，Jordan 块必须含从一到 $m$ 的每种尺寸。恰落在 $C^j\setminus C^{j+1}$ 的元可被某个 $(j+1)(j+2)/2$ 维表示检测，且不能再小。这个界不适用于非既约交换参数。
+
+关联　[A01](#a01) · [A08](#a08) · [K05](#k05) · [K24](#k24)
 
 <a id="k07"></a>
 
@@ -2283,9 +2287,13 @@ $JA/JD$ 到旧对象有普遍箭头，等价于 $D$ 在旧范畴有余等化子�
 
 ### K22　固定交换化后，如何分类有限表示的仿射算符化？
 
-**待研究** · 讨论 · [原稿 46 第 12 节](../raw/46-operatorization/operatorization.tex#L352)
+**部分** · 专题 · [原稿 46 第 12 节](../raw/46-operatorization/operatorization.tex#L352) · [原稿 61 定理 2](../raw/61-commutator-towers/commutator-towers.tex#L100) · [中心交换子族](../raw/61-commutator-towers/commutator-towers.tex#L320)
 
 给定有限表示的交换 $R$-代数 $B$，按保标记同构分类有限表示的结合代数 $H$ 及 $H_{\mathrm{ab}}\simeq B$。K18 判定某组关系是否给出提升，还需判定换生成元和换关系后的提升是否同构。
+
+**进展**　在 $k=\mathbf Q$ 上以 $[u,v]=t,\ [v,t]=0,\ [u,t]=t^2p(t)$ 定义 $H_p$，其中 $p(0)\ne0$。固定交换化 $k[u,v]$，则 $H_p,H_q$ 保标记同构当且仅当 $p=q$。忘掉标记后同构当且仅当存在非零标量 $a,c$ 使 $cq(t)=ap(at)$。证明从交换子理想的右生成元与其中心化子出发，不预设同构保持坐标。
+
+对交换整环 $A\supset\mathbf Q$ 和中心非零非单位元 $t$，另有 $W(A,t)$ 的分类，取决于中心、主理想与标记下的生成元一阶数据。任意有限表示交换化上的一般分类仍未完成。
 
 关联　[K18](#k18) · [K24](#k24)
 
@@ -2303,13 +2311,17 @@ $JA/JD$ 到旧对象有普遍箭头，等价于 $D$ 在旧范畴有余等化子�
 
 ### K24　交换子理想的全部逐阶商在什么条件下能恢复原算符化？
 
-**部分** · 讨论 · [原稿 46 第 12 节](../raw/46-operatorization/operatorization.tex#L356) · [卷 09 §8](../reading/v5/09-noncommutative.tex#L159) · [分离反例](../reading/v5/09-noncommutative.tex#L168)
+**部分** · 讨论 · [原稿 46 第 12 节](../raw/46-operatorization/operatorization.tex#L356) · [卷 09 §8](../reading/v5/09-noncommutative.tex#L159) · [分离反例](../reading/v5/09-noncommutative.tex#L168) · [原稿 61 截断分类](../raw/61-commutator-towers/commutator-towers.tex#L136) · [中心](../raw/61-commutator-towers/commutator-towers.tex#L166) · [双向有界](../raw/61-commutator-towers/commutator-towers.tex#L237) · [分次](../raw/61-commutator-towers/commutator-towers.tex#L251) · [单向反例](../raw/61-commutator-towers/commutator-towers.tex#L255) · [线性代价](../raw/61-commutator-towers/commutator-towers.tex#L266) · [中心形式邻域](../raw/61-commutator-towers/commutator-towers.tex#L320) · [曲线例](../raw/61-commutator-towers/commutator-towers.tex#L334)
 
 记 $C_H$ 为交换子生成的双边理想，固定标记 $H/C_H\simeq B$。在何种有限性与分离条件下，系统 $H/C_H^m$ 的保标记相容同构足以推出原代数的保标记同构？由逆极限先得到的是相应完备化。
 
 **进展**　双方完备分离，或一方的交换子理想幂零而另一方分离，足以恢复。双方分离且一方为左或右 Artin 环时也足够。取 $H=k\langle x,y,t\rangle/(tx-xt,ty-yt,xy-yx-t)$ 与 $H[(1+t)^{-1}]$，两者均有限表示、无零因子、交换子进分离且各阶商相容同构，但单位群中的非常数单位将二者区分。仍缺一般恢复判据。
 
-关联　[K06](#k06) · [K18](#k18) · [K22](#k22)
+**固定更多不变量仍不足**　原稿 61 的带标记 $H_p$ 由整个 $p$ 分类，带标记相容塔却只由 $p(0)$ 分类。同一常数项时可逐层固定 $t$。取 $p=1+t+ct^2$ 得到无穷多个即使忘标记也两两不同构的例子，均左右 Noether、有限表示、无零因子、交换子进分离，原中心和完备中心都是 $\mathbf Q$，单位只有非零标量。对中心交换子族 $W(A,t)$，塔从下一层中心的像恢复 $A/t^m A$，但不一定恢复 $A$。
+
+**恢复条件**　域上有限生成且分离时，原代数保标记同构等价于在任意高的层上能找到双向字长一致有界的保标记同构，不要求各层预先相容。对指定相容塔，同样的界等价于该塔同构可代数化，且提升唯一。单向有界仍可能失败。另若保留非负分次、交换子理想只含正次项，则保次相容同构总能唯一代数化。仅由一般有限性与分离条件保证恢复的范围仍待研究。
+
+关联　[K06](#k06) · [K18](#k18) · [K22](#k22) · [K05](#k05)
 
 <a id="k25"></a>
 

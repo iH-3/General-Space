@@ -1,0 +1,360 @@
+% !TeX program = xelatex
+% UTF-8. Run XeLaTeX twice. Fonts: Noto Serif CJK SC and Noto Sans CJK SC.
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec,mathrsfs,amsmath,amssymb,booktabs,xcolor,fancyhdr,lastpage}
+\usepackage[left=25mm,right=25mm,top=25.5mm,bottom=24mm,headheight=26pt,headsep=8mm,footskip=12mm]{geometry}
+\definecolor{ink}{HTML}{193749}
+\definecolor{accent}{HTML}{006966}
+\definecolor{muted}{HTML}{506477}
+\definecolor{wash}{HTML}{EEF6F5}
+\usepackage[unicode,colorlinks,urlcolor=accent,linkcolor=accent,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={交换子截断、矩阵表示与代数化},pdfsubject={广义空间研究问题 K22、K24}}
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1.4pt
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}广义空间\quad{\color{accent} / }\quad 非交换测试与算符化}
+\fancyhead[R]{\small\sffamily\color{accent}原始笔记\quad 61\enspace / \enspace K22、K24}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}交换子截断、矩阵表示与代数化}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage\enspace{\color{muted}/\enspace\pageref*{LastPage}}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\linespread{1.24}\raggedbottom\emergencystretch=3em
+\newcommand{\topic}[1]{\clearpage\section[#1]{\color{ink}\sffamily #1}}
+\newcommand{\key}[1]{\par\smallskip{\sffamily\bfseries\color{accent}#1}\quad}
+\newcommand{\focus}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}%
+\noindent\colorbox{wash}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\gr}{gr}
+\newcommand{\QQ}{\mathbf Q}
+\newcommand{\HH}{H}
+\newcommand{\R}{\mathcal R}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\src}[2]{\href{https://github.com/iH-3/General-Space/blob/fdc2a0346512c4171ac5d0519b438d2753c382b4/#1}{#2}}
+\newcommand{\where}[1]{\par\smallskip{\small\color{muted}#1\par}}
+\begin{document}
+{\sffamily\bfseries\color{ink}\LARGE 交换子截断、矩阵表示与代数化\par}
+{\sffamily\color{accent}广义空间原始笔记 61\quad 2027 年 1 月 1 日\quad K22、K24\quad 兼论 K05、K06}
+
+\section[矩阵能分开元素，能否分开代数？]{\sffamily\color{ink}矩阵能分开元素，能否分开代数？}
+取 $k=\QQ$，对 $p\in k[t]$、$p(0)\ne0$ 定义结合幺代数
+\[
+ H_p=k\langle u,v,t\rangle/
+ \big([u,v]-t,\ [v,t],\ [u,t]-t^2p(t)\big),\qquad [a,b]=ab-ba .
+\]
+消去 $t$ 后只需两个生成元、两条关系。令 $C_H$ 为所有交换子生成的双边理想，称 $H/C_H^m$（$m\ge1$）及过渡映射为截断塔。本族以 $u,v$ 固定交换化 $B=k[u,v]$。保标记指在 $B$ 上诱导恒等，不要求在原代数中固定提升。
+
+\focus{取 $p_c=1+t+ct^2$，$c=1,2,3,\ldots$。这些代数即使忘掉标记也两两不同构。但它们的截断塔可以相容同构，且逐阶固定 $t$；全部有限阶矩阵表示也自然对应。与此同时，有限维表示在每个代数内部都能分开任意两个不同元素。}
+
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+保留哪些数据 & 在本族中能读出什么\\
+\midrule
+带标记的原代数 & 整个多项式 $p$（第 3 节）\\
+带标记的截断塔 & 恰为常数项 $p(0)$（第 4 节）\\
+矩阵表示、直和与交织 & 同一常数项给出同一套数据（第 5 节）\\
+至多 $n$ 维的域值表示 & 交核恰为 $C_H^{\lfloor(\sqrt{8n+1}-1)/2\rfloor}$（第 6 节）\\
+附加双向统一字长界 & 有限生成、分离时恢复原代数（第 7 节）\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\key{与已有反例的区别}
+这里所有代数都是左右 Noether 的无零因子环，交换子进分离，中心为 $k$，单位群为 $k^\times$。不必局部化引入新单位，也不靠杀掉有限维表示看不到的元素。第 8–9 节量化字长代价，并说明恢复原代数还要记住哪些矩阵运算。第 10–11 节另考察交换子为中心元的族。
+
+\where{问题见\src{raw/46-operatorization/operatorization.tex\#L352}{原稿 46 第 12 节}。比较\src{reading/v5/09-noncommutative.tex\#L159}{卷 09 第 8 节}的完备性与局部化例子，以及\src{raw/44-noncommutative/noncommutative.tex\#L320}{原稿 44 第 5、6 个结论}。本族取特征零；第 7 节的有界判据与特征无关。}
+
+\topic{标准形与三个内在量}
+令 $R=k[t,v]$，置 $\delta_p=t\partial_v+t^2p(t)\partial_t$。关系给出 $u f=f u+\delta_p(f)$（$f\in R$）。因此
+\[
+                       H_p=\bigoplus_{i\ge0}R u^i .                    \tag{1}
+\]
+确实，移项给出张成。在 $R[s]$ 上令 $u$ 作用为 $s+\delta_p$，其中 $\delta_p(s)=0$，$R$ 按乘法作用。把标准形 $\sum f_i u^i$ 作用于 $1$ 得 $\sum f_i s^i$，从而表示唯一。
+
+\key{命题 1}
+$H_p$ 左右 Noether 且无零因子，单位恰为非零标量。且
+\[
+ C_{H_p}=tH_p=H_pt,\qquad C_{H_p}^m=\bigoplus_{i\ge0}t^m R u^i,\qquad
+ \bigcap_m C_{H_p}^m=0 .
+\]
+$t$ 的中心化子恰为 $R$，而整个代数的中心为 $k$。
+
+\key{证明}
+按 $u$ 的次数过滤，伴随分次环为 $R[U]$，故非零元相乘次数相加。单位只能来自 $R^\times$。任一左理想的首项理想有限生成，提升齐次生成元后逐次消去最高项，即生成原左理想；右侧相同。
+
+由 $ut=t(u+tp)$、$tu=(u-tp)t$（此处 $p=p(t)$），$t$ 正规。它本身为交换子，模它后恰为 $k[u,v]$，故理想与分离性由 (1) 得到。若 $X$ 的 $u$ 次数为 $d>0$、首系数为 $f_d$，则
+\[
+                [X,t]=d f_d\,t^2p(t)u^{d-1}+\text{低次项} .        \tag{2}
+\]
+所以与 $t$ 交换等价于在 $R$ 内。中心元还须满足 $\delta_p f=0$。若 $f$ 的 $t$ 次数为 $b>0$，$t^2p\partial_t f$ 的 $t$ 次数为 $b+1+\deg p$。当 $\deg p>0$ 时不可能被 $t\partial_v f$ 抵消；常数 $p$ 时首系数须满足 $a'(v)+bp(0)a(v)=0$，无非零多项式解。故 $f$ 与 $t$ 无关，再得 $f$ 为常数。\done
+
+\focus{关键是 $t$ 生成整个交换子理想作为右理想。任意另一生成元与它互为右倍数，无零因子性使两个乘子互逆，因而只能相差非零标量。截断以后，新的单位会破坏这条推理。}
+
+\topic{原代数的全部同构}
+\key{定理 2（K22 的一个完整子族）}
+以下将目标 $H_q$ 的生成元仍记为 $t,u,v$。所有 $k$-代数同构 $H_p\to H_q$ 恰为
+\[
+ \begin{split}
+ t&\longmapsto a t,\qquad u\longmapsto c u+b(t,v),\\
+ v&\longmapsto (a/c)v+\beta,\qquad c\,q(t)=a\,p(at),
+ \end{split}                                                        \tag{3}
+\]
+其中 $a,c\in k^\times$，$\beta\in k$，$b\in k[t,v]$。故带标记同构当且仅当 $p=q$；不带标记则允许自变量与多项式值各自缩放。
+
+\key{证明}
+由命题 1，同构将 $t$ 送到 $at$，于是也把两边的中心化子 $R$ 对应起来。多项式环自同构在固定 $t$ 的缩放后，必把 $v$ 送到 $dv+e(t)$，$d\in k^\times$：比较它和逆映射对 $v$ 的次数，再比较首系数。
+
+设 $u$ 的像为 $X$。由
+\[
+                  [X,at]=a^2t^2p(at)
+\]
+和 (2)，$X$ 对 $u$ 的次数只能为一，写成 $c(t,v)u+b(t,v)$。逆映射也有此形，复合取首系数可知 $c$ 是 $R$ 的单位。于是 $c q(t)=a p(at)$。再用 $[u,v]=t$ 得
+\[
+                    c\big(d+tq(t)e'(t)\big)=a .
+\]
+取常数项得 $cd=a$，故 $e$ 为常数。反向直接检验三式，且像含全部生成元，标准形首项不消失，故是同构。固定交换化迫使 $c=d=1,\ \beta=0,\ b(0,v)=0$，从而 $a=1$。\done
+
+\key{两个具体后果}
+若 $p(0)=q(0)=1$，则 $c=a$，须有 $q(t)=p(at)$。第 1 节的 $p_c$ 的一次项又迫使缩放为一，故两两不同构。另一方面，同一个 $H_p$ 的保标记自同构仅为 $u\mapsto u+t b_1(t,v)$，固定 $v,t$。
+
+\where{这里的分类允许任意代数同构，并未预先假设它保持书写出的生成元、标准形或过滤。正是由交换子理想和中心化子恢复了可用的坐标。}
+
+\topic{全部逐阶商只记住一个系数}
+以下略写 $C=(t)$、$H_{p,m}=H_p/C^m$。由 $[H_p,t]\subseteq C^2$ 和乘积法则，
+\[
+ [H_p,C^i]\subseteq C^{i+1},\qquad [C^i,C^j]\subseteq C^{i+j+1}
+                   \quad(i,j\ge0).                                  \tag{4}
+\]
+第二式可在 $t^i a,t^j b$ 上展开，约定 $C^0=H_p$。
+
+\key{定理 3}
+带标记的截断塔相容同构当且仅当 $p(0)=q(0)$。必要性已经由第三层判定；充分方向的同构还可固定每一层的 $t$。
+
+\key{必要性}
+在第三层，带标记同构把 $u,v$ 送为 $u+A,v+B$，其中 $A,B\in C$（目标中取像理想）。由 (4)，$t$ 的像为 $t+D,\ D\in C^2$。于是
+\[
+ [u+A,t+D]\equiv [u,t]\equiv t^2q(0)\pmod{C^3}.
+\]
+同时它等于 $(t+D)^2p(t+D)$。由标准形 $t^2$ 在第三层非零，得结论。
+
+\key{充分性}
+在 $k[[t]]$ 内置
+\[
+ r=p/q,\qquad F(0)=0,\qquad
+ F'(t)=\frac{1/p(t)-1/q(t)}{t}.
+\]
+常数项相同且非零，分子可除以 $t$，逐项积分有唯一解。在每一层取
+\[
+                 t\mapsto t,\qquad u\mapsto r(t)u,\qquad
+                            v\mapsto v+F(t).                           \tag{5}
+\]
+这里仅用模 $t^m$ 的多项式。由于 $t^2\partial_t$ 保持 $(t^m)$，可先按级数验算再截断。第一条交换关系变为
+\[
+ [ru,v+F]=r(t+t^2qF')=t,
+\]
+另外两条由 $rq=p$ 及 $[v,t]=0$ 得到。交换 $p,q$ 即把 $r,F$ 换成 $r^{-1},-F$，给出相容逆映射。$r(0)=1$，所以保标记。\done
+
+\focus{例如从 $p=1$ 到 $q=1+t$，取 $u\mapsto(1+t)^{-1}u$，$v\mapsto v+\log(1+t)$。两式在每个商上都是有限多项式，但不能由原代数间的同构实现。}
+
+\topic{中心、矩阵点与全部交织映射}
+\key{命题 4}
+即使取完备化，本族的中心仍是 $k$。更精确地，
+\[
+               Z(H_{p,m})=k+C^{m-1}/C^m.
+\]
+右边的和在 $m=1$ 时就是全部交换化。
+
+\key{证明}
+末层由 (4) 与一切元素交换。反之，减去常数后，若一个非零元最低阶为 $j<m-1$，写成 $t^j f(v,u)$ 加高阶项，按 (1) 排序。分别与 $v,u$ 作交换子，取 $t^{j+1}$ 项得到
+\[
+            [v,\cdot]:-\partial_u f,\qquad
+            [u,\cdot]:\partial_v f+jp(0)f .
+\]
+二者同时为零时，$j=0$ 只允许常数，$j>0$ 连非零常数也不允许。故中心如上。取下一层中心的像只剩标量，逆极限的中心也只剩标量，因为到每一层均满射。\done
+
+\key{定理 5（加强 K05 的反例）}
+若 $p(0)=q(0)$，则对于任意交换 $k$-代数 $D$、任意 $n\ge1$，两代数在 $M_n(D)$ 中的表示自然一一对应。这些对应保持底模、直和、换基和全部交织映射。两边的有限维域值表示又都分离元素。
+
+\key{证明}
+在任一表示中，以 $U,V,T$ 记三生成元的像。因 $V,T$ 交换，
+\[
+                     T^j=[UT^{j-1},V]\qquad(j\ge1).
+\]
+各次幂的迹为零。Newton 恒等式在 $D$ 上可除以正整数，故特征多项式为 $X^n$，Cayley–Hamilton 给出 $T^n=0$。因 $C^n=t^nH_p$，表示经第 $n$ 层分解。沿 (5) 预合成即得所需对应。
+
+不同阶数的表示可同时取足够高的一层。交织关系对所有字都成立，故变换前的交织映射仍交织；用逆变换得反向。同理直和相容。最后的分离断言由第 6 节证明。\done
+
+\key{非既约参数不能直接换成域}
+取 $D=k[e,f]/(e^2,f^2)$，令 $U=eE_{12},V=fE_{21}$，其中 $E_{ij}$ 是二阶矩阵单位。则 $T=ef(E_{11}-E_{22})\ne0$。它与 $U,V$ 的乘积都为零，$T^2=0$，所以对全部 $p$ 给出表示。与此相反，第 6 节表明任意域值二阶表示都有 $T=0$。
+
+\where{特别地，原稿 44 的有限维模范畴及其遗忘函子也无法区分这些代数。这里未将有限维商的逆极限等同于交换子完备化：仅第一层 $k[u,v]$ 就已是无限维的。}
+
+\topic{恰好多少维能看见一个给定阶？}
+记 $N_m=m(m+1)/2$，$\mu(n)=\max\{m:N_m\le n\}$。本节只取域上的有限维表示，取 $k$ 本身就够。
+
+\key{定理 6}
+$T$ 的幂零指数为 $m$ 时，表示维数至少为 $N_m$，且界可达。更精确地，
+\[
+       \bigcap_{1\le d\le n}\ \bigcap_{\rho:H_p\to M_d(k)}
+                  \ker\rho=C^{\mu(n)} .                              \tag{6}
+\]
+因此一个非零元若恰属 $C^j\setminus C^{j+1}$，能看见它的最小维数正是 $N_{j+1}$。
+
+\key{下界：Jordan 块的尺寸不能跳级}
+由定理 5，$T$ 幂零。按 $T$ 把模写为 $\bigoplus_i k[t]/(t^{d_i})$。在每块定义 $U_0=t^2p(t)\partial_t$；这确实保持 $(t^{d_i})$。因 $[U_0,T]=T^2p(T)$，$X=U-U_0$ 和 $V$ 均为 $k[t]$-线性。
+
+假设有块长 $s-1$ 未出现，其中 $2\le s\le m$。把长度至少 $s$ 的块合为 $L$，其余合为 $S$，则 $S$ 的每块长度至多 $s-2$。任何 $k[t]$-线性映射 $S\to L$ 的像包含于 $t^2L$，因为被 $t^{s-2}$ 消去。在 $[U,V]=T$ 的 $L,L$ 块中模掉 $t^2L$，交叉项消失，$U_0$ 的作用也消失。于是
+\[
+        [\overline X_{LL},\overline V_{LL}]=t I_b
+       \quad\text{于 } M_b(k[t]/(t^2)),\qquad b=\#\{i:d_i\ge s\}>0 .
+\]
+左边迹为零，右边为 $bt\ne0$，矛盾。故 $1,\ldots,m$ 全都出现。
+
+\key{上界与逐元检测}
+在 $k[t,w]/(t,w)^m$ 上令 $T=t,\ V=w+b,\ U=a+t\partial_w+t^2p(t)\partial_t$，$a,b\in k$。前两者按乘法作用，导子保持截断理想；直接验证三条关系。维数为 $N_m$，且 $T^{m-1}1\ne0$。
+
+若 $h$ 最低项为 $t^j f(v,u)$，取 $m=j+1$ 及 $f(b,a)\ne0$。按 (1) 将 $h$ 作用于 $1$，所得恰为 $t^j f(b,a)\ne0$。配合下界即得 (6)。\done
+
+\begin{center}\small
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+非零元的最低 $t$ 阶 $j$ & 0 & 1 & 2 & 3 & 4 & 5\\
+看见它的最小矩阵阶数 & 1 & 3 & 6 & 10 & 15 & 21\\
+\bottomrule
+\end{tabular}
+\end{center}
+\where{这里计算的是对一个指定元素找出一个检测它的表示，不要求单个表示忠实。不同的元素允许使用不同的 $a,b$。}
+
+\topic{恢复原代数的一个双向有界判据}
+回到任意域 $k$ 上的两个有限生成结合代数 $H,H'$，均交换子进分离，并固定同一交换化标记。取各自有限生成系，以 $F_d$ 表示长度至多 $d$ 的字张成的空间（含常数）。对每层保标记同构，若它与逆映射都把各生成元送入对方 $F_L$ 的像，称双向字长至多为 $L$。
+
+\key{定理 7}
+原代数带标记同构，当且仅当对无界多个 $m$，第 $m$ 层可取有统一双向字长界的保标记同构。这些同构不必预先相容。对指定的相容同构族，该界等价于全族由一个原代数同构诱导，且提升唯一。
+
+\key{证明}
+有限生成给出必要性。反之，在固定 $F_L$ 内为各生成元的像和逆像选提升。首先假设两边有有限表示，所选生成系的关系字长至多 $D$。代入关系与两次复合减去恒等所得的误差，全落在各自的
+\[
+                   F_{\max\{DL,L^2,1\}}\cap C^m .
+\]
+固定有限维子空间与 $C^m$ 的交降至零，故从某层起已为零。取这样一层，所有关系与两个逆等式便精确成立，第一层又保证标记。
+
+即使关系有无限多条，仍可先用 $F_L$ 的基将候选像写成有限个待定系数。每条关系代入后在目标向量空间取坐标，给出有限多个关于待定系数的交换多项式。由 Hilbert 基定理，这些多项式合起来生成的理想由其中有限个生成。只用涉及的有限条关系确定 $D$，上述论证照用。两边均如此处理。
+
+若给定的塔相容，取 $m$ 大到 $F_L\cap C^m=0$，于是更高各指定层的同一生成元提升只能相等。所得映射实现每一层，唯一性由分离性给出。\done
+
+\key{保留分次时}
+若两边均有非负整数分次，$C$ 只含正次部分，指定相容同构逐层保次，则无须有限生成。因 $C^m$ 只含次数至少 $m$ 的项，次数 $d$ 在 $m>d$ 时已稳定。逐次取稳定值的直和，乘法到超过两次数之和的一层检验即可。这里要求保留分次，不是说裸塔能找回分次。
+
+\topic{界为何要双向？字长至少增长多快？}
+\key{只有一边有界仍不够}
+取 $p(t)=1+4t$，$q(t)=(1+t)(1+2t)$。从 $H_p$ 到 $H_q$ 定义
+\[
+             t\mapsto S=t(1+t),\qquad u\mapsto(1+t)u,\qquad v\mapsto v .
+\]
+确有 $[(1+t)u,v]=S$，且
+\[
+        [(1+t)u,S]=(1+t)t^2q(t)(1+2t)=S^2(1+4S).
+\]
+模 $C$ 是恒等，在 $C^j/C^{j+1}$ 上也是恒等（用 $t^j$ 识别该层与交换化）。逐层短正合列给出全部截断同构。但两多项式次数不同，定理 2 排除了原代数同构。该塔在一个方向的字长至多二，逆向必无界。
+
+\key{命题 8（固定 $t$ 时的线性代价）}
+设 $p\ne q$、$p(0)=q(0)\ne0$，$D=\max(\deg p,\deg q)$。以 $t,u,v$ 计字长。第 $m$ 层固定 $t$ 的保标记同构，若正向生成元像可用长度至多 $L\ge1$ 的字的线性组合表示，则
+\[
+                      m\le (D+1)(D+2)L .
+\]
+反之 (5) 在每一方向都可取 $L\le m$，故增长阶恰为线性。
+
+\key{证明}
+目标取权 $\wt(t)=\wt(v)=1,\ \wt(u)=D+1$。按 (1) 整理不增加权，关系长度至多 $D+2$。取 $t$ 自身为提升。若不等式失败，则代入三条关系的误差均在 $C^m$，却只有权严格小于 $m$ 的标准项，必全为零。于是得到固定 $t$ 的同态 $H_p\to H_q$。
+
+但 $v$ 的像 $V$ 必在 $R$ 内，由 (2) 知 $u$ 的像为 $c(t,v)u+b(t,v)$ 且 $cq=p$。取与 $V$ 的交换子，除以 $t$ 得
+\[
+                   c(\partial_v V+tq\partial_t V)=1 .
+\]
+故 $c$ 为常数，由常数项又得 $c=1$，矛盾。\done
+
+\where{第一例把 $t$ 送到 $t+t^2$，不符合命题 8 的固定条件。定理 7 的统一有界性与选取哪组有限生成元无关，命题 8 的数值常数则使用指定的三个字母。}
+
+\topic{矩阵数据中补回什么可以恢复原代数？}
+设 $H,H'$ 是域 $k$ 上的有限生成代数，各自有限维表示的交核为零。仍取有限生成系。给定全部有限维表示的一一对应 $\Phi$，保留底层向量空间且保持直和。这里按
+\[
+          \rho:H'\to\End_k(M)\quad\longmapsto\quad
+             \Phi(\rho):H\to\End_k(M)
+\]
+的方向书写。若 $\Phi$ 由同构 $\phi:H\to H'$ 诱导，就有 $\Phi(\rho)=\rho\phi$。
+
+\key{定理 9（逐表示的字长检验）}
+该对应来自代数同构，当且仅当有统一的 $L$，使每个 $\rho$ 与每个生成元 $x$ 满足 $\Phi(\rho)(x)\in\rho(F_L H')$，且逆对应也满足反向条件。不要求预先给出一个能同时适用于不同表示的字多项式。
+
+\key{证明}
+固定 $x$。在有限维空间 $F_L H'$ 中，每个表示要求
+\[
+                  \rho(b)=\Phi(\rho)(x)
+\]
+给出一个仿射线性条件。任取有限多个表示，对它们的直和用假设，得到同时满足条件的 $b$。取维数最小的非空有限交，再交任一条件不改变它，故有公共解。由表示分离性，公共解唯一。
+
+将各生成元送到相应公共解。任何关系在所有表示下都为零，故原样成立。这就给出 $\phi$；对逆对应重复构造，两次复合在所有表示上是恒等，故互逆。反向由生成元的有限性立即成立。\done
+
+\key{本族中的精确代价}
+取第 4 节 (5) 从 $H_{1+t}$ 到 $H_1$ 的方向，它把 $v$ 送到 $v-\log(1+t)$。若要求用同一个字多项式在所有至多 $n$ 维域值表示上表达这个新 $v$，则最小字长正好是
+\[
+                           \max(1,\mu(n)-1).
+\]
+确实，由 (6)，问题等价于在 $H_1/C^{\mu(n)}$ 中表达该元。按 $t,u,v$ 三个字母计，截断对数达到此界。目标的 $q=1$，第 8 节的三个权均为一；标准化不增字长，最高保留项又非零，故不能更短。
+
+\where{最后的数值结论要求对给定大小范围共用一个表达式；定理 9 则允许逐表示选取，只要求对所有维数都有同一上界。字长指非交换字的长度，不是任意矩阵坐标多项式的次数。}
+
+\topic{对照：交换子是中心元的族}
+取交换整环 $A\supset\QQ$ 与非零非单位元 $t\in A$，令
+\[
+            W=W(A,t)=A\langle u,v\rangle/([u,v]-t)
+\]
+且 $A$ 中的系数为中心元。设 $W_m=W/t^m W$。按 $u^iv^j$ 排序给出自由 $A$-基：在 $A[X,Y]$ 上令 $u=X$、$v=Y-t\partial_X$，将标准形作用在 $1$ 上即可检验。按总次数的伴随分次为 $A[X,Y]$，故 $W$ 无零因子、$W^\times=A^\times$。交换子理想为 $(t)$，交换化为 $(A/tA)[u,v]$。
+
+\key{命题 10（代数分类与中心截断）}
+$Z(W)=A$。不带标记时，两个这样的代数同构当且仅当有中心同构 $\phi:A\to A'$ 将 $(t)$ 送到 $(t')$。若还要求在交换化上按预先给定的系数同构及原样 $u,v$ 识别，则须且只须 $\phi$ 诱导该系数同构，且 $\phi(t)=b t'$ 中的单位 $b$ 模 $t'$ 为一。另有内在等式
+\[
+            \im\bigl(Z(W_{m+1})\longrightarrow W_m\bigr)=A/t^m A .
+\]
+
+\key{证明}
+在标准基下与 $u,v$ 作交换子，相当于 $t\partial_v,-t\partial_u$。故中心为 $A$；模 $t^m$ 的中心则容许任意常数以及系数落在 $t^{m-1}A/t^m A$ 的非常数项。这是因为 $t$ 正则且各正整数可逆，立刻给出像公式。
+
+同构须保持中心与交换子理想的交，故 $\phi(t)=bt'$，$b$ 是单位。若固定标记，两个提升分别为 $u'+t'F,v'+t'G$，其交换子模 $(t')^2$ 仍为 $t'$，从而 $b\equiv1$。反之将 $\phi$ 延为 $u\mapsto bu',v\mapsto v'$ 即可。\done
+
+\key{对象恢复不等于指定同构可提升}
+在 $A=\QQ[t]$ 上，$t\mapsto t+t^2,\ u\mapsto(1+t)u,\ v\mapsto v$ 给出保标记塔自同构：截断代换具有相容逆，或逐层看伴随分次。若它来自原代数自同构，分离性迫使中心上的代换正是 $t\mapsto t+t^2$，与一元多项式自同构只能为一次矛盾。
+
+\topic{形式中心一致，代数曲线仍可不同}
+令
+\[
+ A_0=\QQ[t],\qquad
+ A_1=\QQ[t,z]/(10z+tz^2-27-9t-t^2).
+\]
+两者的 $t$ 进截断由相同的 $t$ 识别。事实上在 $t^m=0$ 时，
+\[
+              z\longmapsto (27+9t+t^2-tz^2)/10
+\]
+将两个输入之差的 $t$ 阶至少提高一。由零迭代 $m$ 次给出唯一不动点，它既在 $\QQ[t]/(t^m)$ 中给出 $z$ 的像，又在 $A_1/(t^m)$ 中等于原来的 $z$。两向代入互逆，并与截断相容。
+
+\key{几何识别}
+置 $x=3+t,\ y=5+tz$，则 $y^2=x^3-2$。在这条光滑仿射三次曲线上去掉 $Q=(3,-5)$ 后，逆式为
+\[
+              z=\frac{y-5}{x-3}\quad\text{或}\quad
+              z=\frac{27+9t+t^2}{y+5}.
+\]
+两个分母的非零开集覆盖去点曲线，且公式在交叠处相同。在原环中 $t=0$ 时 $y=5$，所以正向映射也确实避开 $Q$。这就证明 $A_1$ 是光滑整曲线的坐标环。$t=0$ 有唯一约化点 $(3,5)$，在那里 $t$ 为局部参数，非零正则函数只有有限消失阶，故 $A_1$ 是 $t$ 进分离的。
+
+\key{单位与中心}
+记光滑射影闭包的无穷远点为 $O$。单位的主除子只能是 $a((Q)-(O))$，因为支集限于这两点且次数为零。按椭圆曲线与其零次除子类群的标准识别，若 $a\ne0$ 则 $Q$ 必为挠点。Nagell–Lutz 定理排除此事：$25$ 不整除判别式 $-16\cdot108$。故单位无零极点，只能为常数。两中心虽都有单位群 $\QQ^\times$，其函数域的亏格却分别为零和一。
+
+\focus{因此 $W(A_i,t)$ 是有限表示、分离且只有标量单位的两个非同构代数，标记的交换化均为 $\QQ[u,v]$，全部截断塔相同。这个反例丢掉的是中心的整体曲线；前九节的反例连原中心和完备中心都固定成了标量域。}
+
+\where{曲线事实：\href{https://stacks.math.columbia.edu/tag/0BYA}{Stacks Project, Plane curves}；Silverman, The Arithmetic of Elliptic Curves, III.3；\href{https://wstein.org/edu/124/lectures/lecture27/lecture27/node5.html}{W. Stein, Lecture 27, Theorem 3.1}。这里不把形式邻域同构视为曲线同构。}
+\end{document}

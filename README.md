@@ -95,6 +95,7 @@
 | 58 | 关联投影的见证恢复与实际像 | [PDF](raw/58-witness-recovery/witness-recovery.pdf) · [TeX](raw/58-witness-recovery/witness-recovery.tex) |
 | 59 | 有限域上的关联像与检测阶数 | [PDF](raw/59-finite-detection/finite-detection.pdf) · [TeX](raw/59-finite-detection/finite-detection.tex) |
 | 60 | 从关联恢复射影束与交比 | [PDF](raw/60-pencils/pencils.pdf) · [TeX](raw/60-pencils/pencils.tex) |
+| 61 | 交换子截断、矩阵表示与代数化 | [PDF](raw/61-commutator-towers/commutator-towers.pdf) · [TeX](raw/61-commutator-towers/commutator-towers.tex) |
 
 第 01 篇第 1–3 节讨论广义点、仿射化与态射，第 4–5 节讨论零点闭包和理想系统，第 6–7 节讨论基变换与下降，第 8–11 节讨论朴素射影化、齐次理想与射影态射。
 
@@ -216,6 +217,8 @@
 
 第 60 篇从四条共点直线出发，回答 [J08](research/records.md#j08) 的恢复问题。一般成员函子有两张仿射图与唯一极限的判据；在 Grassmann 函子中，取两次公共邻域就得到整束。若两条截线都只扫过仿射图，交比仍可能不同。另给出 [J07](research/records.md#j07) 在射影空间与完整同秩关联上的分类。
 
+第 61 篇给出一族两两不同构的两生成元代数：所有有限维表示能分开同一代数内的元素，却不能区分这些代数。第 3–4 节分别分类带标记的原代数与交换子截断塔（[K22](research/records.md#k22)、[K24](research/records.md#k24)）。第 6 节求出检测给定阶所需的最小矩阵维数，第 7–9 节给出双向字长判据。
+
 ## 编译
 
 各篇均使用 XeLaTeX，需安装 Noto Serif CJK SC 和 Noto Sans CJK SC 字体。在仓库根目录运行
@@ -286,4 +289,5 @@
 (cd raw/58-witness-recovery && latexmk -xelatex witness-recovery.tex)
 (cd raw/59-finite-detection && latexmk -xelatex finite-detection.tex)
 (cd raw/60-pencils && latexmk -xelatex pencils.tex)
+(cd raw/61-commutator-towers && latexmk -xelatex commutator-towers.tex)
 ```

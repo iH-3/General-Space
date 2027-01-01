@@ -4,7 +4,7 @@
 
 ## 收录范围
 
-以可单独回答的问题为单位。沿用 [v4 纲领](../reading/v4/RESEARCH.md) 的 42 项和题号，按篇补入已解决的核心问题、反例、后续讨论与原稿 15–60。旧版纲领作为历史记录保留。定义、例题中的引导问句和重复表述归到相应题目，跨篇复核见 [v5 总审计](../reading/v5/AUDIT.md) 和各卷证据表，v4 逐节证明细节见[原审校记录](../reading/v4/AUDIT.md)。讨论中的建议用“讨论”标注，须与正文已经证明的结论区分。
+以可单独回答的问题为单位。沿用 [v4 纲领](../reading/v4/RESEARCH.md) 的 42 项和题号，按篇补入已解决的核心问题、反例、后续讨论与原稿 15–61。旧版纲领作为历史记录保留。定义、例题中的引导问句和重复表述归到相应题目，跨篇复核见 [v5 总审计](../reading/v5/AUDIT.md) 和各卷证据表，v4 逐节证明细节见[原审校记录](../reading/v4/AUDIT.md)。讨论中的建议用“讨论”标注，须与正文已经证明的结论区分。
 
 | 原稿 | 主题与入口 |
 | --- | --- |
@@ -68,6 +68,7 @@
 | 58 | [关联见证的恢复](records.md#c05)、[有效参数的可表性](records.md#j05) |
 | 59 | [有限域上的关联像、有限测试与射影重数](records.md#c07) |
 | 60 | [射影束与内蕴交比](records.md#j08)、[保关联自同构](records.md#j07) |
+| 61 | [原代数分类](records.md#k22)、[截断塔与代数化](records.md#k24)、[矩阵点](records.md#k05)与[检测维数](records.md#k06) |
 
 ## 随研究更新
 
@@ -84,6 +85,15 @@ python3 research/index.py --check
 校验覆盖 v4 题号保留、锚点、状态、关联目标、本地文件、源码行号范围和汇总一致性。移动源码段落后仍须人工复核链接指向的命题。
 
 ## 修订记录
+
+### 2027-01-01　原稿 61 · 交换子截断、矩阵表示与代数化
+
+[K22](records.md#k22) 从待研究改为部分，给出两类算符化的分类。[K24](records.md#k24) 保持部分：给出带字长约束的充要条件，未把这个约束从一般的有限性条件推出。补充 [K05](records.md#k05)、[K06](records.md#k06) 的例子与判据，原结论及 v5 记录不变。
+
+- [命题 1](../raw/61-commutator-towers/commutator-towers.tex#L80)、[定理 2](../raw/61-commutator-towers/commutator-towers.tex#L100) 与[定理 3](../raw/61-commutator-towers/commutator-towers.tex#L136) 比较同一族原代数和逐阶商的完整标记分类。[命题 4](../raw/61-commutator-towers/commutator-towers.tex#L166) 说明这些代数及其完备化的中心都只有标量。
+- [定理 5](../raw/61-commutator-towers/commutator-towers.tex#L181) 给出允许任意交换参数、保留交织映射的反例。[定理 6](../raw/61-commutator-towers/commutator-towers.tex#L201) 以 Jordan 块不可跳级给出域值检测所需的精确维数。两种测试的差别见[二阶双参数例](../raw/61-commutator-towers/commutator-towers.tex#L193)。
+- [定理 7](../raw/61-commutator-towers/commutator-towers.tex#L237) 处理原代数恢复和指定塔同构的代数化。[第 8 节](../raw/61-commutator-towers/commutator-towers.tex#L254) 说明一个方向有界不够，并证明固定交换子时的线性代价。[定理 9](../raw/61-commutator-towers/commutator-towers.tex#L292) 给出矩阵表示版本。
+- [命题 10](../raw/61-commutator-towers/commutator-towers.tex#L320) 对中心交换子族恢复中心的形式邻域，并区分对象同构与给定同构提升。[第 11 节](../raw/61-commutator-towers/commutator-towers.tex#L334) 构造单位群相同而中心曲线亏格不同的例子。
 
 ### 2027-01-01　原稿 60 · 从关联恢复射影束与交比
 
