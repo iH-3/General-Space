@@ -1,0 +1,226 @@
+% !TeX program = xelatex
+% UTF-8. Run XeLaTeX twice. Fonts: Noto Serif CJK SC and Noto Sans CJK SC.
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec,amsmath,amssymb,mathtools,array,booktabs,tikz,xcolor,fancyhdr,lastpage}
+\usepackage[left=25mm,right=25mm,top=25.5mm,bottom=24mm,headheight=26pt,headsep=8mm,footskip=12mm]{geometry}
+\definecolor{ink}{HTML}{193749}
+\definecolor{accent}{HTML}{006966}
+\definecolor{muted}{HTML}{506577}
+\definecolor{wash}{HTML}{EEF6F5}
+\definecolor{ochre}{HTML}{AB4C24}
+\usepackage[unicode,colorlinks,urlcolor=accent,linkcolor=accent,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={五个六重接触点能恢复三次曲线吗？},pdfsubject={广义空间原始笔记 69 · C38–C39}}
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\newfontfamily\refroman{Latin Modern Roman}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1.4pt
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}广义空间\quad{\color{accent} / }\quad 关联几何与光滑曲线}
+\fancyhead[R]{\small\sffamily\color{accent}原始笔记\quad 69\enspace / \enspace C38–C39}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}五个六重接触点能恢复三次曲线吗？}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage\enspace{\color{muted}/\enspace\pageref*{LastPage}}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\linespread{1.21}\raggedbottom\emergencystretch=3em
+\newcommand{\topic}[1]{\clearpage\section[#1]{\color{ink}\sffamily #1}}
+\newcommand{\key}[1]{\par\smallskip{\sffamily\bfseries\color{accent}#1}\quad}
+\newcommand{\focus}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}%
+\noindent\colorbox{wash}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\R}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\M}{\mathbb M}
+\newcommand{\RP}{\mathbb{RP}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Ee}{\mathcal E}
+\newcommand{\src}[2]{\href{https://github.com/iH-3/General-Space/blob/b5922eee34c369da34c2cf90c290bb1f1d292d0c/raw/#1}{#2}}
+\DeclareMathOperator{\Nat}{Nat}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Gr}{Gr}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\spn}{span}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\rk}{rank}
+\DeclareMathOperator{\Supp}{Supp}
+\begin{document}
+\newcommand{\old}[2]{\src{68-oval-ranks/oval-ranks.tex\#L#1}{#2}}
+\newcommand{\TT}{\R/\mathbb Z}
+\newcommand{\where}[1]{\par\smallskip{\small\color{muted}#1\par}}
+{\sffamily\bfseries\color{ink}\LARGE 五个六重接触点能恢复三次曲线吗？\par}
+{\sffamily\color{accent}广义空间原始笔记 69\quad 2027 年 1 月 2 日\quad C38–C39}
+\section[只剩下五个没有标号的点]{\sffamily\color{ink}只剩下五个没有标号的点}
+在实射影平面内，取\old{154}{原稿 68 中三次曲线} $E_\lambda:y^2=x(x-1)(x-\lambda)$ 的卵形分支，$\lambda>1$。每点都有一条与之至少五重接触的圆锥曲线。在六个特殊点上，接触重数升至六。擦掉原曲线、所有切线和圆锥曲线，再擦掉这六点中的任一点。只给剩下五点的射影位置，能找回什么？
+
+\begin{center}
+\begin{tikzpicture}[scale=1.37,font=\small]
+\foreach \a/\b/\c in {0/1/2,120/1/4,240/1/0,60/1.4/3,300/1.4/1,180/1.4/5}{
+ \coordinate(P\c) at (\a:\b);
+}
+\draw[muted!55] (P0)--(P2)--(P4)--cycle;
+\draw[muted!55,dashed] (P1)--(P3)--(P5)--cycle;
+\draw[muted!50] (-1.5,0)--(1.08,0);
+\foreach \a/\b/\c in {0/1/2,120/1/4,240/1/0,60/1.4/3,300/1.4/1}{
+ \fill[accent] (P\c) circle(2pt);
+ \node[ink] at (\a:\b+.25) {$P_{\c}$};
+}
+\draw[ochre,thick,fill=white] (P5) circle(2.3pt) node[above left,ochre] {$P_5$};
+\node[anchor=west,align=left] at (2.05,.7) {绿点：保留下来的五点。\\空心点：缺失的第六点。};
+\node[anchor=west,align=left] at (2.05,-.55) {虚实两组三角形都不是输入。\\第 4 节解释为何能这样画。};
+\end{tikzpicture}
+\end{center}
+
+\focus{\textbf{主结论}\quad 五个无标号点足以恢复三次曲线的实射影等价类，四点不够。若要求在原平面内恢复实际方程，通常唯一。唯一的例外是五点射影等价于正五边形，此时恰有五条候选三次曲线，它们彼此射影等价。}
+
+\key{两种不同的数据}
+原稿 68 的全次数秩表仍不足以给出 $\lambda$。第 2–3 节说明只用一种二点重数配置就能校准圆周标记。第 4–6 节改用点的实际位置，不再需要已知圆周参数、沿曲线的次序或原曲线的导数。输入保证来自上述模型；最少点数也只按这种输入计。
+
+\key{图中例子}
+取右侧点 $P_2$ 为中心，只比较指向其余四点的直线。按第 5 节的归一化，它们的坐标为 $1,7,-7,-1$，得到 $r=7/5$。代回第 6 节，原曲线等价于 $\lambda=135/128$ 的模型。
+
+\where{六重接触点的经典背景见 \href{https://sites.lsa.umich.edu/idolga/wp-content/uploads/sites/1334/2024/08/CAG.21.pdf\#page=168}{I. Dolgachev, Classical Algebraic Geometry, Ch. 3, Ex. 3.5}。这里计的是指定实卵形上的点，不是复曲线上的总数。}
+
+\topic{只用一种二点重数配置校准标记}
+记 $\mathbb T=\TT$，沿用\old{178}{原稿 68 定理 3} 的椭圆模型。设 $m=n+1$，$N=2m$。对 $a,b>0$ 为整数且 $a+b=N$，二次秩满足
+\[
+                 \rho(2,a[x]+b[y])=N-1
+                     \iff ax+by=0\quad\text{于 }\mathbb T.        \tag{1}
+\]
+其余情形为 $N$。这里说的“一种”是固定重数，仍遍历点对。
+
+\key{平面的剩余交点}
+当 $n=2$ 时，$5[x]$ 给五个独立条件，唯一的圆锥曲线不可能退化（见\old{87}{原稿 68 定理 1} 的重数论证）。它在三次曲线上截出六次除子。由 (1)，余下一点为 $y=-5x$。故剩余交点映射是度 $-5$ 的覆盖，六重接触点恰为不动点 $x=j/6$。即便只给不同点的关系，取闭包也补回了对角点。
+
+\key{定理 1：非等分}
+若 $a\ne b$，圆周同胚 $f$ 保持 (1) 中的降秩关系，当且仅当
+\[
+                 f(x)=s x+c,\qquad s\in\{1,-1\},\quad Nc=0 .
+\]
+这些同胚还保持全次数秩表。必要性只需正向保持。
+
+\textbf{证明}\quad 取提升 $F(x)=sx+u(x)$，$u$ 连续且以一为周期。沿实线 $y=-ax/b$，$aF(x)+bF(y)$ 连续且为整数，故恒等于 $NF(0)$。置 $v=u-u(0)$，得到
+\[
+                  a v(x)+b v(-ax/b)=0 .
+\]
+两项的自变量都遍历实线。取一致范数得 $a\|v\|_\infty=b\|v\|_\infty$，故 $v=0$。反之，全秩表中可能降一的次数 $d$ 必为偶数，除子长度 $md$ 是 $N$ 的倍数，故所有相应的零和关系不变。\done
+
+\key{等分与单点}
+若 $a=b=m$，精确答案改为 $F(x)=sx+c+v(x)$，其中 $Nc$ 为整数，$v$ 为奇函数且以 $1/m$ 为周期，并要求 $F$ 严格单调。事实上 $y=-x$ 给出奇性；再用 $y=-x+1/m$ 相减，$F(t+1/m)-F(t)$ 为常数，累加得 $s/m$。反之各分支都被双射到对应分支。取充分小的非零 $v(x)=\eta\sin(2\pi m x)$ 即为非线性例。单点测试 $N[x]$ 只标出 $N$ 个等分点，取 $c=0,s=1$ 时，这个例子也逐个固定它们。因此二次测试至少要用两个支撑点。
+
+\focus{对 $a=N-1,b=1$，还能直接逐步标号。取任一不动点为零并定向，给它的第 $j$ 层全部原像依圈序标 $k/(N-1)^j$。在标准标记下它们恰为等分点。各层相容且并集稠密，故由连续性恢复整圈标记。}
+
+\topic{误差上界、最佳常数与原有交比}
+\key{命题 2：标记坐标中的误差}
+仍取 $a\ne b$。若同胚的提升对一切实数 $x$ 满足
+\[
+   \operatorname{dist}\big(aF(x)+bF(-ax/b),\mathbb Z\big)
+       \le\eps<1/2 ,
+\]
+则存在 $j\in\mathbb Z$ 使
+\[
+           \|F(x)-sx-j/N\|_\infty\le \frac{\eps}{|a-b|}.
+\]
+连续性保证最近整数 $j$ 不变。减去斜率项与常数 $j/N$ 后，两项一致范数之差至多为 $\eps$，即得结论。这不是对带噪声的二值秩或有限采样的误差估计。
+
+\key{常数不能缩小}
+交换角色不妨设 $a>b$。即使要求所有分支均满足模误差，结论中的系数也最优。对正整数 $L$ 取
+\[
+          v_L(x)=\sum_{j=0}^{L-1}\sin(2\pi a^j b^{L-j} x).
+\]
+各频率不同，故 $\|v_L\|_\infty\ge\|v_L\|_2=\sqrt{L/2}$（周期一）。若 $ax+by$ 为整数，则 $v_L(y)$ 正是换号后把求和指标移到 $1,\ldots,L$。两端多出和少掉的项各至多为一，故
+\[
+         |a v_L(x)+b v_L(y)|\le(a-b)\|v_L\|_\infty+2b .
+\]
+取 $F(x)=x+\eta_L v_L(x)$。选 $\eta_L>0$ 足够小，使 $F'>0$，右端乘 $\eta_L$ 后小于 $1/2$，且 $\eta_L\|v_L\|_\infty<1/(2N)$。最近的精确提升就是恒等，误差与上述缺陷上界之比趋于 $1/(a-b)$。\done
+
+\key{推论 3：原稿 68 的束交比不依赖校准选择}
+回到 $n=2$。任意两个相容标记只差 $t\mapsto\pm t+c$，$6c=0$。写 $p(t)=P+\sigma(t)$，其中 $2P=O$。这个变换在实三次曲线上由 $R\mapsto\pm R+\sigma(c)$ 实现。按除子群和，它保持 $\OO_E(6[O])$ 的同构类，却不一定保持 $\OO_E(3[O])$。
+
+前一个线丛的截面恰由平面二次式给出，见\old{172}{原稿 68 引理 2}。故该变换在二次式射影空间中诱导射影自同构，带着四个基点及其余点对（包括二重条件）一同变换。因此\old{213}{原稿 68 命题 4} 的四个有序束成员交比保持不变。实际方程的交比仍是超出秩表的额外数据。\done
+
+\key{只选原稿 68 的四个成员时}
+不必标完整圈。设剩余交点映射为 $G$，则 $G^2(t)=25t$。它的二次迭代恰有 $24$ 个不动点。由 $G$ 的任一不动点起沿圈依次标成 $j/24$，已经包含全部所需参数 $\pm1/6,\pm1/3,0,1/2,1/4,1/8$ 及其相反数。
+
+\topic{为什么六点分成两个正三角形？}
+\key{引理 4：平面内的对称}
+令 $P_0,\ldots,P_5$ 为六重接触点，按卵形循环排列，设丢失的是 $P_5$。在圆周参数中，$P_j$ 对应 $t_2+(j-2)/6$，取向可自行选定。考虑
+\[
+              R:t\mapsto t+1/3,\qquad S:t\mapsto2t_2-t .
+\]
+两者的平移量均被三消去。故这次连 $\OO_E(3[O])$ 都保持，其完整线性系给出平面射影变换。$R$ 将下标加二，$S$ 固定 $P_2,P_5$，交换 $P_0,P_4$ 和 $P_1,P_3$。
+
+\key{选仿射图}
+在三维实向量空间中，每个射影变换有唯一行列式一的代表。于是 $R^3=S^2=1,\ SRS=R^{-1}$ 对代表也成立。$R$ 分解为一条不动轴和一个转角为 $120^\circ$ 的平面，两者均被 $S$ 保持。在转动平面的射影化上没有 $R$ 不动点。这条直线与卵形不交，否则已有三个不同交点，与射影凸性矛盾。
+
+取它作无穷远线，不动轴给出仿射原点。对有限群平均内积，可使 $R$ 为旋转、$S$ 为反射。卵形在此图中是严格凸的：闭曲线围成的区域若不凸，某条割线会穿出又进入，产生至少四个交点。中心是轨道三角形的重心，在内部。六条半径的循环次序因而就是六点的次序。
+
+\key{正规坐标}
+取反射轴为横轴，令 $P_2=(1,0)$，$P_5=(-r,0)$。其余四点为
+\[
+  P_0,P_4=(-1/2,\mp\sqrt3/2),\qquad
+  P_1,P_3=(r/2,\mp\sqrt3 r/2).
+\]
+沿 $P_5$ 的射线，第一个三角形边界的半径是 $1/2$；沿 $P_2$ 的射线，第二个三角形边界的半径是 $r/2$。每个顶点都严格在另一个三角形外，故 $1/2<r<2$。
+
+\key{方程只有一种可能}
+实不可约三次方程在 $R$ 下不变，在 $S$ 下也不变（反号将使其含反射轴）。按 $X\pm iY$ 的幂次差模三分组，再用反射交换两变量，余下 $Z^3,(X^2+Y^2)Z,X^3-3XY^2$ 三项。代入两个轴上点得两条独立条件，故方程正比于
+\[
+    F_r=(r-1)(X^3-3XY^2)+(r^2-r+1)(X^2+Y^2)Z-r^2 Z^3 .       \tag{2}
+\]
+$r=1$ 会使方程可约，故排除。\done
+
+\topic{怎样只从五个无标号点读出参数？}
+\key{定理 5}
+在本篇的三次曲线族内，任取五个六重接触点，遗忘标号后仍能唯一恢复实射影等价类。若只给平面点位置，五个是最少的。
+
+\key{第一步：找一条反射对称}
+五点无三点共线，确定光滑圆锥曲线 $K$。在置换五点的射影变换中找一个固定一点、交换两对的对合。它存在，因为第 4 节的 $S$ 就是一个。实作时，逐个试这类置换，用四点标架解出变换，再核对第五点。只须检查 $5\cdot3=15$ 个置换。它保持 $K$。
+
+\key{第二步：用射影坐标量出一个数}
+把固定点叫 $P_2$。从 $P_2$ 出发沿 $K$ 的实圈将其余点依次记为 $P_3,P_4,P_0,P_1$，方向任选。在过 $P_2$ 的线束上取坐标 $u$，使
+\[
+      T_{P_2}K\mapsto\infty,\quad P_2P_0\mapsto1,\quad
+      P_2P_4\mapsto-1.
+\]
+置 $w=u(P_2P_1)$。这里只用五点确定的 $K$，不需要输入三次曲线的切线。
+
+先验证真正的反射 $S$。$K$ 关于横轴对称，其方程在 $Y$ 中为偶式，否则含轴。因此在 $P_2$ 处切线竖直。在第 4 节坐标中，线束参数就是
+\[
+       u=\frac{\sqrt3\,Y}{X-Z},\qquad
+       (u_0,u_1,u_3,u_4)=(1,w,-w,-1),\qquad w=\frac{3r}{2-r}>1 .
+\]
+圆锥曲线从自身一点投影到线束是同构，切线对应此点。上述实数次序验证了所用循环标号，反向只把线束坐标也取反，所得 $w$ 不变。于是
+\focus{\[
+                      r=\frac{2w}{w+3}.
+\]
+把 $r$ 代入式 (2) 即得所求射影代表。若要原平面内的方程，用四个标号点把正规标架送回给定标架即可；第五点因线束坐标相同也自动对应，详见下文。}
+
+确切地说，正规图和输入中的五点分别在光滑圆锥曲线上，借线束坐标都标成 $\infty,\pm1,\pm w$。这个射影参数对应可由二次对称幂延拓到平面，必与四点决定的变换相同。
+
+\key{第三步：为何任选对合都行？}
+置换五点的群忠实作用在 $K$ 的实圈五点上，且保持或反转循环次序，故包含于五边形的二面体群。两个不同反射的乘积生成全部循环移位，因而各反射共轭。共轭同时保留标号规则和线束交比，故都给同一 $w$。最后，任意四点只是一个射影标架，而\old{189}{原稿 68} 已给出互不等价的三次曲线，四点不够。\done
+
+\topic{同一平面内，为何有时恰有五个答案？}
+\key{定理 6}
+若给定五点不射影等价于正五边形，三次方程在非零倍数意义下唯一。若等价，则有五个不同方程，且都落在同一射影等价类中。
+
+\textbf{证明}\quad 每条候选曲线都给一个反射。每个反射按第 5 节只给一个方程（反转标号由正规模型的反射实现）。反射若不止一个，则有保持五点的五阶射影变换。其行列式一代表在某仿射图中是阶五旋转，五点组成正五边形：若在无穷远线上有一点，整个轨道都在该线上，不可能。反向显然。
+
+在正五边形情形，五阶旋转作用于任一候选曲线得到五条不同曲线。否则该旋转保持曲线，也保持卵形分支（五个给定点都在这一分支上），于是置换六个特殊点并固定唯一未给的点。这不可能：圆周的奇数阶同胚保向，固定一点后切开为区间，递增的有限阶自同胚只能是恒等。\done
+
+\key{核实例外确实发生}
+还需排除正五边形根本不在输入范围内的可能。取任意 $1/2<r<2,\ r\ne1$，记 $B=r^2-r+1,\ C=r-1$。式 (2) 写成
+\[
+           (B-3Cx)y^2=-(x+r)(x-1)(Cx+r).
+\]
+取射影换坐标 $T=x/(B-3Cx),\ U=y/(B-3Cx)$。则 $U^2$ 是 $T$ 的三次式，三根依次来自 $-r,1,-r/C$，分别为
+\[
+      T_-=-\frac r{(2r-1)^2},\quad T_+=\frac1{(r-2)^2},\quad
+      T_*=-\frac r{(r-1)(r+1)^2}.
+\]
+令 $\mu=(T_*-T_-)/(T_+-T_-)=r(r-2)^3/((r-1)(r+1)^3)$。$r<1$ 时 $\mu>1$，$r>1$ 时 $\mu<0$。将前两根依适当方向送到 $0,1$，再实缩放纵坐标，即得 $\lambda=\max\{\mu,1-\mu\}$；根间的正号可代入 $x=0$ 检查。
+
+故为光滑三次曲线。$-r,1$ 是卵形的两个端点，均为六重接触点。旋转像也在卵形上，因为 $T$ 在 $[-r,1]$ 上严格递增，另外四点的横坐标都在区间内。最后，正五边形的线束坐标给 $w=\tan(2\pi/5)/\tan(\pi/5)=2+\sqrt5$，对应 $r=(5+3\sqrt5)/10$。反之五点在 $K$ 上的坐标为 $\infty,\pm1,\pm w$，故这个值就给正五边形。此时 $\lambda=(5-\sqrt5)/2$。
+\end{document}

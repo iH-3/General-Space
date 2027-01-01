@@ -103,6 +103,7 @@
 | 66 | 指定参数的圆锥曲线要作几步？ | [PDF](raw/66-conic-cost/conic-cost.pdf) · [TeX](raw/66-conic-cost/conic-cost.tex) · [核验](raw/66-conic-cost/verify.py) |
 | 67 | 实射影曲线的广义点、密切旗标与凸性 | [PDF](raw/67-real-projective-curves/real-projective-curves.pdf) · [TeX](raw/67-real-projective-curves/real-projective-curves.tex) |
 | 68 | 闭凸曲线的秩与圆锥曲线束的交比 | [PDF](raw/68-oval-ranks/oval-ranks.pdf) · [TeX](raw/68-oval-ranks/oval-ranks.tex) · [核验](raw/68-oval-ranks/verify.py) |
+| 69 | 五个六重接触点能恢复三次曲线吗？ | [PDF](raw/69-sextactic-points/sextactic-points.pdf) · [TeX](raw/69-sextactic-points/sextactic-points.tex) · [核验](raw/69-sextactic-points/verify.py) |
 
 第 01 篇第 1–3 节讨论广义点、仿射化与态射，第 4–5 节讨论零点闭包和理想系统，第 6–7 节讨论基变换与下降，第 8–11 节讨论朴素射影化、齐次理想与射影态射。
 
@@ -240,6 +241,8 @@
 
 第 68 篇从[固定四点的 Pascal 检验](research/records.md#c35)出发，证明即使只考虑[射影凸实解析闭曲线](research/records.md#c36)，全部次数、全部带标记除子的秩也不能区分射影等价类。在给定圆周标记的平面三次曲线族内，[四条圆锥曲线的一个交比](research/records.md#c37)就能恢复参数。另给维数至少三时的有理参数反例。
 
+第 69 篇在第 68 篇的椭圆模型中，证明[一种非等分的二点重数测试](research/records.md#c38)就能校准圆周标记。若改用实际位置，平面卵形上[任意五个无标号的六重接触点](research/records.md#c39)足以恢复实射影等价类，四点不够。要求恢复原平面内的方程时，仅正五边形构型出现五解。
+
 ## 编译
 
 各篇均使用 XeLaTeX，需安装 Noto Serif CJK SC 和 Noto Sans CJK SC 字体。在仓库根目录运行
@@ -320,4 +323,6 @@ python3 raw/66-conic-cost/verify.py  # 可选，Python 3.10+，仅用标准库
 (cd raw/67-real-projective-curves && latexmk -xelatex real-projective-curves.tex)
 (cd raw/68-oval-ranks && latexmk -xelatex oval-ranks.tex)
 python3 raw/68-oval-ranks/verify.py  # 可选，需 SymPy、mpmath
+(cd raw/69-sextactic-points && latexmk -xelatex sextactic-points.tex)
+python3 raw/69-sextactic-points/verify.py  # 可选，需 SymPy
 ```

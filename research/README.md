@@ -4,7 +4,7 @@
 
 ## 收录范围
 
-以可单独回答的问题为单位。沿用 [v4 纲领](../reading/v4/RESEARCH.md) 的 42 项和题号，按篇补入已解决的核心问题、反例、后续讨论与原稿 15–68。旧版纲领作为历史记录保留。定义、例题中的引导问句和重复表述归到相应题目，跨篇复核见 [v5 总审计](../reading/v5/AUDIT.md) 和各卷证据表，v4 逐节证明细节见[原审校记录](../reading/v4/AUDIT.md)。讨论中的建议用“讨论”标注，须与正文已经证明的结论区分。
+以可单独回答的问题为单位。沿用 [v4 纲领](../reading/v4/RESEARCH.md) 的 42 项和题号，按篇补入已解决的核心问题、反例、后续讨论与原稿 15–69。旧版纲领作为历史记录保留。定义、例题中的引导问句和重复表述归到相应题目，跨篇复核见 [v5 总审计](../reading/v5/AUDIT.md) 和各卷证据表，v4 逐节证明细节见[原审校记录](../reading/v4/AUDIT.md)。讨论中的建议用“讨论”标注，须与正文已经证明的结论区分。
 
 | 原稿 | 主题与入口 |
 | --- | --- |
@@ -76,6 +76,7 @@
 | 66 | [指定参数的圆锥曲线：五步图判据与五至八步分类](records.md#c06) |
 | 67 | [光滑参数与有限商](records.md#c30)、[密切对偶](records.md#c31)、[射影凸性](records.md#c32)、[相交奇偶性](records.md#c33)、[全次数秩反例](records.md#c34) |
 | 68 | [四点与 Pascal 检验](records.md#c35)、[闭凸曲线的全次数秩](records.md#c36)、[圆锥曲线束的交比](records.md#c37) |
+| 69 | [二点重数与标记校准](records.md#c38)、[五个无标号的六重接触点](records.md#c39) |
 
 ## 随研究更新
 
@@ -92,6 +93,13 @@ python3 research/index.py --check
 校验覆盖 v4 题号保留、锚点、状态、关联目标、本地文件、源码行号范围和汇总一致性。移动源码段落后仍须人工复核链接指向的命题。
 
 ## 修订记录
+
+### 2027-01-02　原稿 69 · 五个六重接触点能恢复三次曲线吗？
+
+新增 [C38](records.md#c38)、[C39](records.md#c39) 两项已证，共 227 项。沿用 [C36](records.md#c36) 的椭圆模型，不把实际点位置或系数交比归入秩数据。
+
+- [定理 1](../raw/69-sextactic-points/sextactic-points.tex#L96) 比较非等分、等分和单点。[命题 2](../raw/69-sextactic-points/sextactic-points.tex#L115) 的数值误差界有最优常数，不针对带噪的二值秩。[推论 3](../raw/69-sextactic-points/sextactic-points.tex#L138) 说明 [C37](records.md#c37) 的有序交比不依赖相容标记的选择。
+- [引理 4](../raw/69-sextactic-points/sextactic-points.tex#L147) 从三次嵌入的对称导出方程，[定理 5](../raw/69-sextactic-points/sextactic-points.tex#L175) 只用无标号点的位置恢复等价类。[定理 6](../raw/69-sextactic-points/sextactic-points.tex#L206) 区分原平面里的唯一性与五解例外，并[核实例外可实现](../raw/69-sextactic-points/sextactic-points.tex#L213)。[辅助脚本](../raw/69-sextactic-points/verify.py) 核对恒等式，对四个有理参数例和正五边形例逐一检查 15 个对合及所得的不同方程。
 
 ### 2027-01-02　原稿 68 · 闭凸曲线的秩与圆锥曲线束的交比
 
