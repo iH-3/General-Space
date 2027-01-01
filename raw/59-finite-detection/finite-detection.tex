@@ -1,0 +1,266 @@
+% !TeX program = xelatex
+% UTF-8. Run XeLaTeX twice. Fonts: Noto Serif CJK SC and Noto Sans CJK SC.
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec,mathrsfs,amsmath,amssymb,booktabs,xcolor,fancyhdr,lastpage}
+\usepackage[left=25mm,right=25mm,top=25.5mm,bottom=24mm,headheight=26pt,headsep=8mm,footskip=12mm]{geometry}
+\definecolor{ink}{HTML}{193749}
+\definecolor{accent}{HTML}{006966}
+\definecolor{muted}{HTML}{506477}
+\definecolor{wash}{HTML}{EEF6F5}
+\usepackage[unicode,colorlinks,urlcolor=accent,linkcolor=accent,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={有限域上的关联像与检测阶数},pdfsubject={广义空间研究问题 C07}}
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1.4pt
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}广义空间\quad{\color{accent} / }\quad 关联像与有限测试}
+\fancyhead[R]{\small\sffamily\color{accent}原始笔记\quad 59\enspace / \enspace C07}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}有限域上的关联像与检测阶数}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage\enspace{\color{muted}/\enspace\pageref*{LastPage}}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\linespread{1.24}\raggedbottom\emergencystretch=3em
+\newcommand{\topic}[1]{\clearpage\section[#1]{\color{ink}\sffamily #1}}
+\newcommand{\key}[1]{\par\smallskip{\sffamily\bfseries\color{accent}#1}\quad}
+\newcommand{\focus}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}%
+\noindent\colorbox{wash}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\rk}{rk}
+\newcommand{\A}{\mathbb A}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\src}[2]{\href{https://github.com/iH-3/General-Space/blob/2ca70a92db943578c3f22618b5daf89c82e49767/#1}{#2}}
+\newcommand{\st}[2]{\href{https://stacks.math.columbia.edu/tag/#1}{#2}}
+\newcommand{\where}[1]{\par\smallskip{\small\color{muted}#1\par}}
+\begin{document}
+{\sffamily\bfseries\color{ink}\LARGE 有限域上的关联像与检测阶数\par}
+{\sffamily\color{accent}广义空间原始笔记 59\quad 2027 年 1 月 1 日\quad C07}
+
+\section[所有有限环都通过，够不够？]{\sffamily\color{ink}所有有限环都通过，够不够？}
+设 $k=\FF_q$。给定参数 $t$，寻找辅助元 $e,u,v$ 满足
+\[
+                  e^2=e,\qquad tu=e,\qquad (1-t)v=1-e .
+\]
+在局部环中，$t$ 与 $1-t$ 至少一个可逆，选相应分支即可。有限环是有限多个局部环的直积，可以分量求解。但在 $k[t]$ 中，幂等元只有零和一，而 $t,1-t$ 均非单位。故遗忘辅助元后的实际像与全直线在每个有限环上一致，在全部代数上却不同。
+
+这个例子把可逆性写成了方程。若要求投影有限，甚至有限 étale，差别是否还在？若不给辅助元，只比较若干方程的零点，结论又怎样？
+
+\key{先确定观测对象}
+对 $f:X\to Y$ 记 $U_f(A)=\im(X(A)\to Y(A))$，其中 $A$ 是交换幺 $k$-代数。始终比较有标记的子集，包含关系也逐环比较。不把以下三种信息混同。
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+给定信息 & 结论与入口\\
+\midrule
+带辅助元的实际像 & 第 2 节：有限环恰检验闭点处的形式提升\\
+ & 第 3 节：有限 étale 投影也可能漏过泛点\\
+ & 第 4 节：所有局部环仍不能保证整体有解\\
+闭方程组的解集 & 第 5 节：变量数、次数给出测试环维数界\\
+指定齐次式的取值 & 第 6–8 节：重数阈值、取整公式与扩域选择\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\focus{核心区别在存在量词。对有限型代数中一个给定的非零元，可以找一个有限局部商留住它。对每个商分别找到一个见证，却不一定能在原环中找到一个见证。}
+
+\key{固定构型中的迟发障碍}
+这里还要区分比较整个像和检查某一个点。任取 $h\ge1$，在 $R=k[z]/(z^{2h})$ 上取矩阵 $z^h I_2$，问两列是否落在同一个秩一直和因子里。行列式为零；每次映到 $\mm^h=0$ 的局部 Artin 环，矩阵也变成零。但在 $R$ 上若有见证，秩一自由商就会被非零元 $z^h$ 消去，矛盾。忠实平坦覆盖后也不可能，因为正秩局部自由商是忠实模。这里变的是测试点，不是构型。
+
+\where{承接\src{raw/05-incidence-geometry/incidence.tex\#L237}{原稿 05 第 8–10 节}与\src{raw/58-witness-recovery/witness-recovery.tex\#L79}{原稿 58 的见证判据}。所有测试都保留底域结构。有限环就是有限维 $k$-代数；零环不影响概形点函子的比较。}
+
+\topic{有限环上的包含等价于闭点处的形式可解性}
+取有限型 $k$-概形间的两个态射 $f:X\to Y$、$g:Z\to Y$。要比较 $U_f$ 与 $U_g$，令 $B=X\times_Y Z$，考察投影 $\pi:B\to X$。下文的提升均指沿 $\pi$ 提升。
+
+\key{定理 1}
+在全部有限扩域上有 $U_f\subseteq U_g$，当且仅当每个闭点 $x\in X$ 都能在其剩余域 $\kappa(x)$ 上提升。换成全部有限环时，下列条件等价：
+\begin{enumerate}\setlength{\itemsep}{2pt}
+\item 对每个有限 $k$-代数 $A$，有 $U_f(A)\subseteq U_g(A)$。
+\item 对每个闭点 $x$，$\Spec\widehat{\OO}_{X,x}\to X$ 能提升。
+\item 每个闭点 $x$ 都有一个可提升的 étale 邻域 $V_x\to X$，其上有一点 $v$ 映到 $x$ 且 $\kappa(v)=\kappa(x)$。
+\end{enumerate}
+
+\key{证明}
+有限扩域值点落在闭点上，反向用每个闭点自身的有限剩余域。对有限环，按局部因子分解即可。令 $R=\OO_{X,x}$，极大理想为 $\mm$。中心为 $x$ 的有限局部环值点经某个 $R/\mm^l$ 分解，因为其极大理想幂零。反之这些商都是有限环。
+
+条件 1 给出每一级非空的提升集合；它们还是有限集，因为 $B$ 有限型且测试环有限。沿截断连成有限分支树，逐次选有任意深后继的节点，得到相容链。固定含其闭点像的 $B$ 的一个仿射开片，各级都落在该片，取环的逆极限即得条件 2。反向截断即可。
+
+$R$ 本质有限型于域，是 Noether 局部 G 环。在 $B$ 的仿射片上，提升只涉及有限个方程。用\st{07QX}{Artin 逼近（定理 16.13.2）}，完备化中的解给出保持剩余域的 étale 局部解；有限表示使这些数据从局部环扩至邻域。这证明 $2\Rightarrow3$。从 3 出发，由形式 étale 性把指定剩余点逐层提升到 $R/\mm^l$，再用相容链即得 2。\done
+
+\key{能推出什么}
+这些邻域的像是覆盖全部闭点的开集族，因此覆盖 $X$。故条件 1 推出任意测试上 $U_f$ 的点均在 étale 覆盖后落入 $U_g$。这里没有保证在每个非闭点都可保持剩余域，也没有给出整体截面。
+
+\key{固定阶的版本}
+若只准极大理想的 $l$ 次幂为零的有限局部测试，条件 2 中把完备化换成 $\OO_{X,x}/\mm_x^l$ 即为精确判据。故从 $l$ 提到 $l+1$ 确实可能得到新信息：$x^l=0$ 与 $x^{l+1}=0$ 先前的解集均为极大理想，而 $k[z]/(z^{l+1})$ 中的 $z$ 已将二者区分。
+
+\topic{有限 étale 反例：有限环不能代替函数域}
+\key{定理 2}
+每个有限域上都存在光滑仿射曲线 $Y$ 和一个秩六有限 étale 投影 $Z\to Y$，使其实际像在全部有限环上等于 $Y$，但在 $k(Y)$ 上漏掉泛点。比较对象可取恒等投影。三个二次方程分别定义三个分支，取不交并，不要求同一个元同时解三式。
+
+\key{奇特征}
+取非平方元 $c\in k^\times$，$Y=\Spec k[t,t^{-1}]$。三个分支为
+\[
+                    u^2=t,\qquad u^2=c,\qquad u^2=ct .
+\]
+右侧均为单位，导数 $2u$ 可逆。对每个有限扩域，其非零元模平方只有两类。若前两者都不是平方，则第三者是平方。故每个有限扩域值点可提升。
+
+在 $k(t)$ 中，$t$ 与 $ct$ 在零点的阶都是一，非零常数 $c$ 也不能变成平方：一个有理函数的平方为非零常数时，它本身必须是常数。因此泛点无解。
+
+\key{特征二}
+取 $c\notin\{b^2+b:b\in k\}$，$Y=\A^1_k$。三个分支改为
+\[
+                 u^2+u=t,\qquad u^2+u=c,\qquad u^2+u=t+c .
+\]
+导数为一。任一有限扩域中，加法映射 $b\mapsto b^2+b$ 的核有两个元素，像的指数为二。因此每个参数至少落在一个分支的像中。在 $k(t)$ 中，若 $b$ 有极点，则 $b^2+b$ 的每个极点均有偶数阶；$t$ 与 $t+c$ 在无穷远处有单极点。若无极点则 $b$ 为常数，不能给出 $c$。
+
+\key{从域到环}
+三个分支均由首一二次式给出，导数可逆，故不交并有限 étale、秩为六。在有限局部环上，剩余域中的解由简单根提升逐层延拓，最后对有限直积分别取解即可。域值点必须择定一个分支，故泛点仍不在实际像中。\done
+
+\key{写成一套二次方程}
+设三式右侧分别是 $b_i$，左侧写为 $L(u)$。引入 $e_i,u_i$（$1\le i\le3$），要求
+\[
+ e_i^2=e_i,\qquad e_ie_j=0\ (i\ne j),\qquad
+ \sum_i e_i=1,\qquad e_iu_i=u_i,\qquad L(u_i)=e_ib_i .
+\]
+正交幂等元将环分成三个因子，允许零因子环。各因子只解自己的方程，故精确表示上述不交并。奇特征再用 $tt'=1$ 表示底。包括底坐标在内至多八个变量。
+
+\where{若 $X$ 仿射，对全部代数检验 $U_f\subseteq U_g$ 等价于令 $X$ 自身的恒等点提升，即要求 $\pi$ 有截面。若 $X$ 拟射影，可改用\src{raw/58-witness-recovery/witness-recovery.tex\#L205}{原稿 58 引理 7} 的一次仿射测试。}
+
+\topic{有限二次构型：局部全有解，整体仍无解}
+\key{定理 3}
+在任意域上取仿射曲线 $Y$，保留四个坐标
+\[
+              w=t(t-1),\qquad h=tw,\qquad z^2=wh.
+\]
+在上方加入三个辅助坐标 $e,u,v$，要求
+\[
+ \begin{gathered}
+  e^2=e,\qquad tu=ez,\qquad (t-1)v=(1-e)z,\\
+  u^2=e(h-w),\qquad v^2=(1-e)(h+w+t).
+ \end{gathered}                                                     \tag{1}
+\]
+这是到整曲线的有限投影。其实际像与 $Y$ 在所有局部环上相同，在 $Y$ 自身的坐标环上不同。包括底方程在内，只用了七个坐标和次数不超过二的方程。
+
+\key{证明}
+消去 $h,w$ 得 $R=k[t,z]/(z^2-t^3(t-1)^2)$。右端在 $t=0$ 的阶为三，在 $k(t)$ 中非平方，故商环是整域。辅助元先后满足首一方程，所以投影有限。
+
+在 $t$ 可逆处取 $(e,u,v)=(1,z/t,0)$；在 $t-1$ 可逆处取 $(0,0,z/(t-1))$。平方关系分别来自
+\[
+             h-w=t(t-1)^2,\qquad h+w+t=t^3 .
+\]
+这两片覆盖 $Y$，故任意局部环值点有解。若恒等点在 $R$ 上有解，$e$ 只能为零或一，于是 $z$ 必属于 $(t)$ 或 $(t-1)$。然而模掉这两个理想之一得到的都是 $k[z]/(z^2)$，其中 $z\ne0$。\done
+
+\key{两个更早的分界}
+域点不能区分 $x=0$ 与 $x^2=0$，对偶数可以。即使允许任意扩域 $K$ 和所有单参数喷射 $K[z]/(z^s)$，也不能区分
+\[
+         x^2=y^2=0\quad\text{与}\quad x^2=y^2=xy=0 ,
+\]
+因为 $x,y$ 都是 $z^{\lceil s/2\rceil}$ 的倍数。四维局部环 $k[x,y]/(x^2,y^2)$ 却能区分。见\src{raw/57-family-jets/family-jets.tex\#L223}{原稿 57}。
+
+\where{结论涉及实际像。式 (1) 的投影本身已有 Zariski 局部截面，局部像当然是全体。若要把方程组写成带标架的线性作图，可按\src{raw/05-incidence-geometry/incidence.tex\#L235}{原稿 05} 逐个引入乘法与加法辅助点；七个坐标的计数针对这里的多项式表示。}
+
+\topic{不遗忘辅助元时，有限测试环可以多小？}
+设 $R=k[x_1,\ldots,x_r]/I$，$r\ge1$，$I$ 由次数至多 $D\ge1$ 的多项式生成。给定次数至多 $d$ 的多项式 $g$，设它在 $R$ 中非零。取
+\[
+ b_0=1,\quad E_0=D,\qquad b_{i+1}=b_i^2E_i,\qquad
+ E_{i+1}=(b_i+1)E_i-1.
+\]
+\focus{\textbf{定理 4}\quad 选 $a\ge1$ 使 $q^a>d+\max_{0\le i<r}b_iE_i$。存在有限局部 $k$-代数 $T$ 和 $R\to T$ 保留 $g$ 的非零性，且
+$\dim_kT\le a b_r$、$\mm_T^{b_r}=0$。}
+
+\key{证明}
+在\src{raw/37-local-tests/local-tests.tex\#L158}{原稿 37 定理 8} 的递推中显式控制选点域。先扩到 $K=\FF_{q^a}$。第 $i$ 步保留一个 $g$ 仍非零的商代数 $M$，在 $A=K[x_1,\ldots,x_{r-i}]$ 上有至多 $b=b_i$ 个模生成元。关系矩阵 $P$ 的项次数至多 $E=E_i$，代表 $g$ 的列 $v$ 次数至多 $d$。初始取 $M=R\otimes_k K$。
+
+若 $P$ 在分式域上的秩为 $\rho$，且增广矩阵 $[P\ v]$ 的秩更大，则有非零的 $\rho+1$ 阶子式，次数至多 $\rho E+d$。由逐变量插值，在某个 $K$ 点该子式非零。此处 $P$ 的秩不会超过 $\rho$，故纤维代数保留 $g$，维数至多 $b$。
+
+否则 $g$ 落入 $A$-挠子模 $U$。取 $P$ 的非零 $\rho$ 阶子式 $h$，零阶取一。由 Cramer 法则，$hU=0$：在分式域中用所选各列表示挠元的代表，限于所选各行即可通分。可见 $U\cap hM=0$，因 $hy\in U$ 蕴含 $y\in U$。故可商去 $h$，且 $1\le\delta=\deg h\le bE$。
+
+因 $|K|>\delta$，可选最高齐次项非零的方向，线性换元后使 $h$ 对末变量首一。以末变量的 $0$ 至 $\delta-1$ 次幂展开，生成元数至多 $b\delta$，关系由原列乘这些幂再取余得到，次数至多 $E+\delta-1$。代表 $v$ 只须取余，次数仍至多 $d$，因为 $h$ 中末变量 $j$ 次项的系数次数至多为 $\delta-j$，首一除法不增加总次数。如此递推到无变量或提前取纤维，所得有限维 $K$-代数有一个局部因子保留 $g$，其极大理想幂在非零阶段逐次严格下降，指数不超过 $K$-维数 $b_r$；限制标量到 $k$ 后维数至多 $ab_r$。\done
+
+\key{例如}
+在 $\FF_2$ 上取 $r=D=d=2$，有 $(b_0,b_1,b_2)=(1,2,12)$，$(E_0,E_1)=(2,3)$。取 $a=4$，因 $16>2+6$，可用 $\FF_2$ 维数至多 $48$、极大理想十二次幂为零的局部测试。这是通界，不主张最优。
+
+\topic{有标记的射影取值：最小不可见次数}
+\key{先与上一节对照}
+若两套闭方程组均在 $r$ 个变量、次数至多 $D$ 的范围内，取定理 4 的 $d=D$，就有统一的有限环维数界。若两理想不同，某一方有一个生成元在另一方商环中非零；由定理 4 可在界内找到不同的解集。只比较全部有限扩域，则只能且恰能比较根理想，因为闭点的剩余域有限。以下换成信息更强的观测：保留方程在指定点与方向的取值，而非只记解集。
+
+固定 $Q=q^a$，$n\ge1$。对每个 $\PP^n(\FF_Q)$ 中心选一标准仿射片，在片内去齐次化。令 $\alpha_n(s)$ 为在每个中心的局部阶数均至少为 $s$ 的非零齐次式的最小次数，$s\ge0$。阶数取局部极大理想进阶，换片只乘单位。系数可先取在代数闭包中。写 $P_j=1+Q+\cdots+Q^j$。
+
+\focus{\textbf{定理 5}\quad $\alpha_n(0)=0$，$\alpha_1(s)=sP_1$。对 $n\ge2$ 和 $s>0$，
+\[
+ \alpha_n(s)=\min\big\{\alpha_{n-1}(s),\
+          P_n+\alpha_n\big(\max\{0,s-P_{n-1}\}\big)\big\}.
+\]
+将方程系数限制在 $\FF_q$ 中，数值不变。}
+
+\key{证明}
+直线上每个中心强制一个不同的线性因子至少出现 $s$ 次。高维时，若次数小于第一项，限制到每个 $\FF_Q$ 超平面后必恒等于零，因为限制不降低消失阶。于是所有这些互不相伴的线性式都整除原式。它们的乘积 $H_n$ 次数为 $P_n$，每个中心恰在 $P_{n-1}$ 个超平面上，故局部阶恰为 $P_{n-1}$。这里局部伴随分次环是多项式环，阶数可加。除以 $H_n$ 即得第二项的下界。
+
+反向，乘以 $H_n$ 实现第二项。把低一维的极小式原样看成少用一个变量的式子，实现第一项：在投影中心的阶等于总次数，至少为 $s$；其余有理点按投影拉回。让每个线性式的首个非零系数为一，则 $q$ 次 Frobenius 置换这些因子，因而 $H_n$ 定义在 $\FF_q$ 上。两种构造从直线起都可在底域完成。\done
+
+\where{当 $s=1$，回到\src{raw/05-incidence-geometry/incidence.tex\#L283}{原稿 05 的 $Q+1$ 界}。关于有理点消失理想的生成元，可参看 \href{https://arxiv.org/abs/1801.09139}{Beelen、Datta 与 Ghorpade}。上面的重数递推仅用超平面限制与因子计数。}
+
+\topic{不用递推表：依次作整数除法}
+令 $w_j=P_{j-1}$（$1\le j\le n$），$w_0=0$。从 $s$ 开始按 $w_n,w_{n-1},\ldots,w_1$ 依次取整商，再把余数交给下一步。记各步所得整商为 $c_n,\ldots,c_1$。
+
+\key{推论 6}
+\[
+ \boxed{\displaystyle\alpha_n(s)=Qs+\sum_{j=1}^n c_j}
+ \qquad\text{且}\qquad
+ \lim_{s\to\infty}\frac{\alpha_n(s)}s=\frac{P_n}{P_{n-1}} .
+\]
+\key{证明}
+定理 5 等价于用若干个重量 $w_j$ 凑到至少 $s$，每个代价 $P_j=Qw_j+1$，求最小总代价。确实，分成不用最大重量与先用一个最大重量两种情形即为该递推。若超过 $s$，把一个 $w_j$ 换成 $Q$ 个 $w_{j-1}$（零重量直接丢弃），总重量减少一，代价也下降。故只需恰好凑到 $s$，再最小化件数。
+
+在件数最少者中，依从大到小的次序取件数向量字典序最大者。若某个 $i<n$ 有 $Q$ 个 $w_i$，此外还有一个 $w_j$、$1\le j\le i$，就可替换
+\[
+              Qw_i+w_j=w_{i+1}+Qw_{j-1}.
+\]
+件数不增而大重量优先，矛盾。故每个非最高位至多为 $Q$，且达到 $Q$ 时其下各位全零。归纳得低于第 $i$ 位的总重小于 $w_i$：最高的低位若取 $Q$，总重为 $Qw_{i-1}=w_i-1$；否则用归纳假设即可。这正是整除取余规则。除最高位外的件数有界，故极限为 $Q+1/w_n$。\done
+
+\key{Fano 平面的核验}
+在 $\PP^2(\FF_2)$ 上，$s=3$ 时七条线的乘积次数七，低于把三次式立方所得的九。直接计算各中心次数小于 $s$ 的展开系数矩阵，记总次数为 $D$ 时的核维数为 $h_D$，得
+\begin{center}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+$s$ & 1&2&3&4&5&6\\
+\midrule
+$\alpha=\alpha_2(s)$ &3&6&7&10&13&14\\
+$h_{\alpha-1}$ &0&0&0&0&0&0\\
+$h_\alpha$ &3&7&1&3&7&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\where{复核方法：以次数 $D$ 的齐次单项式为列。每点令第一个非零坐标为一，余下坐标为 $(a,b)$。列在此片化为 $x^i y^j$ 时，行 $(a,b,l,m)$ 的系数取 $\binom{i}{l}\binom{j}{m}a^{i-l}b^{j-m}$，其中 $l+m<s$，超范围取零。对 $\FF_2$ 消元后用列数减秩。}
+
+\topic{中心域、方向域和混合扩域}
+\key{命题 7}
+固定 $\FF_Q$ 中心，方向系数允许在 $\FF_S$ 中取值，$S=Q^b$。若 $S\ge s-1$、$s\ge1$，则所有 $z^s=0$ 的单参数喷射取值为零，等价于各中心消失阶至少为 $s$。因此已知次数 $D$ 的齐次式能由这些带标记的取值唯一恢复，当且仅当 $D<\alpha_n(s)$。
+
+\key{证明}
+若首个非零局部齐次项次数为 $j<s$，则可取方向 $v\in\FF_S^n$ 使其值非零。因为次数小于 $S$ 时逐变量插值即可；次数等于 $S$ 时，先测坐标向量排除纯 $S$ 次幂，再逐变量插值。沿直线 $x+zv$ 即可检测此项，反向由代入立得。次数达到阈值后，极小式乘以所需次数的任一非零单项式仍不可见。\done
+
+\key{方向条件为何必要}
+在 $n\ge2$、$s\ge S+2$ 时，取
+\[
+ \left(X_0\prod_{i=1}^n(X_0^{Q-1}-X_i^{Q-1})\right)^s
+ X_1^{s-S-2}(X_1^S X_2-X_1 X_2^S).
+\]
+在 $[1:0:\cdots:0]$ 的阶为 $s-1$，但该次项在全部 $\FF_S$ 方向上为零；更高的喷射系数无从改变这一项。在其他中心前一对圆括号内的乘积为零，故没有任何允许的喷射能检出它。这说明逐个方程判定重数时不能随意缩小方向域。
+
+\key{命题 8（直线上混合扩域的精确阈值）}
+给有限多个正整数 $a$ 指定重数 $s_a$，其余置零，方向不受限。令 $N_1=q+1$，对 $d>1$ 令 $N_d=d^{-1}\sum_{e\mid d}\mu(e)q^{d/e}$，其中 $\mu$ 是 Möbius 函数。则最小不可见次数为
+\[
+                   \sum_{d\ge1} dN_d\max_{a:\,d\mid a}s_a .
+\]
+每个次数 $d$ 的闭点在 $d\mid a$ 时才出现在 $\FF_{q^a}$ 上。它的各共轭点都须满足这些重数中最大的一个。由 $T^{q^a}-T$ 的根计数并反演，加上无穷远点，得闭点数 $N_d$。将相应不可约齐次因子按此重数相乘就达到下界。比如在 $\FF_2$ 上同时测二次和三次扩域，均取重数一，阈值是 $5+9-3=11$，不是九。
+
+\where{一般维数的混合预算也可按第 7 节的矩阵方法逐次求精确阈值：在共同有限扩域中堆叠各中心要求的行。若限定底域系数，把每一行按扩域基展开为多行。逐次搜索必终止，因为各单域极小式的乘积给出上界。此处不声称有统一的高维混合闭式。}
+\end{document}
