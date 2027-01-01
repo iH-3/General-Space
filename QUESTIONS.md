@@ -139,6 +139,20 @@ flowchart TD
 
 若输入和目标的相对位置不能改，接读[原稿 66](raw/66-conic-cost/conic-cost.pdf)。第 2 节判定五步图是否退化，第 3–6 节把指定参数的圆锥曲线分为五、六、七、八步四档，第 7 节比较扩域前后的最优步数。
 
+**实射影曲线的无穷小关联**
+
+```mermaid
+flowchart TD
+  C30["C30 光滑参数与有限商"] --> C31["C31 接触与密切对偶"]
+  C30 --> C32["C32 整体凸性"]
+  C31 -->|多点同时接触| C32
+  C32 -->|密切超平面| C33["C33 凸曲线的闭路类型"]
+  C31 -->|高次方程的零化子| C34["C34 张成维数不足以恢复曲线"]
+  C32 -.-> C34
+```
+
+[原稿 67](raw/67-real-projective-curves/real-projective-curves.pdf) 用割线的极限引入[有限参数子空间](research/records.md#c30)。第 4–5 节证明[密切对偶恢复](research/records.md#c31)，第 6–8 节由[整体凸性](research/records.md#c32)读出[闭路的奇偶性](research/records.md#c33)。第 9–10 节对照高次接触的方程空间与[只记维数的反例](research/records.md#c34)。
+
 **截面、系数与截断**
 
 ```mermaid
@@ -338,13 +352,13 @@ flowchart TD
 
 ## 按状态查找
 
-共 **217** 项，其中 **27** 项仍有待完成的工作。
+共 **222** 项，其中 **27** 项仍有待完成的工作。
 
 | 主题 | 部分 | 待研究 | 已证 | 反例 | 合计 |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | [A　测试代数、消失理想与局部化](research/records.md#a01) | 2 | 0 | 14 | 5 | 21 |
 | [B　理想运算、代数值与截面](research/records.md#b01) | 1 | 0 | 19 | 0 | 20 |
-| [C　朴素射影化与关联几何](research/records.md#c01) | 0 | 2 | 25 | 2 | 29 |
+| [C　朴素射影化与关联几何](research/records.md#c01) | 0 | 2 | 29 | 3 | 34 |
 | [D　相交、退化与取值变化](research/records.md#d01) | 0 | 0 | 10 | 1 | 11 |
 | [E　高阶截面与导出零点](research/records.md#e01) | 0 | 1 | 10 | 1 | 12 |
 | [F　索引系统、正则性与正合性](research/records.md#f01) | 0 | 1 | 20 | 3 | 24 |
@@ -353,7 +367,7 @@ flowchart TD
 | [I　纯净参数空间与子模空间](research/records.md#i01) | 2 | 0 | 4 | 0 | 6 |
 | [J　参数化广义空间族](research/records.md#j01) | 7 | 2 | 31 | 8 | 48 |
 | [K　非交换广义空间](research/records.md#k01) | 2 | 5 | 17 | 1 | 25 |
-| **合计** | 15 | 12 | 165 | 25 | 217 |
+| **合计** | 15 | 12 | 169 | 26 | 222 |
 
 ### 部分（15）
 
@@ -388,7 +402,7 @@ flowchart TD
 - [K23](research/records.md#k23)　哪些包含线性映射的多项式子范畴允许相容的自由算符化？
 - [K25](research/records.md#k25)　交换限制和两种典范算符化何时与层化相容？
 
-### 已证（165）
+### 已证（169）
 
 - [A01](research/records.md#a01)　足够的测试族
 - [A02](research/records.md#a02)　全局理想恢复
@@ -448,6 +462,10 @@ flowchart TD
 - [C27](research/records.md#c27)　商栈需要哪一级标记才能恢复任意模？
 - [C28](research/records.md#c28)　旧轨道态射何时可由商栈态射实现？
 - [C29](research/records.md#c29)　朴素射影化的 fpqc 与纯净集合层化何时相同？
+- [C30](research/records.md#c30)　光滑射影曲线怎样表示为自然变换，有限参数子空间有哪些？
+- [C31](research/records.md#c31)　无穷小关联怎样读出接触重数并从密切超平面族恢复曲线？
+- [C32](research/records.md#c32)　实射影闭曲线的整体凸性可以用哪些有限参数子空间检验？
+- [C33](research/records.md#c33)　实超平面相交的奇偶性如何决定闭曲线的提升与收缩？
 - [D01](research/records.md#d01)　维数跳跃轨迹
 - [D02](research/records.md#d02)　重合与包含的参数
 - [D03](research/records.md#d03)　奇异与高阶接触
@@ -556,7 +574,7 @@ flowchart TD
 - [K20](research/records.md#k20)　自由坐标下，同时保持多项式复合的障碍最早在哪一阶出现？
 - [K21](research/records.md#k21)　交换射影零点函子何时有标准左单位轨道内的可表闭算符化？
 
-### 反例（25）
+### 反例（26）
 
 - [A06](research/records.md#a06)　零元检测与理想下降
 - [A10](research/records.md#a10)　忠实平坦换环总与取全局函数交换吗？
@@ -565,6 +583,7 @@ flowchart TD
 - [A19](research/records.md#a19)　无限覆盖上的普遍理想粘合是否推出模有效下降？
 - [C09](research/records.md#c09)　逐点单位轨道总构成 Zariski 层吗？
 - [C13](research/records.md#c13)　任意有挠模都能从轨道、坐标理想和稳定子恢复吗？
+- [C34](research/records.md#c34)　保留全部次数和全部有限参数子空间的张成维数能恢复射影等价类吗？
 - [D10](research/records.md#d10)　相切是否迫使正次 Tor 非零？
 - [E08](research/records.md#e08)　截断是否总与取截面交换？
 - [F09](research/records.md#f09)　强商必为正则商吗？

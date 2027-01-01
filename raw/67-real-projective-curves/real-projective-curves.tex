@@ -1,0 +1,376 @@
+% !TeX program = xelatex
+% UTF-8. Run XeLaTeX twice. Fonts: Noto Serif CJK SC and Noto Sans CJK SC.
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec,amsmath,amssymb,mathtools,array,booktabs,tikz,xcolor,fancyhdr,lastpage}
+\usepackage[left=25mm,right=25mm,top=25.5mm,bottom=24mm,headheight=26pt,headsep=8mm,footskip=12mm]{geometry}
+\definecolor{ink}{HTML}{193749}
+\definecolor{accent}{HTML}{006966}
+\definecolor{muted}{HTML}{506577}
+\definecolor{wash}{HTML}{EEF6F5}
+\definecolor{ochre}{HTML}{AB4C24}
+\usepackage[unicode,colorlinks,urlcolor=accent,linkcolor=accent,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={实射影曲线的广义点、密切旗标与凸性},pdfsubject={广义空间原始笔记 67 · C30–C34}}
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\newfontfamily\refroman{Latin Modern Roman}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1.4pt
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}广义空间\quad{\color{accent} / }\quad 关联几何与光滑曲线}
+\fancyhead[R]{\small\sffamily\color{accent}原始笔记\quad 67\enspace / \enspace C30–C34}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}实射影曲线的广义点、密切旗标与凸性}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage\enspace{\color{muted}/\enspace\pageref*{LastPage}}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\linespread{1.21}\raggedbottom\emergencystretch=3em
+\newcommand{\topic}[1]{\clearpage\section[#1]{\color{ink}\sffamily #1}}
+\newcommand{\key}[1]{\par\smallskip{\sffamily\bfseries\color{accent}#1}\quad}
+\newcommand{\focus}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}%
+\noindent\colorbox{wash}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\R}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\M}{\mathbb M}
+\newcommand{\RP}{\mathbb{RP}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Ee}{\mathcal E}
+\newcommand{\src}[2]{\href{https://github.com/iH-3/General-Space/blob/7ed0314228809f54ed72c26c43b6ae36d1299c2f/raw/#1}{#2}}
+\DeclareMathOperator{\Nat}{Nat}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Gr}{Gr}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\spn}{span}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\rk}{rank}
+\DeclareMathOperator{\Supp}{Supp}
+\begin{document}
+{\sffamily\bfseries\color{ink}\LARGE 实射影曲线的广义点、密切旗标与凸性\par}
+{\sffamily\color{accent}广义空间原始笔记 67\quad 2027 年 1 月 2 日\quad C30–C34}
+\section[一条割线如何变成切线]{\sffamily\color{ink}一条割线如何变成切线}
+在仿射图 $[1:x:y]$ 上取 $\gamma(t)=[1:t:t^3]$。从原点向参数 $h\ne0$ 处作割线，得到 $y=h^2x$。当 $h\to0$ 时，两个点合为一点。只留下极限点坐标，就看不出割线趋向哪条直线，也看不出曲线穿过了切线。
+\begin{center}
+\begin{tikzpicture}[x=2.72cm,y=1.32cm,font=\small]
+\foreach \shift/\hh in {0/0.85,2.85/0} {
+\begin{scope}[shift={(\shift,0)}]
+\draw[muted!42,->] (-1.16,0)--(1.21,0) node[above,muted] {$x$};
+\draw[muted!42,->] (0,-1.26)--(0,1.38) node[right,muted] {$y$};
+\draw[accent,very thick,domain=-1.055:1.055,samples=70] plot (\x,{\x*\x*\x});
+\draw[ochre,thick] (-1.1,{-1.1*\hh*\hh})--(1.1,{1.1*\hh*\hh});
+\fill[ink] (0,0) circle (1.7pt) node[below right] {$O$};
+\end{scope}}
+\fill[ink] (.85,.614125) circle (1.7pt) node[above left] {$P_h$};
+\draw[ink,fill=white] (-.85,-.614125) circle (1.7pt) node[below right] {$P_{-h}$};
+\node[ochre] at (0,-1.65) {割线\quad $y=h^2x$};
+\node[ochre] at (2.85,-1.65) {切线\quad $y=0$};
+\end{tikzpicture}
+\end{center}
+图中空心点 $P_{-h}$ 也是交点，因为 $x^3-h^2x=x(x-h)(x+h)$。作割线只选取 $O,P_h$ 这两个实心点。下面先跟踪选定的两点，再检测第三重接触。
+
+把两个参数放入同一个实代数 $A_h=\R[u]/(u(u-h))$。当 $h\ne0$ 时，在 $0,h$ 取值给出 $A_h\simeq\R^2$。当 $h=0$ 时，得到对偶数环。曲线给出的点始终写作
+\[
+ [1:u:u^3]=[1:u:h^2u].
+\]
+取基 $1,u$ 的系数向量，张成的实平面由 $(1,0,0)$ 和 $(0,1,h^2)$ 生成。它的射影化在 $h=0$ 仍是一条线。再把 $u^2=0$ 依次换成 $u^3=0$ 与 $u^4=0$，第三坐标先消失、后出现，恰好测出接触重数为三。
+
+\focus{固定实超平面，问哪些有限参数子空间的像落在其中。集中在一点时得到密切旗标，散布在多点时得到整体凸性的判据。把一次式换成齐次式，还能问给定次数的曲面能否同时满足这些接触条件。}
+
+\key{阅读路径}
+第 2–3 节建立参数函子与有限商。第 4–5 节证明接触与对偶恢复。第 6–8 节研究凸性、有理正规曲线和闭路的奇偶性。第 9–10 节说明，保留所有次数的张成维数仍可能丢失射影等价类。
+
+\topic{光滑曲线如何给出广义空间态射}
+取 $n\ge1$，$V=\R^{n+1}$。设 $M$ 为非空、Hausdorff、第二可数的无边界一维光滑流形。记 $B=C^\infty(M,\R)$。在含幺交换实代数范畴 $\mathcal A_{\R}$ 上取两个协变集合值函子
+\[
+ \M(A)=\Hom_{\R\text{-alg}}(B,A),\qquad
+ \PP_V(A)=\Gr_1(V)(A).
+\]
+后者由 $V_A=A\otimes_{\R}V$ 中常秩一的局部直和因子组成。换环分别用后复合与标量扩张。沿用\src{05-incidence-geometry/incidence.tex\#L55}{原稿 05 第 1 节}的区分，朴素轨道 $\PP_{0,V}(A)=V_A/A^\times$ 还容纳零向量和非幺模向量。幺模向量的轨道只能给出有全局基的线。这里允许线丛没有全局基。
+
+\key{引理 1\quad 实点}
+$\M(\R)$ 的每个元素均在唯一一点取值。
+
+\textbf{证明}\quad 先取光滑耗尽函数 $q:M\to\R$，使每个有限下水平集 $\{q\le a\}$ 紧。例如取紧穷竭 $K_i\subset\operatorname{int}K_{i+1}$，取光滑截断 $0\le\chi_i\le1$，在 $K_i$ 为一，在 $K_{i+1}$ 外为零。局部有限和 $q=\sum_i(1-\chi_i)$ 满足 $q\ge j$ 于 $K_{j+1}$ 外。若 $\phi:B\to\R$，令 $c=\phi(q)$。在紧集 $q^{-1}(c)$ 上，$\ker\phi$ 内的函数必有公共零点。否则取有限个 $f_i\in\ker\phi$ 使 $(q-c)^2+\sum_i f_i^2$ 处处为正，这给出核中的单位。对公共零点 $p$ 用 $f-\phi(f)\in\ker\phi$ 即得 $\phi(f)=f(p)$。光滑函数分离点，故 $p$ 唯一。\done
+
+\key{命题 1\quad 参数化曲线}
+实点取值给出自然双射
+\[
+ \Nat(\M,\PP_V)\ \simeq\ \PP_V(B)\ \simeq\ C^\infty(M,\RP^n).
+\]
+\textbf{证明}\quad 第一箭头由 Yoneda 引理在 $\mathrm{id}_B$ 处取值。对 $L\in\PP_V(B)$，取投影到 $L$ 的幂等矩阵 $P$。在任意 $p$ 取值后，某一非零列在邻域内生成像线，故像线随 $p$ 光滑变化。反之，对光滑曲线 $\gamma$ 取局部非零齐次提升 $X$。正交投影
+\[
+ Q=\frac{XX^{\mathsf T}}{X^{\mathsf T}X}
+\]
+与提升无关，粘成全局幂等矩阵。其迹恒为一，在 $B$ 的每个剩余域上仍为一，故像处处秩一。若由 $P$ 出发，逐点有 $QP=P$ 和 $PQ=Q$，在 $B$ 中同样成立，故两像相等。任取 $\phi:B\to A$，所求态射为 $\Gamma_A(\phi)=\im\phi(Q)$。\done
+
+\key{非平凡线丛的例子}
+令 $M=\R/(2\pi\mathbb Z)$，$\gamma(t)=[\cos(t/2):\sin(t/2)]$。局部代表绕行一周后变号。任何连续非零代表与它相差一个不变号的实函数，无法抵消这次变号。但
+\[
+ Q(t)=\tfrac12\begin{pmatrix}1+\cos t&\sin t\\\sin t&1-\cos t\end{pmatrix}
+\]
+是周期矩阵，对任意 $\phi$ 都可以代入。第 8 节将用这个现象计算相交奇偶性。
+
+\key{等价约定}
+重参数化只允许参数流形的光滑微分同胚。再允许一个固定的实射影变换，就得到本文的射影等价。以下保留参数标记，同一像点的不同原像分别计数。
+
+\topic{有限参数子空间恰由带重数的点给出}
+取 $p\in M$，令 $\mathfrak m_p=\{f\in B:f(p)=0\}$。在 $p$ 处选中心坐标 $u$，记 $D_k=\R[\eps]/(\eps^{k+1})$。Taylor 展开给出满射
+\[
+ j_p^k:B\longrightarrow D_k,\qquad
+ f\longmapsto\sum_{a=0}^{k}\frac{\partial_u^af(p)}{a!}\eps^a.
+\]
+局部多项式乘一个在 $p$ 附近为一的截断即可延为全局函数。乘法法则保证这是代数同态。换坐标相当于对 $\eps$ 作一次系数非零的截断代换。
+
+\key{引理 2\quad 喷射核}
+$\ker j_p^k=\mathfrak m_p^{k+1}$。一侧包含由乘法直接得到。反过来，Taylor 余项给出局部分解 $f=u^{k+1}g$。用支撑在坐标图中的截断 $\chi$ 分解 $f=\chi f+(1-\chi)f$，其中 $\chi$ 在 $p$ 附近为一。延拓 $u$ 使之在 $\operatorname{supp}\chi$ 上不变，第一项即为该延拓的 $k+1$ 次幂乘以 $\chi g$。第二项在 $p$ 邻域为零，可乘一个在 $p$ 消失、在该项支撑上为一的函数的 $k+1$ 次幂而不变。\done
+
+\key{命题 2\quad 有限商的分类}
+设 $B/I$ 是非零有限维实代数。存在唯一的非空有效除子 $D=\sum_{i=1}^r m_i[p_i]$，其中 $p_i$ 互异，$m_i\ge1$，使
+\[
+ I=I_D=\bigcap_i\mathfrak m_{p_i}^{m_i},\qquad
+ B/I_D\simeq A_D=\prod_iD_{m_i-1},\qquad
+ \dim_{\R}A_D=|D|=\sum_i m_i.
+\]
+最后的代数同构取决于局部坐标。本文的有限参数子空间指由这种满射给出的闭子函子 $\Hom_{\R\text{-alg}}(B/I,-)\hookrightarrow\M$。
+
+\textbf{证明}\quad 有限维交换代数是有限个局部 Artin 代数的直积。各因子的剩余域为 $\R$ 或 $\mathbb C$。若有满射 $B\to\mathbb C$，取 $f$ 映到虚数单位，则单位 $1+f^2$ 映到零，矛盾。由引理 1，各极大理想来自不同的点 $p_i$。第 $i$ 个局部因子的极大理想幂零，故该因子是某个 $B/\mathfrak m_{p_i}^{N_i}\simeq D_{N_i-1}$ 的商。截断一元环的每个理想由 $\eps$ 的幂生成，所以因子核恰为 $\mathfrak m_{p_i}^{m_i}$。中国剩余定理给出分解，各点和局部因子维数给出唯一性。\done
+
+\key{相容的无穷小参数}
+将 $\eps^{k+1}$ 置零给出 $D_{k+1}\to D_k$，从而得到相容的 $j_p^k$。取逆极限即为形式 Taylor 映射 $B\to\R[[\eps]]$，这里无须级数收敛。更一般地，对任意 $B\to D_k$，先模掉 $\eps$ 得到点 $p$。因 $\mathfrak m_p$ 映入 $(\eps)$，该映射必经 $j_p^k$ 分解，再作代换 $\eps\mapsto a_1\eps+\cdots+a_k\eps^k$。当 $k\ge1$ 时，满射恰好对应 $a_1\ne0$。
+
+\focus{需要记录 $B\to A_D$ 这支箭头。单知测试环的维数并不能指定参数点。即使目标是 $D_1$，经实点再嵌入常数的映射也会抹去切向信息。}
+
+\topic{从广义点的线性张成读出接触重数}
+给定 $L\in\PP_V(A)$，记 $S=\Supp_V(L)$ 为所有满足 $L\subset A\otimes U$ 的实子空间 $U\le V$ 之交。将 $L$ 中每个向量按 $A$ 的一个实基展开，全体系数向量张成的空间恰为 $S$，所以 $S$ 自身符合条件。因 $L$ 在 $V_A$ 中有投影，限制到 $A\otimes S$ 仍是投影。若 $L$ 有生成元，只展开该生成元即可。
+
+取 $\Gamma_p^{(k)}=\Gamma_{D_k}(j_p^k)$。用局部提升 $X$ 表示，得到
+\[
+ \Gamma_p^{(k)}=\left[\sum_{a=0}^k\frac{X^{(a)}(p)}{a!}\eps^a\right],
+ \qquad E_k(p)=\Supp_V(\Gamma_p^{(k)})=\spn_{\R}\{X,\ldots,X^{(k)}\}_p .
+\]
+这是因为局部投影的像由该向量生成，且 $X(p)\ne0$。若改用 $\lambda(s)X(t(s))$，其中 $\lambda,t^\prime$ 处处非零，第 $a$ 阶导数中的最高项系数是 $\lambda(s)t'(s)^a\ne0$，各阶张成均不变。固定线性变换 $g\in\mathrm{GL}(V)$ 将 $E_k$ 送到 $gE_k$。
+
+\key{定理 1\quad 接触判据}
+对偶函子 $\PP_{V^*}$ 与 $\PP_V$ 的普遍关联条件是配对为零。沿 $\Gamma$ 拉回后，固定一个实超平面 $H=\PP(\ker\ell)$，$0\ne\ell\in V^*$。记 $m_p(\gamma,H)=\ord_p\ell(X)$，取首个非零导数的阶，全部为零时记作 $\infty$。对 $m\ge1$ 有
+\[
+ m_p(\gamma,H)\ge m
+ \ \Longleftrightarrow\ \Gamma_p^{(m-1)}\in\PP_{\ker\ell}(D_{m-1})
+ \ \Longleftrightarrow\ E_{m-1}(p)\subseteq\ker\ell .
+\]
+\textbf{证明}\quad $\ell$ 在测试中保持常值。对提升的截断式作用 $\ell$，恰要求前 $m$ 个系数全为零。乘光滑单位或正则换参不改变消失阶。\done
+
+\key{切线与拐点}
+$r_k=\dim E_k$ 从一开始，每步至多增加一。$r_1=2$ 等价于正则，此时 $\PP(E_1)$ 是切线。在平面仿射图 $X=(1,x,y)^{\mathsf T}$ 中，正则点满足
+\[
+ E_2=E_1\ \Longleftrightarrow\ x'y''-x''y'=0
+ \ \Longleftrightarrow\ \text{切线的接触重数至少为三}.
+\]
+本文按此称为拐点。若另要求穿越切线，有限重数还须为奇数，例如 $y=x^4$ 就不穿越。
+
+\key{一般割线的极限}
+在第 1 节的 $A_h$ 中，局部代表为 $X(t)+u\int_0^1X'(t+sh)\,ds$。$h\ne0$ 时在两端取值正是 $X(t),X(t+h)$。$h=0$ 时得到一阶喷射。只有在正则点，这一阶张成才能直接给出一条线。
+
+\key{参数重数}
+例如 $[1:t:0]$ 和 $[1:t^3:0]$ 的像相同，与 $x_1=0$ 在原点的接触重数却分别为一和三。后者在零点不是正则重参数化。定理 1 计算的是拉回到参数上的消失阶，不能直接当成去掉参数后的像集重数。
+
+\topic{密切超平面族怎样恢复原曲线}
+定义 $W_X=\det(X,X',\ldots,X^{(n)})$。第 4 节的三角变换给出
+\[
+ W_{\lambda(X\circ t)}(s)=\lambda(s)^{n+1}t'(s)^{n(n+1)/2}W_X(t(s)).
+\]
+更换环境基只引入一个非零常数因子。由定理 1，$W_X(p)\ne0$ 等价于任一超平面在 $p$ 处的接触重数至多为 $n$。称这样的点为非退化点。此处讨论逐点的微分条件，仅知道曲线整体张成 $\RP^n$ 不能推出它。
+
+在非退化开集上，$E_0\subsetneq\cdots\subsetneq E_n=V$ 是完整旗标，$\PP(E_k)$ 为 $k$ 阶密切空间。唯一具有至少 $n$ 重接触的超平面是 $\PP(E_{n-1})$。它对应一条对偶曲线
+\[
+ \gamma^\vee(p)=[\ell(p)]\in\PP(V^*),\qquad
+ \R\ell(p)=E_{n-1}(p)^\perp .
+\]
+例如取 $\ell(v)=\det(X,X',\ldots,X^{(n-1)},v)$，得到光滑非零局部提升。这里的对偶取密切超平面，在高维中须与所有含切线的超平面所成的集合区分。
+
+\key{定理 2\quad 对偶恢复}
+在上述开集上，对偶曲线也非退化，且
+\[
+ E_k(\gamma^\vee,p)=E_{n-1-k}(\gamma,p)^\perp
+ \quad(0\le k\le n-1),\qquad
+ \gamma^{\vee\vee}=\gamma .
+\]
+\textbf{证明}\quad 写 $b_{ij}=\ell^{(i)}(X^{(j)})$。首行满足 $b_{0j}=0$ 对 $j<n$，且 $b_{0n}\ne0$。由 $b_{i+1,j}=b_{ij}'-b_{i,j+1}$ 逐行归纳得
+\[
+ b_{ij}=0\quad(i+j<n),\qquad
+ b_{i,n-i}=(-1)^ib_{0n}\quad(0\le i\le n).
+\]
+归纳中对恒为零的函数求导，因而必须先在邻域上选取 $\ell$。将矩阵的列反序即得可逆三角阵，所以 $\ell,\ldots,\ell^{(n)}$ 线性无关。零项给出所需包含，两端维数均为 $k+1$。取 $k=n-1$ 后再取零化子，在 $V^{**}=V$ 下恢复 $\R X$。\done
+
+\focus{恢复时保留密切超平面随参数的变化。在每一点取 $\ker\ell,\ker\ell',\ldots,\ker\ell^{(n-1)}$ 的交，就得到原像线。单独给出一个超平面一般不能指定接触点。}
+
+\key{平面检验}
+对 $X=(1,t,t^2)^{\mathsf T}$，可取 $\ell=(t^2,-2t,1)$。联立 $\ell(v)=\ell'(v)=0$，依次得 $v_1=tv_0$ 与 $v_2=t^2v_0$。这也直接验证了旗标次序在对偶时反转。
+
+\key{退化时哪一步失效}
+再看 $[1:t:t^3]$。切线族有光滑代表 $\ell=(2t^3,-3t^2,1)$，但 $\ell'(0)=0$。此时 $\ker\ell(0)\cap\ker\ell'(0)$ 是二维向量空间，按上面的逐点公式只能找回整条切线。若还保留邻近非退化点，仍可先在穿孔邻域恢复再取极限。
+
+\topic{一个长度条件同时检验局部和整体凸性}
+取闭曲线 $\gamma:S^1\to\RP^n$。称其为\textbf{射影凸曲线}，若对每个实超平面 $H$ 都有 $\sum_{p\in S^1}m_p(\gamma,H)\le n$。总和按有限部分和的上确界理解。每次经过同一像点都计入，出现无限阶接触或无穷多个交点即不满足条件。
+
+对 $D=\sum_i m_i[p_i]$，令 $\xi_D=\Gamma_{A_D}(B\twoheadrightarrow A_D)$。直积各因子的线必须同时落在同一个常实子空间的扩张里，所以
+\[
+ S_D=\Supp_V(\xi_D)=\sum_i E_{m_i-1}(p_i).
+\]
+
+\key{定理 3\quad 整体凸性}
+下列三个条件等价。
+\begin{enumerate}\setlength{\itemsep}{1pt}\setlength{\topsep}{1pt}
+\item $\gamma$ 是射影凸曲线。
+\item 对每个长度 $n+1$ 的有限参数子空间，$S_D=V$。
+\item 对每个非空有效除子 $D$，$\dim S_D=\min\{|D|,n+1\}$。
+\end{enumerate}
+\textbf{证明}\quad 若第二条失败，取 $0\ne\ell\in S_D^\perp$，定理 1 给出总重数至少为 $n+1$。反之，若第一条失败，可以从有限多个参数处截取总重数恰为 $n+1$ 的除子，包括单点无限阶的情形。它的支撑空间被同一个 $\ell$ 消去。
+
+在长度恰为 $n+1$ 时，按点拼接列组
+\[
+ \bigl(X(p_i),X'(p_i),\ldots,X^{(m_i-1)}(p_i)\bigr)_{i=1}^r .
+\]
+第二条等价于所得方阵的行列式非零。较短的除子补足到此长度，再删列即得线性无关。较长的除子截短到此长度，其张成已经是 $V$。这证明第三条，逆向直接成立。\done
+
+\key{在三维中逐一读出分拆}
+对 $\RP^3$，下面五行须同时满足。首行保证各处的切线和密切平面均有预期维数。各点始终取不同参数。
+\begin{center}\small
+\begin{tabular}{@{}cll@{}}
+\toprule
+分拆 & 参数代数 & 几何检验\\
+\midrule
+$4$ & $D_3$ & 四列 $X,X',X'',X'''$ 线性无关\\
+$3+1$ & $D_2\times\R$ & 密切平面不含另一点\\
+$2+2$ & $D_1\times D_1$ & 两条切线异面\\
+$2+1+1$ & $D_1\times\R^2$ & 一条切线与另外两点不共面\\
+$1+1+1+1$ & $\R^4$ & 四点不共面\\
+\bottomrule
+\end{tabular}
+\end{center}
+这里有限的是长度和分拆种类，参数位置仍须遍历。下一节的二重绕行说明只测单点不足。
+
+\topic{有理正规曲线的三种计算}
+取 $M=\RP^1\simeq S^1$，考虑实有理正规曲线
+\[
+ c_n([s:t])=[s^n:s^{n-1}t:\cdots:t^n].
+\]
+它同时给出一个代数射影态射和一个光滑参数化。前者的源是 $\PP_{\R^2}$，后者的源是 $\M$。以下分别说明各自的测试范围。
+
+\key{代数方程}
+按\src{05-incidence-geometry/incidence.tex\#L169}{原稿 05 第 5 节}，代数射影态射的像由下列矩阵的全部二阶子式切出（$n=1$ 时没有方程）
+\[
+ \begin{pmatrix}x_0&x_1&\cdots&x_{n-1}\\x_1&x_2&\cdots&x_n\end{pmatrix}.
+\]
+代入单项式立即验证包含。反之，在任一剩余域上若 $x_0=x_n=0$，由 $x_i^2=x_{i-1}x_{i+1}$ 逐个推出全部坐标为零，矛盾。故首尾两张图覆盖。首图上用子式递推得 $x_j/x_0=(x_1/x_0)^j$，尾图上反向递推。两图的参数在重叠处互逆，唯一粘合。该证明对含幂零元的测试也成立，并未把光滑参数函子等同于代数射影直线。
+
+以 $A=\mathbb C$ 为例，任意 $B\to\mathbb C$ 的像都在 $\R$ 内，否则减去实部、除以虚部就能得到虚数单位，与命题 2 证明中的单位检验矛盾。故 $\M(\mathbb C)=M$。代数射影直线却有 $[1:\sqrt{-1}]$ 这样的非实点。上面的子式描述代数模型，不能据此给光滑参数的实际像添加非实点。
+
+\key{命题 3\quad 插值与凸性}
+对所有非空 $D$，有 $\dim S_D=\min\{|D|,n+1\}$。特别地，$c_n$ 射影凸。
+
+\textbf{证明}\quad 超平面方程拉回后恰为任意二元 $n$ 次齐次式。对每个 $p_i$ 取以它为零点的一次式 $L_i$。在包含 $p_i$ 的仿射图上，$L_i$ 除以不在该点消失的一次式便是局部参数。故接触重数至少为 $m_i$ 等价于 $L_i^{m_i}$ 整除该齐次式，亦涵盖无穷远点。各 $L_i$ 两两不相伴，所有条件等价于被 $\prod_i L_i^{m_i}$ 整除。若 $|D|\le n$，可再乘任意 $n-|D|$ 次二元式。若 $|D|>n$，只剩零式。于是
+\[
+ \dim S_D^\perp=\max\{0,n+1-|D|\}.
+\]
+取余维得到所需秩公式，再用定理 3 得到凸性。\done
+
+\key{微分与自对偶}
+在 $s=1$ 图上，$W_X=\prod_{j=0}^n j!$，另一图只需反转坐标。参数 $a$ 处的密切超平面对应 $(t-as)^n$，其系数依次为 $\binom nj(-a)^{n-j}$，$0\le j\le n$。所以反序再作固定的可逆对角变换即可把原曲线送到对偶曲线。由齐次化，这也适用于无穷远点。
+
+\focus{把 $c_n$ 与圆周的二重覆盖复合。局部换参可逆，故仍处处非退化。某一点的密切超平面在两个原像处各有 $n$ 重接触，总数至少为 $2n$。同一条像曲线被走了两遍，整体凸性随之失去。}
+
+\topic{闭曲线绕行一周后，齐次坐标是否变号}
+设 $\gamma:S^1\to\RP^n$ 光滑，$L_\gamma=\gamma^*\OO(-1)$ 为其像线丛。在参数圆周的万有覆盖 $\R\to S^1$ 上，借助 $S^n\to\RP^n$ 取单位提升 $X$。两次相隔一周的提升之比连续且只取 $\pm1$，故有唯一 $\delta\in\{0,1\}$ 使得
+\[
+ X(t+2\pi)=(-1)^\delta X(t).
+\]
+换单位提升只会整体变号，$\delta$ 不变。把区间两端的纤维按此符号粘合，便得到 $L_\gamma$。因此 $\delta=0$ 对应平凡线丛，$\delta=1$ 对应 Möbius 线丛。用第一 Stiefel--Whitney 类表示，就是 $\delta=\langle w_1(L_\gamma),[S^1]\rangle$。
+
+\key{定理 4\quad 实超平面相交的奇偶性}
+若 $H=\PP(\ker\ell)$ 的交点原像有限，且每处接触重数有限，则
+\[
+ \sum_{p\in S^1} m_p(\gamma,H)\equiv\delta\pmod2.
+\]
+\textbf{证明}\quad 选起点 $a$ 避开所有零点。令 $f(t)=\ell(X(t))$。在 $[a,a+2\pi]$ 内，每个零点 $t_i$ 附近有 $f(t)=(t-t_i)^{m_i}g_i(t)$，$g_i(t_i)\ne0$。两端函数值的符号之比一方面为 $\prod_i(-1)^{m_i}$，另一方面为 $(-1)^\delta$。没有零点时取空积。\done
+
+\key{推论 1\quad 凸曲线的闭路类型}
+若曲线射影凸，则 $\delta\equiv n\pmod2$。事实上，由定理 3 它处处非退化，任一点的密切超平面在该点已用尽 $n$ 重接触，故没有其他原像。应用定理 4 即可。
+
+当 $n\ge2$ 时，$S^n$ 单连通。若 $\delta=0$，提升是一条闭路，在球面上收缩后投影即可。若原闭路可缩，收缩同伦的提升迫使两端一致，故 $\delta=0$。于是偶数维中的闭凸曲线可缩，奇数维中的不可缩。对 $\RP^1\simeq S^1$，上述符号只记录绕数的奇偶。
+
+\key{推论 2\quad 偶数维的退化点}
+若 $n$ 为偶数且 $\delta=1$，对单位提升有
+\[
+ W_X(t+2\pi)=(-1)^{(n+1)\delta}W_X(t)=-W_X(t).
+\]
+连续性强迫 $W_X$ 至少有一处为零。对正则平面曲线，这给出第 4 节意义的拐点。若只知道该点的行列式为零，不能断言接触重数恰为三。
+
+\focus{用 $c_n$ 检查符号。令 $[s:t]=[\cos(\theta/2):\sin(\theta/2)]$。$\theta$ 增加 $2\pi$ 后，每个 $n$ 次单项式都乘以 $(-1)^n$，归一化不改变该符号。奇数次时，整条曲线确实没有全局非零齐次代表。}
+
+\topic{高次接触与齐次消失理想}
+固定 $d\ge1$。令 $\nu_d$ 为 Veronese 映射，局部将 $[X]$ 送到 $[X^{\otimes d}]$。在线的局部生成元之间，过渡单位变为其 $d$ 次幂。局部投影到原线也能取对称幂，故映射对任意实代数上的线直和因子都有定义。记
+\[
+ \Ee_\Gamma(d,D)=\sum_i E_{m_i-1}(\nu_d\circ\gamma,p_i)
+ \subseteq\Sym^d V,\qquad
+ \rho_\Gamma(d,D)=\dim_{\R}\Ee_\Gamma(d,D).
+\]
+在实数域上用极化识别 $(\Sym^d V)^*$ 与 $d$ 次齐次式空间，使 $F(X^{\otimes d})=F(X)$。
+
+\key{命题 4\quad 给定接触条件的方程空间}
+对于每个 $D=\sum_i m_i[p_i]$，
+\[
+ \Ee_\Gamma(d,D)^\perp
+ =\{F\in\Sym^d(V^*):\ord_{p_i}F(X)\ge m_i\ \text{对所有 }i\}.
+\]
+其维数为 $\binom{n+d}{d}-\rho_\Gamma(d,D)$。特别地，维数为一恰表示方程在非零标量倍意义下唯一。
+
+\textbf{证明}\quad 把定理 1 用于 $\nu_d\circ\Gamma$ 和对应的线性形式。子空间之和的零化子为各零化子的交。对零多项式约定阶为无穷。更换提升仅使函数乘上 $\lambda^d$，不改变这些条件。\done
+
+\key{齐次理想}
+设 $I(\Gamma)_d$ 为在所有测试代数的像线上恒为零的 $d$ 次实齐次式。则
+\[
+ I(\Gamma)_d=\bigcap_{D\ne0}\Ee_\Gamma(d,D)^\perp
+             =\bigcap_{p\in M}\Ee_\Gamma(d,[p])^\perp .
+\]
+按定义，第一项包含于第二项，第二项包含于第三项。反之，若每个实点上都消失，则将 $F$ 限制到命题 1 中的像线模 $L$，得到 $\Sym^d L\to B$。其每个输出作为光滑函数都逐点为零，故该映射为零。任意换环后也为零。这一步用到了 $B$ 的实点分离性。
+
+\key{五重接触会给出怎样的二次曲线}
+在平面取 $D=5[0]$。对于 $[1:t:t^2]$，六个二次单项式限制后张成 $1,t,\ldots,t^4$，唯一方程为 $x_0x_2-x_1^2=0$。对第 1 节的 $[1:t:t^3]$，六个幂次排序后为 $0,1,2,3,4,6$。模 $t^5$ 仍为秩五，但唯一方程是 $x_2^2=0$，即重切线，实际重数为六。若要求光滑圆锥曲线，还应检查二次型矩阵可逆。
+
+\key{正则平面曲线的判别}
+还可直接判定何时得到光滑圆锥曲线。将点和切线移到原点和 $y=0$，取 $x=t$，写成 $y=f(t)$，记 $a=\ord_0 f\ge2$。测试六个函数
+\[
+ 1,\quad t,\quad t^2,\quad f,\quad tf,\quad f^2\pmod{t^5}.
+\]
+若 $a=2$，去掉 $f$ 后五项首阶依次为 $0,1,2,3,4$，故秩五。唯一关系归一为 $y+bx^2+cxy+ey^2=0$，其中 $b=-f''(0)/2\ne0$。齐次化后的对称矩阵行列式为 $-b/4$，所以光滑。若 $a=3$，前五项独立而 $f^2$ 消失，恰给重切线。若 $a\ge4$（包括无穷阶），$tf$ 与 $f^2$ 均消失，方程不唯一。
+
+\topic{只记维数，能否识别曲线}
+$\Ee_\Gamma(1,[p])$ 保留了原像线。若抹去子空间的位置，只保留所有 $\rho_\Gamma(d,D)$，即使允许每个次数和每个带标记的有限参数子空间，结论也会改变。
+
+\key{反例 5\quad 全部秩相同的两条不等价曲线}
+在 $M=(0,\infty)$ 上取
+\[
+ \gamma_\alpha(t)=[1:t:t^\alpha],\qquad
+ \alpha\in\{\sqrt2,\sqrt3\}.
+\]
+两条曲线都满足 $\rho_\Gamma(d,D)=\min\{\binom{d+2}2,|D|\}$，但不存在将一个像集送到另一个像集的实射影变换。
+
+\textbf{全部次数的秩}\quad $d$ 次单项式限制为 $t^{i+\alpha j}$，其中 $i,j\ge0$、$i+j\le d$。因 $\alpha$ 无理，所有指数互异。令 $s=\log t$，这些函数化为 $e^{\lambda s}$。含 $q$ 个非零项的指数和按重数至多有 $q-1$ 个实零点。对 $q$ 归纳，单项显然无零点。除以最小指数的指数函数后求导，恰余 $q-1$ 项。若原函数有总重数至少 $q$ 的零点，取其中 $r$ 处，截取重数之和恰为 $q$。导数在这些点至少保留 $q-r$ 重零点，Rolle 定理又在相邻两点之间给出 $r-1$ 个零点。这与归纳所得的上界 $q-2$ 矛盾。
+
+记 $N=\binom{d+2}2$。当 $|D|=N$ 时，由上述界和命题 4，零化子为零。对更短或更长的除子，按定理 3 的补列或截列方法即得公式，此处参数在开区间内即可。
+
+\textbf{排除射影等价}\quad 每条像的闭包只增加两点 $P=[1:0:0]$ 与 $Q=[0:0:1]$。在 $P$ 处因 $t^\alpha/t\to0$，连接 $P$ 与曲线上动点的割线趋于 $x_2=0$。在 $Q$ 处用坐标 $(t^{-\alpha},t^{1-\alpha})$，两者之比趋零，过 $Q$ 的割线趋于 $x_0=0$。故任何等价都置换 $P,Q$ 并固定两线交点 $[0:1:0]$。
+
+若分别固定两端，变换为对角矩阵，在仿射图上给出 $(ct,bt^\alpha)$，其中 $b,c>0$。落在指数为 $\beta$ 的目标上迫使 $\beta=\alpha$。若交换两端，则得到 $(ct^{1-\alpha},bt^{-\alpha})$，迫使 $\beta=\alpha/(\alpha-1)>2$。两种情形均不可能把 $\sqrt2$ 送到 $\sqrt3$。\done
+
+\key{另一种信息损失}
+只看同一点的全部喷射也不能恢复光滑曲线芽。令 $f(0)=0$，$t\ne0$ 时 $f(t)=e^{-1/t^2}$。非零点处的各阶导数均为 $1/t$ 的多项式乘 $e^{-1/t^2}$，比任意幂更快趋零。用差商归纳可知它光滑且零点的各阶导数均为零。$[1:t:0]$ 与 $[1:t:f(t)]$ 在零点有相同的全部截断，甚至在 $\R[[\eps]]$ 中相同，像芽却不同。
+
+{\footnotesize\color{muted}
+\smallskip\hrule\smallskip
+\textsf{对照阅读}\quad
+\href{https://am-brno.math.muni.cz/13-5/kolar13.pdf}{{\refroman I. Kolář, On the natural transformations of Weil bundles, §1}} 介绍 Weil 代数点。\par
+
+\href{https://staff.math.su.se/shapiro/Articles/Discr.pdf}{{\refroman B. Shapiro, Discriminants of convex curves are homeomorphic, §§0--1}} 给出凸性与对偶约定。\par
+覆盖空间见 {\refroman A. Hatcher, Algebraic Topology, §1.3}。原稿 \src{35-contact-loci/contact-loci.tex\#L144}{35 定理 6} 处理代数族中的接触条件，本篇按光滑参数计算消失阶。\par}
+\end{document}

@@ -577,7 +577,7 @@
 
 **结论**　在域上，两条射影直线有公共点等价于两组 Plücker 坐标外积为零。[原稿 05 第 222 行](../raw/05-incidence-geometry/incidence.tex#L222)在一般测试环上只给行列式退化条件。双数环的两直和因子外积为零，交却仅为 $\varepsilon U$，不含幺模向量。要断言实际关联需保留见证或另加假设。
 
-关联　[C05](#c05) · [C06](#c06)
+关联　[C05](#c05) · [C06](#c06) · [C31](#c31) · [C32](#c32)
 
 <a id="c12"></a>
 
@@ -719,7 +719,7 @@
 
 沿用 C03 的 $B,L$。有全局线丛及截面当且仅当 $L$ 可延拓到 $A$，延拓同构类一旦非空就是相对 Picard 群的主齐性集。有实际元组当且仅当 $L$ 平凡，此时全局轨道由 $B^\times/\operatorname{im}(A^\times)$ 自由传递地作用。实圆上的投影矩阵分别给出两步失败的例子。
 
-关联　[C03](#c03) · [C09](#c09) · [C26](#c26) · [I03](#i03) · [I04](#i04)
+关联　[C03](#c03) · [C09](#c09) · [C26](#c26) · [I03](#i03) · [I04](#i04) · [C30](#c30) · [C33](#c33)
 
 <a id="c26"></a>
 
@@ -763,6 +763,66 @@
 
 关联　[C03](#c03) · [C25](#c25) · [C26](#c26) · [A16](#a16) · [K16](#k16)
 
+<a id="c30"></a>
+
+### C30　光滑射影曲线怎样表示为自然变换，有限参数子空间有哪些？
+
+**已证** · 专题 · [原稿 67 命题 1](../raw/67-real-projective-curves/real-projective-curves.tex#L95) · [喷射核](../raw/67-real-projective-curves/real-projective-curves.tex#L124) · [命题 2](../raw/67-real-projective-curves/real-projective-curves.tex#L127) · [形式参数](../raw/67-real-projective-curves/real-projective-curves.tex#L138)
+
+设 $M$ 是非空、Hausdorff、第二可数的无边界光滑一维流形。取 $B=C^\infty(M,\mathbb R)$，把参数函子取为 $\operatorname{Hom}_{\mathbb R\text{-alg}}(B,-)$，射影点取秩一直和因子。
+
+**结论**　自然变换恰给出光滑射影曲线，非平凡的像线丛也允许。每个非零有限维商的核唯一写成不同实点处极大理想正幂的交。选定局部参数后，商为截断一元环的直积。要保留商映射，任意同维代数上的点可能只沿常数取值。
+
+关联　[C25](#c25) · [C31](#c31) · [C32](#c32) · [C33](#c33)
+
+<a id="c31"></a>
+
+### C31　无穷小关联怎样读出接触重数并从密切超平面族恢复曲线？
+
+**已证** · 专题 · [原稿 67 定理 1](../raw/67-real-projective-curves/real-projective-curves.tex#L153) · [参数重数](../raw/67-real-projective-curves/real-projective-curves.tex#L173) · [定理 2](../raw/67-real-projective-curves/real-projective-curves.tex#L190) · [退化例](../raw/67-real-projective-curves/real-projective-curves.tex#L209)
+
+固定实超平面，沿光滑参数计算拉回方程的消失阶。密切对偶保留各超平面的参数标记。
+
+**结论**　接触重数至少为 $m$ 等价于长度 $m$ 的单点喷射落在该超平面内。若齐次提升到第 $n$ 阶的导数列连同零阶处处满秩，对偶曲线也非退化，两条曲线的密切旗标按逆序互为零化子，二次对偶恢复原曲线。拐点处对偶可能失去正则性。
+
+关联　[C30](#c30) · [C11](#c11) · [D03](#d03) · [C32](#c32) · [C34](#c34)
+
+<a id="c32"></a>
+
+### C32　实射影闭曲线的整体凸性可以用哪些有限参数子空间检验？
+
+**已证** · 专题 · [原稿 67 定理 3](../raw/67-real-projective-curves/real-projective-curves.tex#L220) · [三维分拆](../raw/67-real-projective-curves/real-projective-curves.tex#L235) · [命题 3](../raw/67-real-projective-curves/real-projective-curves.tex#L268) · [二重绕行](../raw/67-real-projective-curves/real-projective-curves.tex#L280)
+
+对光滑参数化闭曲线，要求每个实超平面的相交总重数至多为 $n$。同一像点的不同参数原像分别计数。
+
+**结论**　等价于每个长度 $n+1$ 的有限参数子空间的像都张成整个实射影空间，也等价于任意非空有效除子 $D$ 的向量张成维数为 $\min\{|D|,n+1\}$。要遍历各分拆及各参数位置。有理正规曲线满足判据，改作二重绕行后仍局部非退化却不再射影凸。
+
+关联　[C30](#c30) · [C31](#c31) · [C11](#c11) · [C33](#c33) · [C34](#c34)
+
+<a id="c33"></a>
+
+### C33　实超平面相交的奇偶性如何决定闭曲线的提升与收缩？
+
+**已证** · 专题 · [原稿 67 定理 4](../raw/67-real-projective-curves/real-projective-curves.tex#L289) · [推论 1](../raw/67-real-projective-curves/real-projective-curves.tex#L296) · [推论 2](../raw/67-real-projective-curves/real-projective-curves.tex#L301)
+
+设参数是圆周，所取实超平面只有有限多个交点原像且接触重数均有限。
+
+**结论**　总重数模二等于像线丛的第一 Stiefel–Whitney 类在圆周上的取值，检测单位提升绕一周是否变号。对射影凸曲线，该值为 $n\bmod 2$。当 $n\ge2$ 时，值为零等价于闭路可缩。在偶数维中，提升变号迫使至少一个退化点。射影直线中只读出绕数的奇偶。
+
+关联　[C25](#c25) · [C30](#c30) · [C32](#c32)
+
+<a id="c34"></a>
+
+### C34　保留全部次数和全部有限参数子空间的张成维数能恢复射影等价类吗？
+
+**反例** · 专题 · [原稿 67 命题 4](../raw/67-real-projective-curves/real-projective-curves.tex#L319) · [齐次理想](../raw/67-real-projective-curves/real-projective-curves.tex#L329) · [五重接触](../raw/67-real-projective-curves/real-projective-curves.tex#L340) · [反例 5](../raw/67-real-projective-curves/real-projective-curves.tex#L350) · [排除射影等价](../raw/67-real-projective-curves/real-projective-curves.tex#L362)
+
+对每个 $d\ge1$ 和带标记的非空有限参数除子 $D$，仅记录 Veronese 提升后喷射系数张成的维数。允许光滑开弧，等价时允许重参数化和固定射影变换。
+
+**结论**　在 $t>0$ 上取 $[1:t:t^\alpha]$，分别令 $\alpha=\sqrt2,\sqrt3$。两条开弧的秩均为 $\min\{\binom{d+2}{2},|D|\}$，但端点与极限割线排除了像集间的射影变换。若保留实际子空间，取零化子可以得到满足各项接触条件的全部方程。这个反例不涉及仅限闭曲线的分类。
+
+关联　[C31](#c31) · [C32](#c32) · [D03](#d03)
+
 ## D　相交、退化与取值变化
 
 <a id="d01"></a>
@@ -799,7 +859,7 @@
 
 **结论**　在光滑分离环境中，标记点处用相对微分的二阶子式检测非横截，用 Hasse 展开及截断乘法矩阵检测平面孤立交数。对预期维数的高维交，通用切片的子式系数理想检测 Hilbert–Samuel 重数阈值；超额维数另按无穷计。一支光滑时，该理想等于另一方限制后的主部系数理想。标记方程与任意换基相容。适当投影给出闭的几何存在集；概形像未必与任意换基相容，几何交点也未必是有理交点。
 
-关联　[D09](#d09) · [D04](#d04) · [B04](#b04) · [D01](#d01)
+关联　[D09](#d09) · [D04](#d04) · [B04](#b04) · [D01](#d01) · [C31](#c31) · [C34](#c34)
 
 <a id="d04"></a>
 

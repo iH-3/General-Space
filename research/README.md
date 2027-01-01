@@ -4,7 +4,7 @@
 
 ## 收录范围
 
-以可单独回答的问题为单位。沿用 [v4 纲领](../reading/v4/RESEARCH.md) 的 42 项和题号，按篇补入已解决的核心问题、反例、后续讨论与原稿 15–66。旧版纲领作为历史记录保留。定义、例题中的引导问句和重复表述归到相应题目，跨篇复核见 [v5 总审计](../reading/v5/AUDIT.md) 和各卷证据表，v4 逐节证明细节见[原审校记录](../reading/v4/AUDIT.md)。讨论中的建议用“讨论”标注，须与正文已经证明的结论区分。
+以可单独回答的问题为单位。沿用 [v4 纲领](../reading/v4/RESEARCH.md) 的 42 项和题号，按篇补入已解决的核心问题、反例、后续讨论与原稿 15–67。旧版纲领作为历史记录保留。定义、例题中的引导问句和重复表述归到相应题目，跨篇复核见 [v5 总审计](../reading/v5/AUDIT.md) 和各卷证据表，v4 逐节证明细节见[原审校记录](../reading/v4/AUDIT.md)。讨论中的建议用“讨论”标注，须与正文已经证明的结论区分。
 
 | 原稿 | 主题与入口 |
 | --- | --- |
@@ -74,6 +74,7 @@
 | 64 | [导出射影化的重构、逐阶群反例与平方零作用](records.md#e01) |
 | 65 | [单侧轨道的中心层化、最小生成元数与幺模行](records.md#k16) |
 | 66 | [指定参数的圆锥曲线：五步图判据与五至八步分类](records.md#c06) |
+| 67 | [光滑参数与有限商](records.md#c30)、[密切对偶](records.md#c31)、[射影凸性](records.md#c32)、[相交奇偶性](records.md#c33)、[全次数秩反例](records.md#c34) |
 
 ## 随研究更新
 
@@ -90,6 +91,14 @@ python3 research/index.py --check
 校验覆盖 v4 题号保留、锚点、状态、关联目标、本地文件、源码行号范围和汇总一致性。移动源码段落后仍须人工复核链接指向的命题。
 
 ## 修订记录
+
+### 2027-01-02　原稿 67 · 实射影曲线的广义点、密切旗标与凸性
+
+新增 [C30](records.md#c30) 至 [C33](records.md#c33) 四项已证和 [C34](records.md#c34) 一项反例。总计 222 项。沿用原稿 05 的秩一局部直和因子，参数改取光滑函数环的可表函子。原有代数族与孤立交的题目范围不变。
+
+- [命题 1](../raw/67-real-projective-curves/real-projective-curves.tex#L95) 从投影矩阵构造广义曲线，[命题 2](../raw/67-real-projective-curves/real-projective-curves.tex#L127) 用剩余域和局部截断核分类有限商。第 7 节区分实光滑参数与代数射影直线的复点。
+- [定理 1](../raw/67-real-projective-curves/real-projective-curves.tex#L153) 按参数测量消失阶。[定理 2](../raw/67-real-projective-curves/real-projective-curves.tex#L190) 用反三角配对矩阵证明对偶恢复，并在拐点检验非退化假设。[定理 3](../raw/67-real-projective-curves/real-projective-curves.tex#L220) 逐分拆检验凸性，[命题 3](../raw/67-real-projective-curves/real-projective-curves.tex#L268) 包含无穷远点。[定理 4](../raw/67-real-projective-curves/real-projective-curves.tex#L289) 先避开零点选择起点，再比较一周两端的符号。
+- [第 9 节](../raw/67-real-projective-curves/real-projective-curves.tex#L310) 计算高次接触方程，区分光滑圆锥曲线、重切线和方程不唯一。[反例 5](../raw/67-real-projective-curves/real-projective-curves.tex#L350) 用带重数的 Rolle 论证计算所有秩，再用两端的极限割线排除射影等价。
 
 ### 2027-01-01　原稿 66 · 指定参数的圆锥曲线要作几步？
 
