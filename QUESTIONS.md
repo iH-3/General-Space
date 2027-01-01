@@ -109,9 +109,14 @@ flowchart TD
   D06 -.-> E02["E02 高阶零点恢复关系"]
   E11["E11 指定零同伦"] --> E02
   J02 -.-> D06
+  J02 --> J09["J09 判定嵌入族常值"]
+  A01["A01 有限局部测试"] -->|最小指数| J09
+  D04["D04 单参数喷射"] -.-> J09
   J02 --> J10["J10 成员交比下降"]
   J10 -.-> J08["J08 内蕴交比"]
 ```
+
+[原稿 57](raw/57-family-jets/family-jets.pdf) 区分 [J09](research/records.md#j09) 的三种测试。正规参数上的概形分类映射见第 2–3 节；直接由方程给出的闭族见第 4–7 节；任意子函子见第 8–9 节。
 
 **截面、系数与截断**
 
@@ -301,7 +306,7 @@ flowchart TD
 
 ## 按状态查找
 
-共 **217** 项，其中 **36** 项仍有待完成的工作。
+共 **217** 项，其中 **35** 项仍有待完成的工作。
 
 | 主题 | 部分 | 待研究 | 已证 | 反例 | 合计 |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -314,11 +319,11 @@ flowchart TD
 | [G　纯净映射与闭浸入](research/records.md#g01) | 1 | 0 | 9 | 1 | 11 |
 | [H　纯净生成性与闭包](research/records.md#h01) | 0 | 2 | 6 | 2 | 10 |
 | [I　纯净参数空间与子模空间](research/records.md#i01) | 2 | 0 | 4 | 0 | 6 |
-| [J　参数化广义空间族](research/records.md#j01) | 8 | 4 | 28 | 8 | 48 |
+| [J　参数化广义空间族](research/records.md#j01) | 7 | 4 | 29 | 8 | 48 |
 | [K　非交换广义空间](research/records.md#k01) | 1 | 7 | 16 | 1 | 25 |
-| **合计** | 15 | 21 | 157 | 24 | 217 |
+| **合计** | 14 | 21 | 158 | 24 | 217 |
 
-### 部分（15）
+### 部分（14）
 
 - [A04](research/records.md#a04)　严格相容的有限检验
 - [A05](research/records.md#a05)　局部闭包的有效计算
@@ -327,7 +332,6 @@ flowchart TD
 - [I05](research/records.md#i05)　纯净映射问题 D · 如何分类两个子模空间间的逐点纯净自然变换？
 - [I06](research/records.md#i06)　何时可由一个模同态或线丛扭转诱导这些变换？
 - [J05](research/records.md#j05)　参数族问题 A · 有效参数何时可表？
-- [J09](research/records.md#j09)　参数族问题 E · 多少阶无穷小测试足以判定常值？
 - [J22](research/records.md#j22)　有限表示的仿射可表空间能否由张量对角恢复？
 - [J23](research/records.md#j23)　代数闭域上的任意仿射可表空间能否由张量对角恢复？
 - [J24](research/records.md#j24)　哪些交换幺环上的全部仿射可表空间都能由张量对角恢复？
@@ -360,7 +364,7 @@ flowchart TD
 - [K23](research/records.md#k23)　哪些包含线性映射的多项式子范畴允许相容的自由算符化？
 - [K25](research/records.md#k25)　交换限制和两种典范算符化何时与层化相容？
 
-### 已证（157）
+### 已证（158）
 
 - [A01](research/records.md#a01)　足够的测试族
 - [A02](research/records.md#a02)　全局理想恢复
@@ -478,6 +482,7 @@ flowchart TD
 - [J01](research/records.md#j01)　怎样由广义纤维与相容换基同构重构族？
 - [J02](research/records.md#j02)　如何分类嵌入族并消去重复参数？
 - [J03](research/records.md#j03)　有限局部自由源族的包含轨迹是否闭？
+- [J09](research/records.md#j09)　参数族问题 E · 多少阶无穷小测试足以判定常值？
 - [J10](research/records.md#j10)　射影参数交比何时下降为嵌入成员交比？
 - [J11](research/records.md#j11)　二阶空间何时整体可表？
 - [J12](research/records.md#j12)　如何刻画张量升阶的本质像？

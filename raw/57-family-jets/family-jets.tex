@@ -1,0 +1,280 @@
+% !TeX program = xelatex
+% UTF-8. Run XeLaTeX twice. Fonts: Noto Serif CJK SC and Noto Sans CJK SC.
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec,mathrsfs,amsmath,amssymb,booktabs,xcolor,fancyhdr,lastpage}
+\usepackage[left=25mm,right=25mm,top=25.5mm,bottom=24mm,headheight=26pt,headsep=8mm,footskip=12mm]{geometry}
+\definecolor{ink}{HTML}{193749}
+\definecolor{accent}{HTML}{006966}
+\definecolor{muted}{HTML}{506477}
+\definecolor{wash}{HTML}{EEF6F5}
+\usepackage[unicode,colorlinks,urlcolor=accent,linkcolor=accent,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={参数族的首个变化阶与常值判据},pdfsubject={广义空间研究问题 J09}}
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1.4pt
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}广义空间\quad{\color{accent} / }\quad 参数族的高阶刚性}
+\fancyhead[R]{\small\sffamily\color{accent}原始笔记\quad 57\enspace / \enspace J09}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}参数族的首个变化阶与常值判据}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage\enspace{\color{muted}/\enspace\pageref*{LastPage}}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\linespread{1.24}\raggedbottom\emergencystretch=3em
+\newcommand{\topic}[1]{\clearpage\section[#1]{\color{ink}\sffamily #1}}
+\newcommand{\key}[1]{\par\smallskip{\sffamily\bfseries\color{accent}#1}\quad}
+\newcommand{\focus}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}%
+\noindent\colorbox{wash}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\im}{im}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\nn}{\mathfrak n}
+\newcommand{\A}{\mathbb A}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\clI}{\overline I}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\src}[2]{\href{https://github.com/iH-3/General-Space/blob/767c0776e7ccafecb15dc0629e39552aef2a6bd3/raw/#1}{#2}}
+\newcommand{\famsrc}[2]{\src{17-families/families.tex\#L#1}{#2}}
+\newcommand{\loc}[2]{\src{37-local-tests/local-tests.tex\#L#1}{#2}}
+\newcommand{\st}[2]{\href{https://stacks.math.columbia.edu/tag/#1}{#2}}
+\newcommand{\where}[1]{\par\smallskip{\small\color{muted}#1\par}}
+\begin{document}
+{\sffamily\bfseries\color{ink}\LARGE 参数族的首个变化阶与常值判据\par}
+{\sffamily\color{accent}广义空间原始笔记 57\quad 2027 年 1 月 1 日\quad J09}
+
+\section[三种相似的测试]{\sffamily\color{ink}三种相似的测试}
+看直线中的点族 $w=xy$，参数满足 $x^2=y^2=0$。沿任意单参数喷射，点都停在原点。可是在参数环自身上，$xy$ 是非零的二次项。无论把单参数测试加到多少阶，都不如允许两个方向同时变化。
+
+沿用\famsrc{113}{原稿 17 第 4 节}：族 $Z\subseteq X\times M$ 的分类映射为 $\mu:X\to\mathcal P(M)$。相同指嵌入成员作为子函子相等，须在所有后续换环上比较；仅比较抽象同构类或眼前的解集都不够。常值指存在固定成员 $W$ 使 $Z=X\times W$。以下 $k$ 为代数闭域，特征任意。
+\key{比较对象}
+取剩余域为 $k$ 的有限维局部 $k$-代数 $(T,\nn)$，测试 $\xi\in X(T)$ 的中心为 $x\in X(k)$。比较
+\[
+                  \mu_T(\xi)\ \overset{?}{=}\ \mu_k(x)_T .                 \tag{1}
+\]
+若不等，称此测试检出变化。写 $D_n=k[z]/(z^{n+1})$。区分三种数据：
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item 单阶喷射：只取 $T=D_N$；
+\item 逐阶喷射：取 $D_0,\ldots,D_N$；
+\item 局部 Artin 测试：取全部满足 $\nn^{N+1}=0$ 的 $T$。
+\end{itemize}
+首个变化阶取检出变化的最小阶，不存在时记为 $\infty$。有限阶不表示只取有限多个中心。若参数不连通，各连通分支上的不同常值不能由式 (1) 区分，须另比各分支的代表成员。
+
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+参数与族的条件 & 可以直接使用的阶数或判据\\
+\midrule
+正规整参数，非常值概形态射 & 首阶为特征幂，特征零为一阶\\
+连通既约仿射参数，闭族 & 单阶：参数次数乘最大正维分量次数\\
+连通仿射参数，允许幂零，闭族 & 喷射看整闭包，局部 Artin 测试看原理想\\
+一般子函子 & 连全部阶都可能不够\\
+\bottomrule
+\end{tabular}
+\end{center}
+\focus{\textbf{结论索引}\quad 第 2–3 节计算概形分类映射的首阶。第 4–7 节不假设分类空间可表，直接处理方程定义的闭族：先比较各中心，再分别计算两种交核。第 8 节判定什么时候连任意子函子都能这样测试。第 9 节给出反例和仅用输入次数的界。}
+
+\topic{正规参数上的首阶等于最大可提出的幂次}
+设 $X$ 正规、整、在 $k$ 上有限型，$f:X\to Y$ 非常值，$Y$ 为分离有限型 $k$-概形。若 $Y$ 表示所用的嵌入成员函子，或它到 $\mathcal P(M)$ 的映射为单态射且 $\mu$ 经它分解，则式 (1) 正是比较 $f$ 的两次取值。粗模空间的点相等一般没有此含义。
+
+\key{定理 1}
+设 $L=k(X)$，$K$ 是像闭包取约化结构后的函数域，按 $f$ 视为 $L$ 的子域。若特征为 $p>0$，置
+\[
+ e=\max\{j\ge0:K\subseteq L^{p^j}\},\qquad q=p^e.
+\]
+则 $e$ 正是 $f$ 可经源的相对 Frobenius 分解的最大次数。特征零置 $q=1$。两类测试（喷射和局部 Artin）的首阶都是 $q$，且某个光滑闭点处的一条弧在每一阶 $N\ge q$ 都检出变化。
+
+\key{证明：从函数域回到整个源}
+取 $a\in K$ 超越于 $k$，扩为 $L/k$ 的超越基。在相应有理函数域上取 $a=0$ 的离散赋值，延拓到有限扩张 $L$ 后归一化。$a$ 的值为正整数，若 $a\in L^{p^j}$ 则被 $p^j$ 整除，故最大值存在。
+
+因 $k$ 完美，$X^{(q)}$ 到 $X$ 的投影是底层概形的同构，通常不是 $k$-同构。在此识别下，\st{0CCB}{相对 Frobenius} 的拉回把函数送到其 $q$ 次幂。目标仿射开集上的函数拉到 $X$ 后，在每个非空仿射小片上都是分式域中的 $q$ 次幂。其根整于坐标环，故由正规性正则。取根保加法与乘法；在扭曲的 $k$ 结构中，标量 $\lambda$ 正对应于 $\lambda^{1/q}$。这些根给出到目标仿射片的 $k$-态射。底空间映射已由同胚确定，拉回单射又使局部分解唯一，故它们粘合；反向由函数域立得。
+
+\key{证明：检出恰好第 $q$ 阶}
+任一中心附近的坐标拉回均形如 $b^q$。当 $\nn^q=0$ 时，$(b(x)+h)^q=b(x)^q$ 对 $h\in\nn$ 成立。另一方面可取某个坐标使 $db\ne0$ 于泛点：否则由 $\ker(d:L\to\Omega_{L/k})=L^p$ 又能提出一层。此等式可取分离超越基，以各指数小于 $p$ 的单项式为 $L^p$-基逐项求导。特征零时核为 $k$，直接取非常值坐标。
+
+在光滑开集内取 $db\ne0$ 的闭点，选使导数非零的切向量。在完备局部环的正则参数中沿此向量取直线，得 $b=b(x)+cz+\cdots$，$c\ne0$。于是变化首项为 $c^qz^q$，截断至任意 $N\ge q$ 都保留。\done
+
+\where{这里计算的是在所有中心中最早能看到的变化，不是任一固定中心的阶数。原稿 17 的\ \famsrc{178}{单变量公式}是 $X=Y=\A^1$ 的情形。}
+
+\topic{射影次数界与奇点处的提前变化}
+\key{推论 2（射影参数）}
+设 $X$ 为整射影概形，维数 $a\ge1$，$H$ 为丰沛线丛，$Y$ 已嵌入射影空间。记
+\[
+                     b=(f^*\OO(1)\cdot H^{a-1}).
+\]
+若 $f$ 非常值，则 $b>0$。即使 $X$ 不正规，特征 $p>0$ 时仅测单阶 $p^{v_p(b)}$ 就能检出变化。若仅知 $b\le B$，$B\ge1$，可统一取不超过 $B$ 的最大 $p$ 幂。特征零统一取一阶。
+
+\key{证明}
+取经过像中一点但不含整个像的超平面。其逆像为非空有效 Cartier 除子，与 $H$ 的相应交数为正。取有限正规化 $\pi:\widetilde X\to X$，由投影公式，两线丛同时拉回后 $b$ 不变。定理 1 的分解使 $(f\pi)^*\OO(1)$ 为某线丛的第 $q$ 个张量幂：在底层概形的识别下，过渡函数取了 $q$ 次幂。故 $q\mid b$。正规化上那条弧复合 $\pi$ 后仍检出同样的函数值变化。\done
+
+\key{界与等号}
+在 $\PP^1$ 上取 $[s:t]\mapsto[s^b:t^b]$，首阶正是 $p^{v_p(b)}$，两个界均最优。但 $b=p$ 时，$u\mapsto u^p+u$ 也给出次数 $p$ 的射影态射，首阶只有一。次数不能代替定理 1 的函数域条件。
+
+\key{例 3（首阶甚至不是特征幂）}
+在特征 $p>0$ 取 $q=p^e$，$2\le m<q$ 且 $p\nmid m$。令
+\[
+ X=V(y^q-x^{q+1}),\qquad x=u^q,\quad y=u^{q+1},\qquad f=x^m .
+\]
+参数化给出坐标环 $k[u^q,u^{q+1}]$：把 $y$ 的指数约到小于 $q$ 后，所得单项式的 $u$ 次数互异。离开原点，$u=y/x$，首阶为 $q$。在原点，$x$ 进极大理想，故阶小于 $m$ 时没有变化；但 $x=z,\ y=0$ 在 $D_m$ 中满足方程并检出 $z^m$。全局首阶恰为 $m$。
+
+\focus{例如特征二、$q=4$、$m=3$ 时，第三阶已检出变化，光滑处要等到第四阶。这条三阶喷射能提升到四阶，却不能提升到五阶：$x^5$ 有非零五次项，而 $y^4$ 只能出现四的倍数次项。}
+
+\key{用在嵌入族上}
+例如，固定射影环境中的平坦有限表示闭族，若有固定 Hilbert 多项式，取其 Hilbert 分类态射和分类概形的一次选定射影嵌入即可。次数 $b$ 来自该分类态射，不能换成各成员本身的次数。单点族 $w=t^{p^e}$ 的每个成员次数都是一，变化却可任意晚。
+
+\topic{不经过分类概形，直接比较定义方程}
+以下 $P=k[t_1,\ldots,t_r]$，$r\ge1$，$R=P/I$，$X=\Spec R$ 非空、连通。设 $Z\subseteq X\times\A^s$ 是闭子概形，理想 $J\subseteq R[w_1,\ldots,w_s]$ 由 $F_i(t,w)$ 生成。选定多项式代表，设 $\deg_t F_i\le d$，$d\ge1$。不要求平坦、有限纤维或固定 Hilbert 多项式。$J_x$ 表示代入闭点 $x$ 后的理想。
+
+\key{引理 4（只需单向包含）}
+给定 $\xi:R\to T$，中心为 $x$，写 $J_\xi=(F_i(\xi,w))$。则
+\[
+ J_\xi=J_xT[w]\quad\Longleftrightarrow\quad J_\xi\subseteq J_xT[w].
+ \tag{2}
+\]
+事实上，右侧成立时令 $L=J_xT[w]$。由于 $L$ 是 $k$-向量子空间 $J_x$ 的标量扩张，$L\cap\nn T[w]=\nn L$。模 $\nn$ 后各生成元已生成 $J_x$，故 $L=J_\xi+\nn L$。用 $\nn$ 的幂零性迭代即得等号。
+
+具体地，在 $k[w]/J_x$ 中取所用单项式像的张成空间的一组基 $b_j$。写
+\[
+             F_i(t,w)\bmod J_x=\sum_j g_{ij,x}(t)b_j,
+             \qquad \deg g_{ij,x}\le d.                            \tag{3}
+\]
+由基向量扩标量后仍线性无关，式 (1) 成立当且仅当所有 $g_{ij,x}(\xi)=0$。这一步允许 $J_x$ 非根，且不会把某一组生成元的变化误当成成员变化。
+
+例如 $J=(w^2,tw)$ 在 $t=0$ 的成员为双点。沿 $t=z$ 在 $D_1$ 上，$zw$ 在 $D_1[w]/(w^2)$ 中非零，故成员已变。若先把中心成员约化为单点，就会漏掉这个系数。
+
+\key{引理 5（过指定点的弧）}
+设 $C\subseteq\A^r$ 为正维整闭子簇，次数为 $\delta_C$，闭点 $x\in C$。若多项式 $g$ 在 $C$ 上非零而 $g(x)=0$，则存在中心为 $x$ 的弧 $\gamma:\Spec k[[z]]\to C$ 满足
+\[
+                  1\le\ord_z g(\gamma)\le\delta_C\deg g .
+\]
+\key{证明}
+在射影闭包上用过 $x$ 的一般超平面逐次切到曲线。同时切 $g$ 的齐次化给出的零集：每步避开两边全部正维分量，因为过 $x$ 的超平面系只有一个基点。于是过 $x$ 的曲线分量没有一个落在零集中。取其一的约化结构，其次数至多 $\delta_C$。在该射影曲线的正规化上，齐次化的非零截面的零除子总次数至多 $\delta_C\deg g$。任取 $x$ 上方一点，完备化即得所求弧。\done
+
+\topic{闭族的统一阶数：分开处理约化与幂零部分}
+令 $\delta$ 为 $X$ 的正维不可约分量的最大次数，无此分量时取零。记
+\[
+ K_l(R)=\bigcap_{x\in X(k)}\mm_x^l,\qquad
+ \nu(R)=\min\{l\ge1:K_l(R)=0\}.
+\]
+这里 $\mm_x$ 是 $R$ 中的极大理想。$\nu(R)$ 的存在性和算法见\loc{109}{原稿 37 定理 4}。
+
+\focus{\textbf{定理 6}\quad 在第 4 节条件下，若 $X$ 既约，单阶 $d\delta$ 喷射足以判定闭族常值。对任意 $X$，局部 Artin 测试到
+$\displaystyle N=\max\{d\delta,\nu(R)-1\}$
+阶足够。两项都不依赖环境变量个数或方程关于环境变量的次数。}
+
+\key{第一步：单阶 $d\delta$ 迫使所有闭点成员相同}
+假定式 (1) 对这一阶成立。对每个正维分量 $C$ 上的每个闭点 $x$，式 (3) 的系数在 $x$ 消失。若某个系数在 $C$ 上非零，引理 5 的弧截到 $d\delta$ 阶便违反假设。于是对 $y\in C(k)$ 有 $J_y\subseteq J_x$，交换两点得相等。分量交图连通，非空交有闭点，故所有 $J_x$ 都等于同一理想 $J_0$。零维连通情形只有一个闭点。
+
+\key{第二步：只需在参数环内检出系数}
+此后式 (3) 可固定同一组基，省略下标 $x$。若所有 $g_{ij}$ 在 $R$ 中为零，则 $J\subseteq J_0R[w]=L$。为证反向包含，注意 $L/J$ 是有限生成的 $R[w]$-模，且 $L=J+\mm_x L$ 对每个 $x$ 成立。任何极大理想收缩到某个 $\mm_x$，故在每个极大理想处局部化，由 Nakayama 引理得商模为零，因而 $J=L$。反向显然。
+
+既约时 $g_{ij}$ 在所有闭点消失便为零。一般情形，全部至 $N$ 阶的局部测试恰要求 $g_{ij}\in K_{N+1}(R)$：中心为 $x$ 的测试都经 $R/\mm_x^{N+1}$ 分解，而此商本身允许。因 $N+1\ge\nu(R)$，全部系数必为零。\done
+
+\key{第一项取等}
+取光滑曲线 $t_2=t_1^\delta$，族由 $t_2^d w=0$ 给出。非原点附近 $w=0$，在原点第一次变化恰在 $d\delta$ 阶。这里分类不要求平坦，故不受定理 1 的特征幂限制。
+
+\key{固定参数环时第二项也最优}
+若 $1\le l<\nu(R)$，取非零 $g\in K_l(R)$。点族 $w=g$ 在所有闭点都取零，测试到 $l-1$ 阶也不变。故若不限制参数次数，闭点成员相同的闭族所需的最小统一局部 Artin 阶恰为 $\nu(R)-1$。
+
+\topic{单参数喷射的交核与最优截断}
+设 $I$ 由次数至多 $D\ge1$ 的多项式 $f_i$ 生成。令 $U_N$ 为所有 $P\to R\to D_n$（$0\le n\le N$）的交核，$\clI$ 为 $I$ 在多项式环 $P$ 中的整闭包。
+
+\key{定理 7}
+对任意特征有 $U_{D^r-1}=\bigcap_N U_N=\clI$。不限制待检多项式的次数时，$D^r-1$ 最优。此处为逐阶数据，不是只取最后一阶。
+\key{整元素必消失}
+将喷射的各坐标任意提升到 $k[[z]]$，不要求提升后仍在 $X$ 上。若 $g$ 满足整方程 $g^a+\sum_{j=1}^a c_jg^{a-j}=0$，$c_j\in I^j$，则弧上 $g$ 的阶不小于 $I$ 的阶，否则首项无法抵消。这证明 $\clI\subseteq U_N$。若 $I=0$，闭点已足够。
+
+\key{逆向：找一个除子}
+设 $I\ne0$，$g\notin\clI$。取扩展 Rees 环
+\[
+              S=P[u^{-1},f_1u,\ldots,f_mu]\subset P[u,u^{-1}].
+\]
+$gu$ 不在 $S$ 的正规化 $S'$ 中，否则在首一整方程中取与首项同次的齐次部分便给出 $g$ 的整方程。$S'$ 在 $S$ 上有限。由\st{0AVB}{正规环的余维一交公式}，有高度一素点使 $gu$ 的赋值为负。该点含 $u^{-1}$，且某个 $f_i u$ 在此为单位：否则相应闭集有限映到 $\Spec(P/I)$ 中，维数至多 $r-1$，而除子维数为 $r$。
+
+反演此 $f_i u$ 后，$S$ 为 $P[I/f_i][v,v^{-1}]$，$v=f_i u$。正规化只须正规化系数环。该素点含非零的 $f_i$，故由系数环的高度一素点扩张而来（收缩非零，扩张回去仍为素理想）。而 $\Spec P[I/f_i]$ 正是\st{01OF}{沿 $I$ 吹起}的一张仿射图。于是得到其正规化上的素除子 $E$，其归一赋值满足
+\[
+                v_E(g)<v_E(f_i)=v_E(I)=:a_E .
+\]
+这里 Laurent 变量为单位，且系数环的局部参数仍是扩张后的局部参数。
+
+\key{从除子回到闭点}
+正规概形在余维一处正则，且 $k$ 完美，故在 $E$ 的一般闭点，吹起的正规化与 $E$ 均光滑。避开其余相关零、极除子，取横截于 $E$ 的光滑形式弧，使 $g,f_i$ 的阶恰为相应赋值。投到仿射空间并截到 $a_E-1$ 阶，全部 $f_j$ 消失而 $g$ 不消失。这里得到的是环境中的弧；它在第 $a_E$ 阶就不再满足 $I$ 的方程。下页控制 $a_E$。
+
+\topic{为什么不超过方程次数之积？}
+\key{定理 7 续证}
+把 $f_i$ 齐次化至同一次数 $D$，在 $\PP^r\times\PP^{m-1}$ 上取所得有理映射的图像闭包，再取正规化 $V$。它在仿射片上就是上一页的正规化吹起。记两组超平面类的拉回为 $H,B$。公共零理想拉回后可逆，对应有效除子 $F\sim DH-B$：在第 $i$ 个目标坐标非零的图上，其局部方程就是第 $i$ 个齐次式。$E$ 的闭包在 $F$ 中系数为 $a_E$。
+
+第一投影双有理，故 $H^r=1$。对 $(DH)^r-B^r$ 用幂差公式得
+\[
+ D^r-B^r=\sum_{j=0}^{r-1} D^{r-1-j}
+                   (F\cdot H^{r-1-j}B^j).
+\]
+$H,B$ 无基点，故 $B^r$ 及右端各素分量的混合交数均非负。$H+B$ 是 Segre 超平面类经有限映射的拉回，在 $E$ 的闭包上\st{0BEV}{顶自交为正}，所以至少一个混合交数为正整数。因此 $a_E\le D^r$。
+
+\key{等号与第二项的必要性}
+取 $t_{i+1}=t_i^D$（$1\le i<r$），$t_r^D=0$。令 $t=t_1$，则参数环和测试元为
+\[
+                    R=k[t]/(t^{D^r}),\qquad g=\prod_{i=1}^r t_i^{D-1}=t^{D^r-1}.
+\]
+$D\ge2$ 时点族 $w=g$ 的首阶为 $D^r-1$，即使允许局部 Artin 测试也一样。$D=1$ 时零阶已经是最小允许阶。仅取 $D=2$ 和线性观测 $w=t_r$，首阶仍有 $2^{r-1}$，故仅限制方程次数不能给出统一界。\done
+
+\key{推论 8（闭族能看到多少）}
+逐阶喷射测至 $\max\{d\delta,D^r-1\}$ 时，全部通过式 (1) 等价于所有阶都通过，亦等价于各 $J_x$ 相同且式 (3) 的每个系数属于 $\clI$。这是定理 6 第一步、引理 4 与定理 7 的合用。故对给定 $X$、不限次数的所有闭族，喷射能判定常值当且仅当 $I=\clI$。必要性用任一 $g\in\clI\setminus I$ 的点族 $w=g$，充分性用定理 6 第二步。
+
+\key{与重数问题的区别}
+\src{34-jet-multiplicity/jet-multiplicity.tex\#L104}{原稿 34 定理 4} 对孤立完全交用局部长度截断。这里次数界对任意维数和嵌入分量均有效，但只保证恢复整闭包，不保证恢复参数环或原理想。
+
+\where{整闭包的局部喷射刻画见 \href{https://arxiv.org/pdf/1704.07494\#page=9}{de Fernex、Ein 与 Ishii，命题 4.12}；次数估计参照 \href{https://arxiv.org/pdf/math/9810004\#page=17}{Ein 与 Lazarsfeld，命题 3.1} 的交数方法。上文给出所需的任意特征论证。}
+
+\topic{任意子函子：哪些参数空间允许统一检验？}
+放开闭性条件。先让 $X$ 是有 $k$ 点的任意广义 $k$-空间，测试环仍有指定的剩余映射 $T\to k$。给定一批测试 $(T,\xi)$，在每个 $X(A)$ 中把下列点对生成的等价关系记为 $\sim_A$：
+\[
+                  (\xi_A,x_A),\qquad x=\xi\bmod\nn,\quad T\to A .
+\]
+这里枚举一切后续代数同态。所得商 $Q(A)=X(A)/{\sim_A}$ 自然组成广义空间。
+
+\key{命题 9}
+这批测试能为所有环境和所有嵌入族判定常值，当且仅当每个 $Q(A)$ 为单点。事实上通过测试的分类映射必经 $Q$ 分解。反之，若某个 $Q(A)$ 有不同元素，取环境 $Q$ 及商映射的图像族，式 (1) 在各指定测试上成立，但不同像点给出不同的单点截面，故族非常值。\done
+
+\key{定理 10（非空有限型概形参数）}
+固定 $N\ge0$。允许所有至 $N$ 阶的局部 Artin 测试时，统一判定任意嵌入族常值的充要条件是
+\[
+            X=\Spec R,\quad R\text{ 为局部 Artin 环},\quad\mm^{N+1}=0 .
+\]
+若只用逐阶喷射，须再加 $\dim_k\mm/\mm^2\le1$。
+
+\key{证明}
+若有两个闭点，取环境为一点，规定参数属于族当且仅当其在所有域值特化下均为第一个指定闭点的基变换。此条件沿换环保持，局部测试与其中心有完全相同的域值特化，故全部通过，两个闭点的成员却不同。若只有一个闭点，含它的仿射开集已是全体，且由零点定理，坐标环 $R$ 是剩余域为 $k$ 的局部 Artin 环。
+
+考察 $X(R)$ 中的恒等点。除 $R=k$ 外，它不是中心常值点。若命题 9 的等价关系将它连到常值点，第一条非平凡边必给出 $R\to T\to R$ 复合为恒等。因此 $\mm^{N+1}=0$；若 $T=D_n$，余切空间也是一维空间的直和因子。反过来，第一种情形可直接测恒等点；第二种情形由 Nakayama 引理，$\mm$ 至多单生成，逐层展开得 $R\simeq k[z]/(z^l)$，$1\le l\le N+1$，仍可测恒等点。\done
+
+\key{若只准一个阶}
+只测 $D_N$ 时，除 $R=k$ 外还必须有 $l=N+1$。事实上，在 $k[z]/(z^l)$ 经 $D_N$ 的收回图中，两箭头在一维余切空间上都是同构。它们把参数送到一次项非零的元素，其幂零指数分别为 $N+1$ 和 $l$，故 $l\ge N+1$ 且 $N+1\ge l$。反向直接测恒等点即可。
+
+\topic{选用测试与核对边界}
+\key{先看是否有方程}
+任意子函子的反例可以强到在全部域上都看不出差别。令 $X=\A^1$，环境为一点。在 $A$ 上取满足下列至少一项的 $t\in A$：
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item 有非零 $P\in k[u]$ 满足 $P(t)=0$；
+\item 对每个非零 $P\in k[u]$，$P(t)$ 都是单位。
+\end{itemize}
+两项均沿同态保持。在任意局部 Artin 环中，若剩余值代数，则某个非零多项式的值幂零，取其幂即得第一项；若剩余值超越则有第二项。故连允许任意剩余扩域也看不出变化。但 $k[u]$ 中的 $u$ 两项都不满足。不能把闭族的次数界直接用于所有子函子。
+
+\key{再看是否需要多方向}
+开篇的 $R=k[x,y]/(x^2,y^2)$ 中，$xy$ 在 $D_n$ 上总为零，因为 $x,y$ 都被 $z^{\lceil(n+1)/2\rceil}$ 整除。另一方面 $\mm^3=0$，且 $xy$ 是基 $1,x,y,xy$ 的最后一项，故局部 Artin 首阶为二。这也可由 $(xy)^2=x^2y^2\in I^2$ 看出喷射遗漏的原因。
+
+\key{只给方程次数时}
+在第 4 节记号下，正维分量次数至多 $D^{r-1}$：对余维 $c$ 的分量，在其泛点依次选 $c$ 个方程的线性组合，每步避开仍严格包含该分量的各分支，逐次用 Bézout 不等式得 $D^c$。若无嵌入素点，\loc{141}{原稿 37 定理 7} 给出 $\nu(R)\le D^r$；一般情形按\loc{158}{该文定理 8} 取
+\[
+ s_0=1,\quad E_0=D,\qquad s_{i+1}=s_i^2 E_i,\quad E_{i+1}=(s_i+1)E_i-1,
+ \qquad\nu(R)\le s_r .
+\]
+故定理 6 给出只用 $r,D,d$ 的有限阶界。若事先知道中心成员全部相同，在局部 Artin 界中可直接省去 $d\delta$ 项。
+
+\key{换到底域的代数闭包}
+若原闭族定义在任意域 $k_0$ 上，可在 $k=\overline{k_0}$ 上作上述几何测试，必要时比较各连通分支。若得到全局常值，固定成员的理想就是总理想与 $k[w]$ 的交。此交是线性映射到总族坐标环的核，因而与扩域交换。常值等式遂由忠实平坦性降回 $k_0$。这不保证只用 $k_0$ 有理中心就足够。
+
+\focus{\textbf{不可只留末阶}\quad 在 $k[t]/(t^3)$ 上取 $w=t^2$。$D_2$ 能看到变化；在 $D_3$ 中 $t^3=0$ 迫使 $t$ 被 $z^2$ 整除，故 $t^2$ 消失。第 3、5 节用单阶就够，靠的是能延拓的弧；第 7 节没有这个前提。}
+\end{document}

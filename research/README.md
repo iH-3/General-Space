@@ -4,7 +4,7 @@
 
 ## 收录范围
 
-以可单独回答的问题为单位。沿用 [v4 纲领](../reading/v4/RESEARCH.md) 的 42 项和题号，按篇补入已解决的核心问题、反例、后续讨论与原稿 15–56。旧版纲领作为历史记录保留。定义、例题中的引导问句和重复表述归到相应题目，跨篇复核见 [v5 总审计](../reading/v5/AUDIT.md) 和各卷证据表，v4 逐节证明细节见[原审校记录](../reading/v4/AUDIT.md)。讨论中的建议用“讨论”标注，须与正文已经证明的结论区分。
+以可单独回答的问题为单位。沿用 [v4 纲领](../reading/v4/RESEARCH.md) 的 42 项和题号，按篇补入已解决的核心问题、反例、后续讨论与原稿 15–57。旧版纲领作为历史记录保留。定义、例题中的引导问句和重复表述归到相应题目，跨篇复核见 [v5 总审计](../reading/v5/AUDIT.md) 和各卷证据表，v4 逐节证明细节见[原审校记录](../reading/v4/AUDIT.md)。讨论中的建议用“讨论”标注，须与正文已经证明的结论区分。
 
 | 原稿 | 主题与入口 |
 | --- | --- |
@@ -64,6 +64,7 @@
 | 54 | [整体恢复](records.md#j38)、[有理点处的微分](records.md#j39)、[保留分裂商](records.md#j40)、[有限自同态集](records.md#j41)、[小剩余域反例](records.md#j42)、[无截面恢复](records.md#j43) |
 | 55 | [正维纤维](records.md#j22)、[有限代数整体恢复](records.md#j38)、[分裂满射](records.md#j44)、[非闭点判据](records.md#j45)、[可分扩张点的微分](records.md#j46)、[半局部恢复](records.md#j47)、[同时可逆](records.md#j48) |
 | 56 | [融合自由积中的零元检测与模判据](records.md#k07) |
+| 57 | [参数族的首个变化阶与常值判据](records.md#j09) |
 
 ## 随研究更新
 
@@ -80,6 +81,14 @@ python3 research/index.py --check
 校验覆盖 v4 题号保留、锚点、状态、关联目标、本地文件、源码行号范围和汇总一致性。移动源码段落后仍须人工复核链接指向的命题。
 
 ## 修订记录
+
+### 2027-01-01　原稿 57 · 参数族的首个变化阶与常值判据
+
+[J09](records.md#j09) 从部分改为已证。按原稿 17 的嵌入成员相等约定，对每个测试只与其中心的常值提升比较。保留 v5 编定时的状态。
+
+- [定理 1](../raw/57-family-jets/family-jets.tex#L82) 与[推论 2](../raw/57-family-jets/family-jets.tex#L102) 给出正规整源上的首阶和整射影源上的次数界。[例 3](../raw/57-family-jets/family-jets.tex#L115) 在特征二给出全局首阶三、光滑处首阶四的差别。
+- [引理 4](../raw/57-family-jets/family-jets.tex#L130) 和[定理 6](../raw/57-family-jets/family-jets.tex#L163) 对连通仿射参数上的闭族给出局部 Artin 阶数，不要求分类空间可表。[定理 7](../raw/57-family-jets/family-jets.tex#L184) 与[续证](../raw/57-family-jets/family-jets.tex#L206) 给出任意维数下整闭包的最优逐阶截断，[推论 8](../raw/57-family-jets/family-jets.tex#L223) 判定其何时足以检出闭族的所有变化。
+- [命题 9](../raw/57-family-jets/family-jets.tex#L238) 和[定理 10](../raw/57-family-jets/family-jets.tex#L241) 处理任意环境、任意嵌入子函子；[第 9 节](../raw/57-family-jets/family-jets.tex#L256) 区分域值测试、单参数喷射与多方向测试，同时列出只依赖方程次数与变量数的界。
 
 ### 2027-01-01　原稿 56 · 融合自由积中的零元检测与模判据
 

@@ -91,6 +91,7 @@
 | 54 | 有限代数的张量对角与整体恢复 | [PDF](raw/54-global-diagonal/global-diagonal.pdf) · [TeX](raw/54-global-diagonal/global-diagonal.tex) |
 | 55 | 非闭纤维与张量对角的整体恢复 | [PDF](raw/55-nonclosed-fibers/nonclosed-fibers.pdf) · [TeX](raw/55-nonclosed-fibers/nonclosed-fibers.tex) |
 | 56 | 融合自由积中的零元检测与模判据 | [PDF](raw/56-pushout-tests/pushout-tests.pdf) · [TeX](raw/56-pushout-tests/pushout-tests.tex) |
+| 57 | 参数族的首个变化阶与常值判据 | [PDF](raw/57-family-jets/family-jets.pdf) · [TeX](raw/57-family-jets/family-jets.tex) |
 
 第 01 篇第 1–3 节讨论广义点、仿射化与态射，第 4–5 节讨论零点闭包和理想系统，第 6–7 节讨论基变换与下降，第 8–11 节讨论朴素射影化、齐次理想与射影态射。
 
@@ -204,6 +205,8 @@
 
 第 56 篇解决 [K07](research/records.md#k07)。在一般交换底环上，用模的子商和有限线性蕴含的真假组合判定任意推出后仍单射。域上只需比较两类左模，正则底代数上只需检验双边理想的扩张收缩。另给出同时通过左右纯净与理想检验、但两条单射推出为零的例子。
 
+第 57 篇回答 [J09](research/records.md#j09)。正规整参数上的非常值概形分类映射在特征零时一阶可见，在正特征时首阶由相对 Frobenius 分解决定。对闭族不要求平坦，直接从参数次数和参数环给出统一界。单参数喷射只能看到定义理想的整闭包，一般局部 Artin 测试能看到原理想。最后刻画任意子函子也适用的情形。
+
 ## 编译
 
 各篇均使用 XeLaTeX，需安装 Noto Serif CJK SC 和 Noto Sans CJK SC 字体。在仓库根目录运行
@@ -270,4 +273,5 @@
 (cd raw/54-global-diagonal && latexmk -xelatex global-diagonal.tex)
 (cd raw/55-nonclosed-fibers && latexmk -xelatex nonclosed-fibers.tex)
 (cd raw/56-pushout-tests && latexmk -xelatex pushout-tests.tex)
+(cd raw/57-family-jets && latexmk -xelatex family-jets.tex)
 ```
