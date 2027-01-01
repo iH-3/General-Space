@@ -1,0 +1,276 @@
+% !TeX program = xelatex
+% UTF-8. Run XeLaTeX twice. Fonts: Noto Serif CJK SC and Noto Sans CJK SC.
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec,mathrsfs,amsmath,amssymb,mathtools,booktabs,tikz,xcolor,fancyhdr,lastpage}
+\usepackage[left=25mm,right=25mm,top=25.5mm,bottom=24mm,headheight=26pt,headsep=8mm,footskip=12mm]{geometry}
+\definecolor{ink}{HTML}{193749}
+\definecolor{accent}{HTML}{006966}
+\definecolor{muted}{HTML}{506577}
+\definecolor{wash}{HTML}{EEF6F5}
+\usepackage[unicode,colorlinks,urlcolor=accent,linkcolor=accent,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={单侧单位轨道的层化与局部生成元},pdfsubject={广义空间研究问题 K16}}
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1.4pt
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}广义空间\quad{\color{accent} / }\quad 非交换朴素射影空间}
+\fancyhead[R]{\small\sffamily\color{accent}原始笔记\quad 65\enspace / \enspace K16}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}单侧单位轨道的层化与局部生成元}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage\enspace{\color{muted}/\enspace\pageref*{LastPage}}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\linespread{1.24}\raggedbottom\emergencystretch=3em
+\newcommand{\topic}[1]{\clearpage\section[#1]{\color{ink}\sffamily #1}}
+\newcommand{\key}[1]{\par\smallskip{\sffamily\bfseries\color{accent}#1}\quad}
+\newcommand{\focus}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}%
+\noindent\colorbox{wash}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\pp}{\mathfrak p}
+\newcommand{\qq}{\mathfrak q}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\nn}{\mathfrak n}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Zar}{\mathrm{Zar}}
+\newcommand{\fp}{\mathrm{fpqc}}
+\newcommand{\pur}{\mathrm{pur}}
+\newcommand{\uni}{\mathrm{uni}}
+\newcommand{\fin}{\hfill$\square$}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\Jac}{Jac}
+\DeclareMathOperator{\Cyc}{Cyc}
+\DeclareMathOperator{\End}{End}
+\begin{document}
+{\sffamily\color{accent}广义空间\quad / \quad 非交换朴素射影空间\quad / \quad K16}\par
+{\LARGE\sffamily\bfseries\color{ink}单侧单位轨道的层化与局部生成元}\par
+{\large\sffamily 中心换标量下的稳定秩、像子模与幺模行}\par
+\medskip
+
+设 $x,y$ 是左 $A$-模的两个元素。从 $x=uy$ 且 $u\in A^\times$ 可以推出 $Ax=Ay$。若只知道后一个等式，能否在覆盖上找到这样的单位？原稿 45 的 K16 问题还涉及另一种对象：幺模行给出的满射是\textbf{右模}满射，此时要粘合的是商模。
+
+\focus{\textbf{主要结论}\quad 对标记了中心标量环 $C$ 的测试代数 $A$，若 $A$ 是有限生成 $C$-模，则中心 Zariski、中心 fpqc、中心有限纯净三种集合层化一致。一般元组对应局部有生成元数上界的左子模；幺模行对应目标局部同构于 $A_A$ 的右模商。}
+
+\key{一般环上的界限}不要求中心有限时，局部循环子模判据对所有左模统一成立，当且仅当相应的稳定秩一方程在覆盖上可解。对中心 Zariski 拓扑，这恰好要求各 $A_{\pp}$ 都有左稳定秩一。幺模行的商模描述不需要这个条件。
+
+\begin{center}\renewcommand{\arraystretch}{1.36}
+\begin{tabular}{@{}p{.40\linewidth}p{.52\linewidth}@{}}
+\toprule
+怎样检验 & 结论\\
+\midrule
+正则模中的两个三角矩阵 & 两个轨道生成同一主左理想，任何非零中心换标量都不能合并它们\\
+实圆周的复化 & 原来不同的两个轨道在中心 fpqc 层化后可以相同\\
+圆周上的三阶矩阵代数 & 两个局部幺模行可以粘合，所得右模商却没有全局幺模行代表\\
+\bottomrule
+\end{tabular}\end{center}
+
+\key{读法}第 1--2 节给出测试范畴与充要条件。第 3--5 节把原稿 33 的生成元数公式推广到非交换代数，特意保留非平坦纯净换环。第 6 节给出两个非有限例子。第 7--8 节单独处理幺模行。
+
+\topic{哪些箭头可以用中心覆盖}
+固定交换幺环 $k$ 及结合幺 $k$-代数 $R$。在原稿 45 的测试 $R\to A$ 上另给一个交换 $k$-代数 $C$ 和标记 $C\to Z(A)$，不要求单射。箭头为相容的 $C\to C'$ 与 $A\to A'$，保持 $R$ 的结构。$R$ 的像不必在中心。允许零环。
+
+\key{三种覆盖}在这个范畴的对偶上取如下覆盖，按代数箭头书写：
+\[
+      (C,A)\longrightarrow(D_i,A_{D_i}),\qquad A_D=D\otimes_C A.
+\]
+所有族均有限。中心 Zariski 覆盖取 $D_i=C_{f_i}$ 且 $\sum_i Cf_i=C$；中心 fpqc 覆盖要求 $C\to D=\prod_iD_i$ 忠实平坦；中心有限纯净覆盖要求此映射纯净，即对所有 $C$-模 $V$ 有 $V\hookrightarrow D\otimes_C V$。分别记作 $\Zar,\fp,\pur$。
+
+沿标记箭头推出后，标量环是 $C'\otimes_C D_i$，代数是 $D_i\otimes_C A'$。这是因为 $D_i$ 的像必须在目标中心。三种覆盖都对换底和复合封闭，有 $\Zar\subseteq\fp\subseteq\pur$。若忘掉标记，一般环同态不保中心，例如对角嵌入 $k\times k\to M_2(k)$，故此论证不能照搬。
+
+\key{换环取像}给左 $R$-模 $X$，令 $M=A\otimes_R X$。对箭头 $A\to A'$ 及左子模 $N\subseteq M$，令
+\[
+ N[A']=\im\big(A'\otimes_A N\longrightarrow A'\otimes_A M\big).
+ \tag{1}
+\]
+这就是由 $N$ 的像生成的左子模，故连续换环与一次换环相同。中心扩张时简写 $N[D]$，即取 $D\otimes_C N$ 在 $D\otimes_C M$ 中的像。即使扩张纯净也不能删去“像”：令 $C=k[t]$，$D=C\times C/(t)$，$N=(t)\subset C$，则第二分量上张量模为 $k$，像却为零。
+
+\key{子模是层}原稿 33 命题 5 证明，纯净扩张下相容的嵌入子模 $H\subset D\otimes_C M$ 唯一下降为
+\[
+                 N=\{m\in M:1\otimes m\in H\}.
+\]
+若 $H$ 对 $A_D$ 稳定，右式对 $A$ 稳定。有限族按积的幂等元分解即可。因此全体左子模按 (1) 对三种拓扑都是层；右子模同理。给定拓扑 $J$，其中 $J$ 局部至多有 $d$ 个生成元的子模组成子层，记作 $\Cyc^J_d$，零子模也计入。
+
+\topic{从局部循环子模回到单位轨道}
+记 $Q_X(A)=A^\times\backslash M$，$a_J$ 为拓扑 $J$ 下的集合层化。考虑比较映射
+\[
+               a_JQ_X\longrightarrow\Cyc^J_1,\qquad [x]\longmapsto Ax .
+ \tag{2}
+\]
+它局部满射，因为右端局部有生成元。由层化的局部相等判据，(2) 为同构当且仅当在每个测试上，$Ax=Ay$ 都推出两者在某个覆盖上相差左单位。事实上局部选出的代表因该条件在重叠上局部相等，故在层中粘合且唯一。
+
+\key{定理 1（统一判据）}设测试类对所用中心换底封闭。此时，以下条件等价。
+\begin{enumerate}
+\item 对每个 $(C,A)$ 和任意左 $A$-模 $M$，两元素若生成同一左子模，则在某个 $J$ 覆盖上相差左单位。
+\item 对每个 $(C,A)$ 和 $a,b\in A$，若 $Aa+Ab=A$，则在某个 $J$ 覆盖的每一支上存在 $c_i\in A_{D_i}$ 使
+\[
+                   a+c_i b\in A_{D_i}^{\times}. \tag{3}
+\]
+\end{enumerate}
+第一项也就是对每一对象从任意模出发，在其中心标量扩张上均有 (2) 的分类。固定某一个 $X$ 时只需检验它实际产生的模，不能反推所有模的条件。
+
+\key{证明}若 $x=ay,\ y=dx$，则 $b=1-da$ 杀掉 $y$，而 $da+b=1$。用 (3) 得 $(a+c_i b)y=x$。反向取 $M=A/Ab$，其中 $\bar1,\bar a$ 都生成全模。换标量后仍是 $A_{D_i}/A_{D_i}b$，由张量右正合性即知。因此把 $\bar1$ 送到 $\bar a$ 的单位必为 (3) 的形状。\fin
+
+\key{推论 2}对中心 Zariski，若测试类也对素点局部化封闭，则统一判据等价于：对每个 $\pp\in\Spec C$，$A_\pp$ 有左稳定秩一。这里的约定是 (3) 在环本身可解，参见文献 [1] 的反环形式。
+
+\key{证明}若每个茎上可解，将 $c$、逆元和两个互逆等式一同移到主开邻域，有限覆盖由拟紧性得到。反向在 $(C_\pp,A_\pp)$ 应用定理 1，局部底环的每个主开覆盖都含全空间。\fin
+
+\topic{中心有限时怎样计算最小生成元数}
+以下“中心有限”一律指 $A$ 作为标记环 $C$ 的模有限生成，不假定自由、平坦或有限表示。记 $\mu_A(N)$ 为左 $A$-模 $N$ 所需生成元的最小基数，规定 $\mu_A(0)=0$。
+
+\key{引理 3（局部代数）}若 $(C,\mm)$ 局部且 $A$ 中心有限，则 $\mm A\subseteq\Jac A$，$A$ 半局部。对任意有限生成左 $A$-模 $N$，
+\[
+       \mu_A(N)=\mu_{A/\mm A}(N/\mm N).
+\]
+\key{证明}对 $z\in\mm A$，左、右乘 $1-z$ 在模 $\mm$ 后均为恒等。两映射的余核都由 Nakayama 引理消失，故 $1-z$ 同时有左右逆。将 $z$ 替换为 $az$ 就得根基包含。$A/\mm A$ 是有限维代数，故模 Jacobson 根基后半单 Artin。最后将生成族提升，对其张成的商用 Nakayama 引理。\fin
+
+\key{引理 4（换域不降生成元数）}设 $B$ 是域 $F$ 上的有限维代数，$V$ 是有限维左 $B$-模，$L/F$ 为任意扩域。则
+\[
+                 \mu_{L\otimes_F B}(L\otimes_F V)=\mu_B(V). \tag{4}
+\]
+\key{证明}取 $J=\Jac B$。由半单 Artin 环的结构定理，写成
+\[
+ B/J=\prod_i M_{d_i}(\Delta_i),\qquad
+ V/JV=\bigoplus_i S_i^{m_i},\quad S_i=\Delta_i^{d_i\times1}.
+\]
+其中 $\Delta_i$ 为除环。第 $i$ 块的正则左模含 $d_i$ 份 $S_i$，故
+\[
+                \mu_B(V)=\max_i\left\lceil m_i/d_i\right\rceil. \tag{5}
+\]
+空最大值取零。上式先在半单商上计数，再用 Nakayama 提升。
+
+若扩域后由 $r$ 元生成，将满射 $(L\otimes B)^r\to L\otimes V$ 模去 $L\otimes J$ 的作用，再乘原来第 $i$ 块的中心幂等元。比较 $L$ 维数得
+\[
+     r\,d_i\dim_F S_i\ \ge\ m_i\dim_F S_i.
+\]
+故 $r$ 至少为 (5)，原有生成族则总能换域。\fin
+
+\focus{没有把 $L\otimes J$ 认作扩域后的 Jacobson 根基，也没有要求除环在扩域后仍为除环。只比较原来各块的维数即可。}
+
+\topic{纯净换标量：为什么取像仍能读回原数}
+设 $C\to D$ 纯净，$A$ 中心有限，$N\subseteq M$ 是任意左 $A$-子模。对 $\pp\in\Spec C$、$\qq\in\Spec D$，记 $A_\pp=C_\pp\otimes_C A$，$A_{D,\qq}=D_\qq\otimes_C A$。
+
+\key{定理 5（精确纤维公式）}有
+\[
+ \boxed{\displaystyle
+   \mu_{A_\pp}(N_\pp)=
+    \max_{\qq\cap C=\pp}\mu_{A_{D,\qq}}\big(N[D]_\qq\big).} \tag{6}
+\]
+原稿 33 引理 2 选出的任意纯净局部化点都同时对全部 $A,M,N$ 取到最大值。
+
+\key{证明}换环后原有生成元仍生成像，所以右边不超过左边。由原稿 33 引理 2，在 $\pp$ 上方可选 $\qq$ 使 $C_\pp\to D_\qq$ 纯净。改记这个局部纯净映射为 $(C,\mm)\to(D,\nn)$，剩余域为 $F\to L$，在局部化后仍用 $A,M,N$，令 $W=N[D]$。
+
+若 $W$ 由一组来自 $N$ 的元素生成，令 $N_0$ 为这组元素在 $N$ 中的 $A$-张成。则 $N$ 在 $D\otimes_C(M/N_0)$ 中的像为零，由纯净性 $N=N_0$。特别地，若 $\mu_{A_D}(W)$ 是无限基数，把一组最小生成族逐项写为有限和，所涉及的原元素不超过这一基数，于是得等号。
+
+若 $W$ 有限生成，同理 $N$ 也有限生成。因 $A$ 中心有限，$W,N$ 分别在 $D,C$ 上有限生成。有自然满射
+\[
+                   L\otimes_F(N/\mm N)\longrightarrow W/\nn W. \tag{7}
+\]
+它其实是同构：从 $N$ 中选出在右边构成 $L$-基的元素。由 Nakayama，它们作为 $D$-模生成 $W$。在前段论证中把 $A$-张成换为 $C$-张成，由纯净性知它们也在 $C$ 上生成 $N$。故左边维数至多等于右边维数。
+
+式 (7) 与 $L\otimes_F(A/\mm A)$ 的作用相容。依次用引理 3、式 (7)、引理 4 和引理 3，得到
+\[
+ \mu_{A_D}(W)=\mu_{L\otimes_F(A/\mm A)}(W/\nn W)
+              =\mu_{A/\mm A}(N/\mm N)=\mu_A(N).
+\]
+这证明了 (6)，没有假设 $D\otimes_C N\to D\otimes_C M$ 单射。\fin
+
+\key{极值点的反向检验}若固定 $\qq$ 对所有中心有限 $C$-代数及其模对都取到等号（此处不固定结构环 $R$），则 $C_\pp\to D_\qq$ 必纯净。否则取一个 $C_\pp$-模 $M$ 和非零元 $x$ 在换环后变零。取 $A=C$，限制标量并令 $N=Cx$。左边是 $1$，在 $\qq$ 处右边对应的数却是 $0$。
+
+\topic{三种层化是同一个子模函子}
+记 $Q_{X,d}(A)=\GL_d(A)\backslash M^d$，按左乘矩阵作用于元素列。$d=1$ 时就是 $Q_X$。
+
+\key{引理 6}若 $A$ 半局部，任意左模的两组 $d$ 元生成族可由可逆矩阵相互变换。
+
+\key{证明}写为从自由左模 $F=A^d$ 到该模 $N$ 的两满射 $f,g$。模 $J=\Jac A$ 后，$\bar F$ 半单且长度有限，两核同构，故可取自同构 $\bar T$ 满足 $\bar f\bar T=\bar g$。任取提升 $T$。对每个基向量，误差 $g-fT$ 落在 $JN=f(JF)$，故可加一个取值于 $JF$ 的修正，使 $fT=g$。
+
+此 $T$ 可逆：提升 $\bar T^{-1}$，两次复合都与恒等相差一个条目在 $J$ 中的矩阵。这样的恒等加扰动可逆，因为首主元属于 $1+J$，消去首行首列后剩下的矩阵仍有此形，归纳即可。用左模基的像写出等式，便是两元素列之间的可逆行变换。\fin
+
+\key{定理 7}在中心有限的测试类上，对任意左 $R$-模 $X$ 及正整数 $d$，取生成子模给出典范同构
+\[
+    a_{\Zar}Q_{X,d}\simeq a_{\fp}Q_{X,d}
+       \simeq a_{\pur}Q_{X,d}\simeq\Cyc^{\Zar}_d . \tag{8}
+\]
+\key{证明}先证明局部生成界下降。若 $C\to D$ 是有限纯净覆盖的积映射，且 $N[D]$ 局部由至多 $d$ 元生成，则取有限主开细分并清分母，得 $N[D]$ 有限生成。把生成族写成有限和，取所用原元素的 $A$-张成 $N_0$。由 $M/N_0$ 上的纯净性得 $N=N_0$。由 (6)，各 $N_\pp$ 至多需 $d$ 元。把它们写成局部分数，再对有限个全局生成元的表达式清分母，就得到 $N$ 的中心主开覆盖。故 $\Cyc^{\Zar}_d$ 对三种拓扑都是层。
+
+取生成子模局部满射。若两列生成同一子模，在每个 $A_\pp$ 上用引理 3、6 得可逆行变换。把矩阵、逆矩阵和有限个等式移到主开邻域，得到中心 Zariski 局部等价。与第 2 节相同的层化判据给出 (8)。\fin
+
+\focus{只逐点检查生成元数不足以代替开覆盖条件。证明先从覆盖下降有限生成性，随后才把各茎上的界扩展到开集。}
+
+\key{中心有限不是局部轨道判据的必要条件}例如取两个对角项均为 $C$、右上角为可数直和 $C^{(\mathbb N)}$ 的上三角代数。对任意中心换标量再取茎，右上角是平方零理想，商是两个局部环的积，故仍半局部。引理 6 已给出局部等价；这里不借此断言式 (6) 对任意非有限代数都成立。
+
+\topic{非有限代数：两种不同的失败}
+两个例子都可取 $R=k,\ X=k$，即只在左正则模中比较，并且标记环 $k$ 就是整个中心。给定域 $k$、$k$-代数 $B$ 和左 $B$-模 $L$，构造
+\[
+ T=\begin{pmatrix} B & B\oplus L\\0&k\end{pmatrix},\qquad
+ v(w)=\begin{pmatrix}0&(0,w)\\0&0\end{pmatrix}.
+\]
+右上角按 $k$ 作右标量乘法。与对角幂等元交换迫使中心元素对角化；再与右上角的 $B$ 分量交换，知两对角项是同一标量。左乘矩阵只通过左上角作用于 $v(w)$，矩阵可逆当且仅当两对角项都可逆。故对任意交换扩张 $D$，
+\[
+ v(w'),v(w)\ \text{在 }T_D\text{ 中左单位等价}
+ \iff w'=uw\ \text{于 }L_D,\quad u\in B_D^\times\ \text{可取}. \tag{9}
+\]
+
+\key{例 8（任何非零扩张都不能合并）}取 $k=\Q$，
+\[
+           B=\Q\langle t,\partial\rangle/(\partial t-t\partial-1),
+           \qquad L=\Q[t].
+\]
+$t$ 作用为乘法，$\partial$ 作用为求导。由于 $\partial(t)=1$，$v(1),v(t)$ 生成相同主左理想。可是在任意扩域 $F$ 上，$B_F$ 的单位只有非零标量。
+
+确实，关系式把单项式排成 $t^i\partial^j$；令它们作用于 $F[T,S]$，取 $t=T,\ \partial=S+\partial_T$，在 $1$ 上得到线性无关的 $T^iS^j$。故总次数滤过的伴随分次环是二元多项式整环，非零元的乘积次数相加。若在非零交换代数 $D$ 上有单位把 $1$ 送到 $t$，传到任一剩余域就矛盾。因此连有限纯净层化也不能使 (2) 单射。
+
+\key{例 9（换域后才合并）}取 $k=\RR$，$B=\RR[x,y]/(x^2+y^2-1)$，$L=B/(y)$。因 $x^2=1$ 于 $L$，$v(1),v(x)$ 仍生成相同主左理想。在 $\CC$ 上，$B_\CC=\CC[z,z^{-1}]$，$z=x+\mathrm i y$ 是把 $1$ 送到 $x$ 的单位。实单位却只有实常数：复单位为 $c z^m$，共轭把 $z$ 送到 $z^{-1}$，不变性迫使 $m=0$。而 $x$ 在两实点取值相反。
+
+因此它们在中心 Zariski 层中不同，在中心 fpqc 层中相同。这里比较的是同一对轨道，不是断言例 9 的所有轨道都满足 fpqc 分类。
+
+\topic{幺模行分类右模商，不要求稳定秩一}
+设 $n\ge1$。原稿 45 的幺模行满足 $\sum_i a_i A=A$，按左单位取轨道。其对应的满射为
+\[
+    q_a:A_A^n\longrightarrow A_A,\qquad (b_i)\longmapsto\sum_i a_i b_i .
+\]
+称右 $A$-模 $P$ 为 $J$ 局部自由秩一，指在某个中心 $J$ 覆盖的每支上有 $P\otimes_C D_i\simeq (A_{D_i})_{A_{D_i}}$。不要求平凡化已被指定。
+
+\key{定理 10}对三种拓扑中的任一种，任意标记测试代数上都有
+\[
+ a_J Q_{n,\uni}(A)\simeq
+ \left\{A_A^n\twoheadrightarrow P:\ P\text{ 为 }J\text{ 局部自由秩一}\right\}
+                         /\text{目标同构}. \tag{10}
+\]
+原预层到此层单射，像恰是目标整体同构于 $A_A$ 的商。若 $A$ 中心有限，则三种局部自由条件相同。
+
+\key{先证明分类}同源满射按目标同构取商就是记住核 $H\subseteq A_A^n$。两幺模行有同一核，则两满射经唯一的目标自同构相差，而它是左乘单位。所以原预层已经单射到右子模层。换环后核恰为原核的扩张像，因为
+\[
+        A_{D}^n/H[D]\simeq (A^n/H)\otimes_C D.
+\]
+这是右正合性，不需要平坦。由第 1 节，核可直接下降；目标局部同构于正则右模正是局部能选出代表行的条件。这证明了 (10)，并说明这里没有使用引理 6。
+
+\key{再比较拓扑}设 $A$ 中心有限，$C\to D$ 纯净，$P_D\simeq A_D$。只需在中心 Zariski 局部证明 $P\simeq A$。对 $\pp\in\Spec C$，选其上的 $\qq\in\Spec D$。模两边极大理想后，$P\otimes_C\kappa(\pp)$ 换域至 $\kappa(\qq)$ 就是正则右模。由引理 4 的右模版，它在原剩余域上至多由一元生成。
+
+因 $P$ 是 $A^n$ 的商，对 $C$ 有限生成。提升该元并用 Nakayama，在某个主开邻域得到满射 $A_f\to P_f$。换到 $D_f$ 后，它成为有限 $D_f$-模 $A_{D_f}$ 的满自同态，故为同构（第 8 节）。纯净性给出 $A_f\hookrightarrow A_{D_f}$，原满射也单射。有限族取积即可。\fin
+
+\topic{局部有代表，全局为什么没有}
+\key{有限模的满自同态}若交换环 $D$ 上的有限生成模 $V$ 有满自同态 $T$，令 $z$ 按 $T$ 作用，使 $V$ 成为有限生成 $D[z]$-模。由 $zV=V$，对生成族写成 $v=zBv$，乘伴随矩阵可知 $\det(1-zB)=1-zg(z)$ 杀掉 $V$。故 $g(T)$ 是 $T$ 的逆。上节因此不必假设 $C$ Noether，也不用把一个未必有限生成的核从茎上延拓。
+
+\key{例 11（三阶矩阵环的两个局部代表）}重新记
+\[
+ C=\RR[x,y]/(x^2+y^2-1),\quad
+ E=\frac12\begin{pmatrix}1+x&y\\y&1-x\end{pmatrix},\quad L=EC^2 .
+\]
+这是原稿 25 的圆周线模。由 $E^2=E$ 及迹为一、行列式为零，$L$ 可逆。两列分别在 $D(1+x)$ 和 $D(1-x)$ 上生成它。标准内积在这个直和项上完美：$E$ 对称，另一项 $(1-E)C^2$ 与它正交。因此 $L^{\otimes 2}\simeq C$。
+
+$L$ 不自由。若有整体基，代入 $(x,y)=(\cos t,\sin t)$，它给出连续非零向量 $c(t)(\cos(t/2),\sin(t/2))$。端点相同迫使 $c(2\pi)=-c(0)$，与 $c$ 连续且处处不为零矛盾。
+
+令 $A=M_3(C)$，$P=L\otimes_C A$。将 $E:C^2\twoheadrightarrow L$ 张量 $A$，得到 $A_A^2\twoheadrightarrow P$。在上述两开集上，以相应的列为基，代表行分别是
+\[
+          \left(1,\frac{y}{1+x}\right),\qquad
+          \left(\frac{y}{1-x},1\right)
+\]
+（各元取标量矩阵）。在交上由左乘 $y/(1-x)$ 联系，因 $y^2=(1+x)(1-x)$，这是单位。若 $P\simeq A_A$，右乘 $e_{11}$ 取直和项就得 $L^{\oplus3}\simeq C^3$，取行列式将推出 $L^{\otimes3}\simeq C$，与 $L^{\otimes2}\simeq C$ 且 $L$ 不自由矛盾。故这两个局部轨道粘成的点没有全局行代表。
+
+\key{依据与范围}原稿 33 引理 2、命题 5 提供纯净局部化与像子模下降；原稿 45 第 2 节固定行与右模的约定。这里只处理标记中心换标量，不把结论推广到任意非交换平坦扩张。
+
+{\small [1] D. Khurana and T. Y. Lam, \href{https://math.berkeley.edu/~lam/JAlg-ICring.pdf}{Rings with internal cancellation}, J. Algebra 284 (2005), Definition 3.1。本文在反环上使用该约定。}
+\end{document}

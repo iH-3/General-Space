@@ -2237,9 +2237,15 @@ $JA/JD$ 到旧对象有普遍箭头，等价于 $D$ 在旧范畴有余等化子�
 
 ### K16　单侧单位轨道的集合层化何时由局部循环子模描述？
 
-**待研究** · 讨论 · [原稿 45 第 12 节](../raw/45-nc-projective/nc-projective.tex#L335)
+**已证** · 讨论 · [原稿 45 第 12 节](../raw/45-nc-projective/nc-projective.tex#L335) · [原稿 65 覆盖](../raw/65-central-orbits/central-orbits.tex#L72) · [统一判据](../raw/65-central-orbits/central-orbits.tex#L104) · [茎判据](../raw/65-central-orbits/central-orbits.tex#L116) · [最小生成元数](../raw/65-central-orbits/central-orbits.tex#L155) · [三种层化](../raw/65-central-orbits/central-orbits.tex#L191) · [Weyl 代数](../raw/65-central-orbits/central-orbits.tex#L216) · [复化](../raw/65-central-orbits/central-orbits.tex#L225) · [幺模行](../raw/65-central-orbits/central-orbits.tex#L236) · [全局代表反例](../raw/65-central-orbits/central-orbits.tex#L257)
 
 寻找使 $[x]\mapsto Ax$ 在层化后成为局部循环左子模分类的非交换测试拓扑。对幺模行，还需比较局部自由秩一的右模商与目标逐点自由的右模商。
+
+**中心覆盖**　标记交换标量环 $C\to Z(A)$，要求箭头保持标记。对全部左模统一成立的充要条件是：凡 $Aa+Ab=A$，在覆盖上可选 $c$ 使 $a+cb$ 为单位。对中心 Zariski，这等价于各中心局部化 $A_{\mathfrak p}$ 都有左稳定秩一（测试类对素点局部化封闭）。对固定源模，只检验其测试模中的同一循环子模的生成元能否局部相差单位。
+
+**三种层化**　若 $A$ 在 $C$ 上模有限，则中心 Zariski、中心 fpqc 与中心有限纯净层化一致；$d$ 元组按左可逆行变换取商后，层化分类 Zariski 局部至多有 $d$ 个生成元的左子模。纯净换标量时取扩张像而非抽象张量。非有限情形中即使两元生成同一主左理想，也可能经任何非零中心扩张都不单位等价。
+
+**幺模行**　无须稳定秩条件，层化总分类目标在相应覆盖上同构于右正则模的右模商。中心有限时三种局部条件相同，但不能把局部自由改为整体自由。三阶矩阵代数的反例由圆周线模给出。
 
 关联　[C29](#c29) · [K09](#k09) · [K25](#k25)
 

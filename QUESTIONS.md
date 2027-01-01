@@ -247,7 +247,10 @@ flowchart TD
   K02["K02 可表闭子空间"] --> K10["K10 不变理想的线性生成"]
   K10 -.-> K15["K15 中心缩放与高次方程"]
   C29["C29 交换测试的轨道层化"] -.-> K16["K16 单侧轨道的层化"]
+  K09 -->|幺模行| K16
 ```
+
+[原稿 65](raw/65-central-orbits/central-orbits.pdf) 回答 [K16](research/records.md#k16)。先看第 2 节的统一判据和第 5 节的三种层化。第 6 节说明中心扩张何时仍不能合并轨道，第 7–8 节处理右模商与局部代表。
 
 **交换空间的算符化**
 
@@ -333,7 +336,7 @@ flowchart TD
 
 ## 按状态查找
 
-共 **217** 项，其中 **28** 项仍有待完成的工作。
+共 **217** 项，其中 **27** 项仍有待完成的工作。
 
 | 主题 | 部分 | 待研究 | 已证 | 反例 | 合计 |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -347,8 +350,8 @@ flowchart TD
 | [H　纯净生成性与闭包](research/records.md#h01) | 0 | 1 | 6 | 3 | 10 |
 | [I　纯净参数空间与子模空间](research/records.md#i01) | 2 | 0 | 4 | 0 | 6 |
 | [J　参数化广义空间族](research/records.md#j01) | 7 | 2 | 31 | 8 | 48 |
-| [K　非交换广义空间](research/records.md#k01) | 2 | 6 | 16 | 1 | 25 |
-| **合计** | 15 | 13 | 164 | 25 | 217 |
+| [K　非交换广义空间](research/records.md#k01) | 2 | 5 | 17 | 1 | 25 |
+| **合计** | 15 | 12 | 165 | 25 | 217 |
 
 ### 部分（15）
 
@@ -368,7 +371,7 @@ flowchart TD
 - [K22](research/records.md#k22)　固定交换化后，如何分类有限表示的仿射算符化？
 - [K24](research/records.md#k24)　交换子理想的全部逐阶商在什么条件下能恢复原算符化？
 
-### 待研究（13）
+### 待研究（12）
 
 - [C04](research/records.md#c04)　极值构型的轨道
 - [C21](research/records.md#c21)　固定生成元数为 $\aleph_1$ 时，能否出现中间的实现数？
@@ -380,11 +383,10 @@ flowchart TD
 - [K13](research/records.md#k13)　固定万有代表的一次项轨道后，还能有多少个保零态射？
 - [K14](research/records.md#k14)　矩阵点上保持秩与包含关系的双射族何时可延拓为轨道自同构？
 - [K15](research/records.md#k15)　只按指定中心子环的单位缩放时，能否从射影零点函子恢复高次方程？
-- [K16](research/records.md#k16)　单侧单位轨道的集合层化何时由局部循环子模描述？
 - [K23](research/records.md#k23)　哪些包含线性映射的多项式子范畴允许相容的自由算符化？
 - [K25](research/records.md#k25)　交换限制和两种典范算符化何时与层化相容？
 
-### 已证（164）
+### 已证（165）
 
 - [A01](research/records.md#a01)　足够的测试族
 - [A02](research/records.md#a02)　全局理想恢复
@@ -545,6 +547,7 @@ flowchart TD
 - [K10](research/records.md#k10)　全部左单位作用下，有限生成模的射影可表闭子空间由哪些方程定义？
 - [K11](research/records.md#k11)　哪类底代数上任意模之间的保零轨道态射都能线性提升？
 - [K12](research/records.md#k12)　全部结合代数测试下，未标记零截面的轨道同构能否恢复任意左模？
+- [K16](research/records.md#k16)　单侧单位轨道的集合层化何时由局部循环子模描述？
 - [K17](research/records.md#k17)　交换限制有哪些典范延拓？算符化范畴有始对象和终对象吗？
 - [K18](research/records.md#k18)　仿射可表算符化与固定坐标下的方程提升分别由什么数据刻画？
 - [K19](research/records.md#k19)　固定环境的算符化后，一个交换子空间有哪些子函子提升？
