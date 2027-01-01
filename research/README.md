@@ -4,7 +4,7 @@
 
 ## 收录范围
 
-以可单独回答的问题为单位。沿用 [v4 纲领](../reading/v4/RESEARCH.md) 的 42 项和题号，按篇补入已解决的核心问题、反例、后续讨论与原稿 15–62。旧版纲领作为历史记录保留。定义、例题中的引导问句和重复表述归到相应题目，跨篇复核见 [v5 总审计](../reading/v5/AUDIT.md) 和各卷证据表，v4 逐节证明细节见[原审校记录](../reading/v4/AUDIT.md)。讨论中的建议用“讨论”标注，须与正文已经证明的结论区分。
+以可单独回答的问题为单位。沿用 [v4 纲领](../reading/v4/RESEARCH.md) 的 42 项和题号，按篇补入已解决的核心问题、反例、后续讨论与原稿 15–63。旧版纲领作为历史记录保留。定义、例题中的引导问句和重复表述归到相应题目，跨篇复核见 [v5 总审计](../reading/v5/AUDIT.md) 和各卷证据表，v4 逐节证明细节见[原审校记录](../reading/v4/AUDIT.md)。讨论中的建议用“讨论”标注，须与正文已经证明的结论区分。
 
 | 原稿 | 主题与入口 |
 | --- | --- |
@@ -70,6 +70,7 @@
 | 60 | [射影束与内蕴交比](records.md#j08)、[保关联自同构](records.md#j07) |
 | 61 | [原代数分类](records.md#k22)、[截断塔与代数化](records.md#k24)、[矩阵点](records.md#k05)与[检测维数](records.md#k06) |
 | 62 | [圆锥曲线与有理正规曲线的作图步数、深度及辅助对象](records.md#c06) |
+| 63 | [纯净生成性与丰沛族的两个反例、最小维数及提升判据](records.md#h10) |
 
 ## 随研究更新
 
@@ -86,6 +87,14 @@ python3 research/index.py --check
 校验覆盖 v4 题号保留、锚点、状态、关联目标、本地文件、源码行号范围和汇总一致性。移动源码段落后仍须人工复核链接指向的命题。
 
 ## 修订记录
+
+### 2027-01-01　原稿 63 · 纯净生成性与丰沛线丛族的差别
+
+[H10](records.md#h10) 从待研究改为反例。[H05](records.md#h05) 的整概形结论不变。两类反例均排除任意丰沛族，不只排除给定理想的提升。保留 v5 的历史状态。
+
+- [引理 2](../raw/63-picard-lifting/picard-lifting.tex#L86) 在零化子定义的闭子概形上选方程；[引理 3](../raw/63-picard-lifting/picard-lifting.tex#L94) 则给出指定理想的 Picard 提升障碍。由[命题 4](../raw/63-picard-lifting/picard-lifting.tex#L105) 得两个维数下界，[命题 5](../raw/63-picard-lifting/picard-lifting.tex#L117) 另处理分支交为零维的既约情形。
+- [命题 6](../raw/63-picard-lifting/picard-lifting.tex#L157) 构造六个仿射单位开集，[定理 7](../raw/63-picard-lifting/picard-lifting.tex#L172) 证明三角形上的椭圆曲线族有丰沛族当且仅当平移点有有限阶。
+- [命题 8](../raw/63-picard-lifting/picard-lifting.tex#L222) 计算平方零加厚上的全部可提升次数，[定理 9](../raw/63-picard-lifting/picard-lifting.tex#L249) 区分各处有解和存在公共解，得到[三维不可约反例](../raw/63-picard-lifting/picard-lifting.tex#L268)。另列的[射影平面加厚](../raw/63-picard-lifting/picard-lifting.tex#L279) 本身无纯净生成性，不作 H10 的反例。
 
 ### 2027-01-01　原稿 62 · 有理正规曲线的线性作图复杂度
 

@@ -1435,7 +1435,7 @@ $JA/JD$ 到旧对象有普遍箭头，等价于 $D$ 在旧范畴有余等化子�
 
 **已证** · 专题 · [原稿 16 §5](../raw/16-pure-generation/generation.tex#L168)
 
-除子型概形满足；对拟紧整概形等价。域上的正维射影空间说明全局函数生成更强。
+除子型概形满足；对拟紧整概形等价。域上的正维射影空间说明全局函数生成更强。非整情形的维数界与反例见 [H10](#h10)。
 
 关联　[H03](#h03) · [H10](#h10)
 
@@ -1483,11 +1483,15 @@ $JA/JD$ 到旧对象有普遍箭头，等价于 $D$ 在旧范畴有余等化子�
 
 ### H10　可约或非既约拟紧概形上的逆命题是否成立？
 
-**待研究** · 专题 · [原稿 16 §5、8](../raw/16-pure-generation/generation.tex#L168)
+**反例** · 专题 · [原稿 16 §5、8](../raw/16-pure-generation/generation.tex#L168) · [原稿 63 定理 1](../raw/63-picard-lifting/picard-lifting.tex#L54) · [提升障碍](../raw/63-picard-lifting/picard-lifting.tex#L94) · [低维下界](../raw/63-picard-lifting/picard-lifting.tex#L105) · [分支交](../raw/63-picard-lifting/picard-lifting.tex#L117) · [六个仿射开集](../raw/63-picard-lifting/picard-lifting.tex#L157) · [平移判据](../raw/63-picard-lifting/picard-lifting.tex#L172) · [次数计算](../raw/63-picard-lifting/picard-lifting.tex#L222) · [分别与同时可解](../raw/63-picard-lifting/picard-lifting.tex#L249) · [不可约反例](../raw/63-picard-lifting/picard-lifting.tex#L268)
 
-局部主理想可能有零化子。需构造丰沛线丛族、给出额外假设或找反例。
+**否定结论**　在 Noether 概形中，纯净生成而无丰沛线丛族的最小维数为 2，要求不可约时为 3。两例都在复数域上固有。指定的局部主理想能否来自线丛，取决于它作为零化子所定闭子概形上的可逆模能否延拓；反例还须排除更换全部开集的可能。
 
-关联　[H05](#h05)
+**既约曲面**　在射影三角形上沿平移粘合椭圆曲线族。轮流在相邻两条边的闭并上选方程，乘以第三条边的方程后得到仿射单位开覆盖。若平移点为无限阶，所有全局线丛在闭纤维上的次数都为零，非空的截面开集必含一条完整的闭椭圆曲线。
+
+**不可约三维概形**　在三个射影直线的乘积上作平方零加厚。两处闭纤维分别要求双次数满足 $a=b$ 与 $a=2b$。两个正解可分别用于局部主理想，任何全局线丛却要同时满足两式。这与从约化向加厚传递纯净生成性是两个问题。
+
+关联　[H02](#h02) · [H03](#h03) · [H05](#h05)
 
 ## I　纯净参数空间与子模空间
 

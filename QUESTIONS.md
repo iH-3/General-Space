@@ -92,8 +92,11 @@ flowchart TD
   H01 --> H03["H03 拟紧概形覆盖判据"]
   H04["H04 局部主理想延拓"] --> H03
   H03 --> H05["H05 整概形与丰沛族"]
+  H05 --> H10["H10 非整情形的反例与最小维数"]
   H03 -.-> H09["H09 非概形的覆盖检验"]
 ```
+
+[原稿 63](raw/63-picard-lifting/picard-lifting.pdf) 回答 [H10](research/records.md#h10)。第 3–4 节给出纯净生成却没有丰沛线丛族的既约曲面；第 5–8 节在不可约情形把两个互不相容的次数条件分开处理。两类反例的维数都已最小。
 
 **参数化广义空间族**
 
@@ -326,7 +329,7 @@ flowchart TD
 
 ## 按状态查找
 
-共 **217** 项，其中 **30** 项仍有待完成的工作。
+共 **217** 项，其中 **29** 项仍有待完成的工作。
 
 | 主题 | 部分 | 待研究 | 已证 | 反例 | 合计 |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -337,11 +340,11 @@ flowchart TD
 | [E　高阶截面与导出零点](research/records.md#e01) | 0 | 2 | 9 | 1 | 12 |
 | [F　索引系统、正则性与正合性](research/records.md#f01) | 0 | 1 | 20 | 3 | 24 |
 | [G　纯净映射与闭浸入](research/records.md#g01) | 1 | 0 | 9 | 1 | 11 |
-| [H　纯净生成性与闭包](research/records.md#h01) | 0 | 2 | 6 | 2 | 10 |
+| [H　纯净生成性与闭包](research/records.md#h01) | 0 | 1 | 6 | 3 | 10 |
 | [I　纯净参数空间与子模空间](research/records.md#i01) | 2 | 0 | 4 | 0 | 6 |
 | [J　参数化广义空间族](research/records.md#j01) | 7 | 2 | 31 | 8 | 48 |
 | [K　非交换广义空间](research/records.md#k01) | 2 | 6 | 16 | 1 | 25 |
-| **合计** | 15 | 15 | 163 | 24 | 217 |
+| **合计** | 15 | 14 | 163 | 25 | 217 |
 
 ### 部分（15）
 
@@ -361,7 +364,7 @@ flowchart TD
 - [K22](research/records.md#k22)　固定交换化后，如何分类有限表示的仿射算符化？
 - [K24](research/records.md#k24)　交换子理想的全部逐阶商在什么条件下能恢复原算符化？
 
-### 待研究（15）
+### 待研究（14）
 
 - [C04](research/records.md#c04)　极值构型的轨道
 - [C21](research/records.md#c21)　固定生成元数为 $\aleph_1$ 时，能否出现中间的实现数？
@@ -369,7 +372,6 @@ flowchart TD
 - [E06](research/records.md#e06)　高阶松比较的选择
 - [F07](research/records.md#f07)　系统改变与像分解
 - [H09](research/records.md#h09)　非概形函子能否用局部覆盖有效检验纯净生成性？
-- [H10](research/records.md#h10)　可约或非既约拟紧概形上的逆命题是否成立？
 - [J06](research/records.md#j06)　参数族问题 B · 仅给定抽象纤维同构类时如何分类相容选择？
 - [J19](research/records.md#j19)　要求对角同构保持张量因子置换能否恢复原空间？
 - [K13](research/records.md#k13)　固定万有代表的一次项轨道后，还能有多少个保零态射？
@@ -545,7 +547,7 @@ flowchart TD
 - [K20](research/records.md#k20)　自由坐标下，同时保持多项式复合的障碍最早在哪一阶出现？
 - [K21](research/records.md#k21)　交换射影零点函子何时有标准左单位轨道内的可表闭算符化？
 
-### 反例（24）
+### 反例（25）
 
 - [A06](research/records.md#a06)　零元检测与理想下降
 - [A10](research/records.md#a10)　忠实平坦换环总与取全局函数交换吗？
@@ -562,6 +564,7 @@ flowchart TD
 - [G04](research/records.md#g04)　纯净映射问题 A · 理想拉回普遍纯净是否推出可表闭浸入？
 - [H06](research/records.md#h06)　纯净生成性是 Zariski 局部性质吗？
 - [H08](research/records.md#h08)　允许两个生成元后还能自然生成泛理想吗？
+- [H10](research/records.md#h10)　可约或非既约拟紧概形上的逆命题是否成立？
 - [J04](research/records.md#j04)　两个平坦有限表示闭子族的重合轨迹总是闭子概形吗？
 - [J13](research/records.md#j13)　对称性、单位限制、零环吸收性和典范单射能否保证张量降阶？
 - [J16](research/records.md#j16)　仅凭张量升阶的对角能否恢复普通空间的同构类？

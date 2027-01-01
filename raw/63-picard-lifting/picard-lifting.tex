@@ -1,0 +1,318 @@
+% !TeX program = xelatex
+% UTF-8. Run XeLaTeX twice. Fonts: Noto Serif CJK SC and Noto Sans CJK SC.
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec,mathrsfs,amsmath,amssymb,mathtools,booktabs,tikz,xcolor,fancyhdr,lastpage}
+\usepackage[left=25mm,right=25mm,top=25.5mm,bottom=24mm,headheight=26pt,headsep=8mm,footskip=12mm]{geometry}
+\definecolor{ink}{HTML}{193749}
+\definecolor{accent}{HTML}{006966}
+\definecolor{muted}{HTML}{506477}
+\definecolor{wash}{HTML}{EEF6F5}
+\usepackage[unicode,colorlinks,urlcolor=accent,linkcolor=accent,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={纯净生成性与丰沛线丛族的差别},pdfsubject={广义空间研究问题 H10}}
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1.4pt
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}广义空间\quad{\color{accent} / }\quad 纯净生成性与闭包}
+\fancyhead[R]{\small\sffamily\color{accent}原始笔记\quad 63\enspace / \enspace H10}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}纯净生成性与丰沛线丛族的差别}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage\enspace{\color{muted}/\enspace\pageref*{LastPage}}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\linespread{1.24}\raggedbottom\emergencystretch=3em
+\newcommand{\topic}[1]{\clearpage\section[#1]{\color{ink}\sffamily #1}}
+\newcommand{\key}[1]{\par\smallskip{\sffamily\bfseries\color{accent}#1}\quad}
+\newcommand{\focus}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}%
+\noindent\colorbox{wash}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\II}{\mathcal I}
+\newcommand{\JJ}{\mathcal J}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\AAf}{\mathbb A}
+\newcommand{\PG}{\mathrm{PG}}
+\newcommand{\Divi}{\mathrm{Div}}
+\newcommand{\fin}{\hfill$\square$}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\Ann}{Ann}
+\DeclareMathOperator{\Supp}{Supp}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\im}{im}
+\newcommand{\stacks}[1]{\href{https://stacks.math.columbia.edu/tag/#1}{Stacks，#1}}
+\begin{document}
+{\sffamily\color{accent}广义空间\quad / \quad 问题 B 的逆命题\quad / \quad H10}\par
+{\LARGE\sffamily\bfseries\color{ink}纯净生成性与丰沛线丛族的差别}\par
+{\large\sffamily 三角形上的平移与两张曲面上的提升条件}\par
+\medskip
+
+\key{问题}设局部主理想的单位开集已给出一个仿射开覆盖。可否换一组方程，使每个开集都由全局线丛的截面给出？即使允许把原覆盖换成任意新覆盖，答案仍是否定的。
+
+\focus{\textbf{定理 1（H10）}\quad 在 Noether 概形中，纯净生成而没有丰沛线丛族的最小维数为 $2$；若要求不可约，最小维数为 $3$。两个最小值都能由复数域上的固有概形达到。}
+
+\key{两个反例的差别}第一个反例既约，有三个光滑不可约分支。第二个反例不可约，约化是三个射影直线的乘积。两例中，任何全局线丛截面只要在指定闭纤维上一点非零，其非零开集就包含这整条曲线或整张曲面，因而不仿射。
+
+\begin{center}\renewcommand{\arraystretch}{1.33}
+\begin{tabular}{@{}lll@{}}
+\toprule
+对象 & 局部主理想可做的选择 & 全局线丛所受的限制\\
+\midrule
+三角形上的椭圆曲线族 & 在任意相邻两边上选方程 & 绕行一周后次数为零\\
+两处平方零加厚 & 分别选双次数 $(1,1),(2,1)$ & 同时要求 $a=b$ 与 $a=2b$\\
+\bottomrule
+\end{tabular}\end{center}
+
+\key{两个判据}对拟紧概形 $X$，以 $(\PG)$ 表示每个拟凝聚理想都是局部主拟凝聚理想之和，以 $(\Divi)$ 表示有丰沛线丛族。用原稿 16 定理 3 和文献 [1] 的判据：
+\[
+\begin{array}{rcl}
+(\PG)&\Longleftrightarrow&\text{有有限仿射开覆盖，开集形如 }D_X(\CC)=\{x:\CC_x=\OO_{X,x}\};\\
+(\Divi)&\Longleftrightarrow&\text{有有限仿射开覆盖，开集形如 }X_s=\{x:s(x)\ne0\}.
+\end{array}
+\]
+这里 $\CC$ 局部主，$s$ 是任意线丛的全局截面，取值看剩余域。这样的有限覆盖自动给出拟分离性：每个开集到 $X$ 的开浸入局部是主开浸入，故为仿射态射。取 $s$ 的对偶映射的像即见 $(\Divi)\Rightarrow(\PG)$。
+
+\key{读法}第 1、2 节证明下界；第 3、4 节给出既约反例；第 5--7 节给出不可约反例。最后一节单独讨论从约化向加厚传递性质的问题。
+
+\topic{一个局部主理想，两个不同的用途}
+本文以下假设 $X$ 为 Noether 概形。设 $\CC\subseteq\OO_X$ 为局部主拟凝聚理想。记
+\[
+ \JJ=\Ann_{\OO_X}\CC,\qquad i:Y=V(\JJ)\hookrightarrow X .
+\]
+在 $\CC=(c)$ 的开片上，乘 $c$ 给出 $\OO_X/\JJ\simeq\CC$。所以 $\CC=i_*M$，其中 $M$ 是 $Y$ 上的线丛。这里 $M$ 是把 $\CC$ 看作商环上的模，不是把 $\CC$ 在 $\OO_Y$ 中取扩张像。例如 $(\epsilon)\subset k[\epsilon]/(\epsilon^2)$ 的扩张像为零，而 $M$ 是一维的。
+
+\key{引理 2（在闭子概形上选方程）}若 $\mathcal B$ 是 $Y$ 上的局部主理想，则 $i_*(\mathcal B M)\subseteq\CC$ 是 $X$ 上的局部主理想，且
+\[
+ D_X\big(i_*(\mathcal B M)\big)=D_X(\CC)\cap D_Y(\mathcal B). \tag{1}
+\]
+若有限个 $D_X(\CC_i)$ 覆盖 $X$，且相应的 $Y_i$ 均满足 $(\PG)$，则 $X$ 满足 $(\PG)$。反之，$X$ 的 $(\PG)$ 传给所有闭子概形。
+
+\key{证明}把 $\mathcal B$ 的局部生成元提升成 $b$，所得理想局部为 $(bc)$，与提升无关。在 $D_X(\CC)$ 上 $\JJ=0$ 且 $M=\OO_Y$；在其外连 $\CC$ 都不是单位理想。这证明 (1)。在 $Y_i$ 的仿射单位开覆盖上用 (1)，得到的交仍仿射，因为 $D_X(\CC_i)$ 在 $Y_i$ 中也是局部主理想的单位开集。反向只需把仿射单位开覆盖限制到闭子概形，理想取扩张像。\fin
+
+\key{引理 3（在整个空间上选方程）}存在 $X$ 上的线丛 $L$ 及映射 $L\to\OO_X$ 以 $\CC$ 为像，当且仅当 $[M]\in\im(\Pic X\to\Pic Y)$。等价地，
+\[
+ \delta[M]=0\ \text{ 于 }\ H^2(X,\KK),\qquad
+ \KK=\ker(\OO_X^\times\longrightarrow i_*\OO_Y^\times). \tag{2}
+\]
+
+\key{证明}像为 $\CC$ 给出满射 $i^*L\to M$，线丛间满射必为同构。反之由提升得到 $L\to i_*i^*L\simeq\CC\hookrightarrow\OO_X$。单位层映射在茎上满射，因为局部环模真理想后的单位都能提升。由 Zariski 上同调长正合列即得 (2)；闭嵌入的直像正合且保持上同调。\fin
+
+\focus{式 (1) 不要求 $M$ 延拓。式 (2) 只检验给定理想能否实现，不能排除别的理想给出同一开集。$\KK$ 只含模 $\JJ$ 同余于 $1$ 的单位；$\JJ$ 不幂零时，$1+a$ 未必可逆。}
+
+\topic{何时零化子不再妨碍提升}
+\key{命题 4（维数下界）}设 $X$ 有由 $D_X(\CC_i)$ 组成的有限仿射开覆盖。若每个 $\Supp(\Ann\CC_i)$ 的维数都不超过 $1$，则 $X$ 有丰沛线丛族。因此下列情形中 $(\PG)$ 与 $(\Divi)$ 等价：
+\[
+ \dim X\le1;\qquad\text{或}\qquad X\ \text{不可约且}\ \dim X\le2 .
+\]
+这里仍假设 $X$ Noether，不要求既约或分离。
+
+\key{证明}对每个 $\CC_i$ 用第 1 节记号。$\KK$ 在闭集 $T=\Supp\JJ$ 外平凡，所以等于它在 $T$ 上限制的直像。由 Grothendieck 消失定理（\stacks{02UZ}，适用于任意阿贝尔层），
+\[
+                   H^2(X,\KK)=H^2(T,\KK|_T)=0 .
+\]
+由引理 3 得线丛 $L_i\to\OO_X$，其对偶截面的非零开集正是 $D_X(\CC_i)$。若 $X$ 不可约，丢弃空开集后每个 $D_X(\CC_i)$ 都含泛点，故 $T_i$ 是真闭集，维数至多 $\dim X-1$。\fin
+
+\key{命题 5（既约分支的交）}若 $X$ 既约，令 $Y$ 为 $\CC$ 在泛点非零的分支的既约并，$Z$ 为其余分支的既约并，$W=Y\times_X Z$。则 $Y$ 正是引理 3 的 $V(\Ann\CC)$，且
+\[
+ [M]\in\im(\Pic X\to\Pic Y)
+ \iff
+ [M|_W]\in\im(\Pic Z\to\Pic W). \tag{3}
+\]
+特别地，若不同分支两两交于至多零维的集合，则任意维数都有 $(\PG)\iff(\Divi)$。
+
+\key{证明}在既约仿射片上，$ac=0$ 等价于 $a$ 属于每个不含 $c$ 的极小素理想。故 $\Ann(c)$ 就是所述并的理想。两并的理想交为零，因而
+\[
+ \OO_X=\OO_Y\times_{\OO_W}\OO_Z
+\]
+（省略闭嵌入直像）。若给定 $Z$ 上的线丛及其在 $W$ 上与 $M$ 的同构，就取相容截面对。在交点附近选两边的基，提升交上的过渡单位并调整一侧的基，纤维积公式说明相容对局部自由秩一。反向是限制。这里必须保留 $W$ 的概形结构。
+
+零维 Noether 概形是有限个 Artin 局部概形的不交并，故 $\Pic W=0$，即使 $W$ 非既约也成立。于是每个覆盖理想都能提升。\fin
+
+\topic{三角形上的椭圆曲线族：先构造仿射开覆盖}
+在 $\mathbb C$ 上取光滑射影椭圆曲线 $E$ 和点 $P\in E(\mathbb C)$，记平移为 $\tau_P$。令
+\[
+ B=V(X_0X_1X_2)\subset\PP^2,\quad
+ V_i=B\cap\{X_i\ne0\},\quad v_i=[0:\cdots:1:\cdots:0].
+\]
+$V_i$ 是两条坐标轴的并，$V_i\cap V_j\simeq\mathbb G_m$（$i\ne j$），三重交为空。把三块 $E\times V_i$ 沿交叠粘合，底坐标不变；纤维坐标从 $0$ 到 $1$、从 $1$ 到 $2$ 不变，从 $2$ 到 $0$ 变为 $\tau_P$，反向取逆。所得概形记为 $p:X_P\to B$。
+
+\begin{center}
+\begin{tikzpicture}[font=\small,>=latex,shorten >=2.8pt]
+\coordinate (A) at (0,2.6);\coordinate (B) at (-2.2,0);\coordinate (C) at (2.2,0);
+\draw[accent,line width=1.35pt,->] (A)--node[left=3pt]{$1_E$}(B);
+\draw[muted,line width=1.1pt,->] (B)--node[below=3pt]{$1_E$}(C);
+\draw[accent,line width=1.35pt,->] (C)--node[right=4pt]{$\tau_P$}(A);
+\foreach \p in {A,B,C}{\fill[ink] (\p) circle (2.3pt);}
+\node[above=2pt] at (A) {$v_0$};\node[left=2pt] at (B) {$v_1$};
+\node[right=2pt] at (C) {$v_2$};
+\node[align=left,text=ink,anchor=west,text width=6.25cm] at (3.3,1.28)
+{绿色两边组成过 $v_0$ 的闭子曲线 $B_0$。\\[4pt]重选两边的坐标即可消去平移。\\[4pt]若三边都保留，沿箭头绕行一周后，纤维坐标变成 $Q+P$。};
+\end{tikzpicture}
+\end{center}
+
+$p$ 在底的开覆盖上是投影，故为固有态射。$X_P$ 是既约固有曲面，每条边的逆像均同构于 $E\times\PP^1$。平移粘合与文献 [2] 的结点构造有关；这里用三条边，目的是让每个顶点都能略去一整个分支。
+
+\key{命题 6}对每个 $P$，$X_P$ 都满足 $(\PG)$，六个仿射单位开集就够。
+
+\key{证明}令 $\CC_i$ 为 $p^*X_i$ 的对偶映射的像理想，则 $D_X(\CC_i)=p^{-1}V_i$。用命题 5，$Y_i=V(\Ann\CC_i)$ 是经过 $v_i$ 的两条边之并 $B_i$ 的逆像。以 $v_i$ 处的纤维坐标为准，对另外两个顶点的坐标各作一次常平移，就得到
+\[
+                     Y_i\simeq E\times B_i .
+\]
+事实上 $B_i$ 上只有与中间顶点相接的两处开片交叠。另两个顶点的开片已不相交，所以两次调整不互相约束。
+
+取 $E$ 上两个不同的点 $Q_1,Q_2$，在 $Y_i$ 上分别用 $\{Q_j\}\times B_i$ 的可逆理想作引理 2 的 $\mathcal B$。式 (1) 给出的开集是
+\[
+                       (E\setminus\{Q_j\})\times V_i .
+\]
+射影光滑曲线去一点是仿射的（该点的充分大倍数甚丰沛），故六个开集仿射且覆盖。它们的理想在略去的分支上取扩张像为零。\fin
+
+\topic{绕行一周，线丛的次数还剩多少}
+\key{定理 7}上述 $X_P$ 有丰沛线丛族，当且仅当 $P$ 为挠点。若 $P$ 为无限阶点，则任何全局线丛截面都不能给出非空仿射非零开集。
+
+\key{第一步：同一边的两端限制相同}对光滑整簇 $T$，$T\times\PP^1$ 上的任意线丛都是来自两因子的线丛之积。这里用一个除子证明。先减去无穷远截面的适当倍数使在 $\PP^1_{k(T)}$ 上次数为零。泛纤维上该除子为主，减去同一有理函数在全空间上的主除子，就只剩垂直素除子。每个这样的素除子都是 $D\times\PP^1$：投影固有，像为真闭集；由维数知像余维一，且该素除子已占满像的原像。$T$ 正则，故 $D$ 为 Cartier 除子。于是两端对应的 $T$ 上线丛同构。
+
+\key{第二步：三条边一起使用}给定 $X_P$ 上线丛 $L$，用各顶点坐标把三条顶点纤维上的限制分别记为 $M_0,M_1,M_2$。第一步依次给出
+\[
+ M_0\simeq M_1,\qquad M_1\simeq M_2,\qquad M_2\simeq\tau_P^*M_0.
+\]
+令 $d=\deg M_0$。若 $M_0=\OO_E(\sum n_Q[Q])$，则在 $E\simeq\Pic^0 E$ 下（文献 [3]），
+\[
+ [\tau_P^*M_0\otimes M_0^{-1}]
+    =\sum n_Q\big((Q-P)-Q\big)=-dP .
+\]
+因此 $dP=0$。若 $P$ 无限阶，则 $d=0$，由第一步每条闭纤维上的次数都为零。
+
+\key{第三步：排除所有替代覆盖}若 $X_s\ne\varnothing$，取其中一闭点。截面在经过该点的闭纤维上不恒为零，零除子有效且次数为零，故处处非零。这样 $X_s$ 就含有整条闭椭圆曲线，不能仿射。无限阶点存在，因为复点不可数，而所有挠点是可数个有限集之并。
+
+\key{挠点方向}若 $P$ 有限阶，取两个互不相交的平移轨道 $A_1,A_2$。局部的约化除子 $A_j\times V_i$ 在平移下不变，故粘合为 $X_P$ 上的有效 Cartier 除子。把其典范截面与 $p^*X_i$ 作张量积，相应开集就是 $(E\setminus A_j)\times V_i$。这又是六个仿射开集，这次全部来自全局线丛。\fin
+
+\focus{命题 4 与定理 7 把一般 Noether 情形的最小反例维数定为 $2$。单说曲面不射影是不够的；这里排除了任意丰沛族。}
+
+\topic{不可约例子：把两个条件放在不同的纤维上}
+设 $k$ 为域，令
+\[
+ S=\PP^1_x\times\PP^1_y,\qquad Y=S\times\PP^1_z .
+\]
+选非空有限集 $F\subset\PP^1_z(k)$，每个 $u\in F$ 配一个数 $r_u\in k$。记 $i_u:S_u=S\times\{u\}\hookrightarrow Y$。我们要构造约化为 $Y$ 的平方零加厚 $X$，其幂零理想为
+\[
+ \II=\bigoplus_{u\in F}(i_u)_*K,\qquad K=\Omega^2_{S/k}=\OO_S(-2,-2).
+\]
+希望每张 $S_u$ 各对全局线丛的双次数加一个条件。关键是使不同条件不必在同一地点检查。
+
+\key{四块坐标片}对 $x,y$ 各用正坐标与逆坐标两片，编号为 $0,1$。再把 $z$ 轴用标准仿射片覆盖。各片上先用分裂环层 $\OO_Y\oplus\II$，乘法为
+\[
+             (f,m)(g,n)=(fg,fn+gm).
+\]
+沿 $z$ 方向用原来的识别。沿 $x$ 方向从片 $1$ 转到片 $0$ 用 $G_x(f,m)=(f,m+D_xf)$，沿 $y$ 方向同理。写 $\omega=dx\wedge dy$，在第 $u$ 个直和项上规定
+\[
+ (D_x f)_u=r_u\,\frac{\partial_y(f|_{S_u})}{x}\,\omega,\qquad
+ (D_y f)_u=\frac{\partial_x(f|_{S_u})}{y}\,\omega . \tag{4}
+\]
+只在交叠中存在的支撑上取值。$D_x$ 的式子在 $y=\infty$ 附近也正则，因为 $\partial_y h\,dy$ 是沿第二因子的微分，而 $x$ 在该交叠上可逆。$D_y$ 同理。
+
+\key{粘合核验}两式均为导子，故 $G_x,G_y$ 是环同构，逆映射把导子换成负号。二者都固定 $\II$ 且不改变约化，复合时导子相加，故交换。对角交叠用复合映射，所有三重交上的相容性随之成立。于是得到概形 $X$；每个仿射片都是有限型的平方零扩张，故 $X$ Noether、不可约、三维。
+
+\key{底坐标}导子杀掉来自 $z$ 的函数，故投影 $q:X\to\PP^1_z$ 仍存在。不要假定 $X$ 有到 $Y$ 的整体回缩。下文 $S_u$ 一律指闭嵌在 $X$ 中的约化曲面，而非厚纤维。$X$ 在 $k$ 上固有：约化的对角像闭，因而对角浸入为闭浸入；任意换底后约化闭嵌入的换底仍是满的同胚，故普遍闭性也由 $Y$ 得到。
+
+\topic{沿坐标方格走两条路}
+由第 4 节的除子论证迭代可知 $Y$ 上线丛的形式是 $\OO_Y(a,b,c)$，三个整数分别由三个方向的直线次数确定。下列等式中的整数均按 $k$ 的特征读入 $k$。
+
+\key{命题 8（精确提升条件）}限制映射 $\Pic X\to\Pic Y$ 的像为
+\[
+        \big\{(a,b,c)\in\mathbb Z^3:\ a=r_u b\text{ 在 }k\text{ 中对每个 }u\in F\text{ 成立}\big\}. \tag{5}
+\]
+
+\key{证明}固定含 $u$ 的 $z$ 仿射片。在约化上选标准标架，从 $1$ 到 $0$ 两个方向的过渡单位为 $x^a,y^b$。先按分裂片把它们提升成 $(x^a,0),(y^b,0)$。在四片公共部分，从 $11$ 走到 $00$，第二步须把第一步的系数按环同构转换。两条路的乘子如下：
+\[
+\begin{array}{ccl}
+11\to01\to00 &:& (y^b,0)\,G_y(x^a,0),\\
+11\to10\to00 &:& (x^a,0)\,G_x(y^b,0).
+\end{array}
+\]
+这里使用的过渡单位把源标架写成目标标架的倍数。共同的约化乘子为 $x^a y^b$。将两式的第 $u$ 个幂零分量分别除以它，得到
+\[
+               a\,\frac{\omega}{xy},\qquad r_u b\,\frac{\omega}{xy}. \tag{6}
+\]
+若 (5) 成立，每一项都相等，且 $z$ 的过渡函数被两个导子杀掉。所以这些乘子直接粘成所需线丛。
+
+\key{为何改标架也不能消去差值}若线丛已经提升，则每个仿射片上都能取提升标准标架的标架：仿射上拟凝聚核的 $H^1$ 消失，提升后模幂零理想仍生成，故是基。各边过渡单位相对上述提升只差 $1+\eta$，其中 $\eta$ 是相应边上的 $\II$ 截面。平方零保证 (6) 的差只会加上四条边的带符号修正之和。
+
+在 $S_u$ 上以 $\omega$ 为基看 Laurent 展开。沿 $x$ 换片的两条边，$y$ 的指数分别只能 $\ge0$ 或 $\le-2$，后者来自 $d(1/y)=-y^{-2}dy$。沿 $y$ 换片的两条边，$x$ 的指数同样受限。四边都不能贡献 $x^{-1}y^{-1}\omega$，故其系数 $a-r_u b$ 必为零。\fin
+
+\focus{同一个二次上同调障碍在这里就是一个系数。检验任一边上的截面都不够，必须比较整个方格的两条路径。}
+
+\topic{分别可解与同时可解}
+对 $u\in F$ 令 $T_u=\{(a,b)\in\mathbb Z_{>0}^2:a=r_u b\text{ 在 }k\text{ 中成立}\}$。
+
+\key{定理 9}第 5 节的概形满足
+\[
+ (\PG)\iff \forall u\in F,\ T_u\ne\varnothing,\qquad
+ (\Divi)\iff\bigcap_{u\in F}T_u\ne\varnothing . \tag{7}
+\]
+
+\key{正双次数的作用}若 $X$ 上线丛的截面给出的仿射非零开集遇到 $S_u$，则 $a,b>0$。事实上，换底到代数闭包，仿射性仍保持。在交中取一闭点，过它的两条直线上截面都不恒为零，故次数非负；若有一个次数为零，非零开集便包含一条闭射影直线，矛盾。因此 $(\Divi)$ 蕴含右端的公共解条件。
+
+反之，公共解加倍后可取 $a,b\ge2$。由命题 8 提升 $\OO_Y(a,b,1)$ 为 $L$。限制截面时核为
+\[
+ \II L\simeq\bigoplus_{u\in F}(i_u)_*\OO_S(a-2,b-2).
+\]
+其 $H^1$ 为零：两条射影直线上的非负次线丛均无高阶上同调，对两因子的标准仿射覆盖分别取层上同调计算复形，再作张量积即可。因此用三组齐次坐标 $X_i,Y_j,Z_\ell$，八个标准单项式 $X_i^aY_j^bZ_\ell$ 都能提升。非零开集的约化是 $\AAf^3$，故开集仿射（\stacks{06AD}），并覆盖 $X$。这证明了右式，且给出单个丰沛线丛。
+
+\key{只保留一个幂零分量}把 $\II$ 中除第 $u$ 项外的所有项商掉，记所获闭子概形为 $X^{(u)}$。若 $X$ 有 $(\PG)$，由引理 2，$X^{(u)}$ 也有。取其一个遇到 $S_u$ 的仿射单位开集 $D(\CC)$。$\CC$ 的局部生成元在 $Y$ 及 $S_u$ 的泛点都为单位：非空的单位开集在这两个整概形上分别稠密。因此在任一主化片上，生成元模幂零层在 $Y$ 上非零；只要该片遇到 $S_u$，它限制到 $S_u$ 也非零。两者均整，且幂零层在 $S_u$ 上可逆。生成元分别在约化及幂零层上单射，故本身正则。于是 $\CC$ 可逆，其对偶截面迫使 $T_u$ 非空。
+
+反之，若各 $T_u$ 非空，已证的右式给出每个 $X^{(u)}$ 的丰沛线丛。取 $\CC_u$ 为底上除子 $\sum_{v\in F,\ v\ne u}[v]$ 的理想在 $X$ 上的扩张。其局部方程在 $Y$ 上是非零因子，故零化子包含在幂零层内；在该层中它恰杀掉 $v\ne u$ 的项，故 $V(\Ann\CC_u)=X^{(u)}$。这些 $D_X(\CC_u)$ 覆盖 $X$，引理 2 给出 $(\PG)$。\fin
+
+\topic{最小维数和约化问题}
+\key{不可约反例}在 $k=\mathbb C$ 上取 $F=\{0,\infty\}$，$r_0=1$，$r_\infty=2$。条件逐项都是可解的，但没有公共正解：
+\[
+ \begin{array}{ccc}
+ S_0:\ a=b &\qquad& S_\infty:\ a=2b\\
+ (2,2)\ \text{可取} && (4,2)\ \text{可取}.
+ \end{array}
+\]
+在 $X^{(0)}$ 上用第一组双次数选方程，乘以从底拉回的无穷远点的局部方程；在 $X^{(\infty)}$ 上选第二组，改乘原点的局部方程。式 (1) 保证两组都是 $X$ 上的局部主理想。反过来，$X$ 上任意线丛在约化上的双次数只能是 $(0,0)$，故在每个 $S_u$ 上平凡。全局截面若在其上一点非零，就在整张曲面上非零。
+
+这证明了三维不可约反例。命题 4 排除更低维的不可约反例，结合第 4 节完成定理 1 的证明。\fin
+
+\key{另一个问题：约化能否决定纯净生成性？}不能。在第 5 节只取 $F=\{0\}$，$r_0=0$，特征零时 $a=0$ 不允许正解。定理 9 表明这次连 $(\PG)$ 都不成立，虽然约化是射影的。下面给出一个低一维的例子，说明这项失败甚至不需要嵌入分支。
+
+在 $Y=\PP^2_{\mathbb Q}$ 上取 $\II=\OO_Y(-3)$，在三张标准仿射片上用分裂平方零扩张。按第 5 节的方式从 $j$ 到 $i$ 用导子 $d_{ij}$ 粘合，反向取负号，令
+\[
+ d_{01}=\frac{\partial_2}{X_0X_1},\qquad
+ d_{12}=\frac{\partial_0}{X_1X_2},\qquad
+ d_{20}=\frac{\partial_1}{X_2X_0}.
+\]
+它们把零次齐次函数送到 $-3$ 次。三者之和是 Euler 导子除以 $X_0X_1X_2$，在零次函数上为零。对 $\OO_Y(m)$ 的过渡单位 $g_{ij}=(X_j/X_i)^m$，比较从 $2$ 经 $1$ 到 $0$ 与直接到 $0$ 的乘子，归一化的差为
+\[
+                    d_{01}(g_{12})/g_{12}=m/(X_0X_1X_2).
+\]
+任意双交上的修正对缺失坐标的指数非负，不能改变此项（\stacks{01XT}）。故只有 $m=0$ 能提升。若局部主理想的单位开集非空，则其生成元在约化和可逆幂零层上均正则，理想可逆。对偶截面在约化上是非零常数，单位开集只能是全空间，不仿射。此例反驳的是从约化向加厚传递 $(\PG)$，不是 H10 本身。
+
+\topic{边界与依据}
+\key{正特征的对照}若 $X$ 是特征 $p>0$ 的 Noether 概形，$Y\hookrightarrow X$ 是幂零加厚的闭子概形，且 $Y$ 有丰沛线丛族，则 $X$ 也有。取 $p^e$ 大到使定义理想的 $p^e$ 次幂为零。把 $Y$ 上的函数局部提升到 $X$ 后取 $p^e$ 次幂，结果与提升无关，且保持加法和乘法。所得同态局部且相容，给出态射 $X\to Y$，在底空间上是恒等。拉回线丛和截面，非零开集不变，由 \stacks{06AD} 仍为仿射。因此第 7 节在正特征时总有公共解 $(p,p)$，与此相符。
+
+\key{不可混同的三个问题}
+\begin{center}\renewcommand{\arraystretch}{1.43}
+\begin{tabular}{@{}p{.43\linewidth}p{.50\linewidth}@{}}
+\toprule
+问题 & 本文的检验方法\\
+\midrule
+给定局部主理想能否来自线丛？ & 引理 3 检验其在零化子所定闭子概形上的线丛是否延拓。\\
+是否另有线丛截面给出仿射开覆盖？ & 定理 7、9 限制所有全局线丛在固定闭子概形上的次数。\\
+有丰沛族的约化是否保证加厚有纯净生成性？ & 第 8 节的射影平面加厚给出否定例；本节说明正特征时可以。\\
+\bottomrule
+\end{tabular}\end{center}
+
+\key{与原稿 16 的关系}沿用原稿 16 定理 3 和推论 5，不更改整概形的等价结论。这里解决的是其逆向能否无条件推广的问题，不是对所有纯净生成概形的几何分类。尤其不能把仅在某个开覆盖上成立的纯净生成性直接粘回去，式 (1) 中需要整个空间上的理想 $\CC_i$。
+
+\key{参考与构造来源}\par
+{\small
+[1] H. Brenner and S. Schröer, \href{https://msp.org/pjm/2003/208-2/pjm-v208-n2-p02-p.pdf}{Ample families, multihomogeneous spectra, and algebraization of formal schemes}, Pacific J. Math. 208 (2003), Proposition 1.1. 本文只用有限仿射截面开覆盖判据。
+
+[2] M. Brion, \href{https://arxiv.org/pdf/math/0702518}{Some basic results on actions of non-affine algebraic groups}, Example 5.2（追溯到 Raynaud）。该例沿平移把一条射影直线两端的纤维粘合。第 3 节改用三角形底，并另证局部主理想覆盖及丰沛族判据。
+
+[3] A. V. Sutherland, \href{https://math.mit.edu/classes/18.783/2023/LectureNotes23.pdf}{18.783 Elliptic Curves, Lecture 23} (2023), Theorem 23.17，椭圆曲线的 Abel--Jacobi 同构。
+}
+\end{document}

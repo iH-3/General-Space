@@ -97,6 +97,7 @@
 | 60 | 从关联恢复射影束与交比 | [PDF](raw/60-pencils/pencils.pdf) · [TeX](raw/60-pencils/pencils.tex) |
 | 61 | 交换子截断、矩阵表示与代数化 | [PDF](raw/61-commutator-towers/commutator-towers.pdf) · [TeX](raw/61-commutator-towers/commutator-towers.tex) |
 | 62 | 有理正规曲线的线性作图复杂度 | [PDF](raw/62-linear-constructions/linear-constructions.pdf) · [TeX](raw/62-linear-constructions/linear-constructions.tex) |
+| 63 | 纯净生成性与丰沛线丛族的差别 | [PDF](raw/63-picard-lifting/picard-lifting.pdf) · [TeX](raw/63-picard-lifting/picard-lifting.tex) |
 
 第 01 篇第 1–3 节讨论广义点、仿射化与态射，第 4–5 节讨论零点闭包和理想系统，第 6–7 节讨论基变换与下降，第 8–11 节讨论朴素射影化、齐次理想与射影态射。
 
@@ -222,6 +223,8 @@
 
 第 62 篇回答 [C06](research/records.md#c06) 的同模型上下界问题。只给一个动点，固定子空间免费，二元交与联结各算一步。圆锥曲线最少五步，扭三次曲线最少六步。一般有理正规曲线不复用中间结果时恰需 $2n+1$ 步，允许复用后只需对数阶。另给出最少并行轮数与任意换环下的作图。
 
+第 63 篇否定 [H10](research/records.md#h10) 的逆命题。纯净生成性不保证存在丰沛线丛族。在 Noether 概形中，最小反例维数为 2，要求不可约时为 3。前一例沿三角形粘合椭圆曲线，后一例把两个不能同时满足的次数条件放在两张互不相交的曲面上。
+
 ## 编译
 
 各篇均使用 XeLaTeX，需安装 Noto Serif CJK SC 和 Noto Sans CJK SC 字体。在仓库根目录运行
@@ -294,4 +297,5 @@
 (cd raw/60-pencils && latexmk -xelatex pencils.tex)
 (cd raw/61-commutator-towers && latexmk -xelatex commutator-towers.tex)
 (cd raw/62-linear-constructions && latexmk -xelatex linear-constructions.tex)
+(cd raw/63-picard-lifting && latexmk -xelatex picard-lifting.tex)
 ```
