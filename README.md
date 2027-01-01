@@ -94,6 +94,7 @@
 | 57 | 参数族的首个变化阶与常值判据 | [PDF](raw/57-family-jets/family-jets.pdf) · [TeX](raw/57-family-jets/family-jets.tex) |
 | 58 | 关联投影的见证恢复与实际像 | [PDF](raw/58-witness-recovery/witness-recovery.pdf) · [TeX](raw/58-witness-recovery/witness-recovery.tex) |
 | 59 | 有限域上的关联像与检测阶数 | [PDF](raw/59-finite-detection/finite-detection.pdf) · [TeX](raw/59-finite-detection/finite-detection.tex) |
+| 60 | 从关联恢复射影束与交比 | [PDF](raw/60-pencils/pencils.pdf) · [TeX](raw/60-pencils/pencils.tex) |
 
 第 01 篇第 1–3 节讨论广义点、仿射化与态射，第 4–5 节讨论零点闭包和理想系统，第 6–7 节讨论基变换与下降，第 8–11 节讨论朴素射影化、齐次理想与射影态射。
 
@@ -213,6 +214,8 @@
 
 第 59 篇回答 [C07](research/records.md#c07)。带辅助元的两套二次构型可以在所有有限环上有相同实际像，却在函数域上不同；另一个有限投影在每个局部环上都有解，在整曲线的坐标环上却无解。对闭方程组给出有限测试环维数界，对带标记的射影取值给出精确重数阈值。
 
+第 60 篇从四条共点直线出发，回答 [J08](research/records.md#j08) 的恢复问题。一般成员函子有两张仿射图与唯一极限的判据；在 Grassmann 函子中，取两次公共邻域就得到整束。若两条截线都只扫过仿射图，交比仍可能不同。另给出 [J07](research/records.md#j07) 在射影空间与完整同秩关联上的分类。
+
 ## 编译
 
 各篇均使用 XeLaTeX，需安装 Noto Serif CJK SC 和 Noto Sans CJK SC 字体。在仓库根目录运行
@@ -282,4 +285,5 @@
 (cd raw/57-family-jets && latexmk -xelatex family-jets.tex)
 (cd raw/58-witness-recovery && latexmk -xelatex witness-recovery.tex)
 (cd raw/59-finite-detection && latexmk -xelatex finite-detection.tex)
+(cd raw/60-pencils && latexmk -xelatex pencils.tex)
 ```

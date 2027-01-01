@@ -1,0 +1,369 @@
+% !TeX program = xelatex
+% UTF-8. Run XeLaTeX twice. Fonts: Noto Serif CJK SC and Noto Sans CJK SC.
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec,mathrsfs,amsmath,amssymb,mathtools,booktabs,tikz,xcolor,fancyhdr,lastpage}
+\usepackage[left=25mm,right=25mm,top=25.5mm,bottom=24mm,headheight=26pt,headsep=8mm,footskip=12mm]{geometry}
+\definecolor{ink}{HTML}{193749}
+\definecolor{accent}{HTML}{006966}
+\definecolor{muted}{HTML}{506477}
+\definecolor{wash}{HTML}{EEF6F5}
+\usepackage[unicode,colorlinks,urlcolor=accent,linkcolor=accent,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={从关联恢复射影束与交比},pdfsubject={广义空间研究问题 J07、J08}}
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1.4pt
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}广义空间\quad{\color{accent} / }\quad 关联几何与参数族}
+\fancyhead[R]{\small\sffamily\color{accent}原始笔记\quad 60\enspace / \enspace J07、J08}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}从关联恢复射影束与交比}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage\enspace{\color{muted}/\enspace\pageref*{LastPage}}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\linespread{1.24}\raggedbottom\emergencystretch=3em
+\newcommand{\topic}[1]{\clearpage\section[#1]{\color{ink}\sffamily #1}}
+\newcommand{\key}[1]{\par\smallskip{\sffamily\bfseries\color{accent}#1}\quad}
+\newcommand{\focus}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}%
+\noindent\colorbox{wash}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Gr}{Gr}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\PGL}{PGL}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\im}{im}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\QQ}{\mathbf Q}
+\newcommand{\FF}{\mathbf F}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\st}{\operatorname{St}}
+\newcommand{\tp}{\operatorname{Top}}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\src}[2]{\href{https://github.com/iH-3/General-Space/blob/82faa8f367e108920c35f27bea079a2126648a50/#1}{#2}}
+\newcommand{\where}[1]{\par\smallskip{\small\color{muted}#1\par}}
+\definecolor{ochre}{HTML}{B14B25}
+\begin{document}
+{\sffamily\bfseries\color{ink}\LARGE 从关联恢复射影束与交比\par}
+{\sffamily\color{accent}广义空间原始笔记 60\quad 2027 年 1 月 1 日\quad J07、J08}
+
+\section[四条共点直线]{\sffamily\color{ink}四条共点直线}
+在有理仿射平面里，取 $v_\infty=(1,0)$，$v_x=(x,1)$，用 $v_i$ 张成直线 $L_i$。
+给四条直线依次编号。左图和右图的前三条相同，第四条不同。
+\begin{center}
+\begin{tikzpicture}[x=1.24cm,y=1.24cm,font=\small]
+\foreach \x/\d in {0/2,6/3}{
+\begin{scope}[shift={(\x,0)}]
+\draw[muted,dashed] (-.45,1)--(3.62,1);
+\draw[ink,thick] (-.48,0)--(3.62,0) node[right] {$\infty$};
+\draw[ink,thick] (0,-.35)--(0,1.44);
+\draw[ink,thick] (-.32,-.32)--(1.35,1.35);
+\draw[ochre,very thick] (-.32,-.32/\d)--({1.15*\d},1.15);
+\foreach \a in {0,1}{\fill[ink] (\a,1) circle(1.8pt) node[above left] {$\a$};}
+\fill[ochre] (\d,1) circle(2.2pt) node[above left] {$\d$};
+\fill[ink] (0,0) circle(1.7pt) node[below right] {$O$};
+\node[accent] at (1.62,-.56) {$[\infty,0;1,\d]=\d$};
+\end{scope}}
+\end{tikzpicture}
+\end{center}
+虚线是 $y=1$。把它在射影平面内补全，水平线在无穷远处与之相交。把虚线和环境都擦掉，只保留扫过的点、成员编号及点属于哪个成员，能区分左右两图吗？
+
+\key{反例 1（所有测试环也分不开）}
+对每个 $\QQ$-代数 $A$，只取逐点并集 $Y_d(A)=\bigcup_{i=\infty,0,1,d} Av_i$ 和四个带编号子函子。任意两列的行列式都是单位，故两线只交于零。左右两图按编号作
+\[
+                a v_i\longmapsto a v_{\sigma(i)},\qquad (\sigma(\infty),\sigma(0),\sigma(1),\sigma(2))=(\infty,0,1,3)
+\]
+即得自然双射：唯有零向量可能有多个编号，而每条线都把它送到零。任意换环后公式仍成立。若允许按开闭分块选择编号，在共同细分上用同一公式即可。连加入零与全平面形成的抽象和、交格也相同。交比却分别为 $2$ 与 $3$。
+
+\focus{再换一种遗忘：在 $\QQ[\varepsilon]/(\varepsilon^2)$ 上比较 $2$ 与 $2+\varepsilon$。即使保留环境，每个域值测试也抹掉差别；在底环自身测试，交比已经不同。前一个例子丢掉了环境，后一个丢掉了测试方向。}
+
+\where{原稿 17 \src{raw/17-families/families.tex\#L189}{第 8 节}判定已有参数量能否下降。这里回答它的\src{raw/17-families/families.tex\#L208}{问题 C、D}中的射影情形。第 2 节用交点处的加法，第 3–6 节只用同秩邻接，第 7–10 节研究环境自同构。第 11 节比较两条截线，第 12 节给出一般判据。射影空间一律指线子丛函子，不含零轨道。}
+
+\topic{交点处需要几条无穷小方向？}
+设 $X$ 是交换幺环 $A$ 上的广义空间，$o\in X(A)$。在平方零扩张 $A\oplus M$ 上定义
+\[
+ D_o(M)=\{z\in X(A\oplus M):z|_A=o\},
+ \qquad (a,m)(b,n)=(ab,an+bm).
+\]
+这里限制沿投影，零向量由常值提升给出。与之相交的各成员给出相应子集。
+
+\key{命题 2（两方向检验）}
+若 $D_o(A^2)\to D_o(A)^2$ 由两投影诱导且为双射，则用两方向相加的映射 $A^2\to A$ 可以内在地读出二元加法。特别地，若 $D_o(M)$ 自然为 $F\otimes_A M$，$F$ 为秩二有限局部自由模，四成员对应 $F$ 内两两互补的线子丛，则只保留 $M=0,A,A^2$ 和其间线性映射，已经决定带序交比。
+
+\key{证明}
+两向量有唯一同时提升。把提升沿 $(m,n)\mapsto m+n$ 送回就得到和；沿 $m\mapsto am$ 得到数乘。故任何保持这些数据的自然同构在 $F$ 上都是线性同构，且送各标记线到对应线。交比的无基写法见第 6 节。这里只由双射读出运算；模公理来自所假设的张量描述。\done
+
+\key{例 1 中恰好需要两个方向}
+将四线之并改取为闭子概形
+\[
+                   yx(x-y)(x-dy)=0 .
+\]
+在原点上方，任意一对平方零方向都满足这个方程，故 $D_O(M)=M^2$。各分支给出四条切线。相反，逐点并集的方向必须落在同一个编号上，两条不同直线的非零方向不能同时提升为逐点并集中的点。不能将这两个“并”互换。
+
+若只测 $M=0,\QQ$，在 $\QQ^2$ 中交换 $a v_2$ 与 $a v_3$，其余不动。此置换与所有数乘相容，保持两组标记，却不保持加法。因此对原点上方这套平方零测试，方向数至多为一时不够，至多为二就够；并非说任意测试范畴都必须包含这个环。
+
+\key{从四个数到整条线}
+对一般嵌入族，若上述切线构造在任意换环后相容，且成员与 $F$ 的全部线子丛逐环一一对应，它就给出分类空间与 $\PP(F)$ 的自然同构。若只有四个成员，得到的是四条切向的交比，不能断言参数空间本身就是射影直线。不同的完整恢复在第 6 节比较。
+
+\topic{同秩邻接怎样看见幂零元}
+设 $E$ 为秩 $n$ 的有限局部自由模，$G_r=\Gr_r(E)$ 取秩 $r$ 的直和因子，$1<r<n-1$。以下定义在所有 $A$-代数上使用。对两成员 $U,V$ 以 $I_j$ 记加法映射 $U\oplus V\to E$ 的 $j$ 阶子式理想。
+\[
+ U\sim V\ \Longleftrightarrow\ I_{r+2}=0,\qquad
+ U\mathrel{\sim_*} V\ \Longleftrightarrow\ U\sim V,\ I_{r+1}=(1).
+\]
+前者称闭邻接，允许相等；后者称分裂邻接。已知前者时，后者只要求每个剩余域上不相等。局部用一个可逆子式消元，分裂邻接等价于和映射局部为秩 $r+1$ 的标准投影再嵌入。于是
+\[
+ S=U\cap V,\qquad T=U+V
+\]
+分别是秩 $r-1,r+1$ 的直和因子，且与任意换环相容。事实上 $V$ 在 $T$ 中分裂，满射 $U\to T/V$ 亦分裂，核为 $S$。若另给这两个秩的包含关系，$S,T$ 就是唯一的下界、上界（各限指定秩）；嵌套的同秩直和因子相等。
+
+\key{只看剩余域不够}
+在双数环上取 $U=\langle e_1,e_2\rangle$、$V=\langle e_1+\varepsilon e_4,e_3\rangle$。剩余域中和的维数为三，但四阶行列式为 $\pm\varepsilon$，连闭邻接都不成立。
+
+\key{引理 3（只给分裂邻接也够）}
+在全部测试代数上，闭邻接可由分裂邻接恢复。具体地，局部要求这对成员来自某个 $A$-代数 $B$ 上的一对成员，后者经某个单射 $B\hookrightarrow B'$ 变成分裂邻接。这里从 $B$ 到当前局部测试环的映射不要求是单射。
+
+\key{证明}
+单射反映子式为零，故条件充分。反之局部取基使 $U$ 为前 $r$ 列坐标空间，$V$ 的基矩阵上下分块写成 $\left(\begin{smallmatrix}X\\ Y\end{smallmatrix}\right)$。闭邻接就是 $I_2(Y)=0$。把 $X,Y$ 换成不定元，以全部 $Y$ 的二阶子式取商，再逆转一个在当前局部可逆的 $r$ 阶子式，得 $B$。
+它嵌入 $B[1/Y_{11}]$：在取局部化之前，代入 $Y_{ij}=s_i t_j$ 是单射。因为二阶关系允许任意交换两个因子的列指标，每个单项式可把行、列指标分别排序；不同标准式的像为不同单项式。因此 $Y_{11}$ 不是零因子，局部化保持此单射。逆转后自然分裂邻接。\done
+
+\focus{因此，自然双射若在每一测试环上双向保持分裂邻接，也双向保持闭邻接。把判据中的同一对提升与两条环映射直接送过去即可。不要求对一个固定环的抽象邻接图作这种推断。}
+
+\where{一般 $E$ 先在底上取局部平凡化；引理在相应的底环局部化上使用。Grassmann 函子的表示见 \href{https://stacks.math.columbia.edu/tag/089R}{Stacks Project, 089R}。}
+
+\topic{双重公共邻域就是一束}
+对测试环 $B$ 和一组换环相容的成员 $D$，定义 $N(D)(B)$ 为所有这样的 $X$：每次再换环 $B\to C$，$X_C$ 与 $D(C)$ 的每个成员闭邻接。固定截面组时，只须与这组截面直接比较。第二次取 $N$ 时，仍保留所有换环。
+
+\key{定理 4（双邻域）}
+若 $U\sim_*V$，则有子函子等式
+\[
+ N(N(\{U,V\}))=\LL(S,T):=\{X:S\subset X\subset T\}
+             \ \simeq\ \PP(T/S).
+\]
+右端取线子丛；商与逆像互逆。这给出一种相交判据，不需要先指定异秩探针或参数坐标。
+
+\key{证明：束内必通过}
+局部记 $U=S+Au,\ V=S+Av$。若 $W$ 同时邻接二者，考察 $[W,S,au+bv]$ 的 $r+2$ 阶子式。含末列者对它线性，不含末列者已为零；因此每个束内成员都邻接 $W$。论证在任何扩张上成立。
+
+\key{证明：四个成员排除束外点}
+取相容基 $S=\langle e_1,\ldots,e_{r-1}\rangle,\ u=e_r,\ v=e_{r+1}$ 并取 $d=e_{r+2}$。用坐标指标也表示坐标子空间，另取
+\[
+                P=S+\langle d\rangle,\qquad Q=T\setminus\{e_1\}.
+\]
+这里删去的是一个基向量。$P,Q$ 都是公共邻点。若 $X$ 邻接坐标 $r$ 平面 $J$，凡 $|I\setminus J|\ge2$，其 Plücker 坐标 $p_I(X)$ 必为零：投影到 $E/J$ 的矩阵二阶子式皆零，按两行展开即可。
+
+同时用 $U,V$，只可能剩下 $I=S\cup\{j\}$ 或 $I=T\setminus\{i\}$（$i\in S$）。用 $P$ 消去后一类，用 $Q$ 消去前一类中 $j\notin T$ 者。仅余 $p_U,p_V$。局部其中一个可逆，转到该单位子式图，所有只换一行的坐标就是图矩阵的条目（差符号）。故只许在 $u,v$ 间变化，恰有 $S\subset X\subset T$。\done
+
+\focus{同一证明还给出 $N(U,V,P)=\st(S):=\{X:S\subset X\}$，以及 $N(U,V,Q)=\tp(T):=\{X:X\subset T\}$。前者只剩含 $S$ 的指标，后者只剩含于 $T$ 的指标。它们分别称为星与顶。}
+
+\topic{最少需要几个同秩探针？}
+将一个探针定义为一个固定的秩 $r$ 直和因子 $W$，询问 $X\sim W$。只允许把若干肯定回答取交，不允许否定、析取或适应性选择。要求等式在所有换环后成立；允许在底上局部选取探针。不强制把 $U,V$ 列入探针。
+
+\key{定理 5（最小探针数）}
+在非零底环上，每束局部所需的最少探针数为
+\[
+                      \begin{cases}4 &(n,r)=(4,2),\\
+                                     3 &\text{其余 }1<r<n-1.\end{cases}
+\]
+
+\key{上界}
+四个已见定理 4。若 $n\ge r+3$，取两个不同的外坐标方向 $d_1,d_2$，用 $S+\langle d_1\rangle,S+\langle d_2\rangle,Q$。前两个只容许含 $S$ 的指标，或从 $S$ 删去一项再加上 $d_1,d_2$。后一类被 $Q$ 排除，前一类只留下束。若 $r\ge3$，可对 $E^\vee$ 中的零化子用同一构造再对偶回来。闭邻接在对偶下不变：$X\to E/W$ 的转置为 $W^\perp\to E^\vee/X^\perp$，二阶子式条件相同。
+
+\key{下界：先到任一剩余域}
+每个探针必须邻接 $U,V$。在域上，公共邻点恰为星与顶之并。事实上若不含 $S$，则与 $U,V$ 的交各有维数 $r-1$，公共部分至多 $r-2$，故二交张成该邻点，它包含于 $T$。反向直接成立。
+
+只有星内探针就会放过整颗星，只有顶内探针也一样。所以至少各有一个专属探针 $P\supset S,\ P\not\subset T$ 与 $Q\subset T,\ Q\not\supset S$。两者还不够：取 $H=S\cap Q$，维数为 $r-2$。在 $P$ 中取 $d\notin T$，在 $Q$ 中取 $z\notin H$。则 $H+\langle d,z\rangle$ 通过两问却不在束内。
+
+\key{四维的第三问仍不够}
+在射影三维中，星是过点 $s$ 的直线，顶是平面 $\pi$ 内的直线。三个探针中不妨有两个通过 $s$（否则对偶），其中一条不在 $\pi$，另一类专属探针 $q$ 在 $\pi$ 内而不过 $s$。取含前两线的平面，它与 $q$ 交于一点 $x\ne s$。在此平面中过 $x$ 选一条不过 $s$ 的线，便通过全部三问。\done
+
+\key{若把生成束的两点列为必问}
+此时各维数的最小值都是四。因为 $U,V$ 同时在星和顶中，仍需两个专属探针。若 $r=1$ 或 $r=n-1$，闭邻接恒真；除束就是全空间外，再多这种探针也不够。
+
+\topic{为什么两次恢复给出同一个标量？}
+给出一个有序四元组，依次记为 $\infty,0,1,d$。要求同束且任意两项在各剩余域中不同。对完整 Grassmann 函子，这些条件可由分裂邻接和定理 4 检验；任取两项恢复的束相同，因为在 $T/S$ 内，对应的两条线互补。
+
+\key{定理 6（标架唯一性）}
+任何能自然识别为某个秩二射影丛的广义空间，给定三条两两逐纤维不同的截面后，存在唯一自然同构到 $\PP^1_A$，依次把它们送到 $\infty,0,1$。第四截面的坐标因此与恢复无关，并与换环相容。
+
+\key{存在与计算}
+设给出的秩二模为 $F$，截面对应 $L_i$。在 $F=L_\infty\oplus L_0$ 中，后两条线是 $f_1,f_d:L_0\to L_\infty$ 的图像，且 $f_1$ 可逆。用 $f_1$ 识别两因子，再同时张量 $L_0^\vee$ 即得标准标架。第四项给出
+\[
+             \lambda=f_1^{-1}f_d\in\End(L_0)=A,\qquad
+                       \lambda,1-\lambda\in A^\times .
+\]
+局部列代表依次为 $(1,0),(0,1),(1,1),(\lambda,1)$。故上式恰为原稿 17 的 $\Delta_{13}\Delta_{24}/(\Delta_{14}\Delta_{23})$。不需要 $L_0$ 有全局基。
+
+\key{唯一性：须排除幂零多项式}
+两个恢复之差给出固定 $0,1,\infty$ 的自然自同构。它是概形自同构：在各仿射图的万有点上取值，再用自然性粘合。因为固定 $0,\infty$ 作为截面，其逆像作为闭子概形也分别是自身。因此在两张仿射图上，坐标拉回为
+\[
+            t\,u(t),\quad s\,v(s),\qquad
+            u\in A[t]^\times,\quad v\in A[s]^\times,\quad s=1/t .
+\]
+例如 $(tu)=(t)$ 且 $t$ 正则，故 $u$ 为单位。在重叠上 $u(t)=v(t^{-1})^{-1}$，属于 $A[t]\cap A[t^{-1}]=A$。固定 $1$ 迫使该常数为一。\done
+
+\focus{这一步需要同一个完整束函子，而非四个标签。若已给两种完整恢复，则它们局部之差是射影变换；只给四个成员子集则反例 1 仍然适用。仅在域上作集合双射也不能使用此唯一性。}
+
+\key{无需线性环境的截线条件}
+给定嵌入族与截线 $D\simeq\PP(F)$。若成员与 $D$ 的交在所有换环上都是单个截面的图像，且 $D$ 的每个点都对应唯一成员，则相交给出完整恢复。另一条满足同样条件的截线必给出相同交比。把“每个点”放宽为“一个稠密仿射图中的每个点”则见第 11 节。
+
+\topic{星与顶：不能把域上的并照搬到环上}
+在 $A=\QQ[\varepsilon]/(\varepsilon^2)$ 上取 $U=\langle e_1,e_2\rangle,\ V=\langle e_1,e_3\rangle$。第三个直和因子
+\[
+                 W=\langle e_1+\varepsilon e_3,\ e_2+\varepsilon e_4\rangle
+\]
+与两者都闭邻接（两个行列式分别为 $\pm\varepsilon^2,0$），却既不含 $S$ 也不在 $T$ 内。因而不能用“公共邻域是星与顶之并”证明环上的双邻域公式。
+
+\key{引理 7（非共束三角形）}
+设三成员两两分裂邻接，且在每个剩余域上不共束。则在底的一个开闭分解上，其公共闭邻域分别是一整颗星或一整个顶。二者的中心 $S$ 或 $T$ 都由邻域唯一决定。
+
+\key{证明}
+以前两项作 $U,V$，第三项记为 $W$。由第 4 节的坐标筛选，$W$ 的非零坐标只可能有三种：
+\[
+        p_U,p_V;\qquad p_{S+j}\ (j\notin T);\qquad
+                          p_{T-i}\ (i\in S).
+\]
+后两组中至少一个坐标局部可逆，否则在某个剩余域落入束。两组对应的开集不交，因为域上没有同时属于两种专属类型的点。
+
+若 $p_{S+j}$ 可逆，转到该图。把其中一个 $S$ 指标换成图外的任一指标所得指标，既不含 $S$ 又不在 $T$ 中，故坐标全零；于是 $W$ 含 $S$。它的额外生成元可选作新外坐标 $d$。第 4 节的三探针公式给出整颗星。另一情形对偶。星心由前两项取交得到，顶心由前两项取和得到。\done
+
+\key{所有星和顶都能这样得到}
+在局部基下取第 4 节的 $U,V,P$ 或 $U,V,Q$ 即可。各纤维上的同类型信息是内在的：域上两颗不同的星交于至多一个成员，两个不同的顶亦然，而星与顶若相交，交集一定是整束。特别地，在一个域上，保邻接双射把所有星送往同一类型。因为中心相邻的两颗星恰交于一点，而任意两个中心可由逐次更换基向量的相邻链连接。每颗顶都与某颗星交成一束，故顶的像取相反类型。
+
+\key{混合点可以精确计数}
+仍取本节开头的 $U,V$，改在 $B=\FF_q[t]/(t^m)$ 上计算。公共邻域的方程是
+\[
+             p_{34}=p_{24}=0,\qquad p_{14}p_{23}=0 .
+\]
+前两式来自邻接，末式来自 Plücker 关系。混合点要求 $p_{14},p_{23}$ 均非零，故均非单位。于是 $p_{12},p_{13}$ 至少一个可逆。归一化这一对为 $\PP^1(B)$ 的某一固定代表后，另外两项可任取满足乘积为零的非零元（在单位子式图上反解）。混合点数为
+\[
+ (q+1)q^{m-1}\!
+ \sum_{\substack{1\le i,j<m\\ i+j\ge m}}\!
+             (q-1)^2 q^{2m-i-j-2}.
+\]
+这里 $i,j$ 是两元的阶。$q=m=2$ 时正好六个，另有六个束内点。
+
+\topic{完整 Grassmann 关联的自然自同构}
+取 $E=A^n$。记 $\PGL_n(A)$ 为可由局部可逆矩阵给出、交叠处相差单位标量的射影变换群；不预设存在一个全局矩阵。
+
+\key{定理 8（J07 的完整同秩情形）}
+设 $1<r<n-1$。在所有 $A$-代数上，$G_r$ 的自然双射若双向保持分裂邻接，则来自唯一射影变换；例外是 $n=2r$ 时，还允许在一个开闭部分上另复合标准对偶 $X\mapsto X^\perp$。反过来这些变换都适用。它们在每束上保持带序交比。
+
+\key{第一步：决定是否对偶}
+引理 3 给出闭邻接，定理 4 给出束，引理 7 给出星和顶。自然双射和逆映射都与这些构造相容。选一组全局标准星三角形；像的类型给出底的开闭分解。它也决定所有换环后每颗星的类型：在任一域值点用第 7 节的星、顶相交规则，再对任意测试环用引理 7 局部判断。
+
+星和顶在域上分别是维数 $n-r,r$ 的射影空间，且其所有射影直线恰为其中的束。维数由直线关联决定：从若干点反复添入两点连线得到其射影张成空间，张成全空间所需最少点数为维数加一。故仅在 $n=2r$ 时可交换类型。按需复合标准对偶后，以下假定保持类型。
+
+\key{第二步：逐秩下降}
+给定秩 $r-1$ 的 $S$，将 $\st(S)$ 的像的中心记为 $g_{r-1}(S)$。局部用三角形计算，中心唯一，故可粘合且与换环相容。对逆映射做同样操作，得自然双射，满足
+\[
+               S\subset X\quad\Longleftrightarrow\quad
+                    g_{r-1}(S)\subset g_r(X).
+\]
+两个秩 $r-1$ 成员分裂邻接，恰当它们在某个秩 $r$ 直和因子内且逐纤维不同：此时二者之和由 Nakayama 引理充满该因子。故下一层仍双向保持分裂邻接。其顶已由上一层给定，不能再交换类型。重复到点与直线。
+
+第 9 节证明所得点映射局部来自可逆矩阵。每个子丛局部由其基向量的线生成，逐级包含便迫使原变换由同一矩阵给出。固定所有点的矩阵由坐标点及两两和知为标量；因而射影变换唯一。反向由子式与对偶计算，交比由定理 6。\done
+
+\where{这里确实用到每次换环后的信息。两个子函子相等才能在任意局部基下重新选三角形，并以中心的唯一性粘合。只检查 $A$ 上已存在的几个直和因子不能替代这一步。}
+
+\topic{域值与全部换环的差别}
+先看带类型的点、直线关联；添加超平面不改变答案，因为子空间由其中的点决定。以下 $n\ge3$，射影维数 $n-1$。
+
+\key{引理 9（点与线）}
+域 $k$ 上只对 $k$ 点保双向关联，所得为半线性射影变换。在所有 $A$-代数上保双向关联的自然双射则恰为 $\PGL_n(A)$。
+
+\key{规范化}
+域上两点的连线唯一，故保张成与独立性。环上先在各剩余域使用此事实，知标准坐标点的像局部可选作基。作一次线性变换固定它们，再用对角单位固定 $[e_1+e_j]$（$j>1$）；这些点的像在对应坐标线上，两个相关坐标逐纤维均非零。环上贯穿使用的规则是：逐纤维不同的两点张成唯一秩二直和因子。
+
+\key{逐坐标读出}
+在 $x_1=1$ 仿射图内，像仍在此图（逐剩余域检验）。仅改变 $x_j$ 时，两点都在过无穷远点 $[e_j]$ 的同一直线上，故像的其余坐标不变。逐坐标改变即可写成
+\[
+         [1:x_2:\cdots:x_n]\longmapsto
+                   [1:h_2(x_2):\cdots:h_n(x_n)].
+\]
+各 $h_j$ 固定零和一。在环上，限制到每条完整坐标直线并应用定理 6 得 $h_j=\mathrm{id}$。这些仿射图上的恒等式确定全空间：在另一坐标图上逆转变量 $x_1/x_i$ 是单射局部化，故拉回对角线的等式理想也为零。
+
+在域上，对任意两个仿射坐标，过原点与 $(1,1)$ 的线不变，故所有 $h_j$ 同为 $h$，斜率一的无穷远点固定。直线 $y=x+b$ 和 $y=ax$ 依次给出
+\[
+                   h(x+b)=h(x)+h(b),\qquad h(ax)=h(a)h(x).
+\]
+双射 $h$ 是域自同构；无穷远点也由仿射直线的方向确定。\done
+
+\key{回到同秩图}
+第 8 节的下降在单个域上同样成立，直接用闭邻接（相邻或相等），无须引理 3。由此得到经典 Chow 结论。域自同构 $\sigma$ 将交比送为 $\sigma(\lambda)$，而对偶在二维商上由外积配对给出的线到零化线的射影变换实现。若 $r=1,n-1$，单个域上的邻接图完整，不能照此推断。
+
+\topic{环境延拓与全局矩阵是两个问题}
+\key{补证：只给完整射影点函子}
+任意自然自同构都是概形自同构。域上它保持超平面丛：Picard 群由 $\mathcal O(1)$ 生成且正负由是否有非零截面区分，故由一次截面的可逆线性变换诱导。一般底上，还须排除直线沿幂零方向弯曲。
+
+取任一测试环上的一条直线，局部平凡化并将其 $0,\infty$ 的像取为前两个坐标点。由各纤维上的结论，像上前两坐标无公共零点。按这两坐标投影到 $\PP^1$，源的两个标准仿射图各映到对应图，写成 $tu(t)$、$sv(s)$。因为每个剩余域中都是非零倍数，$u,v$ 模每个素理想都是非零常数，故常数项可逆、其余系数幂零，两者是单位。由第 6 节的重叠论证，投影为 $t\mapsto ct$。任一其余坐标在两图的比值满足 $a(t)=ct\,b(1/t)$，且 $a(0)=b(0)=0$，所以恒为零。于是像就是两点张成的直线。现在可用引理 9；$n=2$ 直接用定理 6。
+
+\key{任意标记子族的延拓检验}
+对 $C\subseteq \Gr_r(A^n)$（子函子）及其给定自然自同构 $g$，在每个底开集上取矩阵的线性约束
+\[
+                 W\longrightarrow B^n\xrightarrow{M} B^n
+                   \longrightarrow B^n/g(W)\quad =0
+             \qquad (W\in C(B)).
+\]
+遍历该开集上的测试代数。来自射影环境当且仅当局部解中可选可逆矩阵且交叠处相差标量。必要性见上；充分性因同秩直和因子间的包含即相等。有限个给定直和因子及其换环只需在原底上列方程。例 1 中交换 $0,\infty$ 而固定 $1,2$ 保持抽象关联，却不能由射影变换实现：$t\mapsto1/t$ 不固定 $2$。
+
+\key{局部矩阵不一定全局化}
+取 $A=\mathbf Z[w]$，$w^2=-5$，$I=(2,1+w)$。有 $I^2=(2)$（含 $4,6$），故 $I$ 可逆；它非主，因为指数为二而 $a^2+5b^2=2$ 无整数解。取矩阵
+$M=\left(\begin{smallmatrix}2&1+w\\1-w&2\end{smallmatrix}\right)$，行列式为 $-2$。局部除以 $I$ 的生成元便可逆，射影上粘合。若可取全局可逆代表，则在分式域上它与 $M$ 成比例，比较条目生成的分式理想即得 $I$ 为主，矛盾。
+
+\where{参照 \href{https://stacks.math.columbia.edu/tag/0BXJ}{Stacks Project, 0BXJ}（域上的 Picard 群）；W. L. Chow, Ann. Math. 50 (1949), 32–67；\href{https://arxiv.org/pdf/2203.06625\#page=2}{Pankov, §2}（域值 Grassmann 图）。不把完整射影情形推广到任意广义环境。}
+\topic{只扫过仿射图时，怎样比较两条截线？}
+设两次截线相交都把同一成员函子自然识别为射影直线中的标准仿射图。记从第一次坐标到第二次坐标的变换为 $h$。在 $A[t]$ 的万有元取值，知 $h$ 是多项式且逆也为多项式。设
+\[
+                   h(t)=a+bt+c_2t^2+\cdots+c_Nt^N .
+\]
+由逆映射的链式法则，$b$ 为单位。以下令 $c_1=b$，超过次数的系数均为零。
+
+\key{定理 10（截线相容的有限判据）}
+下列三条等价：
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item 在全部测试代数上，两次恢复对所有两两横截的有序四元组给出相同交比。
+\item $h$ 可延拓为整条射影直线的自然自同构。
+\item 令 $\rho=c_2/b$，则 $c_{j+1}=\rho c_j$ 对 $1\le j\le N$ 成立，包含最末一个零系数。
+\end{enumerate}
+
+\key{证明}
+由第三条，$\rho^N=0$，故 $h(t)=a+bt/(1-\rho t)$，由行列式为 $b$ 的可逆矩阵给出。第二条由定理 6 推出第一条。
+
+现设第一条成立。取 $B=A[z,1/(z(z-1))]$，映射 $A\to B$ 单射。在 $B$ 上取唯一射影变换 $g$ 把 $0,1,z$ 送到各自的 $h$ 像。三像仍两两横截，因为 $h$ 在每个剩余域上双射。这里可取实际矩阵：前两列代表构成基，第三列代表在该基的两个坐标都是单位，分别缩放基即可。
+
+再逆转 $t(t-1)(t-z)$，由交比相等得 $h(t)=g(t)$。交叉相乘所得多项式恒等式已在 $B[t]$ 上成立，因为逆转的是首一式。$g(0)=a$ 允许将分母常数项归一，故
+\[
+                      (1-\eta t)(h(t)-a)=b t .
+\]
+比较二次项得 $\eta=c_2/b$，再逐项比较并用 $A\hookrightarrow B$ 即得第三条。\done
+
+\key{两条截线真的会不同}
+在双数环 $A=\QQ[\varepsilon]/(\varepsilon^2)$ 上，于 $\PP^1_x\times\mathbf A^1_y$ 取成员 $x=t+\varepsilon y t^3$。截线 $y=0,1$ 读出 $t$ 和 $h(t)=t+\varepsilon t^3$，后者的逆为 $t-\varepsilon t^3$。两次都恰好扫过标准仿射图，但 $c_2=0,\ c_3\ne0$。取 $0,1,2,3$，两交比分别为 $4/3$ 和 $4(1+\varepsilon)/3$。故缺少的无穷远点会影响交比，即使在稠密图上已有自然双射。
+
+\topic{任意成员函子：删去两个标记分别测试}
+给定集合值广义 $A$-空间 $C$ 和两个成员 $o,\infty\in C(A)$，要求它们沿每个到域的映射仍不相等。记 $U_p(B)$ 为沿每个 $B\to K$（$K$ 为域）都不与 $p$ 重合的成员。须包括剩余域的扩域，以使 $U_p$ 真为子函子。这里只用换环和成员相等，不要求环境有线性结构。
+
+\key{定理 11（两图判据）}
+$C$ 可恢复为秩二射影丛且 $o,\infty$ 为互补线，当且仅当：
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item $C$ 是 Zariski 层，每个测试环上的成员局部属于 $U_o$ 或 $U_\infty$。
+\item 在底上 Zariski 局部，$U_o,U_\infty$ 各自自然同构于仿射直线。
+\item 对每个域值点 $A\to k$，映射 $C(k[[z]])\to C(k((z)))$ 为单射。
+\end{enumerate}
+有第三个逐纤维不同的标记时，完整恢复由定理 6 唯一规范化。
+
+\key{证明}
+必要性来自两张标准图和射影丛的分离性。反之，在底上局部取 $U_\infty,U_o$ 的坐标 $t,s$，分别平移使 $o,\infty$ 坐标为零。在图中避开零即坐标在所有域值测试下非零，故重叠恰是两边的可逆元函子，故 $s=h(t)$ 给出 Laurent 多项式环的自同构。
+
+在任一剩余域上，Laurent 单位只能是单项式（比较最高与最低次数），可逆代换仅有 $a t^{\pm1}$。若取正号，$t=z$ 和 $s=az$ 在泛点相同，闭点却为 $o,\infty$，违反第三条。因此 $t^{-1}$ 的系数是单位，其余系数全为幂零元。缩放后有
+\[
+                    ts=1+e(t),\qquad e\in I[t,t^{-1}],
+\]
+其中 $I$ 为有限多个幂零系数生成的幂零理想。若误差在 $I^j$ 中，按次数写成 $e=e_+(t)+e_-(t^{-1})$，作代换
+\[
+             t'=t(1-e_+(t)),\qquad s'=s(1-e_-(s)).
+\]
+它们固定零且可逆：代入算子与恒等之差把 $I^k[t]$ 送入 $I^{k+1}[t]$（另一图同理），有限几何级数给出逆。因 $s\equiv t^{-1}\pmod{I^j}$，得到 $t's'\equiv1\pmod{I^{2j}}$。模 $I^{2j}$ 的等式在新坐标中仍成立，迭代有限次后恰为标准粘合。第一条保证从两图粘回的正是 $C$。
+
+底开集交叠处的换图固定零和无穷远点，第 6 节的计算说明过渡只可能为 $t\mapsto ut$。这些单位满足余循环条件，故可用 $\operatorname{diag}(u,1)$ 粘合出秩二模。\done
+\end{document}
