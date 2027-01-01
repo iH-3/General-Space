@@ -100,6 +100,7 @@
 | 63 | 纯净生成性与丰沛线丛族的差别 | [PDF](raw/63-picard-lifting/picard-lifting.pdf) · [TeX](raw/63-picard-lifting/picard-lifting.tex) |
 | 64 | 导出射影化的重构与零轨道数据 | [PDF](raw/64-projective-action/projective-action.pdf) · [TeX](raw/64-projective-action/projective-action.tex) |
 | 65 | 单侧单位轨道的层化与局部生成元 | [PDF](raw/65-central-orbits/central-orbits.pdf) · [TeX](raw/65-central-orbits/central-orbits.tex) |
+| 66 | 指定参数的圆锥曲线要作几步？ | [PDF](raw/66-conic-cost/conic-cost.pdf) · [TeX](raw/66-conic-cost/conic-cost.tex) · [核验](raw/66-conic-cost/verify.py) |
 
 第 01 篇第 1–3 节讨论广义点、仿射化与态射，第 4–5 节讨论零点闭包和理想系统，第 6–7 节讨论基变换与下降，第 8–11 节讨论朴素射影化、齐次理想与射影态射。
 
@@ -231,6 +232,8 @@
 
 第 65 篇回答 [K16](research/records.md#k16)。对标记中心标量下的有限代数，单位轨道的 Zariski、fpqc 和有限纯净集合层化都分类局部循环左子模。一般代数有局部稳定秩判据。幺模行则分类目标局部自由秩一的右模商，圆周上的两个局部代表说明这不等于要求目标全局自由。
 
+第 66 篇是第 62 篇 [C06](research/records.md#c06) 的补篇。对两束中心不同、投影有效的五步图，只检查一个参数就能判定末线是否会重合。反过来，若输入线和目标参数都已指定，最少步数为五至八步。域中至少有五个元素时只需五步或六步；二元域上的割线互换恰需八步，扩到四元域后六步即可。
+
 ## 编译
 
 各篇均使用 XeLaTeX，需安装 Noto Serif CJK SC 和 Noto Sans CJK SC 字体。在仓库根目录运行
@@ -306,4 +309,6 @@
 (cd raw/63-picard-lifting && latexmk -xelatex picard-lifting.tex)
 (cd raw/64-projective-action && latexmk -xelatex projective-action.tex)
 (cd raw/65-central-orbits && latexmk -xelatex central-orbits.tex)
+(cd raw/66-conic-cost && latexmk -xelatex conic-cost.tex)
+python3 raw/66-conic-cost/verify.py  # 可选，Python 3.10+，仅用标准库
 ```

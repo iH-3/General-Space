@@ -137,6 +137,8 @@ flowchart TD
 
 [原稿 62](raw/62-linear-constructions/linear-constructions.pdf) 给出 [C06](research/records.md#c06) 的作图上下界。从第 1 页的五步作图读起；第 4–6 节计算公式步数与并行深度，第 7–9 节讨论复用中间结果能节省多少步。
 
+若输入和目标的相对位置不能改，接读[原稿 66](raw/66-conic-cost/conic-cost.pdf)。第 2 节判定五步图是否退化，第 3–6 节把指定参数的圆锥曲线分为五、六、七、八步四档，第 7 节比较扩域前后的最优步数。
+
 **截面、系数与截断**
 
 ```mermaid

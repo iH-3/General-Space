@@ -1,0 +1,258 @@
+% !TeX program = xelatex
+% UTF-8. Run XeLaTeX twice. Fonts: Noto Serif CJK SC and Noto Sans CJK SC.
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec,mathrsfs,amsmath,amssymb,mathtools,array,booktabs,tikz,xcolor,fancyhdr,lastpage}
+\usepackage[left=25mm,right=25mm,top=25.5mm,bottom=24mm,headheight=26pt,headsep=8mm,footskip=12mm]{geometry}
+\definecolor{ink}{HTML}{193749}
+\definecolor{accent}{HTML}{006966}
+\definecolor{muted}{HTML}{506577}
+\definecolor{wash}{HTML}{EEF6F5}
+\usepackage[unicode,colorlinks,urlcolor=accent,linkcolor=accent,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={指定参数的圆锥曲线要作几步？},pdfsubject={广义空间研究问题 C06}}
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1.4pt
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}广义空间\quad{\color{accent} / }\quad 关联几何与线性作图}
+\fancyhead[R]{\small\sffamily\color{accent}原始笔记\quad 66\enspace / \enspace C06}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}指定参数的圆锥曲线要作几步？}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage\enspace{\color{muted}/\enspace\pageref*{LastPage}}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\linespread{1.24}\raggedbottom\emergencystretch=3em
+\newcommand{\topic}[1]{\clearpage\section[#1]{\color{ink}\sffamily #1}}
+\newcommand{\key}[1]{\par\smallskip{\sffamily\bfseries\color{accent}#1}\quad}
+\newcommand{\focus}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}%
+\noindent\colorbox{wash}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+
+\newcommand{\PP}{\mathbf P}
+\newcommand{\FF}{\mathbf F}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\src}[2]{\href{https://github.com/iH-3/General-Space/blob/f1d160976edd6a852fdfb73f3d5e7435fdf5f470/raw/#1}{#2}}
+\newcommand{\where}[1]{\par\smallskip{\small\color{muted}#1\par}}
+\begin{document}
+{\sffamily\bfseries\color{ink}\LARGE 指定参数的圆锥曲线要作几步？\par}
+{\sffamily\color{accent}广义空间原始笔记 66\quad 2027 年 1 月 1 日\quad C06 · 原稿 62 补篇}
+\section[同一条曲线，两种输入]{\sffamily\color{ink}同一条曲线，两种输入}
+要在射影平面中作出 $Q=[s^2:sw:w^2]$。只给一个动点，其余固定点、固定线任选。输入若是 $[s:w:0]$，原稿 62 已给出五步最优作图。把输入换成 $[w:0:s]$ 呢？
+
+\focus{在二元域上，第二种输入恰需八步。即使只要求在泛点作对，七步仍不够。扩域到四元域后，同一组公式只需六步。困难在于把指定的参数送到指定的点，而非画出一条形状相同的曲线。}
+
+\key{模型}
+在任意域 $k$ 上，给定秩二矩阵确定的 $T:\PP^1\to A\subset\PP^2$，$A$ 是直线。目标的三个坐标为二元二次型的一组基。把整个平面同时换基，可设目标为上述 $Q$，像记作 $C$。这样做也改变 $T$ 和全部常量，不是在作图中免费变换输出。
+
+每次二元联结或相交算一步，中间结果可复用，输出也计费。只准用已得对象和预设的常量，不准分支。下界按 $k(w/s)$ 上的子空间计算；上界在整条参数线上逐步有效。记最少步数为 $S(T,Q)$。
+
+\key{定理 1：判定顺序}
+若 $T(t)Q(t)$ 在泛点通过同一定点，就称有中心（第 3 节）。重合指存在 $k$-有理参数 $r$ 使 $T(r)=Q(r)$。按表从上到下取第一个适用项。
+\begin{center}
+\begin{tabular}{@{}llc@{}}
+\toprule
+情形 & 检查条件 & 步数\\
+\midrule
+有中心 & 有重合 & 5\\
+有中心 & 无重合 & 6\\
+无中心 & 第 4 节可选两组不相交的参数 & 6\\
+无中心 & 二元域，输入交换割线上的两个交点 & 8\\
+其余 & 前四项均不适用 & 7\\
+\bottomrule
+\end{tabular}
+\end{center}
+若 $k$ 至少有五个元素，前三行已穷尽全部情形。第四行中的两交点须互异且均为有理点，具体写法见第 5 节。
+
+\key{读表举例}
+对 $T=[s:w:0]$，对应连线都过 $[0:0:1]$，且输入与输出在 $[1:0]$ 处重合。对 $T=[w:0:s]$，对应连线的系数是三个独立的三次型（第 6 节给出特征二的写法）。所以即使允许任意扩域，第二种输入都不能用五步解决。
+
+\where{第 2 节单独回答反方向的问题：已给定五步图中的常量，何时真能作出非退化圆锥曲线？模型与平面下界见\src{62-linear-constructions/linear-constructions.tex\#L75}{原稿 62 第 2、3 节}。}
+
+\topic{给定五步图：只检查一个危险位置}
+\src{62-linear-constructions/linear-constructions.tex\#L110}{原稿 62 定理 1}证明，删掉无用步骤后，五步最优作图只有一种形状。令 $T$ 在 $A$ 上动，取定点 $V,D,O$ 和定线 $J$：
+\[
+ L=TV,\quad N=TD,\quad P=N\cap J,\quad M=PO,\quad Q'=L\cap M.
+\]
+\focus{\textbf{命题 2}\quad 泛点输出描出非退化圆锥曲线，当且仅当
+\[
+ V,D\notin A,\quad D,O\notin J,\quad D,V,O\ \text{不共线},\quad A\cap VO\notin J .
+\]
+满足时，五步对每个参数都有效。这里尚不要求 $Q'$ 等于预设的 $Q$。}
+
+\key{为什么只查一次}
+若 $V$ 或 $D$ 在 $A$ 上，则 $L$ 或 $N$ 泛点固定；若 $D$ 或 $O$ 在 $J$ 上，则 $P$ 或 $M$ 泛点固定或退化。若 $V=O$，两末线相交只能给出定点或整条线。排除这些情况后，从 $D$ 投影给出 $A\to J$ 的射影同构，两末线分别跑遍以 $V,O$ 为中心的线束。
+
+它们只能重合于 $B=VO$。令 $T_0=A\cap B$，只有 $T=T_0$ 时 $L=B$。此时若 $D\in B$，则 $N=B$，必有 $P\in B$；否则 $N$ 与 $B$ 仅交于 $T_0$，故 $P\in B$ 当且仅当 $T_0\in J$。这就给出最后两个排除条件。
+
+\begin{center}
+\begin{tikzpicture}[x=1.28cm,y=1.10cm,font=\small]
+\foreach \x in {0,6.2}{
+\begin{scope}[xshift=\x cm]
+\draw[muted] (-.6,0)--(2.7,0) node[right]{$A$};
+\draw[accent,thick] (0,-.25)--(0,2.34) node[above]{$L=B$};
+\draw[muted,densely dashed] (-.32,-.224)--(2.52,1.764) node[right]{$N$};
+\fill (0,2) circle(1.5pt) node[left]{$O$};
+\fill (0,1) circle(1.5pt) node[left]{$V$};
+\fill (2,1.4) circle(1.5pt) node[above]{$D$};
+\fill (0,0) circle(1.5pt);
+\end{scope}}
+\draw[ink] (1,-.26)--(1,2.12) node[above]{$J$};
+\draw[thick,ink] (-.21,2.273)--(1.68,-.184) node[right]{$M$};
+\fill[accent] (1,.7) circle(1.8pt) node[right]{$P$};
+\node[below left] at (0,0) {$T_0$};
+\begin{scope}[xshift=6.2cm]
+\draw[ink] (-.45,-.09)--(2.48,.496) node[right]{$J$};
+\node[below] at (0,-.1) {$P=T_0$};
+\node[right,accent] at (0,1.5) {$M=B$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+\key{为什么不重合就足够}
+取 $V=[1:0:0], O=[0:1:0]$。两束的方程分别为 $aY+bZ=0,\ cX+dZ=0$，其中 $(a,b),(c,d)$ 各为一次型的基。交点坐标为
+\[
+                       [-ad:-bc:ac].
+\]
+无重合等价于 $a,c$ 独立。若三个坐标有线性关系，分别模 $a$、模 $c$，即知第二、第一项的系数为零。故它们为二次型的一组基，特征二亦然。
+
+若有重合，缩放使 $a=c$。约去 $a$ 后只剩直线 $[-d:-b:a]$。在 $a=0$ 处，原操作的交是整条 $B$。只有保留全部关联解时，才会在轨迹以外再得到 $B$。\done
+
+\where{与\src{05-incidence-geometry/incidence.tex\#L176}{原稿 05 的 Steiner 构造}比较。第 7 节计数时保留全部标号，不按射影等价合并。}
+
+\topic{反过来：指定目标怎样选常量？}
+记参数 $t=[s:w]$，对 $u=[a:b]$ 记 $\ell_u(t)$ 为连接 $Q(t),Q(u)$ 的直线，$t=u$ 时用切线。直接代入有
+\[
+             \ell_u(t):\quad wbX-(sb+wa)Y+saZ=0.                 \tag{1}
+\]
+两参数对称。固定一个参数，另一个参数就射影同构地跑遍相应线束。故 $u\ne v$ 时，$\ell_u(t)\cap\ell_v(t)=Q(t)$，连切点也不例外。
+
+\key{中心检验}
+有中心指某个 $u\in\PP^1(k)$ 使 $T(t)\in\ell_u(t)$ 恒成立。写 $T=[x:y:z]$，只需检查两个二次型
+\[
+                   wx-sy,\qquad sz-wy                              \tag{2}
+\]
+是否线性相关；两式有公共有理零点正是有重合。中心 $Q(u)$ 不在 $A$ 上，否则整束泛点只能交 $A$ 于这个定点。中心至多一个，否则 $T=Q$。将系数为一次型的线方程代入 $Q$，比较三次式的四个系数，可知过 $Q$ 的这种动线都是式 (1)。若 $TQ$ 在泛点过定点 $V$，则 $V\notin A$（否则该线固定），故 $TV$ 为一次线束，以上检验没有遗漏。
+
+\key{引理 3：三步作一束}
+设 $U(t)$ 射影同构地跑遍直线 $H$，希望用 $UD,\ P=UD\cap J,\ PO$ 实现给定射影线束 $m(t)$，中心 $O$。必要且充分的是某个有理参数 $r$ 满足 $U(r)\in m(r)$ 且 $U(r)\ne O$。
+
+为使末束非恒定，必有 $D\notin H\cup J$ 及 $O\notin J$。取 $U(r)=H\cap J$；若 $J=H$，则 $P=U$，而 $O\notin H$，任选 $r$ 即可。反之取过 $U(r)$ 而不同于 $H$、不含 $O$ 的 $J$，二元域也取得到。对应 $U(t)\mapsto m(t)\cap J$ 固定交点，故是一次透视：令交点向量为 $e$，把线性代表写成 $e\mapsto e,\ f\mapsto g$，则投影中心为 $[f-g]$，不在两线上。\done
+
+\key{命题 4：五步与六步}
+五步时第 2 节的 $L$ 给出中心，$A\ne J$，在 $A\cap J$ 处两末线都过输入，故有重合。反之若有中心 $Q(u)$ 和重合 $r$，先作 $L=TQ(u)$。选 $v\ne u,r$，由引理 3 作 $\ell_v$，再与 $L$ 相交即可。
+
+若有中心而无重合，先作 $L$，再选 $r\ne u$ 及过 $Q(r)$ 但不含 $Q(u)$ 的直线，截 $L$ 得 $U$。此时 $U(r)=Q(r)$，仍可用三步作 $\ell_v$。总计六步，由五步必要性知最优。\done
+
+\focus{例如 $T=[s:w:0]$，目标改成 $[s^2:sw:s^2+w^2]$。连线仍过 $[0:0:1]$，重合却要求 $s^2+w^2=0$。所以实数上恰需六步，复数上只要五步。}
+
+\topic{无中心时，哪两束可以共用第一步？}
+\key{命题 5：六步判据}
+称 $(r,u)$ 可用，若 $r,u\in\PP^1(k)$ 且
+\[
+                  T(r)\in\ell_u(r),\qquad \ell_u(r)\ne A .
+\]
+允许 $r=u$。无中心时，六步可作当且仅当有两对可用参数 $(r,u),(s',v)$ 满足
+\[
+                     \{r,u\}\cap\{s',v\}=\varnothing.             \tag{3}
+\]
+
+\key{构造}
+令 $D=\ell_u(r)\cap\ell_v(s')$。由式 (1)，两条弦在 $C$ 上的交点标号分别是两组参数，切线算重根。因此两线不同，且 $D\notin C$。它们在 $A$ 上分别交于 $T(r),T(s')$，故 $D\notin A$。先作 $N=TD$。线束 $N$ 与 $\ell_u$ 在 $r$ 对应同一条线，与 $\ell_v$ 在 $s'$ 也如此。
+
+在对偶平面中，两条不同直线间固定交点的射影同构是一次透视（引理 3 的证明）。对偶回来，每束恰可用 $N\cap J_i$ 后联结固定中心作出，截线不含两中心。最后相交，共 $1+2+2+1=6$ 步。
+
+\key{必要性}
+删去常量、重复及无用的门。至少三条动线和一个中间动点。若只有一个中间动点 $P$，产生它以前的动线均过 $T$，故 $P$ 由其中一条与定线相交产生；其它有用动线只能是两条末线，总共至多五步。因此六步恰有三条动线和两个中间动点。
+
+首线 $N=TD$ 不能是末线，否则有中心。在第二条动线之前，所有动点都在 $N$ 上。若之后再用第二条动线取点，只能供第三条线使用，末交便返回该点。因此两中间点均由 $N$ 截得。因两动点相联只得 $N$，且两点都须用到，两末线各用其中一点和一个定点。若截点参与末线却以 $D$ 为中心，就会重得 $N$。两末线都是一次线束，故形如 $\ell_u,\ell_v$。两截线的投影给出从 $N$ 到相应线束的透视，必在各自的公共线上对应自身。于是得到两对可用参数，因为两公共线都过 $D\notin A$。
+
+两公共线不同，否则在 $N$ 取这条线时两末线重合。因此 $r\ne s'$。若 $D\in C$，因 $D$ 不是两末束的中心，必同时有 $D=Q(r)=Q(s')$，矛盾。故 $D\notin C$，即得 (3)。\done
+
+\key{域中至少有五个元素}
+选取四个不同的 $r$ 使 $Q(r)\notin A$，每个 $r$ 对应唯一可用的 $u$。若四个集合两两相交，它们有公共元素，或全在一个三角形的三条边中（取两条相交边，避开公共点的边只能连接另两端）。后者容不下四个不同的 $r$。前者给出一个 $u$ 在至少三个参数处满足式 (1)，由式 (2) 就是中心，矛盾。
+
+\topic{七步构造和唯一的八步情形}
+\key{命题 6}
+无中心且不满足式 (3) 时，除下述例外均恰需七步。例外是 $k=\FF_2$ 且存在不同参数 $a,b$ 使
+\[
+                       T(a)=Q(b),\qquad T(b)=Q(a).
+\]
+此时恰需八步。
+
+\key{把一束的中间点交给另一束}
+若有重合 $r$，对两个不同于 $r$ 的中心标号分别用引理 3，取末交即可。以下假定无重合。取 $r$ 使 $T(r)\notin C$，确定唯一的 $u$ 使 $T(r)\in\ell_u(r)$。若能再选
+\[
+                 h\notin\{r,u\},\qquad Q(h)\notin A,              \tag{4}
+\]
+令 $J=T(r)Q(h)$。它不是 $A$，也不含 $Q(u)$，因为 $\ell_u(r)$ 在 $C$ 上只有标号 $r,u$。在引理 3 中指定这条 $J$，用三步作出 $\ell_u$。所用中间点 $P=\ell_u\cap J$ 满足 $P(h)=Q(h)$。再选 $v\ne h,u$，以 $P$ 为输入用三步作 $\ell_v$，末交即得 $Q$。
+
+\key{何时选不到？}
+设 $B=\{h:Q(h)\notin A\}$，$H=\{r:T(r)\notin C\}$。在有限域中两者等势，至少有 $q-1$ 个元素。当 $B$ 至少有三个元素时 (4) 自动可选。若恰有两个且总选不到，则每个 $r\in H$ 都满足 $\{r,u\}=B$，两点 $T(r)$ 都在同一条弦上。这条弦于是等于 $A$，与两端都在 $A$ 外矛盾。
+
+若只剩一个，则为二元域且 $A$ 为割线。写 $H=\{r\},B=\{h\}$。若 $r\ne h$，则 $Q(r)$ 在 $A$ 上，$\ell_u(r)=A$，故 $u\ne h$，仍可用 (4)。若 $r=h$，另外两个参数只能互换，正是例外。
+
+\key{例外的八步上界}
+同步更换参数及二次型基，可令 $a=[1:0], b=[0:1]$，于是 $T=[w:0:s]$，因为 $\FF_2$ 只有一个非零标量。以下点用方括号，线用圆括号表示系数，并排写两个点表示取联结。
+\[
+\begin{array}{ll}
+1 & N=T[0:1:0]=(s,0,w),\\
+2,3 & P=N\cap(1,1,1)=[w:s+w:s],\quad L=P[1:1:1]=(w,s+w,s),\\
+4,5 & U=N\cap(0,1,1)=[w:s:s],\quad K=U[0:0:1]=(s,w,0),\\
+6,7 & W=K\cap(1,0,1)=[w:s:w],\quad M=W[1:0:0]=(0,w,s),\\
+8 & L\cap M=[s^2:sw:w^2].
+\end{array}
+\]
+
+\focus{这里 $N$ 被用两次。由 $N$ 作 $L$ 只用两步，作 $M$ 却要四步。下一节说明瓶颈：只花三步从 $T$ 出发作一束，只能作出 $L$，换截线也没有用。}
+
+\topic{为什么二元域上的互换不能再省一步？}
+沿用上一页的 $T,Q$。在 $[1:0],[0:1],[1:1]$ 处，$T$ 与 $Q$ 都不同。有两条简单的限制：
+
+\key{一、经过输入的末线至少三次}
+连接 $T,Q$ 的线坐标为
+\[
+                   (sw^2,\ s^3+w^3,\ s^2w).
+\]
+没有公因子，所以一次或二次线坐标都不够。特别地无中心。式 (3) 也失败：前两个参数只能给出 $A$，只剩一个可用的首参数。故至少七步。
+
+\key{二、只用三步能得到的末束只有一束}
+记 $e=[1:1]$。若由 $T$ 按引理 3 作 $\ell_u$，必须有 $T(r)\in\ell_u(r)$ 且 $T(r)\ne Q(u)$。在前两个参数处，$T(r)$ 是另一圆锥曲线点，只能是中心，故不行。余下 $r=e$，由式 (1) 得 $u=e$。且中间截线 $J$ 过 $T(e)$ 而避开 $Q(e)$，不同于 $A$。它不含 $C$ 的任何有理点：另两点在 $A$ 上，都不是 $T(e)$。
+
+\key{排除全部七步程序}
+仍删去常量、重复、无用的门。若仅三条动线，首线不是末线，所有有用中间点都在首线上，且每条末线至多用其中一点，理由同第 4 节。若仅一个中间点也已排除。因此只能有四条动线、两个中间动点和末交。
+
+按产生次序记两中间点为 $P_1,P_2$。第一点来自 $N_1=TD_1$ 与定线的交。在此之前没有末线，因为首批动线都过 $T$。第二点若用末线截出，只能直接交给另一末线（再造一条非末线已没有中间点可用），从而返回旧点。故它必须用另一非末线 $N_2$，否则该线无用。$N_2$ 只能从 $T$ 或 $P_1$ 联结定点产生；二者相联只会重得 $N_1$。于是 $N_1\cap N_2$ 也是旧点，$P_2$ 必由定线截 $N_2$ 得到。
+
+两点都是一次的。末线不能过 $T$，因为即使联结两动点也至多二次。若联结 $P_1,P_2$ 作末线，另一条必过其中一点，仍只返回旧点。因此两末线各用一个中间点和一个定点。
+
+此时两条末线都是一次线束。若 $N_2$ 出自 $T$，两束都只能是 $\ell_e$。若出自 $P_1$，由引理 3，存在有理参数使 $P_1$ 也在第二末线上，即 $P_1=Q$。第一截线却没有这样的点。\done
+
+\topic{计数、复核与换底}
+\key{两种不同的计数}
+在 $\FF_q$ 上固定输入线 $A$，先数命题 2 中有标号的 $(V,O,D,J)$。点 $V$ 有 $q^2$ 种。选好 $O\ne V$ 后，$D$ 必避开 $A\cup VO$，有 $q^2-q$ 种。若 $O\in A$，截线须避开 $D,O$；若 $O\notin A$，须避开 $D,O,A\cap VO$ 三个不共线点。因此总数为
+\[
+ q^2(q^2-q)\big[(q+1)(q^2-q)+(q^2-1)(q-1)^2\big].
+\]
+第二种计数固定 $Q$，让输入 $T$ 跑遍秩二矩阵，整体倍数视为相同。归一化第一列后共 $(q^2+q+1)(q^3-q)$ 种。有中心 $Q(u)$ 时 $T$ 由 $A$ 唯一决定：取 $\ell_u(t)$ 与 $A$ 的交。要五步，$A$ 须避开中心又有有理交点，故可取另外 $q$ 点的切线，或取其中两点的割线。五步输入共 $(q+1)(q+\binom q2)$ 种。
+
+\begin{center}\small
+\setlength{\tabcolsep}{9pt}\begin{tabular}{@{}rr*{4}{w{r}{12mm}}@{}}
+\toprule
+ & 有标号五步图 & \multicolumn{4}{c}{指定 $Q$ 时，各最少步数对应的输入数}\\
+\cmidrule(l){3-6}
+$q$ & 成功数 / 总数 & 5 & 6 & 7 & 8\\
+\midrule
+2 & $72\,/\,2\,401$ & 9 & 16 & 14 & 3\\
+3 & $3\,024\,/\,28\,561$ & 24 & 240 & 48 & 0\\
+4 & $37\,440\,/\,194\,481$ & 50 & 1\,130 & 80 & 0\\
+5 & $252\,000\,/\,923\,521$ & 90 & 3\,630 & 0 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\key{独立核对}
+同目录的 \texttt{verify.py} 逐图比较命题 2 与三参数输出行列式。三个不同参数的取值决定二次型，退化叉积按零向量处理。另在七元域核对 $10\,556\,001$ 图，成功 $4\,247\,712$ 图。表右四列按定理 1 计数。
+
+另外固定 $T=[1:t:0]$，在 $\FF_2(t)$ 上直接枚举至七步，保留约去公因子的多项式坐标。每步试遍已有两对象或一对象与一常量的叉积，跳过固定与重复结果。最短七步程序的第六步必给出一条末线，故第五步后只须再试新线和末交。$168$ 组有序二次型基中，最少五、六、七步的分别有 $36,64,56$ 组，余下 $12$ 组在七步内不可达。对每组用目标矩阵的逆变换输入，逐一与表首行的分类核对，全部吻合。每个输入恰出现四次，因为将两列补为可逆矩阵有四种选法。有限检查不替代证明。
+
+\key{换底不等于重新优化}
+每次透视均由可逆线性映射诱导，两末线的叉积给出二次型基；显式八步式的各叉积也处处非零。故逐步在单位子式图上分裂，对任意 $k$-代数换底有效。但扩大常量域可另选程序。例如第 5 节的互换在 $\FF_4$ 上，对每个非零 $z$ 取 $r=u=[1:z]$，由 $z^3=1$ 得可用对。选两个不同的 $z$ 即为六步；式 (2) 仍独立，五步不可能。
+\end{document}

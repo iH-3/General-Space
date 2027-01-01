@@ -510,13 +510,15 @@
 
 ### C06　线性作图的最少辅助对象
 
-**已证** · 原题 · [05](../raw/05-incidence-geometry/incidence.tex) §10 · [原稿 62 模型](../raw/62-linear-constructions/linear-constructions.tex#L75) · [五步下界](../raw/62-linear-constructions/linear-constructions.tex#L110) · [公式下界](../raw/62-linear-constructions/linear-constructions.tex#L137) · [深度](../raw/62-linear-constructions/linear-constructions.tex#L164) · [临界构造](../raw/62-linear-constructions/linear-constructions.tex#L175) · [扭三次](../raw/62-linear-constructions/linear-constructions.tex#L204) · [电路下界](../raw/62-linear-constructions/linear-constructions.tex#L234) · [分块上界](../raw/62-linear-constructions/linear-constructions.tex#L256) · [换环](../raw/62-linear-constructions/linear-constructions.tex#L281)
+**已证** · 原题 · [05](../raw/05-incidence-geometry/incidence.tex) §10 · [原稿 62 模型](../raw/62-linear-constructions/linear-constructions.tex#L75) · [五步下界](../raw/62-linear-constructions/linear-constructions.tex#L110) · [公式下界](../raw/62-linear-constructions/linear-constructions.tex#L137) · [深度](../raw/62-linear-constructions/linear-constructions.tex#L164) · [临界构造](../raw/62-linear-constructions/linear-constructions.tex#L175) · [扭三次](../raw/62-linear-constructions/linear-constructions.tex#L204) · [电路下界](../raw/62-linear-constructions/linear-constructions.tex#L234) · [分块上界](../raw/62-linear-constructions/linear-constructions.tex#L256) · [换环](../raw/62-linear-constructions/linear-constructions.tex#L281) · [原稿 66 分类](../raw/66-conic-cost/conic-cost.tex#L47) · [五步图判据](../raw/66-conic-cost/conic-cost.tex#L74) · [共用首线](../raw/66-conic-cost/conic-cost.tex#L147) · [七步构造](../raw/66-conic-cost/conic-cost.tex#L173) · [八步下界](../raw/66-conic-cost/conic-cost.tex#L206)
 
 固定标架、系数域、允许的交与联结及退化规则。对圆锥曲线、有理正规曲线给出构造上界和相同模型下的下界，区分辅助对象数与步骤数。
 
 **结论**　任意域上取一个标准输入 $[s:w:0:\cdots:0]$ 和目标 $[s^n:s^{n-1}w:\cdots:w^n]$，预置常量子空间免费，每次二元交或联结算一步，输出计入。下界只需泛点正确，上界逐步分裂且可任意换环。圆锥曲线最少五步、四个不同的非常量辅助对象、四轮；扭三次曲线最少六步。
 
 **高维界**　不复用中间结果时，最少步数 $F_n=2n+1$。最少并行轮数为 $\max\{4,1+\lceil\log_2(n+2)\rceil\}$。允许复用时，最少步数 $S_n$ 为对数阶，最少不同的非常量辅助对象数为 $S_n-1$。下界用逐门 Plücker 次数，上界用加法链复制坐标块。例如 $13\le S_{64}\le23$。此处解决上下界问题，未给出所有 $n\ge4$ 的逐维精确电路规模，也不计制作常量标架的成本。
+
+**指定参数**　同一平面内给定一次输入与二次型基目标，允许复用。恰需五步当且仅当泛点的输入输出连线通过定点，且在某个有理参数处输入与输出重合。有中心而无重合恰需六步。无中心时，命题 5 的两对参数判据决定能否六步完成；若域至少有五个元素，判据自动满足。其余情形需七步，唯一例外是二元域上交换割线两交点，恰需八步。这里计算泛点作图，不是拟合有限值表。
 
 关联　[C11](#c11) · [C05](#c05)
 
