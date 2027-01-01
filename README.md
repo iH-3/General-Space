@@ -92,6 +92,7 @@
 | 55 | 非闭纤维与张量对角的整体恢复 | [PDF](raw/55-nonclosed-fibers/nonclosed-fibers.pdf) · [TeX](raw/55-nonclosed-fibers/nonclosed-fibers.tex) |
 | 56 | 融合自由积中的零元检测与模判据 | [PDF](raw/56-pushout-tests/pushout-tests.pdf) · [TeX](raw/56-pushout-tests/pushout-tests.tex) |
 | 57 | 参数族的首个变化阶与常值判据 | [PDF](raw/57-family-jets/family-jets.pdf) · [TeX](raw/57-family-jets/family-jets.tex) |
+| 58 | 关联投影的见证恢复与实际像 | [PDF](raw/58-witness-recovery/witness-recovery.pdf) · [TeX](raw/58-witness-recovery/witness-recovery.tex) |
 
 第 01 篇第 1–3 节讨论广义点、仿射化与态射，第 4–5 节讨论零点闭包和理想系统，第 6–7 节讨论基变换与下降，第 8–11 节讨论朴素射影化、齐次理想与射影态射。
 
@@ -207,6 +208,8 @@
 
 第 57 篇回答 [J09](research/records.md#j09)。正规整参数上的非常值概形分类映射在特征零时一阶可见，在正特征时首阶由相对 Frobenius 分解决定。对闭族不要求平坦，直接从参数次数和参数环给出统一界。单参数喷射只能看到定义理想的整闭包，一般局部 Artin 测试能看到原理想。最后刻画任意子函子也适用的情形。
 
+第 58 篇回答 [C05](research/records.md#c05)、[J05](research/records.md#j05)。从两束直线的两个遗忘方向出发，区分见证唯一、可自然选择与实际像可表。矩阵的像见证能否局部选出取决于行模，而不只取决于子式。对有限型参数，先从核对构造局部像的候选概形，再用一次仿射提升检验实际像。
+
 ## 编译
 
 各篇均使用 XeLaTeX，需安装 Noto Serif CJK SC 和 Noto Sans CJK SC 字体。在仓库根目录运行
@@ -274,4 +277,5 @@
 (cd raw/55-nonclosed-fibers && latexmk -xelatex nonclosed-fibers.tex)
 (cd raw/56-pushout-tests && latexmk -xelatex pushout-tests.tex)
 (cd raw/57-family-jets && latexmk -xelatex family-jets.tex)
+(cd raw/58-witness-recovery && latexmk -xelatex witness-recovery.tex)
 ```

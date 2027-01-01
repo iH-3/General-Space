@@ -109,6 +109,9 @@ flowchart TD
   D06 -.-> E02["E02 高阶零点恢复关系"]
   E11["E11 指定零同伦"] --> E02
   J02 -.-> D06
+  C11["C11 保留关联对象"] --> C05["C05 恢复见证"]
+  J02 --> J05["J05 有效参数可表性"]
+  C05 -->|分离概形投影的截面| J05
   J02 --> J09["J09 判定嵌入族常值"]
   A01["A01 有限局部测试"] -->|最小指数| J09
   D04["D04 单参数喷射"] -.-> J09
@@ -117,6 +120,8 @@ flowchart TD
 ```
 
 [原稿 57](raw/57-family-jets/family-jets.pdf) 区分 [J09](research/records.md#j09) 的三种测试。正规参数上的概形分类映射见第 2–3 节；直接由方程给出的闭族见第 4–7 节；任意子函子见第 8–9 节。
+
+[原稿 58](raw/58-witness-recovery/witness-recovery.pdf) 给出 [C05](research/records.md#c05) 的唯一性和相容选择判据。若只关心有效参数是否可表，见 [J05](research/records.md#j05)；第 7 节的反例说明可表不保证有自然选择。
 
 **截面、系数与截断**
 
@@ -306,24 +311,24 @@ flowchart TD
 
 ## 按状态查找
 
-共 **217** 项，其中 **35** 项仍有待完成的工作。
+共 **217** 项，其中 **33** 项仍有待完成的工作。
 
 | 主题 | 部分 | 待研究 | 已证 | 反例 | 合计 |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | [A　测试代数、消失理想与局部化](research/records.md#a01) | 2 | 0 | 14 | 5 | 21 |
 | [B　理想运算、代数值与截面](research/records.md#b01) | 1 | 0 | 19 | 0 | 20 |
-| [C　朴素射影化与关联几何](research/records.md#c01) | 0 | 5 | 22 | 2 | 29 |
+| [C　朴素射影化与关联几何](research/records.md#c01) | 0 | 4 | 23 | 2 | 29 |
 | [D　相交、退化与取值变化](research/records.md#d01) | 0 | 0 | 10 | 1 | 11 |
 | [E　高阶截面与导出零点](research/records.md#e01) | 0 | 2 | 9 | 1 | 12 |
 | [F　索引系统、正则性与正合性](research/records.md#f01) | 0 | 1 | 20 | 3 | 24 |
 | [G　纯净映射与闭浸入](research/records.md#g01) | 1 | 0 | 9 | 1 | 11 |
 | [H　纯净生成性与闭包](research/records.md#h01) | 0 | 2 | 6 | 2 | 10 |
 | [I　纯净参数空间与子模空间](research/records.md#i01) | 2 | 0 | 4 | 0 | 6 |
-| [J　参数化广义空间族](research/records.md#j01) | 7 | 4 | 29 | 8 | 48 |
+| [J　参数化广义空间族](research/records.md#j01) | 6 | 4 | 30 | 8 | 48 |
 | [K　非交换广义空间](research/records.md#k01) | 1 | 7 | 16 | 1 | 25 |
-| **合计** | 14 | 21 | 158 | 24 | 217 |
+| **合计** | 13 | 20 | 160 | 24 | 217 |
 
-### 部分（14）
+### 部分（13）
 
 - [A04](research/records.md#a04)　严格相容的有限检验
 - [A05](research/records.md#a05)　局部闭包的有效计算
@@ -331,7 +336,6 @@ flowchart TD
 - [G02](research/records.md#g02)　原初性与完全纯净性何时能从纤维提升到自然态射？
 - [I05](research/records.md#i05)　纯净映射问题 D · 如何分类两个子模空间间的逐点纯净自然变换？
 - [I06](research/records.md#i06)　何时可由一个模同态或线丛扭转诱导这些变换？
-- [J05](research/records.md#j05)　参数族问题 A · 有效参数何时可表？
 - [J22](research/records.md#j22)　有限表示的仿射可表空间能否由张量对角恢复？
 - [J23](research/records.md#j23)　代数闭域上的任意仿射可表空间能否由张量对角恢复？
 - [J24](research/records.md#j24)　哪些交换幺环上的全部仿射可表空间都能由张量对角恢复？
@@ -340,10 +344,9 @@ flowchart TD
 - [J38](research/records.md#j38)　一般 Noether 环上的有限代数能否由张量对角整体恢复？
 - [K24](research/records.md#k24)　交换子理想的全部逐阶商在什么条件下能恢复原算符化？
 
-### 待研究（21）
+### 待研究（20）
 
 - [C04](research/records.md#c04)　极值构型的轨道
-- [C05](research/records.md#c05)　从关联像恢复见证
 - [C06](research/records.md#c06)　线性作图的最少辅助对象
 - [C07](research/records.md#c07)　有限域上的检测层次
 - [C21](research/records.md#c21)　固定生成元数为 $\aleph_1$ 时，能否出现中间的实现数？
@@ -364,7 +367,7 @@ flowchart TD
 - [K23](research/records.md#k23)　哪些包含线性映射的多项式子范畴允许相容的自由算符化？
 - [K25](research/records.md#k25)　交换限制和两种典范算符化何时与层化相容？
 
-### 已证（158）
+### 已证（160）
 
 - [A01](research/records.md#a01)　足够的测试族
 - [A02](research/records.md#a02)　全局理想恢复
@@ -402,6 +405,7 @@ flowchart TD
 - [C01](research/records.md#c01)　有幂零元的射影态射
 - [C02](research/records.md#c02)　由轨道恢复模
 - [C03](research/records.md#c03)　局部生成元与层化
+- [C05](research/records.md#c05)　从关联像恢复见证
 - [C08](research/records.md#c08)　轨道商如何处理函数与闭子空间？
 - [C10](research/records.md#c10)　域上有限维朴素射影空间的态射如何提升？
 - [C11](research/records.md#c11)　从直线束、公共截线如何得到高阶关联方程？
@@ -482,6 +486,7 @@ flowchart TD
 - [J01](research/records.md#j01)　怎样由广义纤维与相容换基同构重构族？
 - [J02](research/records.md#j02)　如何分类嵌入族并消去重复参数？
 - [J03](research/records.md#j03)　有限局部自由源族的包含轨迹是否闭？
+- [J05](research/records.md#j05)　参数族问题 A · 有效参数何时可表？
 - [J09](research/records.md#j09)　参数族问题 E · 多少阶无穷小测试足以判定常值？
 - [J10](research/records.md#j10)　射影参数交比何时下降为嵌入成员交比？
 - [J11](research/records.md#j11)　二阶空间何时整体可表？

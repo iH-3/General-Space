@@ -4,7 +4,7 @@
 
 ## 收录范围
 
-以可单独回答的问题为单位。沿用 [v4 纲领](../reading/v4/RESEARCH.md) 的 42 项和题号，按篇补入已解决的核心问题、反例、后续讨论与原稿 15–57。旧版纲领作为历史记录保留。定义、例题中的引导问句和重复表述归到相应题目，跨篇复核见 [v5 总审计](../reading/v5/AUDIT.md) 和各卷证据表，v4 逐节证明细节见[原审校记录](../reading/v4/AUDIT.md)。讨论中的建议用“讨论”标注，须与正文已经证明的结论区分。
+以可单独回答的问题为单位。沿用 [v4 纲领](../reading/v4/RESEARCH.md) 的 42 项和题号，按篇补入已解决的核心问题、反例、后续讨论与原稿 15–58。旧版纲领作为历史记录保留。定义、例题中的引导问句和重复表述归到相应题目，跨篇复核见 [v5 总审计](../reading/v5/AUDIT.md) 和各卷证据表，v4 逐节证明细节见[原审校记录](../reading/v4/AUDIT.md)。讨论中的建议用“讨论”标注，须与正文已经证明的结论区分。
 
 | 原稿 | 主题与入口 |
 | --- | --- |
@@ -65,6 +65,7 @@
 | 55 | [正维纤维](records.md#j22)、[有限代数整体恢复](records.md#j38)、[分裂满射](records.md#j44)、[非闭点判据](records.md#j45)、[可分扩张点的微分](records.md#j46)、[半局部恢复](records.md#j47)、[同时可逆](records.md#j48) |
 | 56 | [融合自由积中的零元检测与模判据](records.md#k07) |
 | 57 | [参数族的首个变化阶与常值判据](records.md#j09) |
+| 58 | [关联见证的恢复](records.md#c05)、[有效参数的可表性](records.md#j05) |
 
 ## 随研究更新
 
@@ -81,6 +82,14 @@ python3 research/index.py --check
 校验覆盖 v4 题号保留、锚点、状态、关联目标、本地文件、源码行号范围和汇总一致性。移动源码段落后仍须人工复核链接指向的命题。
 
 ## 修订记录
+
+### 2027-01-01　原稿 58 · 关联投影的见证恢复与实际像
+
+[C05](records.md#c05) 从待研究、[J05](records.md#j05) 从部分改为已证。按题意给出固定投影的充要条件，不主张任意构型存在统一的有限判定算法。保留 v5 编定时的审计状态。
+
+- [定理 1](../raw/58-witness-recovery/witness-recovery.tex#L79) 用几何纤维、相对切空间和核对区分逐点唯一、局部唯一和自然选择。固有时实际像上的自然选择必延及整个概形论像。
+- [定理 2](../raw/58-witness-recovery/witness-recovery.tex#L110) 与[定理 3](../raw/58-witness-recovery/witness-recovery.tex#L129) 分别用行模和子式理想的零化子判定矩阵见证的局部存在与唯一。[双数判据](../raw/58-witness-recovery/witness-recovery.tex#L154)、[通用低秩点](../raw/58-witness-recovery/witness-recovery.tex#L167) 和[两种吹起](../raw/58-witness-recovery/witness-recovery.tex#L183) 区分单个提升、平坦邻域上的选择和改换底后的见证。
+- [引理 7](../raw/58-witness-recovery/witness-recovery.tex#L205)、[定理 8](../raw/58-witness-recovery/witness-recovery.tex#L216) 和[定理 9](../raw/58-witness-recovery/witness-recovery.tex#L233) 利用一次仿射提升和相对谱上的局部截面判定可表性。[推论 10](../raw/58-witness-recovery/witness-recovery.tex#L246) 处理固有映射，[三个例子](../raw/58-witness-recovery/witness-recovery.tex#L252) 分开三次严格包含。[定理 11](../raw/58-witness-recovery/witness-recovery.tex#L264) 给出一般参数函子的图册判据。
 
 ### 2027-01-01　原稿 57 · 参数族的首个变化阶与常值判据
 

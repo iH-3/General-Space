@@ -496,11 +496,15 @@
 
 ### C05　从关联像恢复见证
 
-**待研究** · 原题 · [05](../raw/05-incidence-geometry/incidence.tex) §5–8、10
+**已证** · 原题 · [原稿 05 §5–8、10](../raw/05-incidence-geometry/incidence.tex#L169) · [原稿 58 两束直线](../raw/58-witness-recovery/witness-recovery.tex#L52) · [定理 1](../raw/58-witness-recovery/witness-recovery.tex#L79) · [局部存在](../raw/58-witness-recovery/witness-recovery.tex#L110) · [唯一性](../raw/58-witness-recovery/witness-recovery.tex#L129) · [双数](../raw/58-witness-recovery/witness-recovery.tex#L154) · [通用矩阵](../raw/58-witness-recovery/witness-recovery.tex#L167) · [两种吹起](../raw/58-witness-recovery/witness-recovery.tex#L183)
 
 固定关联图和遗忘投影。何时由实际像恢复辅助对象、何时仅恢复消去理想？分别要求逐点唯一、局部唯一和自然截面，以直线束及退化秩为测试。
 
-关联　[C11](#c11) · [D02](#d02)
+**结论**　设遗忘投影为 $q:C\to Y$。对域上的分离有限型概形，全部仿射测试上的见证至多一个，当且仅当每个几何纤维至多一个几何点且相对切空间为零。两个已给见证在 Zariski 或 fpqc 覆盖后相等即相等。自然选择等价于存在 $Y$ 上的自映射 $e:C\to C$ 使它与核对两投影的复合相等；此条件也适用于集合值广义空间。若 $q$ 固有，自然选择恰为从概形论像到 $C$ 的截面。相同实际像未必有相同的选择性质。
+
+对 $n$ 行矩阵，含其像的秩 $r<n$ 直和因子 fpqc 局部存在，当且仅当其行模局部至多由 $r$ 元生成，亦即 Zariski 局部存在。已知存在时，固定环上唯一等价于 $r$ 阶子式理想的零化子为零；任意换环后唯一则要求该理想为单位理想。通用行列式概形的低秩点附近，平坦换基也不能选取见证。吹起固定一组列的子式理想保留像见证，吹起全部同阶子式理想还保留核见证。
+
+关联　[C11](#c11) · [D02](#d02) · [J05](#j05)
 
 <a id="c06"></a>
 
@@ -1594,11 +1598,15 @@ $JA/JD$ 到旧对象有普遍箭头，等价于 $D$ 在旧范畴有余等化子�
 
 ### J05　参数族问题 A · 有效参数何时可表？
 
-**部分** · 讨论 · [原稿 17 §6](../raw/17-families/families.tex#L163)
+**已证** · 专题 · [原稿 17 §4、6](../raw/17-families/families.tex#L122) · [原稿 58 引理 7](../raw/58-witness-recovery/witness-recovery.tex#L205) · [三种像](../raw/58-witness-recovery/witness-recovery.tex#L216) · [可表性](../raw/58-witness-recovery/witness-recovery.tex#L233) · [固有情形](../raw/58-witness-recovery/witness-recovery.tex#L246) · [严格包含](../raw/58-witness-recovery/witness-recovery.tex#L252) · [一般参数](../raw/58-witness-recovery/witness-recovery.tex#L264) · [仿射可表](../raw/58-witness-recovery/witness-recovery.tex#L282)
 
-平方族的实际像不满足 fpqc 下降，局部像与全局方程闭包均为全直线。尚需给出平坦射影族实际像可表及各像一致的条件。
+平方族的实际像不满足 fpqc 下降，fpqc 局部像与全局方程闭包均为全直线。一般平坦射影族的实际像何时可表，各像何时一致？
 
-关联　[J02](#j02) · [I03](#i03) · [C03](#c03)
+**结论**　取落入固定 Hilbert 概形的平坦射影嵌入族，比较全部仿射测试上的实际像、Zariski 或 fpqc 局部像与概形论像。对分离有限型参数 $q:C\to Y$ 和拟射影分类目标，取两次拉回到核对相同的函数所成的相对谱 $H$，记 $V$ 为 $C\to H$ 有局部截面的开集之并。Zariski 局部像可表当且仅当 $C$ 映入 $V$，此时由 $V$ 表示。实际像可表还须且只须文中构造的仿射测试 $J(V)\to V$ 可提升到 $C$。
+
+若 $q$ 固有，实际像可表等价于它就是概形论像的点函子。一般情形下，比较实际或局部像与拟射影闭包 $W$，分别检验 $J(W)$ 的整体或局部提升。参数无需可表时，定理 11 用分类值的粘合和仿射图册给出充要条件；末节另列仿射可表及实际像等于 fpqc 局部像的判据。
+
+关联　[J02](#j02) · [I03](#i03) · [C03](#c03) · [C05](#c05)
 
 <a id="j06"></a>
 

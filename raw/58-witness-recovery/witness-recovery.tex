@@ -1,0 +1,286 @@
+% !TeX program = xelatex
+% UTF-8. Run XeLaTeX twice. Fonts: Noto Serif CJK SC and Noto Sans CJK SC.
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec,mathrsfs,amsmath,amssymb,booktabs,xcolor,fancyhdr,lastpage}
+\usepackage[left=25mm,right=25mm,top=25.5mm,bottom=24mm,headheight=26pt,headsep=8mm,footskip=12mm]{geometry}
+\definecolor{ink}{HTML}{193749}
+\definecolor{accent}{HTML}{006966}
+\definecolor{muted}{HTML}{506477}
+\definecolor{wash}{HTML}{EEF6F5}
+\usepackage[unicode,colorlinks,urlcolor=accent,linkcolor=accent,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={关联投影的见证恢复与实际像},pdfsubject={广义空间研究问题 C05、J05}}
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1.4pt
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}广义空间\quad{\color{accent} / }\quad 见证恢复与实际像}
+\fancyhead[R]{\small\sffamily\color{accent}原始笔记\quad 58\enspace / \enspace C05、J05}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}关联投影的见证恢复与实际像}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage\enspace{\color{muted}/\enspace\pageref*{LastPage}}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\linespread{1.24}\raggedbottom\emergencystretch=3em
+\newcommand{\topic}[1]{\clearpage\section[#1]{\color{ink}\sffamily #1}}
+\newcommand{\key}[1]{\par\smallskip{\sffamily\bfseries\color{accent}#1}\quad}
+\newcommand{\focus}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}%
+\noindent\colorbox{wash}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Gr}{Gr}
+\DeclareMathOperator{\Ann}{Ann}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\coker}{coker}
+\DeclareMathOperator{\rk}{rk}
+\DeclareMathOperator{\Bl}{Bl}
+\DeclareMathOperator{\Eq}{Eq}
+\newcommand{\A}{\mathbb A}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\src}[2]{\href{https://github.com/iH-3/General-Space/blob/d557cb14803a7b204e11cd91e86b3a7afea5020e/#1}{#2}}
+\newcommand{\inc}[2]{\src{raw/05-incidence-geometry/incidence.tex\#L#1}{#2}}
+\newcommand{\st}[2]{\href{https://stacks.math.columbia.edu/tag/#1}{#2}}
+\newcommand{\where}[1]{\par\smallskip{\small\color{muted}#1\par}}
+\begin{document}
+{\sffamily\bfseries\color{ink}\LARGE 关联投影的见证恢复与实际像\par}
+{\sffamily\color{accent}广义空间原始笔记 58\quad 2027 年 1 月 1 日\quad C05、J05}
+
+\section[两束直线：忘掉哪一个对象？]{\sffamily\color{ink}两束直线：忘掉哪一个对象？}
+取域 $k$，在通常的 $\PP^2\times\PP^1$ 中考虑\inc{176}{原稿 05 的退化直线束}
+\[
+                  sy+tx=sy+tz=0 .
+\]
+忘掉 $[s:t]$，消元得到 $y(z-x)=0$。这次方程不只给出闭包。在该曲线上，矩阵
+$\left(\begin{smallmatrix}y&x\\y&z\end{smallmatrix}\right)$
+的行列式为零，且各项局部生成单位理想。故核是唯一的线子丛，给出所求参数。这个论证在两条分支的交点附近也成立，包括带幂零元的测试环。
+
+若反过来忘掉 $[x:y:z]$，在 $t=0$ 上整条 $y=0$ 都是见证。不过仍有自然选择
+\[
+                        [s:t]\longmapsto[s:-t:s].
+\]
+这也是唯一的全局截面：在 $t\ne0$ 上取值被迫如此，而射影平面分离，参数直线既约且该开集稠密。这与逐点唯一是两件事。
+
+\key{记号与问题}
+记 $q:C\to Y$ 为忘掉辅助对象的投影。对仿射测试 $T=\Spec A$，记 $U(T)=q(C(T))$。见证是 $y\in U(T)$ 的一个提升。记 $U_{\rm Zar}$、$U_{\rm fpqc}$ 为分别允许相应覆盖后存在提升的子函子。若 $q$ 是有限型 $k$-概形间的态射，记 $W\hookrightarrow Y$ 为其\st{01R5}{概形论像}。于是
+\[
+                   U\subseteq U_{\rm Zar}\subseteq U_{\rm fpqc}\subseteq h_W .
+\]
+这里 $h_W(T)=\Hom_k(T,W)$。最后一步用闭条件的忠实平坦下降；消元保留概形结构，不先取根。
+
+\focus{第 2 节判定唯一性与自然选择。第 3–6 节把判据用于退化矩阵。第 7–10 节回答另一个问题：若不要选出见证，只要求实际像本身可表，条件可以弱多少？}
+
+\where{在仿射消元片上，若构型由 $I=0$、$h$ 可逆给出，保留变量为 $x$，则 $U$ 决定的消失理想是 $(I:h^\infty)\cap k[x]$，见\inc{251}{原稿 05 第 8 节}。有了实际像当然可以求此理想；反向可能连存在性都恢复不了。}
+
+\topic{固定构型：从核对判定能否恢复}
+\key{定理 1（见证与选择）}
+设 $q:C\to Y$ 为分离有限型 $k$-概形间的态射。第 2、3 项分别只需 $q$ 分离、固有。记 $R=C\times_Y C$，投影为 $p_1,p_2$。
+\begin{enumerate}\setlength{\itemsep}{2pt}
+\item 全部仿射测试上的见证至多一个，当且仅当每个几何纤维至多有一个几何点，且该点的纤维切空间为零。把任意两个见证的相等改为要求在 Zariski 或 fpqc 覆盖后相等，结论不变。
+\item $U$ 上的自然选择与满足下式的态射一一对应：
+\[
+                  e:C\longrightarrow C,\quad qe=q,\quad ep_1=ep_2 . \tag{1}
+\]
+此时 $e^2=e$。其不动点闭子概形 $Z$ 表示 $U$，且 $C\to Z$ 分裂。
+\item 若 $q$ 固有，自然选择恰为 $C\to W$ 的截面。若 $q$ 还是单态射，则 $C=W$。
+\end{enumerate}
+
+\key{证明}
+唯一性即\st{01L1}{对角态射} $\Delta:C\to R$ 为同构。几何点条件使这个闭浸入在底空间上满。其理想 $\mathcal I$ 满足 $\mathcal I/\mathcal I^2=\Omega_{C/Y}$。纤维切空间条件和 Nakayama 引理先给出微分层为零，再逐点给出 $\mathcal I=0$。反向显然。两个给定见证局部相等即相等，因为 $h_C$ 是 fpqc 层。特别地，若在一切换基上都至多一个，则局部存在便能唯一粘合。
+
+自然选择复合 $h_C\to U$ 得 $e$。反向对每个 $y$ 任选提升并施以 $e$，式 (1) 保证无关选择且与换环相容。代入 $(1_C,e)$ 得幂等性。因 $q$ 分离，$\Eq(1_C,e)$ 是闭子概形；每个有解纤维恰有一个不动点，故 $Z\to Y$ 为单态射并表示 $U$。
+
+若 $q$ 固有，则 $Z\to Y$ 是\st{04XV}{固有单态射，故为闭浸入}。$q$ 经 $Z$ 分解，而 $Z$ 又经 $W$ 分解，故 $Z=W$。反向直接用截面。\done
+
+\key{实际检验}
+对有限个 Grassmann 辅助对象，在 $C$ 上另选相应秩的子丛，代入原关联条件，再要求两次拉回到 $R$ 得到相同子丛。由式 (1) 这就足够。若构型在辅助射影空间乘积中闭，则直接在 $W$ 上选子丛；不需要猜测各测试环上的选择函数。
+
+\where{式 (1) 本身对任意集合值广义空间仍等价于自然选择，此时不动点子函子与实际像同构，但不一定由概形表示。}
+
+\topic{给定一个矩阵：局部存在只看行模}
+令 $A$ 为非零交换幺环，$M:E=A^m\to F=A^n$，$1\le r\le\min(m,n)$。像见证是含 $\im M$ 的秩 $r$ 直和因子 $P\subseteq F$。记
+\[
+                  L=\im(M^\vee:F^\vee\to E^\vee)
+\]
+为行模。$I_j(M)$ 表示 $j$ 阶子式理想，约定 $I_0=A$，超出矩阵大小时取零。
+
+\focus{\textbf{定理 2}\quad 下列三者等价：像见证 Zariski 局部存在；fpqc 局部存在；对每个素点 $\mathfrak p$，
+$\dim_{\kappa(\mathfrak p)}(L\otimes_A\kappa(\mathfrak p))\le r$。
+在局部环上，最后一条只验闭点就等价于实际存在。}
+
+\key{证明}
+若 $M$ 经 $P$ 分解，局部取适配基后至多有 $r$ 个非零行。反过来在局部环上，从原行中取至多 $r$ 行使其剩余类生成 $L/\mm L$，由 Nakayama 引理它们生成 $L$。用行变换把其余行消为零，补足到 $r$ 个坐标方向再变回，即得见证。局部化中的有限个行关系可通分到一个开邻域。
+
+平坦换环下行模仍是原行模的标量扩张。因此在覆盖上方一点计算的生成元数，只是把下方的剩余向量空间扩域，数值不变。这给出 fpqc 必要性，充分性由 Zariski 局部存在得到。\done
+
+\key{不能先代入剩余域}
+$L\otimes\kappa(\mathfrak p)\to E^\vee\otimes\kappa(\mathfrak p)$ 未必单射。比如在 $k[x,y]_{(x,y)}$ 上，列向量 $(x,y)^{\mathsf t}$ 处处满足秩至多一的方程，原点的行模 $(x,y)$ 却需要两个生成元。对同一向量沿任意离散赋值环测试，行模都是主理想。因此只沿曲线找局部见证也不够。
+
+\key{核见证}
+要找秩 $m-r$ 的直和因子 $K\subseteq\ker M$，等价于给 $M^\vee$ 找秩 $r$ 的像见证 $K^\perp$。判据改用 $M$ 的列模。它也适用于束映射：在局部标架中计算即可。
+
+\key{全局存在}
+在仿射底上，若不允许覆盖，可直接求幂等矩阵 $H\in M_n(A)$，要求 $HM=M$、$I_r(H)=A$、$I_{r+1}(H)=0$。其像是见证；反之沿任选补空间投影便给出这样的 $H$。应比较的是像，而非投影本身。第 9 节给出局部存在却不能整体选出的例子。
+
+\topic{固定环上的唯一性与换环}
+\key{定理 3}
+设 $r<n$，已知存在像见证 $P$。有
+\[
+ \begin{array}{rcl}
+ \text{在 }A\text{ 上唯一}&\Longleftrightarrow&\Ann_A I_r(M)=0\\
+ &\Longleftrightarrow&\text{在每次平坦换环后唯一},\\[2pt]
+ \text{在任意换环后唯一}&\Longleftrightarrow&I_r(M)=A .
+ \end{array}
+\]
+所以定理 2 的局部存在加上零化子为零，已经保证全局唯一存在。
+
+\key{证明}
+分裂 $F=P\oplus Q$。若有非零映射 $P/\im M\to Q$，则复合 $P\to P/\im M\to Q$ 的图像子丛给出另一见证。反过来若 $P'\ne P$，则 $P\to F/P'$ 非零，否则两个嵌套的同秩直和因子必相同。因 $Q$ 的秩为正，两种情形下存在另一见证的充要条件均为
+$\Hom_A(P/\im M,A)\ne0$：映入有限投射模后可取非零坐标；反向将非零泛函乘以 $Q$ 的某个元素，因 $Q$ 忠实可使结果非零。
+
+局部平凡化后，只需检验一个 $r\times m$ 矩阵 $B$ 是否有非零左零向量。此时 $I_r(B)=I_r(M)$，因为适配基下 $M$ 仅多出零行。用伴随矩阵可知其每个坐标都消去全部 $r$ 阶子式。反之取 $a\ne0$ 消去全部 $r$ 阶子式，选最大 $j<r$ 使 $a$ 乘某个 $j$ 阶子式非零。给这 $j$ 行添一行，在所选 $j$ 列上取带符号的删行子式乘 $a$，其余行补零。向量非零，乘任一列均为零，由末列展开即得。该论证含 $j=0$。零化子与上述对偶模分别是有限列元素的乘法映射与有限投射模间映射的核，故均同平坦换环相容，也可由局部化检测。
+
+若 $I_r=A$，局部消元给出 $P=\im M$，任意换环仍成立；否则在包含 $I_r$ 的极大理想处，剩余像维数小于 $r$，至少有两个包含它的 $r$ 维空间。最后，平坦唯一性使局部见证在交上相等，故粘合。\done
+
+\key{两种唯一性不同}
+$M=(t,0)^{\mathsf t}$ 在 $k[t]$ 上的秩一见证唯一，因 $(t)$ 忠实。但令 $t=0$ 后，每条线都是见证。若 $r=n$ 则见证始终是 $F$，无需零化子条件。
+
+\where{当 $r<n$ 时，若某次忠实平坦覆盖后存在唯一见证，定理 3 先给出覆盖上零化子为零，故其两次拉回仍唯一。于是见证下降。反向取恒等覆盖即可。这里的“唯一”指在覆盖环上唯一，而非先固定一份辅助数据。}
+
+\topic{双数与通用矩阵的低秩点}
+\key{推论 4（双数判据）}
+设 $A=k[\eps]/(\eps^2)$，$M=M_0+\eps M_1$，$s=\rk M_0$，记
+\[
+                   D:\ker M_0\xrightarrow{\,M_1\,}k^n
+                           \longrightarrow\coker M_0 .
+\]
+像见证实际存在、fpqc 局部存在以及 $s+\rk D\le r$ 三者等价。对核见证答案相同。
+
+\key{证明}
+先把 $M_0$ 化成单位块与零块。单位块提升后仍可逆，用它消去交叉块，因 $\eps^2=0$，余块正是 $\eps D$。行模同构于 $A^s\oplus(\eps A)^{\rk D}$，列模亦然，应用定理 2。\done
+
+当 $s<r$ 时，所有 $(r+1)$ 阶子式自动为零。例如 $r=2$，$\operatorname{diag}(1,\eps,\eps)$ 不存在局部见证。它就是\inc{158}{原稿 05 的三点}经列变换后的矩阵。若改成 $\operatorname{diag}(1,\eps,0)$ 则有见证，但不唯一。$s=r$ 时方程要求 $D=0$，见证唯一。
+
+\key{定理 5（通用退化没有相容选择）}
+设 $Y_r=V(I_{r+1})$ 是通用 $n\times m$ 矩阵的行列式概形，$q:X_r\to Y_r$ 记录像见证。若 $r<n$，秩 $r$ 开集有唯一自然见证；每个更低秩点附近，即使换到经过该点的平坦邻域，投影也没有截面。实际像上也不能在这样的邻域内自然选择。
+
+\key{证明}
+秩 $r$ 时用可逆子式消元。秩 $s<r$ 点附近反演一个非零的 $s$ 阶子式（$s=0$ 时取 $1$），把通用矩阵化为 $\operatorname{diag}(I_s,B)$。以 Schur 补 $B$ 代替原右下块是可逆坐标变换；余下关系仅为 $I_{r-s+1}(B)$。该点 $B$ 的各项在极大理想中且在线性层独立：关系至少二次，或直接令各项独立作双数变化。故 $B$ 各行在其行模 $L_B$ 的商 $L_B/\mm L_B$ 中线性无关，因为 $\mm L_B$ 的各项都在 $\mm^2$ 中。原行模需要 $n$ 个生成元。由定理 2，平坦邻域也无解。
+
+要排除仅在实际像上作选择，注意 $q$ 射影，且其概形论像为 $Y_r$（见下页）。平坦换基保留此像：仿射局部用有限仿射覆盖的截面等化子计算核，平坦张量保持此核。由定理 1，任何自然选择都会给出截面。\done
+
+\key{两条曲线解释冲突}
+在剩余域上取含 $\im M_0$ 的不同 $r$ 维空间 $P_i$，各取满射 $N_i:k^m\to P_i$（此处用剩余域代替 $k$）。两族 $M_0+zN_i$ 各有常见证 $P_i$，泛点处因某个 $r$ 阶子式的最高次系数非零而唯一。若有自然选择，由 Grassmann 簇分离性，在 $z=0$ 也只能各取 $P_i$，矛盾。
+
+\topic{吹起时到底保留了什么？}
+记 $E=k^m,F=k^n$。像关联 $X_r$ 是 $\Gr_r(F)$ 上 $\Hom(E,P)$ 的向量丛全空间，$P$ 为万有子丛。因包含条件是复合到商丛为零，$X_r$ 闭嵌入 $Y_r\times\Gr_r(F)$。通用行列式坐标环为整域，可用
+\href{https://www.home.uni-osnabrueck.de/wbruns/brunsw/detrings.pdf\#page=82}{Bruns 与 Vetter，定理 7.2}
+给出的矩阵乘积分解嵌入；若 $r=\min(m,n)$ 则底是仿射空间。故秩 $r$ 开集概形稠密，消去理想恰为 $I_{r+1}$。
+
+\key{定理 6}
+在 $Y_r$ 上取固定 $r$ 列的所有 $r$ 阶子式所生成的理想 $J$。有
+\[
+ \begin{aligned}
+ \Bl_J Y_r &\simeq X_r,\\
+ \Bl_{I_r}Y_r &\simeq
+ \{(M,K,P):K\in\Gr_{m-r}(E),\ P\in\Gr_r(F),\
+                        K\subseteq\ker M,\ \im M\subseteq P\}.
+ \end{aligned}
+\]
+第二式的 $I_r$ 用全部 $r$ 阶子式。在域值秩 $s$ 点，第一式的纤维为 $\Gr_{r-s}(F/\im M)$，第二式还多一个因子 $\Gr_{m-r}(\ker M)$。
+
+\key{证明}
+整仿射概形上，由非零理想的生成元给出的有理射影映射，其图像的概形闭包正是\st{01OF}{吹起}。事实上 Rees 代数是多项式环的子环，故为整域；其射影谱由生成元闭嵌入相应乘积，在定义域上与图像相同。
+
+对 $J$，只要指定列独立，其外积便是 $P$ 的 Plücker 坐标。$X_r$ 是整概形，上述非空开集稠密，故闭包就是 $X_r$。换一组列也得到同一像关联。对 $I_r$，在秩 $r$ 开集上，$[\bigwedge^r M]$ 是 $P$ 与 $K^\perp$ 两组 Plücker 坐标的 Segre 积。右侧为两个 Grassmann 簇乘积上的 $\Hom(E/K,P)$ 的全空间，闭嵌入底与射影空间的乘积，也为整概形。中间的方阵可逆是非空开条件，故再取概形闭包即得。纤维公式由先取商与限制到核得到。\done
+
+\where{当 $m=r$ 时核选择消失；当 $n=r$ 时像选择恒定。一般吹起是改换底，不是在原底上给截面。关联丛的背景可参看 \href{https://arxiv.org/pdf/1410.7803\#page=7}{Bernardara、Bolognesi 与 Faenzi，第 3.1 节}。}
+
+\topic{有效参数：用一次仿射提升区分三种像}
+回到 $q:C\to Y$，先设 $Y$ 为拟射影 $k$-概形，$C$ 为分离有限型 $k$-概形。若一个平坦有限表示的射影嵌入族由 $q$ 分类，取 $Y$ 为固定 Hilbert 多项式的 Hilbert 概形。分类保留嵌入，故其实际像正是\src{raw/17-families/families.tex\#L122}{原稿 17 的有效参数}。下文的固有性若无另说均指分类映射 $q$，并不由族的结构态射射影推出。
+
+\key{引理 7（仿射测试）}
+对非空拟射影概形 $V$，存在仿射概形 $J(V)$ 和满的光滑态射 $j:J(V)\to V$，使每个从仿射概形到 $V$ 的态射都可提升到 $J(V)$，不要求提升自然。
+
+\key{构造}
+将 $V$ 写成射影闭包 $\overline V$ 的开子概形，选同一正次数 $d$ 的齐次式 $f_1,\ldots,f_l$，使它们的共同零集在 $\overline V$ 上恰好是边界。可用坐标单项式补齐次数。取
+\[
+                J(V)=\{(v,[a])\in\overline V\times\PP^{l-1}:
+                               \ \sum_i a_i f_i(v)\ne0\}.
+\]
+这是 Segre 与 Veronese 嵌入下的超平面补集在闭子概形上的限制，故仿射。在 $V$ 上它局部是仿射空间丛。对仿射 $T\to V$，由 $f_i$ 得到满射 $\OO_T^l\to\OO_T(d)$，因右侧投射可取分裂。分裂的像线正给出 $[a]$。\done
+
+\key{定理 8}
+令 $V=W$。则 $U=h_W$ 当且仅当 $j$ 可沿 $q$ 提升到 $C$。同样，$U_{\rm Zar}=h_W$ 或 $U_{\rm fpqc}=h_W$ 当且仅当 $j$ 在相应覆盖后可提升。空像直接成立。
+
+\key{证明}
+必要性直接测 $j$。充分性把任意仿射测试先提升到 $J(W)$，再拉回已有提升或覆盖。局部提升之间不要求相容，这正是局部像的定义。\done
+
+\key{同一实际像可以没有自然选择}
+取 $V=\PP^1$、$f_1=x_0,f_2=x_1$，比较恒等投影与 $j$。两者的实际像都是全体。但 $J(V)$ 仿射，从 $\PP^1$ 到它的态射只能是常值，故 $j$ 无截面。实际像本身甚至不能决定是否能自然恢复见证。
+
+\topic{实际像不一定闭：从原投影构造可表性判据}
+沿用第 7 节有限型假设。记 $p:C\times_Y C\to Y$，令
+\[
+ \mathcal B=\Eq(q_*\OO_C\rightrightarrows p_*\OO_{C\times_Y C}),\qquad
+ H=\underline{\Spec}_Y\mathcal B,\qquad b:C\longrightarrow H .
+\]
+两箭头来自两个投影。直像与等化子均拟凝聚，$b$ 来自包含映射。令 $V\subseteq H$ 为所有使 $b$ 有截面的开子概形之并。无需预先假设 $\mathcal B$ 有限生成。
+
+\focus{\textbf{定理 9}\quad $U_{\rm Zar}$ 可由概形表示，当且仅当 $b(C)\subseteq V$。成立时 $V$ 为拟射影概形，表示 $U_{\rm Zar}$。实际像 $U$ 可表，当且仅当还满足 $J(V)\to V$ 能沿 $b$ 提升到 $C$。空集情形约定为空测试。}
+
+\key{充分性}
+两条 $C\times_Y C\to H$ 相等，按相对谱的泛性质正是等化子条件。$V\to Y$ 是单态射：两个到 $V$ 的态射若到 $Y$ 相同，局部提升到 $C$ 后用上述等式，再粘合即可。若 $b$ 落入 $V$，则 $h_V=U_{\rm Zar}$，因为一边的点局部提升，另一边的局部提升在 $V$ 中自动相容。
+
+\key{必要性及有限性}
+设 $Z\to Y$ 表示 $U_{\rm Zar}$。它是单态射，$a:C\to Z$ 有 Zariski 局部截面。故 $Z$ 拟紧，且每个足够小的开片由截面闭嵌入 $C$ 的相应开集，因 $a$ 分离。于是 $Z$ 在 $k$ 上有限型。写 $i:Z\to Y$。由单态性，$C\times_Y C=C\times_Z C$。用局部截面拉回函数，再由等化条件粘合，得到 $\mathcal B=i_*\OO_Z$。
+
+$i$ 拟有限且分离，由\st{02LQ}{Zariski 主定理}，$Z$ 开嵌入有限于 $Y$ 的概形，故拟射影。又由\st{01SM}{拟仿射态射的典范开浸入}，$Z\hookrightarrow H$ 为开浸入。$b$ 经它分解并在其上局部有截面，故 $b(C)\subseteq V$。此论证也给出充分性部分的有限性。
+
+最后，若 $U$ 可表，则它本来就是 Zariski 层，必等于 $U_{\rm Zar}$。反之在候选 $V$ 上用引理 7 及定理 8 的提升论证即可。\done
+
+\topic{固有分类映射与局部解的边界}
+\key{推论 10}
+若 $q$ 固有，则 $U$ 可表当且仅当 $U=h_W$，也即第 7 节的一次仿射测试可提升。$U_{\rm Zar}$ 可表当且仅当 $C\to W$ 有 Zariski 局部截面。若 $W$ 仿射，则 $U$ 可表、$U=h_W$ 与存在自然选择三者等价。
+
+\key{证明}
+若 $U_{\rm Zar}=h_Z$，则 $Z\to Y$ 是有限型单态射，$C\to Z$ 局部有截面，故普遍满。任意换基下，$Z$ 中闭集在 $Y$ 中的像等于其在 $C$ 中原像的像，因而闭。故 $Z\to Y$ 是固有单态射，只能为 $W\hookrightarrow Y$。实际像可表蕴含局部像也可表。各逆向显然。若 $W$ 仿射，测恒等点即可给出全局截面。\done
+
+\key{三个严格区别}
+\begin{enumerate}\setlength{\itemsep}{4pt}
+\item \textbf{实际与 Zariski 局部。} 在实仿射球面 $S:x^2+y^2+z^2=1$ 上，取列向量 $(x,y,z)^{\mathsf t}$ 的秩二像见证。它局部存在，但没有整体见证。否则在实点上，每个平面与径向量的正交补相交给出连续切线丛。因球面单连通，单位方向的二重覆盖有截面，给出单位切向量场 $v(a)$。则 $\cos(\theta)a+\sin(\theta)v(a)$，$0\le\theta\le\pi$，把恒等映射同伦到对径映射，违反度数 $1\ne-1$。故这是一个在仿射底上局部可解、实际像不可表的射影关联投影。
+\item \textbf{Zariski 与 fpqc。} 对 $u=t^2$，添加平方根给出自由秩二覆盖，故 fpqc 局部像为全直线；但 $u$ 在 $k(u)$ 中的零点阶为一，没有平方根。见\src{raw/17-families/families.tex\#L163}{原稿 17 的平方族}。
+\item \textbf{fpqc 与闭包。} 第 5 节的双数反例矩阵满足消去方程却没有 fpqc 局部见证。即使每个几何纤维都有点，也不能只用几何点判定局部像等于概形论像。
+\end{enumerate}
+
+\where{第 8 节的相对谱判据使用了有限型源和拟射影目标。第 7 节的单次提升只使用像所在概形的拟射影性。二者都不把分类映射有截面当作实际像可表的定义。}
+
+\topic{不预设参数可表时的图册判据}
+最后允许任意集合值广义参数 $C$，但仍假设分类目标 $Y$ 为概形。$q:C\to h_Y$ 给出所研究的嵌入成员，仍记实际像为 $U$。这包括由一般参数函子给出的、落在固定 Hilbert 概形中的族。下列条件只在原有参数及其换环上检验。
+
+\key{定理 11}
+$U$ 由概形表示，当且仅当同时满足以下条件。
+\begin{enumerate}\setlength{\itemsep}{2pt}
+\item 对每个环 $A$ 的有限主开覆盖（零环含空覆盖）及其上给定的参数，若分类值在两两交上相同，则有一个 $A$ 上的参数给出这些分类值。并不要求参数本身相容。
+\item 能选一组环和参数 $(A_i,c_i)$，使分类值定义的 $j_i:\Spec A_i\to Y$ 为单态射，且每个扩域 $K/k$ 上的每个 $q(c)$ 都经某个 $j_i$ 分解。
+\item 对每个 $c\in C(A)$ 及每个 $i$，下列投影为开浸入：
+\[
+                   \Spec A\times_{q(c),Y,j_i}\Spec A_i
+                                  \longrightarrow\Spec A .
+\]
+\end{enumerate}
+
+\key{证明}
+若 $U$ 可表，取其仿射开覆盖。每片的恒等点在实际像中，故能选出参数 $c_i$。其余条件来自层性与开浸入的换基。反之，第一条和 $h_Y$ 的分离性给出 Zariski 层性。每个 $j_i$ 落入 $U$，对每个 $U(A)$ 的点取一个参数提升，第三条给出开子函子，第二条应用于所有剩余域说明这些开集覆盖。尤其各片的两两交是双方的开子概形，按在 $Y$ 中相等粘合，三重交自动相容。层性保证所得概形表示 $U$。\done
+
+\key{实际像与局部像}
+第一条恰检验 $U=U_{\rm Zar}$。在第一条外再要求：对每个忠实平坦 $A\to B$，若 $c\in C(B)$ 的分类值在 $B\otimes_A B$ 上两次拉回相同，则该值来自某个 $A$ 上的参数。二者合起来是 $U=U_{\rm fpqc}$ 的充要条件。这来自 $h_Y$ 的 fpqc 下降；有限族仿射覆盖可用其不交并，检验的是分类值。若 $C$ 不保持有限不交并，保留第一条以便先把各片分类值合为一个实际像点。
+
+\key{仿射可表}
+若只问仿射概形可表，可另取环 $B$，其元素是 $C$ 上所有在同一分类值处相等的自然标量。判据为对每个 $A$，代入所给参数诱导的 $U(A)\to\Hom_{k\text{-Alg}}(B,A)$ 是双射。因为这些标量正是 $U$ 的全部自然标量，必要性由 Yoneda 引理给出，充分性由代入的自然性给出。
+
+\where{若要与方程闭包比较，取所有能使 $q$ 分解的闭子概形之交。一旦给定后者 $W$ 且它拟射影，定理 8 的提升检验仍适用。若 $W$ 为空，实际像还须检验零环上有参数；局部像允许空覆盖。}
+\end{document}
