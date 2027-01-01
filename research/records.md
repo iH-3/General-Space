@@ -893,11 +893,15 @@
 
 ### E01　导出射影化的重构
 
-**待研究** · 原题 · [10](../raw/10-higher-spaces/higher.tex) §5–6
+**已证** · 原题 · [10](../raw/10-higher-spaces/higher.tex) §5–6 · [原稿 64 相对纤维](../raw/64-projective-action/projective-action.tex#L81) · [一阶子群](../raw/64-projective-action/projective-action.tex#L95) · [重构](../raw/64-projective-action/projective-action.tex#L104) · [逐层输入](../raw/64-projective-action/projective-action.tex#L132) · [零点识别](../raw/64-projective-action/projective-action.tex#L135) · [作用差](../raw/64-projective-action/projective-action.tex#L168) · [完美模](../raw/64-projective-action/projective-action.tex#L176) · [稳定等价](../raw/64-projective-action/projective-action.tex#L209) · [全测试反例](../raw/64-projective-action/projective-action.tex#L224) · [混合项](../raw/64-projective-action/projective-action.tex#L266) · [非零分支](../raw/64-projective-action/projective-action.tex#L289)
 
 给定轨道函子和零点处各阶同伦群系统，哪些稳定子作用与 Postnikov 连接数据可恢复整个同伦商？先对平方零底环计算首个可能非平凡的不变量。
 
-关联　[E09](#e09) · [E03](#e03)
+**重构**　固定普通交换环，取原稿 10 的连通模与未叠化的标量同伦商。对所有有限自由模 $M$，在普通平方零扩张 $R\oplus M$ 上取约化到零的同伦纤维。保留它们关于矩阵的相容截断图，并在 $M=R$ 处标出纤维基本群与环境交换子群的交。对 $d\ge1$，这份 $d$ 阶数据等价当且仅当两个模的 $d$ 阶截断等价；保留整塔可重构原模及整个射影化。只给平坦普通代数上的未标点空间值函子也足够。若模有次数在 $[0,j]$ 的有限投射模型，$j\ge2$，则各测试上相容的基本群及其对第 $j$ 阶群的作用就够。
+
+**为什么需要相容信息**　对每个 $n\ge2$，存在两完美模，射影化的前 $n-1$ 阶截断自然等价，且在所有连通导出代数上的轨道集合及各阶零点群分别自然同构，但整个空间值函子不等价。这里不要求逐阶同构保持作用或指定直和分解。另在 $A=\mathbb Q\oplus\mathbb Q[1]$、$X=\mathbb Q[2]$ 上，单连通覆盖的首个连接类为 $\pm ab$，这是独立的单点计算。
+
+关联　[E09](#e09) · [E03](#e03) · [C27](#c27)
 
 <a id="e02"></a>
 
@@ -985,7 +989,7 @@
 
 **已证** · 专题 · [原稿 10 §5](../raw/10-higher-spaces/higher.tex#L141)
 
-计算零点处的稳定子及同伦群，区分一阶半直积和高阶直和。不声称已恢复整个同伦商。
+计算零点处的稳定子及同伦群，区分一阶半直积和高阶直和。这些群不附带作用和分解标记时不足以恢复同伦商，反例与补充数据见 [E01](#e01)。
 
 关联　[E01](#e01) · [C09](#c09) · [C15](#c15)
 

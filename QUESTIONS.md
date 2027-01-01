@@ -144,9 +144,13 @@ flowchart TD
   E08["E08 同阶截断反例"] -.-> E04["E04 截断阶差与临界纤维"]
   E07["E07 截面上同调"] --> E04
   E07 --> E03["E03 首层方程与高阶提升"]
+  E09["E09 零轨道的分裂"] --> E01["E01 导出射影化的重构"]
+  E03 -->|相容截断塔| E01
   E03 -.-> E05
   E04 --> E05["E05 超下降与截断塔收敛"]
 ```
+
+[原稿 64](raw/64-projective-action/projective-action.pdf) 回答 [E01](research/records.md#e01)。第 1–3 节从普通平方零测试恢复连通模，第 4 节处理完美模的单阶作用，第 5–6 节解释为何所有导出测试上的逐阶群仍不够。单个测试上的混合项见第 7 节。
 
 **二阶广义空间与张量升阶**
 
@@ -329,7 +333,7 @@ flowchart TD
 
 ## 按状态查找
 
-共 **217** 项，其中 **29** 项仍有待完成的工作。
+共 **217** 项，其中 **28** 项仍有待完成的工作。
 
 | 主题 | 部分 | 待研究 | 已证 | 反例 | 合计 |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -337,14 +341,14 @@ flowchart TD
 | [B　理想运算、代数值与截面](research/records.md#b01) | 1 | 0 | 19 | 0 | 20 |
 | [C　朴素射影化与关联几何](research/records.md#c01) | 0 | 2 | 25 | 2 | 29 |
 | [D　相交、退化与取值变化](research/records.md#d01) | 0 | 0 | 10 | 1 | 11 |
-| [E　高阶截面与导出零点](research/records.md#e01) | 0 | 2 | 9 | 1 | 12 |
+| [E　高阶截面与导出零点](research/records.md#e01) | 0 | 1 | 10 | 1 | 12 |
 | [F　索引系统、正则性与正合性](research/records.md#f01) | 0 | 1 | 20 | 3 | 24 |
 | [G　纯净映射与闭浸入](research/records.md#g01) | 1 | 0 | 9 | 1 | 11 |
 | [H　纯净生成性与闭包](research/records.md#h01) | 0 | 1 | 6 | 3 | 10 |
 | [I　纯净参数空间与子模空间](research/records.md#i01) | 2 | 0 | 4 | 0 | 6 |
 | [J　参数化广义空间族](research/records.md#j01) | 7 | 2 | 31 | 8 | 48 |
 | [K　非交换广义空间](research/records.md#k01) | 2 | 6 | 16 | 1 | 25 |
-| **合计** | 15 | 14 | 163 | 25 | 217 |
+| **合计** | 15 | 13 | 164 | 25 | 217 |
 
 ### 部分（15）
 
@@ -364,11 +368,10 @@ flowchart TD
 - [K22](research/records.md#k22)　固定交换化后，如何分类有限表示的仿射算符化？
 - [K24](research/records.md#k24)　交换子理想的全部逐阶商在什么条件下能恢复原算符化？
 
-### 待研究（14）
+### 待研究（13）
 
 - [C04](research/records.md#c04)　极值构型的轨道
 - [C21](research/records.md#c21)　固定生成元数为 $\aleph_1$ 时，能否出现中间的实现数？
-- [E01](research/records.md#e01)　导出射影化的重构
 - [E06](research/records.md#e06)　高阶松比较的选择
 - [F07](research/records.md#f07)　系统改变与像分解
 - [H09](research/records.md#h09)　非概形函子能否用局部覆盖有效检验纯净生成性？
@@ -381,7 +384,7 @@ flowchart TD
 - [K23](research/records.md#k23)　哪些包含线性映射的多项式子范畴允许相容的自由算符化？
 - [K25](research/records.md#k25)　交换限制和两种典范算符化何时与层化相容？
 
-### 已证（163）
+### 已证（164）
 
 - [A01](research/records.md#a01)　足够的测试族
 - [A02](research/records.md#a02)　全局理想恢复
@@ -451,6 +454,7 @@ flowchart TD
 - [D08](research/records.md#d08)　相交如何改变定义理想与局部闭包？
 - [D09](research/records.md#d09)　移动直线与幂曲线如何显示重数和退化？
 - [D11](research/records.md#d11)　射影相交如何处理公共锥顶？
+- [E01](research/records.md#e01)　导出射影化的重构
 - [E02](research/records.md#e02)　高阶零点恢复关系
 - [E03](research/records.md#e03)　固定零阶空间的提升
 - [E04](research/records.md#e04)　截断与截面交换

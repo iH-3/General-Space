@@ -4,7 +4,7 @@
 
 ## 收录范围
 
-以可单独回答的问题为单位。沿用 [v4 纲领](../reading/v4/RESEARCH.md) 的 42 项和题号，按篇补入已解决的核心问题、反例、后续讨论与原稿 15–63。旧版纲领作为历史记录保留。定义、例题中的引导问句和重复表述归到相应题目，跨篇复核见 [v5 总审计](../reading/v5/AUDIT.md) 和各卷证据表，v4 逐节证明细节见[原审校记录](../reading/v4/AUDIT.md)。讨论中的建议用“讨论”标注，须与正文已经证明的结论区分。
+以可单独回答的问题为单位。沿用 [v4 纲领](../reading/v4/RESEARCH.md) 的 42 项和题号，按篇补入已解决的核心问题、反例、后续讨论与原稿 15–64。旧版纲领作为历史记录保留。定义、例题中的引导问句和重复表述归到相应题目，跨篇复核见 [v5 总审计](../reading/v5/AUDIT.md) 和各卷证据表，v4 逐节证明细节见[原审校记录](../reading/v4/AUDIT.md)。讨论中的建议用“讨论”标注，须与正文已经证明的结论区分。
 
 | 原稿 | 主题与入口 |
 | --- | --- |
@@ -71,6 +71,7 @@
 | 61 | [原代数分类](records.md#k22)、[截断塔与代数化](records.md#k24)、[矩阵点](records.md#k05)与[检测维数](records.md#k06) |
 | 62 | [圆锥曲线与有理正规曲线的作图步数、深度及辅助对象](records.md#c06) |
 | 63 | [纯净生成性与丰沛族的两个反例、最小维数及提升判据](records.md#h10) |
+| 64 | [导出射影化的重构、逐阶群反例与平方零作用](records.md#e01) |
 
 ## 随研究更新
 
@@ -87,6 +88,14 @@ python3 research/index.py --check
 校验覆盖 v4 题号保留、锚点、状态、关联目标、本地文件、源码行号范围和汇总一致性。移动源码段落后仍须人工复核链接指向的命题。
 
 ## 修订记录
+
+### 2027-01-01　原稿 64 · 导出射影化的重构与零轨道数据
+
+[E01](records.md#e01) 从待研究改为已证。目标是原稿 10 中未叠化同伦商的自然等价类；给出一组足够的相容数据，并证明只保留逐阶群不够。未声称所有编码中的最小性。保留 v5 旧状态。
+
+- [引理 1](../raw/64-projective-action/projective-action.tex#L81) 与[引理 2](../raw/64-projective-action/projective-action.tex#L95) 从普通平方零相对纤维中分离单位方向。[定理 3](../raw/64-projective-action/projective-action.tex#L104) 用有限自由模的元素范畴逐阶重构，[定理 4](../raw/64-projective-action/projective-action.tex#L135) 说明平坦普通测试上不必预先标出零点。
+- [定理 6](../raw/64-projective-action/projective-action.tex#L176) 只对有给定投射幅度界的完美模使用单个高阶作用。[命题 7](../raw/64-projective-action/projective-action.tex#L209) 与[定理 8](../raw/64-projective-action/projective-action.tex#L224) 给出所有导出测试上的逐阶群反例，不能要求这些同构还保持指定分解。
+- [命题 9](../raw/64-projective-action/projective-action.tex#L266) 在两个球面的乘积上算出首个混合连接类。[例 10](../raw/64-projective-action/projective-action.tex#L289) 计算非零分支，区分稳定子的平移作用和零分支上的标量作用。
 
 ### 2027-01-01　原稿 63 · 纯净生成性与丰沛线丛族的差别
 

@@ -1,0 +1,308 @@
+% !TeX program = xelatex
+% UTF-8. Run XeLaTeX twice. Fonts: Noto Serif CJK SC and Noto Sans CJK SC.
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec,mathrsfs,amsmath,amssymb,mathtools,booktabs,tikz,xcolor,fancyhdr,lastpage}
+\usepackage[left=25mm,right=25mm,top=25.5mm,bottom=24mm,headheight=26pt,headsep=8mm,footskip=12mm]{geometry}
+\definecolor{ink}{HTML}{193749}
+\definecolor{accent}{HTML}{006966}
+\definecolor{muted}{HTML}{506477}
+\definecolor{wash}{HTML}{EEF6F5}
+\usepackage[unicode,colorlinks,urlcolor=accent,linkcolor=accent,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={导出射影化的重构与零轨道数据},pdfsubject={广义空间研究问题 E01}}
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1.4pt
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}广义空间\quad{\color{accent} / }\quad 高阶空间与重构}
+\fancyhead[R]{\small\sffamily\color{accent}原始笔记\quad 64\enspace / \enspace E01}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}导出射影化的重构与零轨道数据}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage\enspace{\color{muted}/\enspace\pageref*{LastPage}}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\linespread{1.24}\raggedbottom\emergencystretch=3em
+\newcommand{\topic}[1]{\clearpage\section[#1]{\color{ink}\sffamily #1}}
+\newcommand{\key}[1]{\par\smallskip{\sffamily\bfseries\color{accent}#1}\quad}
+\newcommand{\focus}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}%
+\noindent\colorbox{wash}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+
+\newcommand{\PP}{\mathcal P}
+\newcommand{\Spc}{\mathcal S}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\ten}{\otimes_R^{\mathbf L}}
+\newcommand{\tr}[1]{\tau_{\le #1}}
+\newcommand{\fin}{\hfill$\square$}
+\DeclareMathOperator{\fib}{fib}
+\DeclareMathOperator{\cofib}{cofib}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\Map}{Map}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\colim}{colim}
+\begin{document}
+{\sffamily\color{accent}广义空间\quad / \quad 高阶截面与导出零点\quad / \quad E01}\par
+{\LARGE\sffamily\bfseries\color{ink}导出射影化的重构与零轨道数据}\par
+{\large\sffamily 普通平方零测试如何恢复整个导出模}\par
+\medskip
+
+固定普通交换幺环 $R$，$X$ 是连通 $R$-模谱，即同调不在负次出现。取 $R$-代数谱 $A$ 连通、交换。沿用原稿 10 的定义：
+\[
+ G_A=\mathrm{GL}_1(A),\qquad U_X(A)=\Omega^\infty(A\ten X),\qquad
+ \PP_X(A)=U_X(A)_{hG_A}.
+\]
+保留零向量，不作叠化。$[j]$ 表示把零次移到同伦次数 $j$。重构的目标是确定空间值函子的自然等价类，而非选出唯一的比较同构。
+
+\focus{\textbf{主结论}\quad 只需把普通有限自由平方零扩张 $R\oplus M$ 上、约化到零的同伦纤维连同各矩阵诱导的相容映射保留下来，再识别一个一阶子群，就能恢复 $X$，从而恢复所有测试代数上的同伦商。相反，即使在所有导出测试上逐阶给出自然同构的群，也可能不能恢复。}
+
+\key{为何会差一份自由模}上述相对纤维同时记录向量的变动和单位的变动。把它看作关于 $M$ 的图，所得模是 $X\oplus R[1]$。如果只看高阶群，这两项可以混在一起。需要辨认的是 $\pi_1X$ 在 $\pi_1X\oplus R$ 中的位置。在对偶数环上只需考察单位 $1+\epsilon$ 与向量的交换子。
+
+\begin{center}\renewcommand{\arraystretch}{1.42}
+\begin{tabular}{@{}p{.56\linewidth}p{.37\linewidth}@{}}
+\toprule
+保留的数据 & 能否恢复\\
+\midrule
+轨道与零点群，不带作用或分解 & 不能；第 5--6 节对每个 $n\ge2$ 给出一对反例\\
+普通平方零相对纤维的相容截断图与一阶子群 & 能；截到 $d\ge1$ 阶恢复 $\tr d X$\\
+普通平坦代数上的同伦商函子，不标零点 & 能；第 3 节内在辨认零点\\
+完美模情形，在足够高的一阶保留基本群作用 & 能；第 4 节不需逐层粘合类\\
+\bottomrule
+\end{tabular}\end{center}
+
+\key{从例子读起}第 7 节直接算出平方零标量作用的混合类 $\pm ab$，第 8 节比较零轨道和非零轨道。这两项计算都不承担全函子反例的证明。
+
+\topic{普通平方零测试：多出来的一阶从哪里来}
+记 $\FF$ 为有限自由 $R$-模及一切线性映射组成的范畴，取小骨架。对 $M\in\FF$，取普通环 $A_M=R\oplus M$，乘法为 $(r,m)(s,n)=(rs,rn+sm)$。记
+\[
+ D_X(M)=\fib_0\big(\PP_X(A_M)\longrightarrow\PP_X(R)\big).
+\]
+这里沿零向量给出的点取同伦纤维，不能改成沿零轨道的整个连通分支取拉回。纤维的基点由零向量和常值路径给出。以下所有图都保留高阶相容性。
+
+\key{引理 1}在 $\FF$ 上自然地有
+\[
+ D_X(M)\simeq\Omega^\infty(M\ten X)\times BM
+ \simeq\Omega^\infty\big(M\ten (X\oplus R[1])\big). \tag{1}
+\]
+
+\key{证明}单位群映射是分裂满射，核为加法群 $1+M$。沿 $\PP_X(R)\to BR^\times$ 中对应平凡标架的点换底，先把目标化为 $U_X(R)$，源化为 $U_X(A_M)_{h(1+M)}$。这是因为给降到 $R$ 的主丛选平凡化，正好把结构群降到核。此后取到 $0\in U_X(R)$ 的纤维。
+
+在 $U_X(A_M)\simeq U_X(R)\times\Omega^\infty(M\ten X)$ 上，
+\[
+                    (1+m)(x,v)=(x,v+m\otimes x).
+\]
+核群在目标上平凡作用，取上述纤维得到核群对第二因子的平凡作用之同伦商。这里平凡性是相容的：可取 $X$ 的非负次自由分解，经 Dold--Kan 得单纯模模型。投影是分裂满射，严格纤维算同伦纤维，核群在该纤维逐次恒等。也可在作用群胚的每一层沿目标换底，再取几何实现；空间中的余极限与换底相容。\fin
+
+\key{引理 2（识别一阶子群）}令 $A_R=R[\epsilon]/(\epsilon^2)$，$\Pi=\pi_1(\PP_X(A_R),0)$。由于投影有截面，$\pi_1D_X(R)$ 自然嵌入 $\Pi$。在 (1) 的坐标下，
+\[
+ H_X:=\pi_1D_X(R)\cap[\Pi,\Pi]
+       =\pi_1X\oplus0\ \subseteq\ \pi_1X\oplus R. \tag{2}
+\]
+
+\key{证明}原稿 10 的半直积公式给出 $\Pi=(\pi_1X\oplus\epsilon\pi_1X)\rtimes A_R^\times$。向单位群投影杀掉交换子，所以左端包含于 $\epsilon\pi_1X$。反过来，对常数项 $x\in\pi_1X$，有 $[1+\epsilon,x]=\epsilon x$。这也说明为什么要用环境群的交换子，而非纤维群自己的交换子。\fin
+
+\topic{用矩阵间的相容性重构导出模}
+\key{定理 3}给定 $d\ge1$。输入为 $\FF$ 上的空间值图 $\tr d D_X$ 与其在 $R$ 处的子群 $H_X\subseteq\pi_1D_X(R)$。两份输入等价指图自然等价且保持此子群。则
+\[
+    \text{输入等价}\quad\Longleftrightarrow\quad
+                   \tr d X\simeq\tr d Y\quad\text{在 }\DD(R)\text{ 中}. \tag{3}
+\]
+同样结论适用于不截断的图。故只需在这些相对纤维上保留完整的、对矩阵相容的 Postnikov 数据，配以 (2)，不必另行指定非零轨道的粘合。
+
+\key{第一步：由图还原模}设 $Z=\tr d X\oplus R[1]$。对 $P\in\FF$，写 $P^\vee=\Hom_R(P,R)$。由 (1) 和有限自由性，输入给出空间值预层
+\[
+      F(P)=(\tr d D_X)(P^\vee)\simeq\Map_R(P,Z).
+\]
+可直接以元素 $\infty$-范畴取余极限：
+\[
+             \widehat Z=\colim_{(P,z)\in\int_{\FF}F}P
+                     \longrightarrow Z . \tag{4}
+\]
+右箭头由 $z:P\to Z$ 给出。下面核对它是等价。
+
+$F$ 把有限直和送到乘积，故元素范畴有有限余积：取直和并拼接两份元素即可，这在映射空间上给出余积泛性质。于是指标范畴为sifted 的（有限对角函子有左伴随）。连通模的底空间函子保持这种余极限，见文献 [1]。把 (4) 取底空间就得到
+\[
+   \colim_{(P,z)}\Hom_R(R,P)\ \xrightarrow{\ \sim\ }\ F(R).
+\]
+这是预层按其元素写成可表预层的余极限后在 $R$ 处求值，即余 Yoneda 公式。底空间检测连通模的等价，所以 $\widehat Z\simeq Z$。
+
+\key{第二步：去掉单位方向}商 $\pi_1\widehat Z/H_X$ 是秩一自由 $R$-模。取其一基元的任意提升 $v$，以它代表映射 $R[1]\to\widehat Z$，取余纤维。确实，在上述分解中 $v=(w,u)$ 且 $u$ 为单位；从第一坐标减去 $wu^{-1}$ 作用于第二坐标的映射即可消去 $w$。因此所得余纤维总等价于 $\tr d X$。反向由 (1)、(2) 立得。\fin
+
+\key{整塔}对完整图直接用同一证明。若输入分层，则保留截断映射及相容同伦，逐点取极限。零点由 $D_X(0)\simeq *$ 给出。只列出每点的群或互不相容的有限阶等价，不能代替这里的图。
+
+\key{逐层输入}具体可先给分支图和一型群胚图。对 $r\ge2$，给出前层图的元素范畴上的局部系数 $L_r$ 及带搬运的 $r+1$ 次粘合类，按原稿 43 的逐层构造形成下一层。等价地，可给出该局部系统的 $K(L_r,r+1)$ 束的分类截面，取其与零截面的同伦交。这里是对 $D_X$ 而非对全部 $\PP_X(A)$ 作此构造。
+
+\topic{不指定零点时怎样找到它}
+\key{定理 4}将 $\PP_X$ 限制到普通平坦交换 $R$-代数及其全部代数映射上。即使不指定零点，也有
+\[
+      \PP_X|_{\rm flat}\simeq\PP_Y|_{\rm flat}
+          \quad\Longleftrightarrow\quad X\simeq Y .
+\]
+因而它也等价于两个原函子在全部连通导出测试上自然等价。
+
+\key{第一步：零点的内在特征}在 $\PP_Y(R)$ 的一个点 $y$，考察随平坦 $A$ 变化的群 $\pi_1(\PP_Y(A),y_A)$。我们断言：存在从 $A^\times$ 到这族群的自然单射，当且仅当 $y$ 在零分支。零点方向由截面给出。反向选 $y$ 的向量代表，记其分量为 $\bar y\in\pi_0Y$。由纤维序列，普通平坦测试上有正合列
+\[
+ 1\longrightarrow A\otimes_R\pi_1Y\longrightarrow
+ \pi_1(\PP_Y(A),y_A)\longrightarrow A^\times .
+\]
+最后一箭的像恰是 $1\otimes\bar y$ 的稳定子。左端单射用到 $\pi_2 BA^\times=0$；按向量代表平移识别左端。
+
+\key{第二步：单位的权}将所给单射接上最后一箭，得到自然群同态 $\chi:A^\times\to A^\times$。在 $R[t,t^{-1}]$ 上写 $\chi(t)=\sum e_jt^j$。用两个可逆变量比较 $\chi(ts)=\chi(t)\chi(s)$，再用 $\chi(1)=1$，知 $e_j$ 是两两正交且和为 $1$ 的幂等元。在非零环因子 $R'=e_jR$ 上，该同态就是 $t\mapsto t^j$。
+
+若 $j=0$ 或 $|j|=m>1$，分别在
+\[
+ R'[t,t^{-1}]\qquad\text{或}\qquad R'[t]/(t^m-1)
+\]
+上考察泛元 $t$。这些环对 $R$ 平坦，$t\ne1$ 而 $\chi(t)=1$。所以 $t$ 的像落在左端加法群。写成 Laurent 系数列（有限阶时指数模 $m$），再用两个独立泛元，必有 $v(ts)=v(t)+v(s)$。比较 $t^is^i$ 消去所有非零指数，常数项也为零。这与单射矛盾；即使 $m$ 不可逆，幂基仍自由。
+
+只剩 $j=\pm1$。故 $\chi$ 满射，而 $(t-1)(1\otimes\bar y)=0$ 在 Laurent 扩张上迫使 $\bar y=0$。零环情形显然。
+
+\key{结束证明}自然等价把零截面送到这样的 $y$。因 $R$ 是初对象，自然点的空间等价于在 $R$ 处的取值，故在 $R$ 处选一条回到零点的路径即可相容地换基点。由此得到保 (2) 的相对纤维图等价，用定理 3。反向直接张量再取同伦商。\fin
+
+\topic{完美模只需一个高阶群上的作用}
+给定带基点的 $\PP_X(A)$。对 $j\ge2$，设 $V_j(A)=\pi_j(\PP_X(A),0)$，并保留 $\Pi(A)=\pi_1(\PP_X(A),0)$ 在它上的作用。写
+\[
+  W_j(A)=\langle g v-v:g\in\Pi(A),\ v\in V_j(A)\rangle .
+\]
+不预设 $\Pi(A)$ 有标出的单位子群，也不预设 $V_j(A)$ 有标出的纤维直和项。
+
+\key{引理 5}对连通交换 $R$-代数谱 $A$，令 $A'=A\oplus A\epsilon$ 是分裂平方零扩张。则自然地
+\[
+       \ker\big(W_j(A')\to W_j(A)\big)
+                    \simeq \pi_j(A\ten X). \tag{5}
+\]
+
+\key{证明}向 $BG_A$ 的投影把 $W_j(A)$ 送到零，因为 $G_A$ 同伦交换，故 $BG_A$ 的基本群作用平凡。由截面分裂，$W_j(A)$ 位于纤维项中。在 $A'$ 上，纤维项是两份 $\pi_j(A\ten X)$。投影的核至多为第二份。反过来，截面中的 $1+\epsilon$ 在第一份上作用后减去原值，恰得到第二份的对应元素，因为截面搬运是标量乘法。若取反向搬运，差一个负号，不影响生成的子群。\fin
+
+\key{定理 6}设 $X,Y$ 均可由同调次数 $[0,j]$ 中有限生成投射模的复形表示，$j\ge2$。若两者在这一级的基本群及其作用模随测试代数自然同构，则 $X\simeq Y$。只需在下述测试及其平方零扩张上比较。
+
+\key{证明}对任意连通 $R$-模 $M$，作 $A=R\oplus M$。将 (5) 再沿 $A\to R$ 取核，得到关于 $M$ 的函子
+\[
+ M\longmapsto \pi_j(M\ten X)
+       \simeq \Hom_{\DD(R)}(X^\vee[j],M),\qquad
+ X^\vee=\mathbf R\Hom_R(X,R).
+\]
+最后一步是完美对偶。次数假设保证 $X^\vee[j]$ 也连通，所以在连通模的同伦范畴即可用 Yoneda 恢复它。移回并再对偶得到 $X$。\fin
+
+\focus{在此范围内无需另给各阶连接类。若数据本来就标出了原稿 10 中向 $\pi_{j-1}A$ 的投影，直接取核即可，甚至不需要基本群作用。下面的反例一定要忘掉这项标记。}
+
+\topic{不同的模，加上一份自由模后却相同}
+\key{反例的目标}对每个 $n\ge2$，构造两个只在第 $1,n$ 阶有同伦群的完美模 $X_1,X_a$。它们不同构，但加上同一份 $R[1]$ 就同构。这正是第 1 节中标量单位带来的附加项。
+
+取
+\[
+ R=\Q[s,x_1,\ldots,x_n],\quad I=(s^2,x_1,\ldots,x_n),
+ \quad a=1+s,\quad b=1-s.
+\]
+对 $0\to I\to R\to R/I\to0$ 作维数转移，利用所列正则序列的 Koszul 分解（文献 [2]），得到
+\[
+        \Ext^n_R(I,R)\simeq\Ext^{n+1}_R(R/I,R)
+                  \simeq R/I=\Q[s]/(s^2). \tag{6}
+\]
+最后一个等式取 Koszul 对偶复形的顶次余核。选定生成元后，令 $k_c:I[1]\to R[n+1]$ 代表 $\bar c$，并置
+\[
+        X_c=\fib(k_c),\qquad
+        R[n]\longrightarrow X_c\longrightarrow I[1]
+                         \xrightarrow{k_c}R[n+1].
+\]
+这是截断三角：$\pi_1X_c=I,\ \pi_nX_c=R$，其余为零。截短 Koszul 分解给 $I$ 一个长 $n$ 的有限自由分解；取映射纤维可在 $[1,n+1]$ 次表示 $X_c$。
+
+\key{命题 7}在 $\DD(R)$ 中，
+\[
+          X_1\not\simeq X_a,\qquad
+          X_1\oplus R[1]\simeq X_a\oplus R[1]. \tag{7}
+\]
+\key{不等价}任何等价都诱导首尾模的自同构，并使相应的 $k_c$ 相容。$I$ 的自同态延至分式域后是乘一个分数；其既约分母须同时整除 $s^2$ 与 $x_1$，故只能是单位。因此 $\mathrm{End}_R(I)=R$，两端的自同构都只有非零有理常数。它们不能将 $1$ 变为 $1+s\bmod I$。
+
+\key{稳定等价}在 $I\oplus R$ 上取
+\[
+ T=\begin{pmatrix}a&ab-1\\1&b\end{pmatrix},\qquad
+ T^{-1}=\begin{pmatrix}b&1-ab\\-1&a\end{pmatrix}.
+\]
+右上角属于 $I$，左下角用包含 $I\hookrightarrow R$。因 $\Ext^n_R(R,R)=0$，$(k_1,0)T[1]=(k_a,0)$。两侧取纤维即得 (7)。\fin
+
+\topic{所有测试上的逐阶同伦群仍不够}
+\key{定理 8}取第 5 节的 $X_1,X_a$，令 $P_c=\PP_{X_c}$。在全部连通交换 $R$-代数谱上，有以下结论：
+\[
+ \begin{aligned}
+ \tr{n-1}P_1&\simeq\tr{n-1}P_a,\\
+ \pi_j(P_1,0)&\cong\pi_j(P_a,0)\qquad(j\ge1),\\
+ P_1&\not\simeq P_a .
+ \end{aligned} \tag{8}
+\]
+第一行是空间值图的自然等价，第二行是各阶群值函子的自然同构。它们在共同范围可以取为一致；第二行不要求额外保持高阶作用、标量截面或指定的直和分解。
+
+\key{证明第一行}两模都有截断映射到 $I[1]$，纤维为 $R[n]$。张量 $A$ 后纤维为 $A[n]$，不影响 $n-1$ 阶及以下。这些比较映射是 $G_A$ 等变的。取同伦商是取余极限，截断作为到截断空间范畴的左伴随保持余极限，故两边到 $\tr{n-1}\PP_{I[1]}$ 的比较均为等价。
+
+\key{证明第二行}两边轨道集合都是单点，基本群都是
+\[
+      (\pi_0 A\otimes_R I)\rtimes(\pi_0 A)^\times .
+\]
+这是第一行在低阶的结论。对 $j\ge n$，用原稿 10 的自然分裂得到
+\[
+ \begin{aligned}
+ \pi_j(P_c(A),0)
+   &\simeq\pi_j(A\ten X_c)\oplus\pi_{j-1}A\\
+   &\simeq\pi_j\big(A\ten(X_c\oplus R[1])\big).
+ \end{aligned}
+\]
+代入 (7) 的稳定等价即可。在 $2\le j<n$ 时仍取第一行所给的同构。
+
+\key{证明第三行}若两函子等价，仅限制到平坦普通代数上，由定理 4 已推出 $X_1\simeq X_a$，与命题 7 矛盾。本例所有取值都连通，也可直接在 $R$ 处对齐零点，再用定理 3。\fin
+
+\focus{\textbf{差在哪一层？}\quad 两个例子在第 $n-1$ 阶及以下连同搬运都一样；第 $n$ 阶的相对截断图若也能保 (2) 等价，就会恢复两个模本身。另由定理 6，它们在第 $n+1$ 阶的基本群作用数据不可能自然同构。这些结论均不是从单个测试点的群表推断的。}
+
+\topic{一次平方零计算：混合项的系数}
+取 $k=\Q$，$A=k\oplus k[1]$ 为分裂平方零代数，$X=k[2]$。此时
+\[
+    U=K(k,2)\times K(k,3),\qquad
+    G_A=k^\times\times G^0,\quad G^0=K(k,1).
+\]
+$P^0=U_{hG^0}$ 是 $\PP_X(A)$ 的单连通覆盖，因为它是沿 $BG^0\to BG_A$ 的拉回，且底和纤维均单连通。用截面 $s$ 与纤维包含 $i$ 标出
+\[
+     \pi_2P^0=s_*k\oplus i_*k,\qquad\pi_3P^0=i_*k ,
+\]
+更高同伦群为零。令 $a,b$ 为 $K(k^2,2)$ 上按此顺序的两个坐标类。
+
+\key{命题 9}这个三型的连接类为 $\pm ab\in H^4(K(k^2,2);k)$，其中符号依赖定向。特别地，$P^0$ 不是 $K(k^2,2)\times K(k,3)$。
+
+\key{证明}把 $U$ 中的坐标记为 $(x,v)$。连通单位的作用为
+\[
+        (1+m)(x,v)=(x,v+mx).
+\]
+此处 $mx$ 是由 $k[1]\otimes_k k[2]\to k[3]$ 给出的乘积，在球面上把两个 $1$ 送到 $1$，因为自由模 $A[2]$ 上的乘法把 $\pi_1 A$ 的生成元乘以移位的单位，所得正是 $\pi_3(A[2])$ 的生成元。投影到 $(BG^0,x)$ 给出二阶截断，纤维为 $K(k,3)$；加法平移 $v$ 与作用交换，所以这是主 $K(k,3)$-丛。两条轴分别由零截面、纤维中的 $v=0$ 提升，故连接类的两个纯项为零。剩下的混合项只能是 $c\,ab$：由域系数的 Künneth 公式，两因子的一阶同调为零，二阶同调均为 $k$。
+
+用 $S^2\times S^2$ 的两个生成元分别测试这两轴。第一球面上的 $G^0$-主丛沿赤道用生成元 $m:S^1\to G^0$ 粘合。第二球面上取生成元 $x:S^2\to K(k,2)$。两个半球上都取 $v=0$，赤道处的差就是
+\[
+                S^1\wedge S^2\longrightarrow K(k,3),\qquad (m,x)\longmapsto mx.
+\]
+在 $H^3(S^1\times S^2;k)$ 中这是生成元。两半球分别乘第二球面后，三、四次上同调都为零，故 Mayer--Vietoris 边界将该差送到四次生成元。于是 $c=\pm1$。
+
+等价地，把两球楔和上的提升延拓到乘积顶胞腔，障碍就是混合 Whitehead 积（文献 [3]）。因而 $[s_*m,i_*x]=\pm i_*(mx)$，两条轴自身的积为零。\fin
+
+\topic{非零轨道、相容数据与适用范围}
+\key{逐轨道公式}固定一个 $A$，取 $\pi_0U_X(A)$ 中每个 $\pi_0G_A$ 轨道的一个代表 $x$，相应连通分支为 $U_x$。令 $G_x$ 是分量稳定子在 $G_A$ 中的原像，而非某个向量的严格稳定子。则
+\[
+            \PP_X(A)\simeq\coprod_{[x]}(U_x)_{hG_x}.
+\]
+因为每个轨道的分支之并是诱导空间 $G_A\times_{G_x}^hU_x$，再取 $G_A$ 同伦商即可。逐点指定相容作用及其等变截断塔可以算出右端。换环会合并轨道，单独选择代表没有给出箭头上的搬运；定理 3 通过先恢复 $X$ 避开这一选择。
+
+\key{例 10}取 $A=k\oplus M[1]$、$X=L[0]$，其中 $k=\Q$，$M,L$ 为向量空间。$U$ 的分支按 $L$ 编号，各为 $K(M\otimes_kL,1)$。对 $x\ne0$，离散标量稳定子平凡，$G_x=K(M,1)$ 通过 $m\mapsto m\otimes x$ 作平移。这个线性映射单射，故对应分支为
+\[
+                    K\big((M\otimes_k L)/(M\otimes_k kx),1\big).
+\]
+可将上述单射分裂后取平移同伦商，像方向可缩。零分支则是
+\[
+         K(M,2)\times \big(K(M\otimes_k L,1)_{h k^\times}\big),
+\]
+因为连通单位在该分支平凡作用，且与离散单位直积。特别地，$L=k$ 时非零轨道可缩，不能把零轨道的群表复制到别的分支。
+
+\key{结论的边界}本文只讨论原稿 10 中由单个连通模作标量同伦商的函子。定理 3 给出一组充分且能逐阶判等的数据，并未断言它在所有编码方式中最小。原稿 25 的线丛商栈另有下降数据，不能把这里的无标记恢复直接移给它。
+
+\key{依据}\par
+{\small
+[1] J. Lurie, \href{https://www.math.ias.edu/~lurie/papers/HA.pdf}{Higher Algebra}, Prop. 1.4.3.9、Cor. 4.2.3.7；另见 \href{https://kerodon.net/tag/02QD}{Kerodon，02QD}。连通谱的底空间保持 sifted 余极限，模的余极限由底谱计算。
+
+[2] \href{https://stacks.math.columbia.edu/tag/062D}{Stacks Project，062D}，正则序列给出 Koszul 分解。
+
+[3] B. Chorny and J. Scherer, \href{https://math.haifa.ac.il/chorny/publications/Chorny\%2CScherer\%20-\%20HomotopyNilpotent.pdf}{Goodwillie calculus and Whitehead products}, §1，乘积顶胞腔的附着映射。}
+\end{document}

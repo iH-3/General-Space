@@ -98,6 +98,7 @@
 | 61 | 交换子截断、矩阵表示与代数化 | [PDF](raw/61-commutator-towers/commutator-towers.pdf) · [TeX](raw/61-commutator-towers/commutator-towers.tex) |
 | 62 | 有理正规曲线的线性作图复杂度 | [PDF](raw/62-linear-constructions/linear-constructions.pdf) · [TeX](raw/62-linear-constructions/linear-constructions.tex) |
 | 63 | 纯净生成性与丰沛线丛族的差别 | [PDF](raw/63-picard-lifting/picard-lifting.pdf) · [TeX](raw/63-picard-lifting/picard-lifting.tex) |
+| 64 | 导出射影化的重构与零轨道数据 | [PDF](raw/64-projective-action/projective-action.pdf) · [TeX](raw/64-projective-action/projective-action.tex) |
 
 第 01 篇第 1–3 节讨论广义点、仿射化与态射，第 4–5 节讨论零点闭包和理想系统，第 6–7 节讨论基变换与下降，第 8–11 节讨论朴素射影化、齐次理想与射影态射。
 
@@ -225,6 +226,8 @@
 
 第 63 篇否定 [H10](research/records.md#h10) 的逆命题。纯净生成性不保证存在丰沛线丛族。在 Noether 概形中，最小反例维数为 2，要求不可约时为 3。前一例沿三角形粘合椭圆曲线，后一例把两个不能同时满足的次数条件放在两张互不相交的曲面上。
 
+第 64 篇回答 [E01](research/records.md#e01)。即使在所有导出测试上，轨道集合与不带作用和分解标记的零点同伦群也不足以恢复射影化。反过来，只取普通有限自由平方零扩张，保留约化到零的同伦纤维及其在矩阵下的相容性，再用对偶数环上的交换子识别一阶子群，就能恢复整个连通模。第 7 节算出一个非零的混合 Whitehead 积。
+
 ## 编译
 
 各篇均使用 XeLaTeX，需安装 Noto Serif CJK SC 和 Noto Sans CJK SC 字体。在仓库根目录运行
@@ -298,4 +301,5 @@
 (cd raw/61-commutator-towers && latexmk -xelatex commutator-towers.tex)
 (cd raw/62-linear-constructions && latexmk -xelatex linear-constructions.tex)
 (cd raw/63-picard-lifting && latexmk -xelatex picard-lifting.tex)
+(cd raw/64-projective-action && latexmk -xelatex projective-action.tex)
 ```
