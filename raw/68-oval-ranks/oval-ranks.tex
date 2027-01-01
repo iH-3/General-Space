@@ -1,0 +1,301 @@
+% !TeX program = xelatex
+% UTF-8. Run XeLaTeX twice. Fonts: Noto Serif CJK SC and Noto Sans CJK SC.
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec,amsmath,amssymb,mathtools,array,booktabs,tikz,xcolor,fancyhdr,lastpage}
+\usepackage[left=25mm,right=25mm,top=25.5mm,bottom=24mm,headheight=26pt,headsep=8mm,footskip=12mm]{geometry}
+\definecolor{ink}{HTML}{193749}
+\definecolor{accent}{HTML}{006966}
+\definecolor{muted}{HTML}{506577}
+\definecolor{wash}{HTML}{EEF6F5}
+\definecolor{ochre}{HTML}{AB4C24}
+\usepackage[unicode,colorlinks,urlcolor=accent,linkcolor=accent,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={闭凸曲线的秩与圆锥曲线束的交比},pdfsubject={广义空间原始笔记 68 · C35–C37}}
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\newfontfamily\refroman{Latin Modern Roman}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1.4pt
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}广义空间\quad{\color{accent} / }\quad 关联几何与光滑曲线}
+\fancyhead[R]{\small\sffamily\color{accent}原始笔记\quad 68\enspace / \enspace C35–C37}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}闭凸曲线的秩与圆锥曲线束的交比}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage\enspace{\color{muted}/\enspace\pageref*{LastPage}}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\linespread{1.21}\raggedbottom\emergencystretch=3em
+\newcommand{\topic}[1]{\clearpage\section[#1]{\color{ink}\sffamily #1}}
+\newcommand{\key}[1]{\par\smallskip{\sffamily\bfseries\color{accent}#1}\quad}
+\newcommand{\focus}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}%
+\noindent\colorbox{wash}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\R}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\M}{\mathbb M}
+\newcommand{\RP}{\mathbb{RP}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Ee}{\mathcal E}
+\newcommand{\src}[2]{\href{https://github.com/iH-3/General-Space/blob/ca9c4241c1234406529699f1d1d38eb5d73d43cf/raw/#1}{#2}}
+\DeclareMathOperator{\Nat}{Nat}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Gr}{Gr}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\spn}{span}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\rk}{rank}
+\DeclareMathOperator{\Supp}{Supp}
+\begin{document}
+\newcommand{\old}[2]{\src{67-real-projective-curves/real-projective-curves.tex\#L#1}{#2}}
+\newcommand{\TT}{\R/\mathbb Z}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\where}[1]{\par\smallskip{\small\color{muted}#1\par}}
+{\sffamily\bfseries\color{ink}\LARGE 闭凸曲线的秩与圆锥曲线束的交比\par}
+{\sffamily\color{accent}广义空间原始笔记 68\quad 2027 年 1 月 2 日\quad C35–C37}
+\section[六个点通过检验，能说明什么？]{\sffamily\color{ink}六个点通过检验，能说明什么？}
+图中两条绿色闭曲线分别是 $y^2=x(x-1)(x-\lambda)$ 在 $0\le x\le1$ 的部分。各选三条竖线，得到六个标记点。每图的六点都在一条圆锥曲线上（橙色虚线）。
+\begin{center}
+\begin{tikzpicture}[x=4.6cm,y=2.36cm,font=\small]
+\foreach \u/\l/\xc/\rx/\ry/\a/\b/\c in
+ {0/2/.460409/.474551/.633084/.091098/.318750/.810409,
+  7.3/3/.472248/.479021/.807778/.080496/.289370/.786492}{
+ \begin{scope}[xshift=\u cm]
+ \foreach \xx in {\a,\b,\c} \draw[muted!40] (\xx,-.83)--(\xx,.83);
+ \draw[accent,line width=1.1pt,domain=0:360,samples=151] plot
+ ({(1+cos(\x))/2},{sin(\x)*sqrt(\l-(1+cos(\x))/2)/2});
+ \draw[ochre,semithick,densely dashed,domain=0:360,samples=151] plot
+ ({\xc+\rx*cos(\x)},{\ry*sin(\x)});
+ \foreach \xx in {\a,\b,\c} \foreach \sg in {-1,1}
+  \fill[ink] (\xx,{\sg*sqrt(\xx*(1-\xx)*(\l-\xx))}) circle(1.8pt);
+ \node at (.5,-.99) {$\lambda=\l$};
+ \end{scope}}
+\end{tikzpicture}
+\end{center}
+这一次检验没有区分它们。把所有的六点组都试完呢？再允许点重合，记录切线与高阶接触，把圆锥曲线换成任意次曲线，又会怎样？
+
+\focus{\textbf{结论}\quad 将两条曲线按第 4 节的圆周参数配对，所有这些秩都逐项相同，两者却不射影等价。在这个带标记的族内，保留同一束中四条圆锥曲线的一个交比，就能恢复被秩遗漏的参数。}
+
+\key{和开弧相比}
+\old{350}{原稿 67 的两条开弧}在所有次数上都达到最大秩。闭曲线有奇偶障碍，不能直接照搬。下面允许有降秩，但要让降秩的位置和幅度全部一致。
+
+\key{记号}
+沿用\old{220}{原稿 67 的射影凸性}：$\gamma:S^1\to\RP^n$ 光滑，每个实超平面的相交总重数至多为 $n$。对 $D=\sum m_i[t_i]$ 及 $d\ge1$，记 $\rho(d,D)$ 为 $d$ 次齐次式沿曲线在各 $t_i$ 处截断到模局部参数的 $m_i$ 次幂所得线性映射的秩。它等于\old{319}{原稿 67 命题 4} 的张成维数。记 $|D|=\sum m_i$。
+
+\where{第 2–3 节只用实曲线。第 4–6 节在每个维数 $n\ge2$ 构造闭反例，并在平面恢复一个标量。第 7–8 节另给 $n\ge3$ 的有理参数反例。图中横坐标取近似值；在 $(0,1)$ 内任取三个不同横坐标，过对应六点的方程可由二次插值 $y^2=q(x)$ 得到。}
+
+\topic{任意固定四点，都能再添两点通过检验}
+\key{定理 1}
+设 $\gamma$ 是射影凸平面闭曲线，不包含在圆锥曲线中。任给长度四的有效除子 $D$，可在其支撑以外添两个不同的点，使二次秩为五；也可使它为六。前一种选法中，唯一的圆锥曲线在 $D$ 各点的接触阶恰如所指定，在所有其余交点处均横截。这里的唯一均指方程相差非零常数倍。
+
+\key{先数五个条件}
+割线通过两个参数，或切线通过同一参数两次，便用尽了直线的全部相交重数。这里曲线正则且无重合像点：导数若退化可作三重接触线；若两处同像，取一处切线即可违反重数界。故将任意长度四的除子分为两对，所得两条线的乘积正好在这个除子上消失，重数也正好。
+
+依次增加一个条件，直到长度五。每次将已有条件补足到四个，补点避开新条件所在点。上述乘积满足旧条件，却不满足新条件，即使在同一点增加一阶也是如此。因此前五个条件总是独立的。
+
+\key{只剩一个实函数}
+令 $P$ 为给定 $D$ 的配对乘积。过 $D$ 的二次式构成二维空间，另选一个独立的 $Q$。在参数圆周上取
+\[
+                            h=Q/P .
+\]
+局部除去共同的指定零点因子后，分母处处不消失，故 $h$ 光滑，且与齐次提升无关。它不恒定，否则全曲线落在一个二次方程中。
+
+取介于极值之间的正则值 $a$，避开 $D$ 上的有限个值。这种值存在：把圆周等分成小段，每个含临界点的小段上 $|h'|$ 一致趋于零，所以这些小段像的总长度趋于零。正则水平集有限，绕行一周时每个零点都换号，故点数为正偶数。取其中两点，$Q-aP$ 即为所求。它不退化，因为两条实线合计至多给四个条件，无实线分支的退化二次式至多有一个实点，且在那里沿正则曲线恰二重。换成 $h$ 值不同的两点，便没有非零方程。\done
+
+\focus{若四点 $A,B,C,D$ 互异，$\ell_{AB}$ 等表示弦的方程，可取 $P=\ell_{AB}\ell_{CD},\,Q=\ell_{AC}\ell_{BD}$。固定四点后，另外两点在同一水平集，恰好等价于六点共圆锥曲线。}
+
+\begin{center}
+\begin{tikzpicture}[x=1.98cm,y=.79cm,font=\small]
+\draw[muted!50] (0,-1.24)--(6.283,-1.24);
+\draw[ochre,densely dashed] (0,.4)--(6.283,.4) node[right]{$a$};
+\draw[accent,thick,domain=0:6.283,samples=125] plot (\x,{cos(2*\x r)});
+\foreach \x in {.57964,2.56195,3.72123,5.70354}
+  {\draw[muted!55] (\x,-1.24)--(\x,.4);\fill[ink] (\x,.4) circle(1.8pt);}
+\node[below,muted] at (0,-1.24) {$0$};
+\node[below,muted] at (6.283,-1.24) {$2\pi$};
+\node[above,accent] at (3.1416,1) {$h$};
+\end{tikzpicture}
+\end{center}
+\where{示意图：两端认同。水平线的四个交点都是额外参数，任选两个便可。}
+
+\topic{Pascal 检验的边界}
+\key{六个不同点}
+无三点共线时，$AB\cap DE,BC\cap EF,CD\cap FA$ 共线当且仅当六点的二次秩为五。为同时验证两个方向，把 $A,C,E$ 取为坐标点。若 $B,D,F$ 的坐标列为 $b,d,f$，则上述三个交点可写成下列矩阵的行：
+\[
+ \det\!\begin{pmatrix}
+ d_1b_2&d_2b_2&d_2b_3\\
+ b_1f_1&b_1f_2&b_3f_1\\
+ d_1f_3&d_3f_2&d_3f_3
+ \end{pmatrix}
+ =-\det\!\begin{pmatrix}
+ b_2b_3&b_1b_3&b_1b_2\\
+ d_2d_3&d_1d_3&d_1d_2\\
+ f_2f_3&f_1f_3&f_1f_2
+ \end{pmatrix}.
+\]
+等式由展开得到，右边正是检验过坐标三点的二次式。故固定四点后，所有互异的补点都通过检验，才等价于全曲线在一条圆锥曲线上。
+
+\key{不能任意预定第五点，也不保证恰有六交点}
+在仿射极坐标中，给定任意光滑 $2\pi$ 周期函数 $g$，令
+\[
+ r=(1-\eps g(\theta)\sin\theta\cos\theta)^{-1/2}.
+\]
+取充分小的 $\eps>0$。这是单位圆的 $C^2$ 小扰动，$r>0$ 且 $r^2+2(r')^2-rr''>0$。切向量在旋转标架中为 $(r',r)$，故方向严格递增一周；任意线性高度只有一极大一极小，均非退化，保证射影凸性。
+
+固定坐标轴上的四点。过它们的二次式由 $x^2+y^2-1,xy$ 张成，两者之比恰为 $\eps g$。取 $g=\cos N(\theta-\phi)$，$N\ge1$，选 $\phi$ 使极值避开四点。任何全横截且有额外交点的成员，都恰有 $4+2N$ 个交点。若 $N=1$，预定极大点为第五点，便没有第六个不同的交点。
+
+\key{一般次数的奇偶障碍}
+设 $d$ 次限制空间维数为 $H$，一周单位提升变号指数为 $\delta$。在 $H$ 个循环有序的不同参数处评价一组基。让每点匀速滑向下一点，末点滑向首点加一周；所有间隙始终为正。行列式终值乘因子为 $(-1)^{H-1+d\delta}$。若为负，必有一个无重数的长度 $H$ 除子降秩。正号不保证满秩，例如将圆锥曲线绕行两次，取 $d=1,H=3$。
+
+\key{哪个次数先受阻？}
+射影凸且 $n\ge2$ 时，若暂设 $H=\binom{n+d}d$，则首次负号出现在 $n$ 的二进制中除个位外最低的非零位所代表的二次幂。事实上 $\delta\equiv n\bmod2$。由模二展开 $(1+x)^{n+d}$，二项式系数为奇数当且仅当 $n,d$ 相加无进位。两者同奇时进位与 $d\delta$ 抵消；其余情形第一次进位恰在所述次数。因此在该次数，或已有全局方程，或有互异点降秩。
+
+\where{射影凸时 $\delta\equiv n\bmod 2$，见\old{296}{原稿 67 推论 1}。平面非圆锥曲线取 $H=6,d=2$ 已有降秩，但这个滑动论证不能指定四点。}
+
+\topic{从实椭圆曲线构造带标记的闭曲线}
+取 $\lambda>1$，令 $E_\lambda$ 为下列三次曲线的光滑射影模型：
+\[
+         y^2=x(x-1)(x-\lambda),\qquad O=[0:1:0],\quad P=(0,0).
+\]
+以 $O$ 为原点。由三根的位置，实点分为两圈：含 $O$ 的单位分支 $G$ 和 $0\le x\le1$ 的卵形分支。$P$ 是后一分支上的二阶点。$G$ 是紧连通一维实 Lie 群，非零不变向量场的流给出满射 $\R\to G$，核为非零离散周期群，归一化得到实解析群同构 $\sigma:\TT\to G$。令
+\[
+                         p(t)=P+\sigma(t).
+\]
+这就是比较不同 $\lambda$ 所用的同一套标记，不是仿射横坐标或弧长。
+
+\key{为何要选线丛的分支}
+给定 $n\ge2$，记 $m=n+1$，取 $\eta\in\{0,1\}$ 满足 $\eta\not\equiv m\bmod2$。用
+\[
+                  L=\OO_E((m-\eta)[O]+\eta[P])
+\]
+的完整线性系把 $E=E_\lambda$ 嵌入实数域上的 $n$ 维射影空间，再限制到 $p(t)$。度为正的线丛 $B$ 有 $h^0(B)=\deg B$，这是亏格一的 Riemann--Roch 公式，因典范丛平凡且负次线丛没有非零截面。度零时仅平凡丛有一维截面。故 $h^0(L)=m$，长度一、二的条件都独立，分离点与切向量，确为嵌入。$n=2$ 时 $L=\OO_E(3[O])$，就是原来的三次嵌入。
+
+\key{引理 2：环境方程给出全部截面}
+对 $d\ge1$，$\Sym^d H^0(L)\to H^0(L^d)$ 满射。可先复化。取截面 $s$ 有 $m$ 个互异零点 $Z$：在 $E$ 上任选 $m-1$ 个点，最后一点按群和补齐，避开重合即可（固定前 $m-2$ 个时，只须避开有限个点）。这里用了第 5 节的除子群和判据。
+
+在 $Z$ 上平凡化纤维。$H^0(L)$ 的取值为超平面，且任意 $m-1$ 个坐标独立，故其法向各分量非零。对每个 $i$，分别取支撑为 $\{i,j\},\{i,k\}$ 的值向量，$i,j,k$ 互异。逐项相乘得到第 $i$ 个坐标方向。于是二次乘积在 $Z$ 上满射，余项在 $sH^0(L)$ 中。对 $d\ge3$，$H^0(L^{d-1})$ 在 $Z$ 上已满射，搭配在相应点非零的一次截面，余项仍可除以 $s$。归纳即得。\done
+
+\topic{所有次数、所有有限除子的秩}
+\key{定理 3}
+第 4 节的闭曲线记为 $\gamma_\lambda$。写 $k=|D|$，$s(D)=\sum m_it_i\in\TT$，则
+\focus{\[
+ \rho_\lambda(d,D)=
+ \begin{cases}
+ md-1,& k=md,\ d\text{ 偶},\ s(D)=0,\\
+ \min(k,md),&\text{其它情形}.
+ \end{cases}
+\]}
+特别地，曲线射影凸。对每个 $n\ge2$ 都有连续统多个两两不射影等价的例子，全部带标记的秩逐项相同。
+
+\key{证明}
+将 $D$ 沿 $p$ 推到 $E$ 得 $D_E$。实解析群参数是局部坐标，故喷射消失阶就是在曲线上取除子的阶。由引理 2，
+\[
+               \rho_\lambda(d,D)=md-h^0(E,L^d(-D_E)).
+\]
+度非零时直接代入第 4 节的维数公式。度零时，Abel--Jacobi 同构 $R\mapsto\OO_E([R]-[O])$ 把同度除子的线性等价化为群和相等。可在复数上比较，实线性映射复化不改变秩。平凡性恰为
+\[
+                  mdP+\sigma(s(D))=d\eta P .
+\]
+两侧所在分支相同当且仅当 $d$ 偶，此时又恰须 $s(D)=0$。取 $d=1$，所有长度 $m$ 的测试都满秩，这就是原稿 67 的射影凸性判据。
+
+若两个像集射影等价，取复 Zariski 闭包就得到两条光滑三次曲线的抽象同构，因为每个实圈在相应不可约代数曲线上稠密。平移可使同构保原点。因此必须有相同的
+\[
+             j(\lambda)=256\,\frac{(\lambda^2-\lambda+1)^3}
+                                      {\lambda^2(\lambda-1)^2}.
+\]
+取 $\lambda\ge2$ 即得所需族：对数导数的分子为 $(\lambda-2)(2\lambda-1)(\lambda+1)$，分母为 $\lambda(\lambda-1)(\lambda^2-\lambda+1)>0$。\done
+
+\key{哪些重标记保秩？}
+连续双射 $f:\TT\to\TT$ 保持这张秩表，当且仅当 $f(t)=\pm t+c$ 且 $2mc=0$。用 $d=2$，先代入 $2m$ 个零，再将两项换为 $x,-x$，三项换为 $x,y,-x-y$，即知 $f-f(0)$ 是连续加法自同构，提升到 $\R$ 后只能为 $\pm t$。反向代入公式即可。
+
+\focus{特别地，在平面模型中，六个不同的点通过 Pascal 检验恰好等价于 $t_1+\cdots+t_6=0\bmod1$。固定四点后，另外两点之间的对应是圆周上的反射，完全不含 $\lambda$。}
+
+\topic{只多保留一个带标记的交比}
+\key{命题 4}
+限于第 4 节平面模型，保留给定的 $p(t)$ 标记。固定 $t=\pm1/6,\pm1/3$ 四点。在通过它们的圆锥曲线束中，记另过 $p(t),p(-t)$ 的成员为 $K_t$。若两点重合就取二重接触。把 $K_0,K_{1/2},K_{1/4}$ 的束坐标依次定为 $0,\infty,1$，令 $r$ 为 $K_{1/8}$ 的坐标。则
+\focus{\[
+ b=\frac{(r^2-1)^2}{4r^2}-r-\frac1r,\qquad
+ c=\frac{b-\sqrt{b^2-4}}2,\qquad \lambda=\frac1{1-c^2}.
+\]}
+
+\key{怎样测得这个数}
+在束内取任意两个独立方程为基，用 $v_t$ 表示 $K_t$ 的两维系数列，$[i,j]=\det(v_i,v_j)$。则
+\[
+             r=\frac{[1/8,0]\,[1/4,1/2]}{[1/8,1/2]\,[1/4,0]}.
+\]
+换基或缩放任何一列都不改变结果。秩只会告诉我们这些行列式不为零。
+
+\key{交比为何能用横坐标计算}
+四点群和为零，扣去它们后，剩余线丛是 $\OO_E(2[O])$。二次式限制是同构（引理 2，两边均六维），故整个束对应于 $\langle1,x\rangle$。因 $-p(t)=p(-t)$，成员 $K_t$ 的束坐标可取 $x(p(t))$（分支点以重数二计算）。在所用的四个标号间没有重复；$p(0),p(1/2)$ 分别是卵形上横坐标 $0,1$ 的两个二阶点。所以归一化坐标为 $X=cx/(1-x)$，其中 $c>0$。
+
+\key{反算}
+把 $Y$ 取为 $y/(1-x)^2$ 的正实常数倍，代入原方程并令首项系数为一，得到
+\[
+         Y^2=X(X+c)(X+c\lambda/(\lambda-1))=X(X^2+bX+e).
+\]
+这次双有理换元在光滑完备曲线间延拓为同构。新无穷远点是 $p(1/2)$，故以它为原点时，$p(t)$ 的二倍是 $p(2t-1/2)$。过横坐标 $X$ 的点作切线，斜率为 $(3X^2+2bX+e)/(2Y)$。用斜率平方减去 $b+2X$，得到二倍点的横坐标
+\[
+                           \frac{(X^2-e)^2}{4X(X^2+bX+e)} .
+\]
+在 $t=1/4$，横坐标从 $1$ 变到 $0$，所以 $e=1$。在 $t=1/8$，从 $r$ 变到 $1$，得到框内第一式。两正数 $c,c\lambda/(\lambda-1)$ 积为一且前者较小，故 $b>2$，取小根即可。\done
+
+\where{例如 $\lambda=2,3$ 分别给出 $r\approx0.16976659,\,0.17095138$。这里恢复的是固定标记和上述正规式的参数，不把四个无标号成员视为任意闭曲线的完整不变量。}
+
+\topic{不用椭圆曲线：有理参数也会丢失信息}
+下面另给一族反例。它不需要用不同椭圆曲线的实群同构来配对参数，且从二次开始，连拉回得到的方程限制空间都一样。
+
+\key{定理 5}
+设 $n\ge3$。本节改记 $M=n+2\ge5$，以同一个 $\RP^1$ 为参数。在实变量 $s,t$ 上写 $z=s+it,\ w=s-it$。记 $B_j$ 为复二元 $j$ 次齐次式空间，$e_i^{(j)}=z^{j-i}w^i$，次数明确时省略上标。对 $0<a<1/M$，取
+\[
+ V_a=\langle e_2,\ldots,e_{M-2},\quad
+                  f=e_1+a e_M,\quad g=e_{M-1}+a e_0\rangle
+ \ \subset B_M .
+\]
+共轭交换 $z,w$，所以可以取实基，维数为 $M-1=n+1$。用此基作射影坐标，得到两两不射影等价的实解析闭凸曲线，但每个 $\rho(d,D)$ 都与 $a$ 无关。
+
+\focus{最小例子是 $n=3$。取 $s=\cos\theta,t=\sin\theta$，令 $U=e^{i\theta},\,V=e^{3i\theta}+a e^{-5i\theta}$。四个实坐标就是 $U,V$ 的实部和虚部。把 $\theta$ 加 $\pi$ 后四个坐标同时反号，射影点不变。}
+
+\key{一次：数实根}
+两个坐标端点处分别有 $g$ 或 $f$ 不为零，别处看 $e_2$ 即知没有公共零点。若某个非零实截面 $F=\sum c_i e_i$ 有至少 $M-1$ 个实根（含重数），则余下的一个也只能是实根。每个实一次因子在 $z,w$ 基下的两系数等模且非零。因此
+\[
+             |c_0|=|c_M|>0,\qquad |c_{M-1}|\le M|c_M|.
+\]
+但 $c_0=a c_{M-1}$，矛盾。故总重数至多 $M-2=n$，一次秩恒为 $\min(n+1,|D|)$。
+
+\key{二次：只缺一个方向}
+用 $V_a^d$ 表示乘积的线性张成，不是抽象对称幂。下面证明
+\[
+             V_a^2=W=\left\{\sum_{i=0}^{2M}u_i e_i^{(2M)}:
+                                      u_1=u_{2M-1}\right\}.         \tag{1}
+\]
+包含于右侧直接可见。中间单项式两两相乘得到下标 $4,\ldots,2M-4$。若 $M\ge6$，由 $g e_2=e_{M+1}+a e_2$ 及 $f e_2=e_3+a e_{M+2}$ 再得 $2,3$，共轭给出另一端。当 $M=5$，可先由 $g e_2$ 取得 $2$；再用 $f e_2=e_3+a e_7$ 和共轭，两式的行列式 $1-a^2\ne0$。
+
+利用 $g^2,f^2$ 得到下标 $0,2M$，再由 $fg$ 得到 $e_1+e_{2M-1}$，证明了 (1)。
+
+\topic{怎样证明这些有理像确实不等价}
+
+\key{从三次起没有缺项}
+$W$ 中下标 $0,\ 2,\ldots,2M-2,\ 2M$ 与 $V_a$ 中的 $2,\ldots,M-2$ 相加，覆盖 $2,\ldots,3M-2$。用 $W$ 的两端分别乘 $f,g$ 就补齐其余四项。把 $W$ 换成整个 $B_{jM}$，$j\ge3$，同样成立。因此
+\[
+                       V_a^d=B_{dM}\qquad (d\ge3).
+\]
+这给出三次以上的秩 $\min\{dM+1,|D|\}$。二次时，对固定 $D$ 在同一 $W$ 中取满足消失阶要求的子空间，维数仍与 $a$ 无关。所有空间都由实结构定义，复化计算保持秩。
+
+具体地，记 $R_D$ 是以 $D$ 为零除子的二元式，$B_j=0$ 若 $j<0$。令 $\Lambda(u)=u_1-u_{2M-1}$。当 $|D|\le 2M$ 时，
+\[
+ \rho(2,D)=|D|-\mathbf1_{\{\Lambda(R_D B_{2M-|D|})=0\}}.
+\]
+因为指定阶数的消失等价于被 $R_D$ 整除，而 $\ker\Lambda=W$。更长时秩为 $2M$。
+
+\key{参数上只能作分式线性变换}
+三次 Veronese 复合在其线性包中就是完整的 $3M$ 次有理正规曲线，所以原映射也嵌入复射影直线。若两个实像集射影等价，取复闭包得到曲线同构，因而诱导实射影直线的代数自同构 $\phi$。它是分式线性的，且 $\phi^*V_{a'}=V_a$：两个无基点的同次坐标组给出同一映射时，其比例是射影直线上的可逆正则函数，必为常数。
+
+\key{平方空间把换参限制为旋转与反射}
+$\phi$ 保持 $W$，故保持其零化子直线 $\langle \Lambda\rangle$。在整个 $B_M$ 上看配对 $(F,G)\mapsto\Lambda(FG)$。只有下标 $0,1$ 及 $M-1,M$ 两对互配非零，故根空间恰为
+\[
+                    \langle e_2,\ldots,e_{M-2}\rangle
+                       =z^2w^2 B_{M-4}.
+\]
+其公共零点恰是 $z=0,w=0$ 这一对共轭点。实换参只能使 $z,w$ 分别乘一对共轭常数，或再交换它们。它保持端项与相邻项的系数模比 $|c_0/c_{M-1}|=a$（交换时取对称的一端，选两比均有定义的截面），故 $a'=a$。\done
+
+\where{第 4–6 节所用基础：\href{https://stacks.math.columbia.edu/tag/0B5B}{Stacks Project, Riemann--Roch}；\href{https://math.mit.edu/classes/18.783/2017/LectureNotes24.pdf\#page=7}{A. Sutherland, Theorem 24.17}（群和与线性等价）；\href{https://www.sas.rochester.edu/mth/sites/doug-ravenel/otherpapers/Husemoller.pdf\#page=110}{D. Husemöller, Elliptic Curves, Legendre 形式与 $j$ 不变量}。}
+\end{document}
