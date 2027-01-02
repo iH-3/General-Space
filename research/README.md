@@ -4,7 +4,7 @@
 
 ## 收录范围
 
-以可单独回答的问题为单位。沿用 [v4 纲领](../reading/v4/RESEARCH.md) 的 42 项和题号，按篇补入已解决的核心问题、反例、后续讨论与原稿 15–69。旧版纲领作为历史记录保留。定义、例题中的引导问句和重复表述归到相应题目，跨篇复核见 [v5 总审计](../reading/v5/AUDIT.md) 和各卷证据表，v4 逐节证明细节见[原审校记录](../reading/v4/AUDIT.md)。讨论中的建议用“讨论”标注，须与正文已经证明的结论区分。
+以可单独回答的问题为单位。沿用 [v4 纲领](../reading/v4/RESEARCH.md) 的 42 项和题号，按篇补入已解决的核心问题、反例、后续讨论与原稿 15–70。旧版纲领作为历史记录保留。定义、例题中的引导问句和重复表述归到相应题目，跨篇复核见 [v5 总审计](../reading/v5/AUDIT.md) 和各卷证据表，v4 逐节证明细节见[原审校记录](../reading/v4/AUDIT.md)。讨论中的建议用“讨论”标注，须与正文已经证明的结论区分。
 
 | 原稿 | 主题与入口 |
 | --- | --- |
@@ -77,6 +77,7 @@
 | 67 | [光滑参数与有限商](records.md#c30)、[密切对偶](records.md#c31)、[射影凸性](records.md#c32)、[相交奇偶性](records.md#c33)、[全次数秩反例](records.md#c34) |
 | 68 | [四点与 Pascal 检验](records.md#c35)、[闭凸曲线的全次数秩](records.md#c36)、[圆锥曲线束的交比](records.md#c37) |
 | 69 | [二点重数与标记校准](records.md#c38)、[五个无标号的六重接触点](records.md#c39) |
+| 70 | [圆锥曲线与额外喷射的混合恢复](records.md#c40) |
 
 ## 随研究更新
 
@@ -93,6 +94,13 @@ python3 research/index.py --check
 校验覆盖 v4 题号保留、锚点、状态、关联目标、本地文件、源码行号范围和汇总一致性。移动源码段落后仍须人工复核链接指向的命题。
 
 ## 修订记录
+
+### 2027-01-02　原稿 70 · 从一条六重接触圆锥曲线恢复三次曲线
+
+新增 [C40](records.md#c40) 一项已证，共 228 项。本篇给定实际圆锥曲线与接触点，不改变 [C39](records.md#c39) 的无标号位置模型。
+
+- [定理 1](../raw/70-mixed-contact/mixed-contact.tex#L76) 与[一次式插值](../raw/70-mixed-contact/mixed-contact.tex#L85) 扣除接触点处重叠的条件，给出精确自由度。[单点消元](../raw/70-mixed-contact/mixed-contact.tex#L106) 写出长度九喷射的三角方程。
+- [定理 2](../raw/70-mixed-contact/mixed-contact.tex#L122)、[常模方向](../raw/70-mixed-contact/mixed-contact.tex#L143) 与[续证](../raw/70-mixed-contact/mixed-contact.tex#L149) 判定条件不足时射影类能否保持唯一。[例 3](../raw/70-mixed-contact/mixed-contact.tex#L154) 给出三点跨分支而共线、模参数不同的两个光滑答案。
 
 ### 2027-01-02　原稿 69 · 五个六重接触点能恢复三次曲线吗？
 

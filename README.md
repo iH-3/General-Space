@@ -104,6 +104,7 @@
 | 67 | 实射影曲线的广义点、密切旗标与凸性 | [PDF](raw/67-real-projective-curves/real-projective-curves.pdf) · [TeX](raw/67-real-projective-curves/real-projective-curves.tex) |
 | 68 | 闭凸曲线的秩与圆锥曲线束的交比 | [PDF](raw/68-oval-ranks/oval-ranks.pdf) · [TeX](raw/68-oval-ranks/oval-ranks.tex) · [核验](raw/68-oval-ranks/verify.py) |
 | 69 | 五个六重接触点能恢复三次曲线吗？ | [PDF](raw/69-sextactic-points/sextactic-points.pdf) · [TeX](raw/69-sextactic-points/sextactic-points.tex) · [核验](raw/69-sextactic-points/verify.py) |
+| 70 | 从一条六重接触圆锥曲线恢复三次曲线 | [PDF](raw/70-mixed-contact/mixed-contact.pdf) · [TeX](raw/70-mixed-contact/mixed-contact.tex) |
 
 第 01 篇第 1–3 节讨论广义点、仿射化与态射，第 4–5 节讨论零点闭包和理想系统，第 6–7 节讨论基变换与下降，第 8–11 节讨论朴素射影化、齐次理想与射影态射。
 
@@ -243,6 +244,8 @@
 
 第 69 篇在第 68 篇的椭圆模型中，证明[一种非等分的二点重数测试](research/records.md#c38)就能校准圆周标记。若改用实际位置，平面卵形上[任意五个无标号的六重接触点](research/records.md#c39)足以恢复实射影等价类，四点不够。要求恢复原平面内的方程时，仅正五边形构型出现五解。
 
+第 70 篇改为给定[圆锥曲线和六重接触点](research/records.md#c40)。再给卵形上三个普通点，或在另一点给长度三的嵌入喷射，就能用三个一次方程恢复三次曲线。另刻画方程不唯一而实射影类仍唯一的跨分支例外。
+
 ## 编译
 
 各篇均使用 XeLaTeX，需安装 Noto Serif CJK SC 和 Noto Sans CJK SC 字体。在仓库根目录运行
@@ -325,4 +328,5 @@ python3 raw/66-conic-cost/verify.py  # 可选，Python 3.10+，仅用标准库
 python3 raw/68-oval-ranks/verify.py  # 可选，需 SymPy、mpmath
 (cd raw/69-sextactic-points && latexmk -xelatex sextactic-points.tex)
 python3 raw/69-sextactic-points/verify.py  # 可选，需 SymPy
+(cd raw/70-mixed-contact && latexmk -xelatex mixed-contact.tex)
 ```

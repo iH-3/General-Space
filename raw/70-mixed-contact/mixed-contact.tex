@@ -1,0 +1,178 @@
+% !TeX program = xelatex
+% UTF-8. Run XeLaTeX twice. Fonts: Noto Serif CJK SC and Noto Sans CJK SC.
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec,amsmath,amssymb,mathtools,array,booktabs,tikz,xcolor,fancyhdr,lastpage}
+\usepackage[left=25mm,right=25mm,top=25.5mm,bottom=24mm,headheight=26pt,headsep=8mm,footskip=12mm]{geometry}
+\definecolor{ink}{HTML}{193749}
+\definecolor{accent}{HTML}{006966}
+\definecolor{muted}{HTML}{506577}
+\definecolor{wash}{HTML}{EEF6F5}
+\definecolor{ochre}{HTML}{AB4C24}
+\usepackage[unicode,colorlinks,urlcolor=accent,linkcolor=accent,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={从一条六重接触圆锥曲线恢复三次曲线},pdfsubject={广义空间原始笔记 70 · C40}}
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\newfontfamily\refroman{Latin Modern Roman}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1.4pt
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}广义空间\quad{\color{accent} / }\quad 关联几何与光滑曲线}
+\fancyhead[R]{\small\sffamily\color{accent}原始笔记\quad 70\enspace / \enspace C40}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}从一条六重接触圆锥曲线恢复三次曲线}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage\enspace{\color{muted}/\enspace\pageref*{LastPage}}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\linespread{1.21}\raggedbottom\emergencystretch=3em
+\newcommand{\topic}[1]{\clearpage\section[#1]{\color{ink}\sffamily #1}}
+\newcommand{\key}[1]{\par\smallskip{\sffamily\bfseries\color{accent}#1}\quad}
+\newcommand{\focus}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}%
+\noindent\colorbox{wash}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\R}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\M}{\mathbb M}
+\newcommand{\RP}{\mathbb{RP}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Ee}{\mathcal E}
+\newcommand{\src}[2]{\href{https://github.com/iH-3/General-Space/blob/6ecdcc9270e09af28b810bf45715b932ad2c9136/raw/#1}{#2}}
+\DeclareMathOperator{\Nat}{Nat}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Gr}{Gr}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\spn}{span}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\rk}{rank}
+\DeclareMathOperator{\Supp}{Supp}
+\begin{document}
+\newcommand{\where}[1]{\par\smallskip{\small\color{muted}#1\par}}
+{\sffamily\bfseries\color{ink}\LARGE 从一条六重接触圆锥曲线恢复三次曲线\par}
+{\sffamily\color{accent}广义空间原始笔记 70\quad 2027 年 1 月 2 日\quad C40}
+\section[一条圆锥曲线抵掉多少条件？]{\sffamily\color{ink}一条圆锥曲线抵掉多少条件？}
+已知光滑实平面三次曲线 $E$ 的卵形分支上有一点 $P$，并给出一条在 $P$ 与 $E$ 六重接触的光滑圆锥曲线 $K$。只知道 $P,K$ 的实际位置，不知道 $E$ 的方程。再给卵形上的三个普通点，是否足够？
+
+\focus{\textbf{答案}\quad 足够，而且只须解三个一次方程。三个点可以合并，只要同时保留相应的切向与二阶信息。若只加两个有效条件，任何相容的卵形数据都还允许连续统多个射影不等价的答案。}
+
+\key{把重叠的条件扣掉}
+额外数据记作实有效除子 $D$，给出嵌入平面内的有限子概形。长度 $h$ 的单点喷射指模局部参数的 $h$ 次幂，故保留到 $h-1$ 阶；不是将同一坐标抄写 $h$ 遍。假定数据来自至少一条如上的 $E$。令
+\[
+           D'=D-\min\{6,\operatorname{mult}_P D\}[P].
+\]
+在 $P$ 已知的长度六的喷射不能重复计数。先只看全部额外数据都在卵形上的情形。
+\begin{center}\small
+\begin{tabular}{@{}llr@{}}
+\toprule
+所给的 $D$（不同字母表示不同点）& 有效增加的长度 & 方程余下的自由度\\
+\midrule
+$[Q]+[R]+[S]$，或 $2[Q]+[R]$，或 $3[Q]$ & 3 & 0\\
+$2[Q]$，或 $[Q]+[R]$ & 2 & 1\\
+$7[P]+2[Q]$，或 $9[P]$ & 3 & 0\\
+$6[P]+[Q]$ & 1 & 2\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\key{定理 1}
+一般允许 $D$ 跨越两个实分支。设 $r$ 是平面一次式限制到 $D'$ 的秩，空集取零。归一化后，包含这些数据的三次方程组成维数 $3-r$ 的仿射空间，其中满足光滑性和分支要求的部分在真解附近是开集。故恢复方程的充要条件是没有直线包含 $D'$。若 $D$ 全在卵形上，则 $r=\min(3,|D'|)$。第 3–4 节另判定射影等价类是否唯一。
+
+\key{不依赖消元的复核}
+卵形上任意长度九的嵌入除子都唯一确定三次曲线。否则另一三次式在卵形上已用尽全部九个交点重数，但沿可缩的实圈选取连续非零齐次提升后，方程绕行一周的总零点重数必为偶数。式 (1) 则把这九个条件拆成了可以直接求解的两组。
+
+\where{\src{69-sextactic-points/sextactic-points.tex\#L175}{原稿 69 定理 5} 只给五个无标号点。这里已知一整条圆锥曲线及其接触点，额外位置却无须是六重接触点。两个最少数针对不同输入。}
+
+\topic{用一个一次式装下全部未知量}
+\key{限制到圆锥曲线}
+设 $k=0$ 定义 $K$，$\ell=0$ 是它在 $P$ 的切线。三次式限制到 $K\simeq\PP^1$ 是二元六次式。在 $P$ 消失至少六阶的空间只有一维，$\ell^3|_K$ 恰好张成它。光滑三次曲线不能含有整个 $K$，否则在复平面内直线分支与 $K$ 的交点会是奇点。对固定的 $k,\ell$，缩放三次方程便唯一得到
+\[
+                         F=\ell^3+kL,                         \tag{1}
+\]
+其中 $L$ 为一次式，因为在 $K$ 上恒为零的三次式恰为 $k$ 乘一次式。反之，式 (1) 的限制不变，若曲线光滑，则在 $P$ 恰为六重接触且与 $K$ 再无其他交点。
+
+\key{不在接触点时直接相除}
+在 $Q\ne P$ 的给定喷射上，$k$ 为单位（先在仿射图中平凡化）。只需令
+\[
+                      L|_{D_Q}=-\ell^3/k|_{D_Q}.
+\]
+右侧是一次丛的截面。在普通点这是一行线性方程；在长度三的喷射上，将右侧展开到二阶再逐项比较，便有三行。
+
+\key{在接触点时先提取公因子}
+若 $D_P=h[P]$，$h\le6$ 时没有新条件。若 $h>6$，在所给喷射上写 $k=t^6 u$，$\ell^3=t^6 v$，其中 $u$ 可逆；沿 $E$ 的 $k$ 恰为六阶，切线 $\ell$ 恰为二阶。于是只需
+\[
+                   L=-v/u\pmod{t^{h-6}} .
+\]
+提取后的两个系数列正好由给定截断确定，没有调用更高阶喷射。合并各处便得到定理 1 的秩公式。
+
+\key{只在 $P$ 测量时的三角消元}
+用第 3 节的坐标，在 $Z=1$ 取 $t=Y$。由 $k=X-t^2$ 恰为六阶，可写 $X=t^2+d_6t^6+d_7t^7+d_8t^8\bmod t^9$。此时 $X^3\equiv t^6$，依次解
+\[
+ 1+d_6 C=0,\quad d_6B+d_7C=0,\quad d_6 A+d_7B+d_8C=0.
+\]
+$d_6\ne0$，所以给到八次系数就够了。长度八只给到七次系数，少最后一行。
+
+\key{为何卵形上长度三就够}
+卵形可缩，沿它可以连续选取齐次代表。直线方程绕行一周变号偶数次，因此总零点重数是偶数；与三次曲线的总交数为三，故卵形上至多二重。长度一、二的一次条件独立，因为平面直线能分离点和切向。这就给出所需的秩。
+
+\key{开性}
+在真解附近，复光滑性由判别式非零保持。实射影平面紧，沿原曲线取细管状邻域，在每个法向纤维上用隐函数定理，得到邻近曲线与原曲线的同痕；管外无新零点。故固定的有限支撑点不会跳到另一分支。\done
+
+\topic{方程不唯一时，模参数会不会不变？}
+选实射影坐标使 $P=[0:0:1]$，$k=XZ-Y^2$，$\ell=X$。这可由标准圆锥曲线的二次参数化及换参做到。令 $L=AX+BY+CZ$。光滑性要求 $C\ne0$，因为 $\mathrm dF(P)=C\,\mathrm dk(P)$。以下 $R$ 表示直线 $X=0$ 与 $L=0$ 的交点，异于 $P$。
+
+\focus{\textbf{定理 2}\quad 设 $r<3$。相容的光滑三次曲线含连续统多个不同的 $j$ 值，只有一种例外：
+\[
+          B^2-4AC=0,\qquad D'=2[R]\ \text{或}\ 3[R].
+\]
+这时所有相容且满足卵形要求的模型彼此射影等价，$j=1728$。$R$ 不在卵形上。}
+
+\key{不用坐标认出例外}
+$R$ 是 $P$ 的切线与 $E$ 的剩余交点。$L=0$ 在 $R$ 处切出三重交，因而是拐切线。将 $L$ 限制在 $K$ 的参数 $[s^2:st:t^2]$ 上，得到 $As^2+Bst+Ct^2$。所以判别式为零恰表示这条拐切线同时与 $K$ 相切。两个切点不同。
+
+\key{计算不变量}
+换齐次坐标 $U=X,\ V=Y+BX/(2C),\ W=L$，则式 (1) 变为
+\[
+ V^2W=U^3+bU^2W+cUW^2,\qquad
+ b=\frac{\Delta}{4C^2},\quad c=\frac1C,\quad \Delta=B^2-4AC .
+\]
+令 $T=b^2/c$。将右边三个根归一为 $0,1,\lambda$，用\src{68-oval-ranks/oval-ranks.tex\#L189}{原稿 68 的 Legendre 公式}，得
+\[
+     j=256\frac{(b^2-3c)^3}{c^2(b^2-4c)}
+       =256\frac{(T-3)^3}{T-4},\qquad T=\frac{\Delta^2}{16 C^3}.
+\]
+
+\key{哪些直线族能保持常数？}
+沿任一非平凡方向令 $L_t=L+tM$。若 $j$ 在小区间恒定，则 $T$ 也恒定，因为每个值只有有限个原像。若 $T\ne0$，多项式恒等式 $\Delta_t^2=16T C_t^3$ 迫使 $C_t$ 为常数，否则一次因子的重数一边偶、一边奇。于是 $\Delta_t$ 恒定。比较二次项、一次项又得 $B_t,A_t$ 恒定，矛盾。
+
+若 $T=0$，则 $4A_tC_t=B_t^2$。当 $C_t$ 非恒定时，它整除 $B_t$，故三系数成固定比例；当 $C_t$ 恒定时仍只得常量族。因此唯一可能的变动是缩放 $L$。
+
+\topic{唯一的例外与一个跨分支反例}
+\key{完成定理 2}
+若所有可行方向都保持 $j$，则方向空间恰为 $\langle L\rangle$，所以 $r=2$ 且 $L$ 在 $D'$ 上消失。将式 (1) 限制到 $L=0$ 得 $X^3$，故 $L$ 切出 $3[R]$，只能有 $D'=2[R]$ 或 $3[R]$。另一方面，$X=0$ 切出 $2[P]+[R]$，由卵形上的偶性可知 $R$ 必在另一分支。
+
+反之，在例外中方向空间恰为 $\langle L\rangle$，任一光滑解都有 $b=0$。若 $c>0$，方程 $v^2=u^3+cu$ 只有一个实分支，不符合卵形要求。$c<0$ 时作 $u=d^2 u',\,v=d^3v'$，取 $d^4=-c$，全都变成 $v'^2=u'^3-u'$。例如 $L=-Z$ 就实现此例外。除此以外，总能选到一个使 $j$ 非恒定的方向，由开性和连续性得到连续统多个不等价的答案。\done
+
+\key{例 3：第三个点选在哪里很重要}
+现在另取 $k=2XZ-Y^2-3X^2$，仍用 $P=[0:0:1]$，考察
+\[
+           F_t=X^3+kH_t,\qquad H_t=Z+t(2X-Z).
+\]
+直线 $2X=Z$ 上的两个点 $Q_\pm=(1/2,\pm\sqrt{3/8})$ 和 $O=[0:1:0]$ 对全族固定。取 $u=X/H_t,\ v=Y/H_t$，直接得到
+\[
+                v^2=u^3-\frac{3+t}{1-t}u^2+\frac{2}{1-t}u .
+\]
+\begin{center}
+\begin{tabular}{@{}cll@{}}
+\toprule
+$t$ & 除 $0$ 外的两个根 & $j$\\
+\midrule
+$0$ & $1,\ 2$ & $1728$\\
+$1/10$ & $(31-\sqrt{241})/18,\ (31+\sqrt{241})/18$ & $1193895376/488025$\\
+\bottomrule
+\end{tabular}
+\end{center}
+两行的三个根均互异，最小正根都大于 $1/2$。故 $P,Q_\pm$ 都在卵形上，$O$ 在另一分支。加入 $O$ 后仍有不同的 $j$。若改在 $t=0$ 的卵形上取 $(1,0)$ 为第三点，三点不共线，便唯一恢复 $F_0$。
+
+\focus{关键区别：卵形上的三个条件总能确定一次式；若条件跨分支，要先检查共线性。方程不能唯一确定时，也不能单凭自由度断言射影等价类会变化。}
+
+\where{重数与喷射的约定见\src{67-real-projective-curves/real-projective-curves.tex\#L153}{原稿 67 定理 1}。这里求的是平面内的方程，所用条件是实际嵌入的喷射，而非只给一张秩表。}
+\end{document}

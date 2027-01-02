@@ -157,6 +157,8 @@ flowchart TD
   C36 --> C38["C38 二点测试校准标记"]
   C38 -->|消除标记歧义| C37
   C38 -->|六重接触点| C39["C39 五点恢复三次曲线"]
+  C31 -->|嵌入喷射| C40["C40 已知接触圆锥曲线的混合恢复"]
+  C39 -.-> C40
 ```
 
 [原稿 67](raw/67-real-projective-curves/real-projective-curves.pdf) 用割线的极限引入[有限参数子空间](research/records.md#c30)。第 4–5 节证明[密切对偶恢复](research/records.md#c31)，第 6–8 节由[整体凸性](research/records.md#c32)读出[闭路的奇偶性](research/records.md#c33)。第 9–10 节对照高次接触的方程空间与[只记维数的反例](research/records.md#c34)。
@@ -164,6 +166,8 @@ flowchart TD
 [原稿 68](raw/68-oval-ranks/oval-ranks.pdf) 第 2–3 节从[固定四点的 Pascal 检验](research/records.md#c35)读起。第 4–5 节说明[全部带标记的秩仍会遗漏闭凸曲线的模参数](research/records.md#c36)，第 6 节给出[平面模型的交比恢复公式](research/records.md#c37)。第 7–8 节的有理反例不依赖椭圆曲线。
 
 [原稿 69](raw/69-sextactic-points/sextactic-points.pdf) 第 2–3 节证明[二点测试校准与最优误差界](research/records.md#c38)。第 4–6 节改用[五点的实际位置](research/records.md#c39)，恢复三次曲线的射影等价类，并区分原平面内的一解和五解。
+
+[原稿 70](raw/70-mixed-contact/mixed-contact.pdf) 讨论[带标记的圆锥曲线与普通点、喷射的混合恢复](research/records.md#c40)。第 2 节直接解一次方程，第 3–4 节区分方程唯一与射影等价类唯一。
 
 **截面、系数与截断**
 
@@ -364,13 +368,13 @@ flowchart TD
 
 ## 按状态查找
 
-共 **227** 项，其中 **27** 项仍有待完成的工作。
+共 **228** 项，其中 **27** 项仍有待完成的工作。
 
 | 主题 | 部分 | 待研究 | 已证 | 反例 | 合计 |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | [A　测试代数、消失理想与局部化](research/records.md#a01) | 2 | 0 | 14 | 5 | 21 |
 | [B　理想运算、代数值与截面](research/records.md#b01) | 1 | 0 | 19 | 0 | 20 |
-| [C　朴素射影化与关联几何](research/records.md#c01) | 0 | 2 | 33 | 4 | 39 |
+| [C　朴素射影化与关联几何](research/records.md#c01) | 0 | 2 | 34 | 4 | 40 |
 | [D　相交、退化与取值变化](research/records.md#d01) | 0 | 0 | 10 | 1 | 11 |
 | [E　高阶截面与导出零点](research/records.md#e01) | 0 | 1 | 10 | 1 | 12 |
 | [F　索引系统、正则性与正合性](research/records.md#f01) | 0 | 1 | 20 | 3 | 24 |
@@ -379,7 +383,7 @@ flowchart TD
 | [I　纯净参数空间与子模空间](research/records.md#i01) | 2 | 0 | 4 | 0 | 6 |
 | [J　参数化广义空间族](research/records.md#j01) | 7 | 2 | 31 | 8 | 48 |
 | [K　非交换广义空间](research/records.md#k01) | 2 | 5 | 17 | 1 | 25 |
-| **合计** | 15 | 12 | 173 | 27 | 227 |
+| **合计** | 15 | 12 | 174 | 27 | 228 |
 
 ### 部分（15）
 
@@ -414,7 +418,7 @@ flowchart TD
 - [K23](research/records.md#k23)　哪些包含线性映射的多项式子范畴允许相容的自由算符化？
 - [K25](research/records.md#k25)　交换限制和两种典范算符化何时与层化相容？
 
-### 已证（173）
+### 已证（174）
 
 - [A01](research/records.md#a01)　足够的测试族
 - [A02](research/records.md#a02)　全局理想恢复
@@ -482,6 +486,7 @@ flowchart TD
 - [C37](research/records.md#c37)　在平面三次曲线的卵形分支上，一个圆锥曲线束交比能否补回模参数？
 - [C38](research/records.md#c38)　椭圆模型的全秩表可以用一种二点测试校准吗？
 - [C39](research/records.md#c39)　卵形上的六重接触点只剩无标号位置，最少几个能恢复三次曲线？
+- [C40](research/records.md#c40)　已知六重接触圆锥曲线及接触点，还需多少个普通位置或喷射条件？
 - [D01](research/records.md#d01)　维数跳跃轨迹
 - [D02](research/records.md#d02)　重合与包含的参数
 - [D03](research/records.md#d03)　奇异与高阶接触
