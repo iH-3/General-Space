@@ -108,6 +108,7 @@
 | 71 | 广义空间中的曲线、接触与恢复 | [PDF](raw/71-general-curves/general-curves.pdf) · [TeX](raw/71-general-curves/general-curves.tex) · [核验](raw/71-general-curves/verify.py) |
 | 72 | 广义空间的几何结构 | [PDF](raw/72-geometric-realization/geometric-realization.pdf) · [TeX](raw/72-geometric-realization/geometric-realization.tex) |
 | 73 | 抽象广义空间的几何结构 | [PDF](raw/73-abstract-geometry/abstract-geometry.pdf) · [TeX](raw/73-abstract-geometry/abstract-geometry.tex) |
+| 74 | 抽象广义空间的内部代数与几何 | [PDF](raw/74-internal-geometry/internal-geometry.pdf) · [TeX](raw/74-internal-geometry/internal-geometry.tex) |
 
 第 01 篇第 1–3 节讨论广义点、仿射化与态射，第 4–5 节讨论零点闭包和理想系统，第 6–7 节讨论基变换与下降，第 8–11 节讨论朴素射影化、齐次理想与射影态射。
 
@@ -255,6 +256,8 @@
 
 第 73 篇用[任意测试模型](research/records.md#f26)实现抽象广义空间，分别检验[开限制](research/records.md#f27)、[开子对象](research/records.md#f28)与[态射粘合](research/records.md#f30)。第 7–8 节给出[形式开限制的泛性质](research/records.md#f29)和重复扩充的反例。第 12 节刻画[系统变化时的几何比较](research/records.md#f32)。最后用[实点和带共轭的复点](research/records.md#f33)说明，开集和覆盖相同，恢复态射与保持相交的能力仍可不同。
 
+第 74 篇用带基底投影的切片、标量环和开子对象描述[内部代数与几何](research/records.md#f38)。[有限维局部测试](research/records.md#f40)恢复各闭点完备化的直积。[开集分类](research/records.md#f42)把内部描述与第 73 篇的实现联系起来。第 9–12 节分别给出[主开成基时的模型恢复](research/records.md#f43)和[开图成基时的局部扩充判据](research/records.md#f44)。最后构造[三个仿射对象的有限图](research/records.md#f45)，说明几何实现加全部零维测试及换参仍可能无法区分两个纯净层。
+
 ## 编译
 
 各篇均使用 XeLaTeX，需安装 Noto Serif CJK SC 和 Noto Sans CJK SC 字体。在仓库根目录运行
@@ -342,4 +345,5 @@ python3 raw/69-sextactic-points/verify.py  # 可选，需 SymPy
 python3 raw/71-general-curves/verify.py  # 可选，Python 3.10+，需 SymPy
 (cd raw/72-geometric-realization && latexmk -xelatex geometric-realization.tex)
 (cd raw/73-abstract-geometry && latexmk -xelatex abstract-geometry.tex)
+(cd raw/74-internal-geometry && latexmk -xelatex internal-geometry.tex)
 ```

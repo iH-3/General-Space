@@ -4,7 +4,7 @@
 
 ## 收录范围
 
-以可单独回答的问题为单位。沿用 [v4 纲领](../reading/v4/RESEARCH.md) 的 42 项和题号，按篇补入已解决的核心问题、反例、后续讨论与原稿 15–73。旧版纲领作为历史记录保留。定义、例题中的引导问句和重复表述归到相应题目，跨篇复核见 [v5 总审计](../reading/v5/AUDIT.md) 和各卷证据表，v4 逐节证明细节见[原审校记录](../reading/v4/AUDIT.md)。讨论中的建议用“讨论”标注，须与正文已经证明的结论区分。
+以可单独回答的问题为单位。沿用 [v4 纲领](../reading/v4/RESEARCH.md) 的 42 项和题号，按篇补入已解决的核心问题、反例、后续讨论与原稿 15–74。旧版纲领作为历史记录保留。定义、例题中的引导问句和重复表述归到相应题目，跨篇复核见 [v5 总审计](../reading/v5/AUDIT.md) 和各卷证据表，v4 逐节证明细节见[原审校记录](../reading/v4/AUDIT.md)。讨论中的建议用“讨论”标注，须与正文已经证明的结论区分。
 
 | 原稿 | 主题与入口 |
 | --- | --- |
@@ -81,6 +81,7 @@
 | 71 | [形式弧](records.md#d12)、[分歧换参](records.md#d13)、[正特征密切对偶](records.md#c41)、[有理正规曲线判据](records.md#c42)、[剩余插值](records.md#c43) |
 | 72 | [几何实现](records.md#a22)、[层化不变性](records.md#a23)、[闭支集](records.md#a24)、[切方向](records.md#a25)、[余切模](records.md#a26)、[信息损失](records.md#a27)、[恢复](records.md#a28)、[理想提升](records.md#a29)、[维数](records.md#a30)、[射影嵌入](records.md#c44)、[相交](records.md#d14)、[曲线检测](records.md#d15) |
 | 73 | [全部系统箭头](records.md#f25)、[几何实现](records.md#f26)、[开限制](records.md#f27)、[开子对象](records.md#f28)、[形式扩充](records.md#f29)、[局部粘合](records.md#f30)、[层化](records.md#f31)、[跨系统比较](records.md#f32)、[群作用对照](records.md#f33)、[测试选择](records.md#f34)、[几何完备化](records.md#f35)、[无穷小恢复](records.md#f36)、[相交](records.md#f37) |
+| 74 | [自然运算](records.md#f38)、[仿射伴随](records.md#f39)、[局部完备化](records.md#f40)、[内部开集](records.md#f41)、[实现比较](records.md#f42)、[模型恢复](records.md#f43)、[局部扩充](records.md#f44)、[零维测试反例](records.md#f45)、[有限图](records.md#a28)、[原问题 F34–F37](records.md#f34) |
 
 ## 随研究更新
 
@@ -97,6 +98,15 @@ python3 research/index.py --check
 校验覆盖 v4 题号保留、锚点、状态、关联目标、本地文件、源码行号范围和汇总一致性。移动源码段落后仍须人工复核链接指向的命题。
 
 ## 修订记录
+
+### 2027-01-02　原稿 74 · 抽象广义空间的内部代数与几何
+
+新增 [F38–F44](records.md#f38) 七项已证和 [F45](records.md#f45) 一项反例，共 266 项。[A28](records.md#a28)、[F34](records.md#f34)、[F35](records.md#f35)、[F36](records.md#f36) 从待研究改为部分。原问题保留一般范围，分题标明附加假设。
+
+- [定理 1](../raw/74-internal-geometry/internal-geometry.tex#L93)用稠密测试提升运算和同态。[定理 2](../raw/74-internal-geometry/internal-geometry.tex#L131)与[定理 3](../raw/74-internal-geometry/internal-geometry.tex#L149)给出仿射伴随和恢复极限。[推论 3.1–3.2](../raw/74-internal-geometry/internal-geometry.tex#L159)计算各闭点完备化之积，并判定有限型域代数的典范恢复映射何时同构。
+- [定理 4](../raw/74-internal-geometry/internal-geometry.tex#L187)先构造局部环化的无点空间，再用逆像层取点。[命题 4.1](../raw/74-internal-geometry/internal-geometry.tex#L232)核对开筛、层中的并、层化及截面环。[定理 5](../raw/74-internal-geometry/internal-geometry.tex#L266)在主开成基时只要求标量预层，另有[去掉成基性的反例](../raw/74-internal-geometry/internal-geometry.tex#L279)。
+- [定理 6](../raw/74-internal-geometry/internal-geometry.tex#L290)在忠实实现且原开图成基时，以次典范性判定全忠实扩充。[开子层构造](../raw/74-internal-geometry/internal-geometry.tex#L299)保留已有小极限。[命题 6.1](../raw/74-internal-geometry/internal-geometry.tex#L323)的延拓针对保留原开图且与实现相容的函子。
+- [定理 7](../raw/74-internal-geometry/internal-geometry.tex#L356)先证明[纯净层化后的零类判据](../raw/74-internal-geometry/internal-geometry.tex#L369)，再处理[全部层截面](../raw/74-internal-geometry/internal-geometry.tex#L392)。[推论 7.2–7.3](../raw/74-internal-geometry/internal-geometry.tex#L413)的拉回失败例中，零截面不具可表性。[F37](records.md#f37)、[D14](records.md#d14) 保留原状态。
 
 ### 2027-01-02　原稿 73 · 抽象广义空间的几何结构
 
