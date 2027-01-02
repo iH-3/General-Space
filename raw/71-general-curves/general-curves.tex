@@ -1,0 +1,406 @@
+% !TeX program = xelatex
+% UTF-8. Run XeLaTeX twice. Fonts: Noto Serif CJK SC and Noto Sans CJK SC.
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec,amsmath,amssymb,mathtools,array,booktabs,tikz,xcolor,fancyhdr,lastpage}
+\usepackage[left=25mm,right=25mm,top=25.5mm,bottom=24mm,headheight=26pt,headsep=8mm,footskip=12mm]{geometry}
+\definecolor{ink}{HTML}{193749}
+\definecolor{accent}{HTML}{006966}
+\definecolor{muted}{HTML}{506577}
+\definecolor{wash}{HTML}{EEF6F5}
+\definecolor{ochre}{HTML}{AB4C24}
+\usepackage[unicode,colorlinks,urlcolor=accent,linkcolor=accent,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={广义空间中的曲线、接触与恢复},pdfsubject={广义空间原始笔记 71 · D12–D13，C41–C43}}
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\newfontfamily\refroman{Latin Modern Roman}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1.4pt
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}广义空间\quad{\color{accent} / }\quad 曲线与相交几何}
+\fancyhead[R]{\small\sffamily\color{accent}原始笔记\quad 71}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}广义空间中的曲线、接触与恢复}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage\enspace{\color{muted}/\enspace\pageref*{LastPage}}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\linespread{1.21}\raggedbottom\emergencystretch=3em
+\newcommand{\topic}[1]{\clearpage\section[#1]{\color{ink}\sffamily #1}}
+\newcommand{\key}[1]{\par\smallskip{\sffamily\bfseries\color{accent}#1}\quad}
+\newcommand{\focus}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}%
+\noindent\colorbox{wash}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\R}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\M}{\mathbb M}
+\newcommand{\RP}{\mathbb{RP}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Ee}{\mathcal E}
+\newcommand{\src}[2]{\href{https://github.com/iH-3/General-Space/blob/d613da9471ab603cfc3dd559d8df5406c0af5eea/raw/#1}{#2}}
+\DeclareMathOperator{\Nat}{Nat}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Gr}{Gr}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\spn}{span}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\rk}{rank}
+
+\newcommand{\X}{\mathbb X}
+\newcommand{\Y}{\mathbb Y}
+\newcommand{\C}{\mathbb C}
+\newcommand{\A}{\mathbb A}
+\newcommand{\RR}{\mathcal A_R}
+\newcommand{\II}{\mathcal I}
+\newcommand{\stacks}[1]{\href{https://stacks.math.columbia.edu/tag/#1}{\textsf{#1}}}
+\newcommand{\where}[1]{\par\smallskip{\small\color{muted}#1\par}}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\ev}{ev}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Nil}{Nil}
+\DeclareMathOperator{\len}{len}
+\begin{document}
+{\sffamily\bfseries\color{ink}\LARGE 广义空间中的曲线、接触与恢复\par}
+{\sffamily\color{accent}广义空间原始笔记 71\quad 2027 年 1 月 2 日\quad D12–D13\enspace / \enspace C41–C43}
+\section[同一条曲线的三种数据]{\sffamily\color{ink}同一条曲线的三种数据}
+在域 $k$ 上考虑平方映射 $\Gamma:\A^1_k\to\A^1_k$。给定一个点 $x$，问它能否写成 $t^2$。若 $k$ 代数闭，每个 $k$ 点都能这样写。但在 $k[\eps]/(\eps^2)$ 中，若 $(a+b\eps)^2=\eps$，比较常数项得 $a=0$，于是平方为零。这对特征二也成立。
+
+\focus{实际像漏掉了 $\eps$，方程却检测不到这个缺口。事实上 $k[x]\to k[t]$，$x\mapsto t^2$ 为单射。若用 $x=u^2$ 沿另一条曲线测试，每个截断都能直接取 $u$ 为平方根。第 3–4 节要解释这次换参改变了多少接触信息。}
+
+\key{约定}
+设 $R$ 为交换幺环，$\RR$ 为含幺交换 $R$ 代数范畴。广义空间是协变函子 $\RR\to\mathbf{Set}$，记 $h_B(A)=\Hom_{R\text{-alg}}(B,A)$。指定一类一维参数对象 $\C$ 后，称自然变换 $\Gamma:\C\to\X$ 为参数化曲线。一般目标 $\X$ 无须有坐标。参数的一维性由选定的几何类别给出，常值态射也允许。
+
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+参数对象 & 所研究的曲线\\
+\midrule
+$\A^1_R$ 或 $\PP^1_R$ & 给定仿射或射影直线参数的态射\\
+纯一维 $k$ 概形的点函子 & 代数参数，可带奇点、多分支或幂零结构\\
+$h_{C^\infty(M,\R)}$，$M$ 为光滑一维流形 & 原稿 67 的实光滑参数\\
+$\varinjlim_{m\ge1}h_{R[t]/(t^m)}$ & 沿一个中心的形式参数\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\key{保留什么}
+固定参数源时，按源的自同构作预复合，得到重参数化等价。若只保留逐点像 $A\mapsto\Gamma_A(\C(A))$，则忘掉了各点的原像。另给一类对交封闭的闭子空间，才能再取包含实际像的最小闭子空间。开头例子取的是多项式方程闭包。
+
+\key{贯穿全文的问题}
+参数 $t$ 上的一个点可以逐次加厚为 $t^2=0,t^3=0,\ldots$。给定同一个子空间，曲线能在其中停留到哪一层？当目标是射影空间，换成问哪些齐次方程在指定的这些层上消失，就得到一个线性插值问题。
+
+\where{第 2–4 节只用函子与截断环。第 5–8 节加入射影坐标，处理正特征对偶和整体独立性。第 9–10 节讨论平面方程的恢复。第 11 节回到一般底环，比较换基前后的评价映射。}
+
+\topic{喷射、相容弧与实际幂级数点}
+把 $B_m(A)=A[t]/(t^m)$ 按长度 $m\ge1$ 编号。喷射按阶数编号，两种下标相差一。设
+\[
+ J_j\X(A)=\X(B_{j+1}(A)),\qquad
+ J_\infty\X(A)=\varprojlim_{m\ge1}\X(B_m(A)).
+\]
+每个 $J_j$ 都是广义空间范畴的自函子，$J_0\X=\X$。称 $T\X=J_1\X$ 为切函子，对一般 $\X$，其纤维未必带向量空间结构。由复合直接得到
+$J_j(F\circ\Gamma)=J_jF\circ J_j\Gamma$。这是不使用坐标的链式法则。
+
+\key{形式参数的泛性质}
+令 $\Nil(A)$ 为 $A$ 的幂零元集合。一个带 $A$ 参数的形式弧满足
+\[
+ \Nat(h_A\times\Nil,\X)\simeq J_\infty\X(A).
+\]
+事实上，$h_{B_m(A)}(T)$ 的点是一对 $(A\to T,b)$，其中 $b^m=0$。取逐点递增并得到 $h_A\times\Nil$，再用 Yoneda 引理与余极限的泛性质即得。于是可以直接对相容截断研究接触，无须先把弧提升到幂级数环上的点。
+
+\key{两个相反的失效方向}
+自然比较映射
+\[
+ \theta_A:\X(A[[t]])\longrightarrow J_\infty\X(A)
+\]
+在 $\X=h_B$ 时是双射，因为 $\Hom(B,-)$ 保极限。一般函子即使在 $A=R=k$ 为域时也会有如下差别。
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item 取 $\X=\Nil$。各层的 $t\bmod t^m$ 相容，但 $k[[t]]$ 没有非零幂零元，故 $\theta_k$ 不满。
+\item 取 $\X(T)$ 为约化环 $T_{\rm red}$ 的底集。此时比较映射是 $k[[t]]\to k$ 取常数项，故不单。
+\end{itemize}
+
+\key{去掉正则参数的选择}
+$G_j(A)=\Aut_{A,\mathrm{aug}}B_{j+1}(A)$ 保持 $t\mapsto0$ 的增广。$j=0$ 时群平凡。$j\ge1$ 时由 $t\mapsto a_1t+\cdots+a_jt^j$，$a_1\in A^\times$ 给出。必要性看 $(t)/(t^2)$，充分性看幂基的三角矩阵。该群自然作用于 $J_j\X(A)$。轨道记录正则换参类，作用群胚还保留稳定子。
+
+例如在仿射直线上，$t$ 与 $t+t^2$ 的二阶喷射不同，但以 $t\mapsto t-t^2$ 作逆代换就能把后者还原。$t^2$ 的一阶项为零，任何正则换参都无法把它变成 $t$。
+
+\focus{在 $h_A$ 上，若两条截断弧均为单态射 $h_{B_{j+1}(A)}\to h_A\times\X$，并带有同一条标记的零截面，则像相同恰好等价于相差一次保增广换参。因为两者都同构到该像，经像复合即得源的自同构。一般弧不应预设单态性。}
+
+\topic{接触重数在分歧换参下如何变化}
+给定子函子 $\Y\hookrightarrow\X$，曲线 $\Gamma:\C\to\X$ 的接触子空间是 $\C\times_{\X}\Y$。取一支形式弧 $x=(x_m)\in J_\infty\X(A)$，它可以由 $\C$ 中某支弧与 $\Gamma$ 复合得到。定义
+\[
+ \mu(x,\Y)=\sup\{m\ge1:x_m\in\Y(B_m(A))\},\qquad \sup\varnothing=0 .
+\]
+截断的自然性保证集合是初段，允许重数为 $\infty$。若在域上 $\Y$ 由方程 $f_i$ 切出，逐层比较系数即得 $\mu=\inf_i\ord_t f_i(x)$。零级数的阶为无穷。
+
+\key{定理 1\quad 分歧公式}
+固定 $e\ge1$，取 $\phi(u)=u^e(a_e+a_{e+1}u+\cdots)$，$a_e\in A^\times$。记换参后的弧为 $\phi^*x$，$\mu'=\mu(\phi^*x,\Y)$。则
+\[
+  \mu'\ge e\mu .
+\]
+若对每个纯净扩张 $B\to T$ 和每个 $y\in\X(B)$，$y_T\in\Y(T)$ 均推出 $y\in\Y(B)$，则 $\mu'=e\mu$。当 $e=1$ 时无须此条件。
+
+\textbf{证明}\quad 对每个 $N\ge1$ 令 $m=\lceil N/e\rceil$。因 $em\ge N$，有代数同态
+\[
+ f_N:B_m(A)\longrightarrow C_N=A[u]/(u^N),\qquad t\longmapsto\phi(u).
+\]
+定义 $(\phi^*x)_N=\X(f_N)(x_m)$。各阶代换与截断相容，也与 $A$ 的换基相容。若 $m\le\mu$，自然性给出 $(\phi^*x)_N\in\Y(C_N)$，证明下界。
+
+称 $B\to T$ 纯净，是指对每个 $B$ 模 $M$，$M\to M\otimes_B T$ 单射。为证明 $f_N$ 纯净，把下列 $N$ 个元素按 $eq+r$ 递增排列
+\[
+ \phi(u)^q u^r,\qquad 0\le r<e,\quad q\ge0,\quad eq+r<N .
+\]
+相对幂基的矩阵为三角阵，对角元 $a_e^q$ 都是单位。固定 $r$ 的一组张成 $B_m(A)$ 子模，因为乘 $t$ 把每项送到下一项或零。$r=0$ 一组正是源的像，投影到这组给出模左逆，故张量任意模后仍为单射。
+
+由成员资格的反映性，换参后长度 $N$ 落在 $\Y$ 内当且仅当 $\lceil N/e\rceil\le\mu$。这给出等式，也包含 $\mu=0,\infty$。$e=1$ 时 $f_N$ 本身是同构。\done
+
+\key{分裂的具体形状}
+取 $t=u^3$，$N=7$。此时 $m=3$，$C_7$ 的基分为三组
+\[
+ (1,u^3,u^6)\qquad (u,u^4)\qquad (u^2,u^5).
+\]
+第一组给出整份 $B_3(A)$，其余两组提前截断。投影给的是模左逆，无须找到环左逆。
+
+\where{不能把单位假设改成非零。取 $A=k[\delta]/(\delta^2)$，$x=t^2$，$\Y$ 为零截面，代入 $t=\delta u$ 后重数由二变为无穷。若 $\phi=0$，新弧恒为中心，重数由中心是否属于 $\Y$ 决定，只有无穷与零两种可能。}
+
+\topic{忠实平坦下降能控制多少误差}
+\key{何时可用定理 1 的等式}
+若 $\Y$ 在每个仿射测试上拉回为闭浸入，只需 $B\to T$ 单射，因定义理想在 $T$ 中为零就已在 $B$ 中为零。若 $\Y$ 是纯净拓扑的层而 $\X$ 在该拓扑下分离，也可反映成员资格。事实上，$y_T$ 的两次拉回在 $\X(T\otimes_B T)$ 中相同，在 $\Y$ 中亦然。粘合后所得点在 $\X(B)$ 中由分离性等于 $y$。参见\src{26-pure-topology/pure-topology.tex\#L54}{原稿 26 第 1–2 节}。
+
+若无反映性，第 1 节的平方像子函子对 $x=t$ 给出 $\mu=1$，但代入 $t=u^2$ 后每层都能取平方根 $u$，故 $\mu'=\infty$。
+
+\key{推论 1.1\quad 仅沿忠实平坦扩张反映成员资格}
+若 $1\le m=\mu<\infty$，则
+\[
+ \boxed{\quad em\ \le\ \mu'\ \le\ e(m+1)-1.\quad}
+\]
+对任一域和给定的 $e,m$，固定仿射直线、$x=t$ 和 $\phi=u^e$，改变子函子 $\Y$ 就能实现区间内的每个整数。
+
+\textbf{上界}\quad 取 $N=e(m+1)$，定理 1 的基按 $r$ 分为 $e$ 组，每组长度 $m+1$。这时 $C_N$ 在 $B_{m+1}(A)$ 上自由，基为 $1,u,\ldots,u^{e-1}$，故忠实平坦。原弧的长度 $m+1$ 已不落在 $\Y$ 内，换参后长度 $N$ 也不可能落在其中。若 $\mu=0$ 则中心不变，若 $\mu=\infty$ 则下界已给出等号。
+
+\textbf{实现全部中间值}\quad 设 $L=em+a$，$0\le a<e$。令 $\Y(T)$ 由那些在某个忠实平坦 $T$ 代数中有解 $b^e=s,\ b^L=0$ 的 $s\in T$ 组成。换基与复合分别保证这是子函子和所需的反映性。取 $x=t$，$\phi=u^e$。在 $B_m(k)$ 上添加 $b^e=t$ 给出有限自由扩张，且 $b^{em}=0$。换参后在长度 $L$ 上取 $b=u$ 即可。
+
+若能达到长度 $L+1$，取 $C=k[u]/(u^{L+1})$ 的忠实平坦扩张 $T$ 及其中解 $b$。由 $u^{em}b^a=0$ 和平坦性有 $b^a\in u^{a+1}T$，这里用到 $\operatorname{ann}_T(u^i)=u^{L+1-i}T$，因为平坦换基保持乘法映射的核。取满足 $b^r\in u^{r+1}T$ 的最小 $0\le r\le a$。忠实性保证 $1\notin uT$，故 $r>0$。令 $j=\lceil e/r\rceil$，$s=jr-e$，故 $0\le s<r$。于是
+\[
+ u^e b^s=b^{jr}\in u^{jr+j}T,\qquad
+ b^s\in u^{s+j}T+u^{L+1-e}T\subseteq u^{s+1}T,
+\]
+因为 $L+1-e\ge a+1$。这与最小性矛盾。故 $\mu'=L$，由定理 1 的下界及原弧已达到长度 $m$ 知 $\mu=m$。\done
+
+\focus{最小的严格不等式出现在 $m=1,e=2$。要求 $s$ 局部有平方根 $b$ 且 $b^3=0$。代入 $u^2$ 后，$b=u$ 可以通过长度三的检验，但长度四必失败。因此 $\mu'=3>2$。这里“局部”指允许忠实平坦扩张。}
+
+\topic{有限子空间上的射影评价映射}
+以下先在域 $k$ 上取有限维空间 $V$。记 $\PP_V(A)$ 为 $A\otimes_k V$ 中常秩一的局部直和因子。对 $k$ 概形 $C$，射影曲线 $\Gamma:C\to\PP_V$ 等价于一对数据
+\[
+ L=\Gamma^*\OO(1),\qquad V^*\otimes_k\OO_C\twoheadrightarrow L
+\]
+模目标线丛同构。正向对像线取对偶，逆向将满射对偶化，局部均为分裂故互逆。参见 Stacks Project \stacks{01ND}。这里 $V^*\to H^0(C,L)$ 的像必须生成线丛，未必等于完整截面空间，也未必给出嵌入。
+
+\key{保留限制映射}
+对任意有限闭子概形 $D\subset C$ 与 $d\ge1$，定义
+\[
+ \begin{aligned}
+  \ev_{d,D}&:\Sym^d(V^*)\longrightarrow H^0(D,L^{\otimes d}|_D),\\
+  I_\Gamma(d,D)&=\ker\ev_{d,D},\qquad
+  E_\Gamma(d,D)=\im(\ev_{d,D}^*)\subseteq(\Sym^d V^*)^*.
+ \end{aligned}
+\]
+$E_\Gamma(d,D)^\perp=I_\Gamma(d,D)$，因为目标的所有线性形式分离点。若 $D$ 包含于另一个有限子空间，限制映射按包含反向复合。两个次数的截面相乘后再限制，等于分别限制后相乘。这两种相容性都是评价数据的一部分。
+
+\key{光滑点处}
+在一个 $k$ 有理光滑点取参数 $t$。对 $D$ 的局部块 $k[t]/(t^m)$，选提升 $X$ 后，评价就是 $F\mapsto F(X(t))\bmod t^m$。在多个支撑点上同时消失，要求同一个 $F$ 在各处达到指定重数。一次式的对偶像由 $X$ 的前 $m$ 个系数向量张成，对应\src{67-real-projective-curves/real-projective-curves.tex\#L153}{原稿 67 定理 1}。高次评价向量所在的自然空间是除幂空间 $(\Sym^d V^*)^*$。例如特征二时，普通对称代数中的 $(xe_0+ye_1)^2$ 没有混合项，不能用它代替记录 $x^2,xy,y^2$ 的评价向量。
+
+\key{奇点处}
+在节点 $xy=0$ 的原点取长度三的子空间
+\[
+ D=\Spec k[x,y]/(x^2,xy,y^2).
+\]
+它的余切空间维数为二，而 $k[t]/(t^3)$ 在闭点的余切空间维数为一。在仿射图 $[1:x:y]$ 中，$1,x,y$ 在 $D$ 上仍然独立。相反，在原点的任意长度三单参数测试中，若 $x=at+bt^2$、$y=ct+dt^2$，则 $ac=0$。若还要求该测试经 $D$ 分解，则 $a=c=0$，一次式的限制秩至多为二。单独一条这样的弧无法代替 $D$。
+
+\key{参数和像的分别}
+若 $\Gamma$ 不是嵌入，$D$ 位于源中。例如 $\Gamma(t)=[1:t^2]$ 在 $D=\Spec k[t]/(t^2)$ 上的限制为常值，一次评价的秩只有一，虽然 $\len D=2$。第 9 节的恢复问题会额外指定嵌在平面中的 $D$。
+
+\topic{正特征下如何从密切超平面反推曲线}
+在光滑参数曲线的几何点处工作，记几何剩余域为 $K$，完成局部环写成 $K[[t]]$。令 $\dim V=n+1$，$n\ge1$。选取非零局部提升 $X$，用 Hasse 展开定义列向量和旗标
+\[
+ X(t+z)=\sum_{j\ge0} X_j(t)z^j,\qquad
+ E_i(X)=\spn_K\{X_0(0),\ldots,X_i(0)\}.
+\]
+例如 $(t^b)_j=\binom bj t^{b-j}$ 对 $j\le b$ 成立。若换成 $\lambda(s)X(\psi(s))$，其中 $\lambda(0)\ne0$、$\psi(0)=0$、$\psi'(0)\ne0$，第 $j$ 列是原来前 $j+1$ 列的组合，第 $j$ 列系数为 $\lambda(0)\psi'(0)^j$。所以旗标与这些选择无关。
+
+\key{定理 2\quad 逐阶密切对偶}
+假设 $\Delta(t)=\det(X_0(t),\ldots,X_n(t))$ 的常数项非零。取
+\[
+ \ell(t)(w)=\det(X_0(t),\ldots,X_{n-1}(t),w).
+\]
+则 $[\ell]$ 是密切超平面族给出的对偶曲线。对 $0\le i<n$ 有
+\[
+ E_i(\ell)\subseteq E_{n-1-i}(X)^\perp,\qquad
+ \text{等号成立}\ \Longleftrightarrow\
+ \prod_{a=0}^i\binom na\ne0\quad\text{于 }K.
+\]
+因此对偶非退化、全部旗标反转、从 $E_{n-1}(\ell)$ 取零化子恢复原线，三者均等价于整行二项式系数非零。此时二次密切对偶恢复原曲线。
+
+\textbf{证明}\quad 在 $K[[t,u,v]]$ 中将 $X(t+v)$ 按 $v-u$ 在 $t+u$ 展开。$\ell(t+u)$ 消去前 $n$ 项，故
+\[
+ \ell(t+u)X(t+v)=(v-u)^n U(t,u,v),\qquad
+ U(t,0,0)=\Delta(t).
+\]
+记 $\ell_a(t)$ 为 $\ell(t+u)$ 的 $u^a$ 系数。比较总次数不超过 $n$ 的项得到
+\[
+ \ell_a X_b=0\quad(a+b<n),\qquad
+ \ell_a X_{n-a}=(-1)^a\binom na\Delta(t).
+\]
+在 $t=0$ 取值，配对矩阵前 $i+1$ 行的前 $n-i$ 列为零。余列按 $n,n-1,\ldots,n-i$ 排列后构成三角方阵。故这几行独立恰当所列乘积非零，此时两侧维数均为 $i+1$。取 $i=n$ 检验非退化，取 $i=n-1$ 检验原线恢复，二者只差因子 $\binom nn=1$。在非退化开集逐点应用，即得曲线的恢复结论。\done
+
+\key{特征二的圆锥曲线}
+$X(t)=(1,t,t^2)^{\mathsf T}$ 的前三个 Hasse 列独立，但 $\ell(t)=(t^2,0,1)$ 的一阶列为零。全部切线都过 $[0:1:0]$。因此原曲线可以处处非退化，而对偶前两列的公共核却是二维的，不能唯一确定原像线。
+
+\topic{密切超平面族相同，曲线还能不同吗}
+\key{推论 2.1\quad 特征与环境维数}
+特征零时定理 2 的条件恒成立。特征 $p>0$ 时，整行系数都非零的充要条件为
+\[
+ \boxed{\quad n+1=a p^r,\qquad 1\le a<p,\quad r\ge0.\quad}
+\]
+写 $n=\sum_{i=0}^h n_ip^i$，其中 $0\le n_i<p$、$n_h>0$。由
+$(1+z)^n=\prod_i(1+z^{p^i})^{n_i}$，
+第 $j$ 项系数非零当且仅当 $j$ 的各位都不超过 $n$ 的相应位。这是因为按位选项没有进位，且每个小二项式系数均非零。若 $i<h$ 且 $n_i<p-1$，取 $j=(n_i+1)p^i<n$ 即有缺项。故全部低位须为 $p-1$，且这也充分。加一后即得所列形式，反过来减一亦然。\done
+
+\begin{center}\small
+\begin{tabular}{@{}ccll@{}}
+\toprule
+特征 & $n$ & 第 $n$ 行二项式系数模 $p$ & 首次失败的阶数\\
+\midrule
+$2$ & $2$ & $1,\ 0,\ 1$ & $1$\\
+$2$ & $3$ & $1,\ 1,\ 1,\ 1$ & 无\\
+$3$ & $4$ & $1,\ 1,\ 0,\ 1,\ 1$ & $2$\\
+$3$ & $5$ & $1,\ 2,\ 1,\ 1,\ 2,\ 1$ & 无\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\key{反例 2.2\quad 带参数的密切超平面族也能完全相同}
+设 $\binom nj=0$ 于 $k$，其中 $0<j<n$。取 $N=p^s>2n$。在 $\A^1_k$ 上令
+\[
+ X(t)=(1,t,\ldots,t^n)^{\mathsf T},\qquad Y(t)=X(t)+t^N e_j ,
+\]
+坐标从零编号。$X$ 的 Hasse 列矩阵为对角元全一的三角阵。因为 $(t+u)^N=t^N+u^N$，前 $n+1$ 列中只有第零列改变。这相当于把矩阵第零行的 $t^N$ 倍加到第 $j$ 行。两行列式均为一。取线性形式 $\ell(t)$ 使 $\ell(t)X(z)=(z-t)^n$。其第 $j$ 个系数恒为零，故 $\ell(t)Y(z)=(z-t)^n$。由唯一性，两条曲线逐参数具有同一密切超平面。
+
+\textbf{像闭包不等价}\quad 二次式限制到 $k[t]$ 的像维数是几何像闭包的射影不变量，因为核是闭包的二次方程空间。对 $X$ 维数为 $2n+1$。对 $Y$ 令 $S=\{0,\ldots,n\}\setminus\{j\}$。坐标乘积的最高次数分成互不相交的 $S+S,N+S,\{2N\}$。每个次数取一个乘积即线性无关。因 $S+S$ 包含 $S\cup(n+S)$，所得维数至少为 $(2n-1)+n+1=3n>2n+1$。\done
+
+\where{只要求在给定仿射参数线上非退化。有限域上也在多项式环中比较方程，不能把参数换成有限个有理点。}
+
+\topic{全体有限子空间的独立性迫使有理正规性}
+\key{定理 3\quad 整射影曲线的分类}
+设 $k$ 代数闭，$C$ 是整射影曲线，$n\ge1$，$\Gamma:C\to\PP^n_k$ 是态射。以下三条等价。
+\begin{enumerate}\setlength{\itemsep}{2pt}
+\item 对每个长度 $n+1$ 的有限闭子概形 $D\subset C$，一次评价映射为同构。
+\item 对所有有限闭子概形 $D\subset C$，$\rk\ev_{1,D}=\min\{n+1,\len D\}$。
+\item $C\simeq\PP^1_k$，且换射影坐标后 $\Gamma$ 为 $[s:t]\mapsto[s^n:s^{n-1}t:\cdots:t^n]$。
+\end{enumerate}
+这里 $\len D=\dim_k H^0(D,\OO_D)$。因有限代数的可逆模自由，评价目标的维数恰为 $\len D$。第一条要求每个这样的像都张成整个射影空间。定理允许源有奇点，假设会迫使它光滑。
+
+\textbf{从独立性到次数}\quad 设第一条成立，令 $L=\Gamma^*\OO(1)$。坐标截面线性无关，否则每个 $D$ 都有同一非零关系。在整曲线上，任一非零截面的零概形都是有效 Cartier 除子，长度为 $\deg L$，由 $\OO_C\to L$ 的余核取 Euler 特征即可。若此长度至少 $n+1$，就能在其中截出长度 $n+1$ 的闭子概形。事实上有限维交换 $k$ 代数作为自身的模有理想合成列，简单商均为 $k$。这与第一条矛盾，故 $\deg L\le n$。反之，因代数闭域上整曲线的光滑点稠密，可取 $n$ 个互异光滑点，共给出至多 $n$ 个线性条件，某个非零坐标组合在它们上消失，故 $\deg L\ge n$。
+
+\textbf{从次数到参数}\quad 取 $n-1$ 个互异光滑点的和 $D_0$，$n=1$ 时取空。$L(-D_0)$ 次数为一，且这 $n-1$ 个点至多给出 $n-1$ 个条件，故至少有两个线性无关截面。若二者有共同零点，两零概形均为该长度一的点，故相差全局单位。因 $C$ 整且射影，全局正则函数皆为常数，矛盾。这对截面给出非常值态射 $f:C\to\PP^1$。它是有限的，且每个闭纤维是 $L(-D_0)$ 的一个非零截面的零概形，长度一。$f_*\OO_C$ 因源整、映射占优而无挠，在光滑靶上故局部自由，秩为一。单位映射在每个闭纤维上为同构，故它本身为同构。有限性给出 $C\simeq\PP^1$。
+
+此时 $L\simeq\OO(n)$，坐标截面构成完整截面空间的一组基，得到第三条。反过来，二元 $n$ 次式要在 $D$ 上消失，须且只须被相应一次因子的带重乘积整除。故核维数为 $\max\{0,n+1-\len D\}$，得到第二条，第一条随即成立。\done
+
+\focus{证明还给出一个诊断方法。若嵌入曲线的超平面截面次数大于 $n$，从一个截面取任意长度 $n+1$ 的子概形就能见证失败。若只准取指定分支上的实点与喷射，这个子概形可能根本不在允许的测试范围内。}
+
+\where{次数与有限性分别见 Stacks Project \stacks{0AYY}、\stacks{0CCL}。这里测试全部几何有限子空间，\src{67-real-projective-curves/real-projective-curves.tex\#L220}{原稿 67 的实凸性}只测试指定实参数上的除子，不能由后者直接推出本定理的刚性。}
+
+\topic{已知完整交概形，怎样恢复平面方程}
+在任意域 $k$ 上取 $S=k[X,Y,Z]$，记 $S_j$ 为 $j$ 次齐次部分。设
+\[
+ C=V(F),\qquad Q=V(q),\qquad
+ \deg F=d>e=\deg q\ge1,\qquad \gcd(F,q)=1.
+\]
+给定嵌入平面中的完整交概形 $Z_0=C\cap Q$，以及有限闭子概形 $D\subset C$。允许 $Q$ 可约或非约化。$D$ 和 $Z_0$ 可有重叠。取 $D$ 的饱和齐次理想 $I_D$，定义
+\[
+ r=d-e,\qquad I_{D'}=(I_D:q)=\{H\in S:qH\in I_D\}.
+\]
+
+\key{定理 4\quad 剩余插值}
+给定 $d,e$ 时，$Z_0$ 已唯一确定 $q$ 至非零常数倍。所有满足 $V(G)\cap Q=Z_0$ 且 $D\subseteq V(G)$ 的 $d$ 次方程，模非零标量归一化后恰为
+\[
+ \boxed{\quad G=F+qH,\qquad H\in (I_{D'})_r.\quad}
+\]
+所以方程唯一当且仅当 $D'$ 不包含于任何 $r$ 次平面曲线。这里 $F$ 是一个真解，用来指定仿射空间的原点，计算时不要求预先知道它。
+
+\textbf{第一步，找回低次方程}\quad $F,q$ 互素，在多项式环中构成正则序列。将两项 Koszul 分解层化并扭 $b$，得到
+\[
+ 0\to\OO(b-d-e)\longrightarrow\OO(b-d)\oplus\OO(b-e)
+ \xrightarrow{(F,\,q)}\II_{Z_0}(b)\to0 .
+\]
+在射影平面上 $H^1(\OO(j))=0$ 对全部整数 $j$ 成立，且负次没有非零截面，见 Stacks Project \stacks{01XS}。依次取 $b=e,d$ 得
+\[
+ (I_{Z_0})_e=kq,\qquad (I_{Z_0})_d=kF\oplus qS_r .
+\]
+这一步用到完整概形，单给交点支集不能代替。
+
+\textbf{第二步，筛出恰好相交的方程}\quad 任意包含 $Z_0$ 的 $d$ 次式唯一写成 $aF+qH$。如果 $a=0$，它含整个 $Q$，交不可能等于有限的 $Z_0$。若 $a\ne0$，两理想 $(aF+qH,q)$ 与 $(F,q)$ 相同。归一为 $a=1$ 后，因 $F$ 在 $D$ 上消失，余下条件恰为 $qH\in I_D$。乘 $q$ 单射，故相容解的仿射维数就是 $\dim_k (I_{D'})_r$。\done
+
+例如 $d=3$、$e=2$，若 $Q$ 为光滑圆锥曲线而 $Z_0$ 是点 $P$ 上的六重接触，取 $P$ 处切线方程 $\ell$。因 $\ell^3$ 在 $Q$ 上恰好切出 $6[P]$，可选 $F_0=\ell^3$，余下未知量为一次式。这解释了\src{70-mixed-contact/mixed-contact.tex\#L85}{原稿 70 第 2 节}的归一化。
+
+\focus{实际求解时，先算 $(I_{Z_0})_e$ 得 $q$，再从 $(I_{Z_0})_d$ 中任取 $F_0\notin qS_r$。在 $D$ 上解 $qH=-F_0$ 的线性条件。原数据相容就有解，任意两解之差属于 $(I_{D'})_r$。}
+
+\topic{重叠条件、奇点和两个最优长度界}
+\key{怎样扣除重叠}
+若 $\mathfrak m=(X,Y,Z)$，则 $\mathfrak m^N H\subseteq(I_D:q)$ 推出 $\mathfrak m^N qH\subseteq I_D$。由饱和性 $qH\in I_D$，所以理想商也饱和。因 $I_D\subseteq I_{D'}$，有 $D'\subseteq D\subset C$。乘 $q$ 给出正合列
+\[
+ 0\longrightarrow\OO_{D'}(-e)\xrightarrow{\ \cdot q\ }\OO_D
+ \longrightarrow \OO_{D\cap Q}\longrightarrow0.
+\]
+核为零正是理想商的定义，余核由模去 $q$ 得到。又 $D\cap Q=D\cap Z_0$，所以
+\[
+ \len D'=\len D-\len(D\cap Z_0).
+\]
+在 $C$ 的光滑支撑处，局部环为离散赋值环。若 $D$ 与 $Z_0$ 的局部理想分别为 $(t^a),(t^b)$，则剩余理想是 $(t^{\max(a-b,0)})$。这就恢复了\src{70-mixed-contact/mixed-contact.tex\#L76}{原稿 70 的逐点扣除法}。
+
+\key{尖点检验}
+取 $F=Y^2Z-X^3$，$q=Y$，$I_D=(X,Y^2)$。因 $F\in I_D$，有 $D\subset C$。交概形 $Z_0$ 的理想为 $(Y,X^3)$。在 $[0:0:1]$ 处，$D$ 的长度为二，$Z_0$ 的长度为三，它们的交却只有长度一。事实上
+\[
+ (X,Y^2):Y=(X,Y).
+\]
+还剩一个条件，直接拿两处长度相减再截到零会误判。
+
+\key{推论 4.1\quad 位置可选和位置任意}
+进一步设 $C$ 几何整，$b_r=\binom{r+2}{2}$。一般位置指转到代数闭包后，在 $C$ 的光滑部分避开 $Z_0$ 的互异几何点组。
+\begin{itemize}\setlength{\itemsep}{3pt}
+\item \textbf{一般位置需 $b_r$ 个点。} 长度 $t$ 的 $D'$ 至多给出 $t$ 个条件，故 $t<b_r$ 不够。若核仍非零，取其中一个非零 $r$ 次式。因 $r<d$，它不含 $C$，避开其有限零集再选一点，核维数就降一。如此选 $b_r$ 次满秩。行列式非零给出非空开集。
+\item \textbf{任意位置需统一保证时，最优充分长度为 $dr+1$。} 若 $0\ne H\in(I_{D'})_r$，则 $D'\subseteq C\cap V(H)$，后者由平面完全交长度公式恰长 $dr$。反之取 $D=C\cap V(qH)$，由 $F,q$ 互素可在模 $F$ 后消去 $q$，得 $(F,qH):q=(F,H)$，故 $\len D'=dr$ 仍不唯一。此处完全交理想的饱和性同样由第 9 节的正合列对每个次数取截面得到。
+\end{itemize}
+\key{长度公式的复核}
+对互素的 $F,H$，将第 9 节正合列中的 $q$ 换成 $H$。当 $b$ 足够大时，完全交在次数 $b$ 的 Hilbert 函数为
+\[
+ P(b)-P(b-d)-P(b-r)+P(b-d-r)=dr,\qquad P(b)=\binom{b+2}{2}.
+\]
+零维概形的 Hilbert 多项式恒为其长度。故上界也涵盖非约化的相交。
+
+\where{例如四次曲线与已知二次曲线的完整交，剩余一般六点足够，要对任意位置作保证则需长度九。以上只判别方程唯一性。若只比较射影等价类，或限制候选的光滑性、实分支，须另验。}
+
+\topic{换底环时，评价映射的核会怎样变化}
+回到交换幺环 $R$，设 $V$ 有限局部自由。给定相对曲线 $C\to\Spec R$ 和 $\Gamma:C\to\PP_V$，取 $L=\Gamma^*\OO(1)$。对任意 $R$ 代数 $A$，取 $C_A$ 中有限局部自由的参数子空间 $D$，结构映射为 $q:D\to\Spec A$，常秩为 $m$。第 5 节的映射改写为
+\[
+ \ev_{d,D}:\Sym^d(V_A^*)\longrightarrow q_*(L^{\otimes d}|_D).
+\]
+右边按仿射对应视为 $A$ 模。若 $D=\Spec B$，它是一个可逆 $B$ 模，作为 $A$ 模为有限投射模。确实，它是某个 $B^s$ 的直和因子。每个剩余域上的有限代数是局部 Artin 环的有限积，其可逆模自由，故该 $A$ 模的秩为 $m$。
+
+\key{允许任意换基的数据}
+对 $A\to A'$，截面限制对应张量积，有限局部自由模的对偶与对称幂也按此换基。因而评价映射、余核与各阶行列式理想都与换基相容。特别地，局部矩阵的 $s$ 阶子式生成的理想 $I_s$ 与基无关，并满足
+\[
+ I_s(\ev_{d,D_{A'}})=I_s(\ev_{d,D})A'.
+\]
+$\Spec(A/I_s)$ 在每个测试代数上表示全部 $s$ 阶子式为零的条件。在域上，这恰是秩小于 $s$。一般环上只看每个剩余域的秩，会丢掉幂零厚度。
+
+\key{一族实际曲线的两点评价}
+取 $A=k[\eta]/(\eta^2)$，$C=\A_A^1$，$D$ 为参数 $0,1$ 的不交并。比较 $\Gamma_b(t)=[1:bt]$，其中 $b=0$ 或 $\eta$。一次评价的矩阵可化为
+\[
+ \begin{pmatrix}1&0\\1&b\end{pmatrix}\ \sim\
+ \begin{pmatrix}1&0\\0&b\end{pmatrix}.
+\]
+特殊纤维的秩均为一，但 $I_2$ 分别为零理想与 $(\eta)$。当 $b=\eta$ 时，核是 $(\eta)$ 乘第二个基向量。模 $\eta$ 后，这个核的张量积向新核的自然映射为零，而新核是一维的。故一般换基不保持核。平坦换基则由正合性保持核。
+
+\focus{给定一个嵌入，比较不同次数和不同有限子空间上的限制映射时，应保留环境坐标、次数乘法、限制与换基。只记秩即使在实光滑闭凸曲线上也不够，见\src{68-oval-ranks/oval-ranks.tex\#L246}{原稿 68 定理 5}。给定实际位置后的方程唯一性则可用定理 4 的核来检验。}
+
+\where{核验入口\quad 同目录的 \textsf{verify.py} 检查若干截断代换的模分裂、正特征配对与二次秩、尖点及非约化辅助曲线的理想商。有限算例只核对计算。任意次数的证明见正文，完全交长度另见\src{41-projective-length/projective-length.tex\#L58}{原稿 41 定理 1}。}
+\end{document}

@@ -105,6 +105,7 @@
 | 68 | 闭凸曲线的秩与圆锥曲线束的交比 | [PDF](raw/68-oval-ranks/oval-ranks.pdf) · [TeX](raw/68-oval-ranks/oval-ranks.tex) · [核验](raw/68-oval-ranks/verify.py) |
 | 69 | 五个六重接触点能恢复三次曲线吗？ | [PDF](raw/69-sextactic-points/sextactic-points.pdf) · [TeX](raw/69-sextactic-points/sextactic-points.tex) · [核验](raw/69-sextactic-points/verify.py) |
 | 70 | 从一条六重接触圆锥曲线恢复三次曲线 | [PDF](raw/70-mixed-contact/mixed-contact.pdf) · [TeX](raw/70-mixed-contact/mixed-contact.tex) |
+| 71 | 广义空间中的曲线、接触与恢复 | [PDF](raw/71-general-curves/general-curves.pdf) · [TeX](raw/71-general-curves/general-curves.tex) · [核验](raw/71-general-curves/verify.py) |
 
 第 01 篇第 1–3 节讨论广义点、仿射化与态射，第 4–5 节讨论零点闭包和理想系统，第 6–7 节讨论基变换与下降，第 8–11 节讨论朴素射影化、齐次理想与射影态射。
 
@@ -246,6 +247,8 @@
 
 第 70 篇改为给定[圆锥曲线和六重接触点](research/records.md#c40)。再给卵形上三个普通点，或在另一点给长度三的嵌入喷射，就能用三个一次方程恢复三次曲线。另刻画方程不唯一而实射影类仍唯一的跨分支例外。
 
+第 71 篇从一般广义空间的[相容弧](research/records.md#d12)出发，比较纯净下降与忠实平坦下降对[分歧换参后接触重数](research/records.md#d13)的约束。第 6–8 节给出[正特征密切对偶判据](research/records.md#c41)和[有理正规曲线的刻画](research/records.md#c42)。第 9–10 节把第 70 篇的[方程恢复](research/records.md#c43)推广到任意次数的平面完全交。第 11 节用两点评价说明换基可能改变核。
+
 ## 编译
 
 各篇均使用 XeLaTeX，需安装 Noto Serif CJK SC 和 Noto Sans CJK SC 字体。在仓库根目录运行
@@ -329,4 +332,6 @@ python3 raw/68-oval-ranks/verify.py  # 可选，需 SymPy、mpmath
 (cd raw/69-sextactic-points && latexmk -xelatex sextactic-points.tex)
 python3 raw/69-sextactic-points/verify.py  # 可选，需 SymPy
 (cd raw/70-mixed-contact && latexmk -xelatex mixed-contact.tex)
+(cd raw/71-general-curves && latexmk -xelatex general-curves.tex)
+python3 raw/71-general-curves/verify.py  # 可选，Python 3.10+，需 SymPy
 ```

@@ -4,7 +4,7 @@
 
 ## 收录范围
 
-以可单独回答的问题为单位。沿用 [v4 纲领](../reading/v4/RESEARCH.md) 的 42 项和题号，按篇补入已解决的核心问题、反例、后续讨论与原稿 15–70。旧版纲领作为历史记录保留。定义、例题中的引导问句和重复表述归到相应题目，跨篇复核见 [v5 总审计](../reading/v5/AUDIT.md) 和各卷证据表，v4 逐节证明细节见[原审校记录](../reading/v4/AUDIT.md)。讨论中的建议用“讨论”标注，须与正文已经证明的结论区分。
+以可单独回答的问题为单位。沿用 [v4 纲领](../reading/v4/RESEARCH.md) 的 42 项和题号，按篇补入已解决的核心问题、反例、后续讨论与原稿 15–71。旧版纲领作为历史记录保留。定义、例题中的引导问句和重复表述归到相应题目，跨篇复核见 [v5 总审计](../reading/v5/AUDIT.md) 和各卷证据表，v4 逐节证明细节见[原审校记录](../reading/v4/AUDIT.md)。讨论中的建议用“讨论”标注，须与正文已经证明的结论区分。
 
 | 原稿 | 主题与入口 |
 | --- | --- |
@@ -78,6 +78,7 @@
 | 68 | [四点与 Pascal 检验](records.md#c35)、[闭凸曲线的全次数秩](records.md#c36)、[圆锥曲线束的交比](records.md#c37) |
 | 69 | [二点重数与标记校准](records.md#c38)、[五个无标号的六重接触点](records.md#c39) |
 | 70 | [圆锥曲线与额外喷射的混合恢复](records.md#c40) |
+| 71 | [形式弧](records.md#d12)、[分歧换参](records.md#d13)、[正特征密切对偶](records.md#c41)、[有理正规曲线判据](records.md#c42)、[剩余插值](records.md#c43) |
 
 ## 随研究更新
 
@@ -94,6 +95,14 @@ python3 research/index.py --check
 校验覆盖 v4 题号保留、锚点、状态、关联目标、本地文件、源码行号范围和汇总一致性。移动源码段落后仍须人工复核链接指向的命题。
 
 ## 修订记录
+
+### 2027-01-02　原稿 71 · 广义空间中的曲线、接触与恢复
+
+新增 [D12](records.md#d12) 一项反例和 [D13](records.md#d13)、[C41](records.md#c41)、[C42](records.md#c42)、[C43](records.md#c43) 四项已证，共 233 项。原稿 67 的实参数范围与原稿 70 的射影等价类问题保持不变。
+
+- [形式弧比较](../raw/71-general-curves/general-curves.tex#L109) 分别检验单射和满射。[定理 1](../raw/71-general-curves/general-curves.tex#L134) 在单位首项下把截断代换分裂为模直和，[推论 1.1](../raw/71-general-curves/general-curves.tex#L170) 给出忠实平坦反映下的最优区间并实现各取值。
+- [定理 2](../raw/71-general-curves/general-curves.tex#L229) 逐阶检查配对矩阵的三角子块，[反例 2.2](../raw/71-general-curves/general-curves.tex#L280) 用二次方程空间区分同一密切超平面族的两个像闭包。[定理 3](../raw/71-general-curves/general-curves.tex#L292) 允许整射影源有奇点，检验所有几何有限子空间。
+- [定理 4](../raw/71-general-curves/general-curves.tex#L322) 从完整交概形取回低次方程，用饱和理想商扣除重叠。另见[尖点例](../raw/71-general-curves/general-curves.tex#L359)、[两个长度界](../raw/71-general-curves/general-curves.tex#L366)及[评价核换基反例](../raw/71-general-curves/general-curves.tex#L395)。[脚本](../raw/71-general-curves/verify.py) 仅核验有限算例。
 
 ### 2027-01-02　原稿 70 · 从一条六重接触圆锥曲线恢复三次曲线
 

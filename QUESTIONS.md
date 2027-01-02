@@ -169,6 +169,19 @@ flowchart TD
 
 [原稿 70](raw/70-mixed-contact/mixed-contact.pdf) 讨论[带标记的圆锥曲线与普通点、喷射的混合恢复](research/records.md#c40)。第 2 节直接解一次方程，第 3–4 节区分方程唯一与射影等价类唯一。
 
+**一般曲线的接触与恢复**
+
+```mermaid
+flowchart TD
+  A15["A15 纯净拓扑"] -->|成员资格下降| D13["D13 分歧换参与接触重数"]
+  D12["D12 相容弧与幂级数点"] -.-> D13
+  C31["C31 实密切对偶"] -.-> C41["C41 正特征对偶判据"]
+  C32["C32 实射影凸性"] -.-> C42["C42 所有几何有限子空间"]
+  C40["C40 三次曲线混合恢复"] -.-> C43["C43 平面方程的剩余插值"]
+```
+
+[原稿 71](raw/71-general-curves/general-curves.pdf) 第 2–4 节区分[相容弧](research/records.md#d12)与幂级数点，计算[分歧换参的精确重数和误差界](research/records.md#d13)。第 5–8 节讨论[正特征的密切对偶](research/records.md#c41)与[有理正规曲线的刻画](research/records.md#c42)。第 9–10 节用[剩余插值](research/records.md#c43)恢复平面方程，再由[完全交长度](research/records.md#d07)给出统一界。第 11 节说明换基可能改变评价映射的核。
+
 **截面、系数与截断**
 
 ```mermaid
@@ -368,14 +381,14 @@ flowchart TD
 
 ## 按状态查找
 
-共 **228** 项，其中 **27** 项仍有待完成的工作。
+共 **233** 项，其中 **27** 项仍有待完成的工作。
 
 | 主题 | 部分 | 待研究 | 已证 | 反例 | 合计 |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | [A　测试代数、消失理想与局部化](research/records.md#a01) | 2 | 0 | 14 | 5 | 21 |
 | [B　理想运算、代数值与截面](research/records.md#b01) | 1 | 0 | 19 | 0 | 20 |
-| [C　朴素射影化与关联几何](research/records.md#c01) | 0 | 2 | 34 | 4 | 40 |
-| [D　相交、退化与取值变化](research/records.md#d01) | 0 | 0 | 10 | 1 | 11 |
+| [C　朴素射影化与关联几何](research/records.md#c01) | 0 | 2 | 37 | 4 | 43 |
+| [D　相交、退化与取值变化](research/records.md#d01) | 0 | 0 | 11 | 2 | 13 |
 | [E　高阶截面与导出零点](research/records.md#e01) | 0 | 1 | 10 | 1 | 12 |
 | [F　索引系统、正则性与正合性](research/records.md#f01) | 0 | 1 | 20 | 3 | 24 |
 | [G　纯净映射与闭浸入](research/records.md#g01) | 1 | 0 | 9 | 1 | 11 |
@@ -383,7 +396,7 @@ flowchart TD
 | [I　纯净参数空间与子模空间](research/records.md#i01) | 2 | 0 | 4 | 0 | 6 |
 | [J　参数化广义空间族](research/records.md#j01) | 7 | 2 | 31 | 8 | 48 |
 | [K　非交换广义空间](research/records.md#k01) | 2 | 5 | 17 | 1 | 25 |
-| **合计** | 15 | 12 | 174 | 27 | 228 |
+| **合计** | 15 | 12 | 178 | 28 | 233 |
 
 ### 部分（15）
 
@@ -418,7 +431,7 @@ flowchart TD
 - [K23](research/records.md#k23)　哪些包含线性映射的多项式子范畴允许相容的自由算符化？
 - [K25](research/records.md#k25)　交换限制和两种典范算符化何时与层化相容？
 
-### 已证（174）
+### 已证（178）
 
 - [A01](research/records.md#a01)　足够的测试族
 - [A02](research/records.md#a02)　全局理想恢复
@@ -487,6 +500,9 @@ flowchart TD
 - [C38](research/records.md#c38)　椭圆模型的全秩表可以用一种二点测试校准吗？
 - [C39](research/records.md#c39)　卵形上的六重接触点只剩无标号位置，最少几个能恢复三次曲线？
 - [C40](research/records.md#c40)　已知六重接触圆锥曲线及接触点，还需多少个普通位置或喷射条件？
+- [C41](research/records.md#c41)　任意特征下何时能从密切超平面族逐阶反推原旗标？
+- [C42](research/records.md#c42)　有限子空间的一次评价满秩能否刻画有理正规曲线？
+- [C43](research/records.md#c43)　已知平面完整交概形和额外有限子空间，何时能恢复高次方程？
 - [D01](research/records.md#d01)　维数跳跃轨迹
 - [D02](research/records.md#d02)　重合与包含的参数
 - [D03](research/records.md#d03)　奇异与高阶接触
@@ -497,6 +513,7 @@ flowchart TD
 - [D08](research/records.md#d08)　相交如何改变定义理想与局部闭包？
 - [D09](research/records.md#d09)　移动直线与幂曲线如何显示重数和退化？
 - [D11](research/records.md#d11)　射影相交如何处理公共锥顶？
+- [D13](research/records.md#d13)　分歧换参后接触重数何时精确相乘，忠实平坦下降允许多少误差？
 - [E01](research/records.md#e01)　导出射影化的重构
 - [E02](research/records.md#e02)　高阶零点恢复关系
 - [E03](research/records.md#e03)　固定零阶空间的提升
@@ -595,7 +612,7 @@ flowchart TD
 - [K20](research/records.md#k20)　自由坐标下，同时保持多项式复合的障碍最早在哪一阶出现？
 - [K21](research/records.md#k21)　交换射影零点函子何时有标准左单位轨道内的可表闭算符化？
 
-### 反例（27）
+### 反例（28）
 
 - [A06](research/records.md#a06)　零元检测与理想下降
 - [A10](research/records.md#a10)　忠实平坦换环总与取全局函数交换吗？
@@ -607,6 +624,7 @@ flowchart TD
 - [C34](research/records.md#c34)　保留全部次数和全部有限参数子空间的张成维数能恢复射影等价类吗？
 - [C36](research/records.md#c36)　限定为射影凸实解析闭曲线，全部带标记的秩能恢复射影等价类吗？
 - [D10](research/records.md#d10)　相切是否迫使正次 Tor 非零？
+- [D12](research/records.md#d12)　一般广义空间的幂级数点与相容的各阶喷射总是等价吗？
 - [E08](research/records.md#e08)　截断是否总与取截面交换？
 - [F09](research/records.md#f09)　强商必为正则商吗？
 - [F13](research/records.md#f13)　底层有余积就能在带点模型取二元余积吗？
