@@ -1,0 +1,219 @@
+% !TeX program = xelatex
+% UTF-8. Run XeLaTeX twice. Fonts: Noto Serif CJK SC and Noto Sans CJK SC.
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec,amsmath,amssymb,mathtools,array,booktabs,xcolor,fancyhdr,lastpage}
+\usepackage[left=25mm,right=25mm,top=25.5mm,bottom=24mm,headheight=26pt,headsep=8mm,footskip=12mm]{geometry}
+\definecolor{ink}{HTML}{193749}
+\definecolor{accent}{HTML}{006966}
+\definecolor{muted}{HTML}{506577}
+\definecolor{wash}{HTML}{EEF6F5}
+\definecolor{ochre}{HTML}{AB4C24}
+\usepackage[unicode,colorlinks,urlcolor=accent,linkcolor=accent,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={多项式并置与自由算符化},pdfsubject={广义空间原始笔记 75 · K23}}
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\newfontfamily\refroman{Latin Modern Roman}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1.4pt
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}广义空间\quad{\color{accent} / }\quad 非交换测试与算符化}
+\fancyhead[R]{\small\sffamily\color{accent}原始笔记\quad 75\enspace / \enspace K23}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}多项式并置与自由算符化}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage\enspace{\color{muted}/\enspace\pageref*{LastPage}}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\linespread{1.23}\raggedbottom\emergencystretch=3em
+\newcommand{\topic}[1]{\clearpage\section[#1]{\color{ink}\sffamily #1}}
+\newcommand{\key}[1]{\par\smallskip{\sffamily\bfseries\color{accent}#1}\quad}
+\newcommand{\focus}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}%
+\noindent\colorbox{wash}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\R}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\M}{\mathbb M}
+\newcommand{\RP}{\mathbb{RP}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Ee}{\mathcal E}
+\newcommand{\src}[2]{\href{https://github.com/iH-3/General-Space/blob/87bf249e243f455bd16c0ed3283fac7e36fdb428/raw/#1}{#2}}
+\DeclareMathOperator{\Nat}{Nat}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Gr}{Gr}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\spn}{span}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\rk}{rank}
+\DeclareMathOperator{\Supp}{Supp}
+\begin{document}
+\newcommand{\where}[1]{\par\smallskip{\small\color{muted}#1\par}}
+\newcommand{\C}{\mathcal C}
+\newcommand{\ab}{\operatorname{ab}}
+\newcommand{\crs}{\operatorname{cr}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\ann}{\operatorname{Ann}}
+\newcommand{\mm}{\mathfrak m}
+{\sffamily\bfseries\color{ink}\LARGE 多项式并置与自由算符化\par}
+{\sffamily\color{accent}广义空间原始笔记 75\quad 2027 年 1 月 2 日\quad K23}
+\section[能不能同时输出两个答案？]{\sffamily\color{ink}能不能同时输出两个答案？}
+
+设 $k$ 是非零交换幺环。对象是各维标准仿射空间，以维数记之。$\C$ 由保原点的多项式元组组成，含全部线性映射，且对复合封闭。箭头相等指多项式相等，即在所有交换 $k$-代数上相等；在有限域上也不按点值取商。
+
+自由算符化把每个 $f:n\to m$ 提升成 $m$ 个自由结合多项式，保持恒等与代入复合。允许每个对象指定交换多项式自同构 $e_n$ 作标记，要求
+\[
+                e_m\circ\ab F(f)= f\circ e_n .
+\]
+这里 $\ab$ 把字中的字母改成交换变量。讨论存在性时可选择标记。下文的构造都取恒等标记，排除性结论则允许任意标记。
+
+\focus{\textbf{定理 1}\quad 若 $k$ 约化，且 $\C$ 允许将任意同源箭头 $f,g$ 并置为 $(f,g)$，则 $\C$ 可自由算符化当且仅当所有箭头均为线性。结论包括所有有限域。只假设源范畴允许并置，不要求提升事先保持投影或积。}
+
+\key{为什么需要并置}
+在任意域上，取全部线性箭头，另准许形如 $P\circ\ell$ 的箭头，其中 $\ell$ 是一个线性形式，$P$ 是保零的一元多项式元组。线性预合成保留此形式；一旦经过 $\ell$，任意后合成仍只用这一个变量。
+
+直接取 $P(\ell(X))$ 作提升。若一个非线性箭头有两个线性形式的写法，它们必成比例；否则可把二者选作前两个坐标，而 $k[x_1]\cap k[x_2]=k$。重标度不影响代入，与线性箭头重合时也给出通常提升。复合时，若内层是线性的便是线性代入；否则内层各分量都落在由同一元素生成的交换代数中，故两种计算相等。
+
+这个子范畴允许 $x^2$ 和 $y^2$ 分别输出，却不允许 $(x^2,y^2)$。若这两个分量共用一个线性形式，该形式的核便同时包含于两条不同的坐标轴中，不可能。
+
+\key{一个容易漏掉的例子}
+取 $k=\mathbf F_p$。映射 $x\mapsto x^p$ 在 $k$ 的点上看似恒等，但在 $k[t]$ 中把 $t$ 送到 $t^p$。若能与线性箭头任意并置，它的可加性将成为自由代数中的恒等式。第 2 节说明为什么这时不能任意改写加法来吸收混合字。
+
+\where{第 2–4 节证明定理 1 并判定哪些底环容许非线性例外。第 5 节处理加法无挠环上的指定子范畴。第 6 节单独研究截断。不允许任意并置时，一般分类仍未完成。}
+
+\topic{先校正投影，再校正加法}
+\key{引理 2}
+任给相容提升，在按字长完备化后，可换坐标得到保持全部线性箭头的提升 $L$。它的交换化不是预设为 $f$，而是
+\[
+  \ab L(f)=s^{\times m}\circ f\circ (s^{-1})^{\times n}=:\widetilde f ,
+  \qquad s(t)=t+O(t^2). \tag{1}
+\]
+其中 $s$ 可逆，且 $s(x+y)=s(x)+s(y)$、$s(\lambda x)=\lambda s(x)$ 对所有 $\lambda\in k$ 成立，均指交换形式级数恒等式。上标表示逐坐标作用。
+
+\key{第一步}
+沿用\src{46-operatorization/operatorization.tex\#L201}{原稿 46 定理 5}。取 $c_n=e_n^{-1}(0)$。先把源端输入平移 $c_n$、目标端输出减去 $c_m$，得到无常数项的 $T(f)$ 及新标记 $E_n(x)=e_n(x+c_n)$。这是因为 $F(f)(c_n)=c_m$。必须先平移再完备化。
+
+写 $\pi_i:n\to1$ 为投影。把一元式 $E_1$ 也看作自由式，令
+\[
+ H_n=(E_1\circ T(\pi_i))_i,\qquad G(f)=H_m\circ T(f)\circ H_n^{-1}.
+\]
+由标记相容性，$\ab H_n=E_n$，故一次项可逆。各有限截断中代入在逐次商上是一次项的张量幂，故可逆；逆彼此相容。由 $H_1=E_1$ 得 $G(\pi_i)=\pi_i$，且 $\ab G(f)=f$。一切已有元组遂逐分量提升，一元箭头也不变。
+
+\key{第二步}
+设 $A=G(x+y)$。加法的对称律、结合律和零元律只用线性元组，故即使不假设并置封闭，$A$ 也对称、结合，以零为单位。若已消去次数 $2$ 到 $r-1$，记 $r$ 次项为 $Q$。由单位律，$Q$ 只含混合字。以 $S$ 标记字中 $X$ 的位置，记其系数为 $q_S$。结合律在该次给出
+\[
+         Q(X,Y)+Q(X+Y,Z)=Q(Y,Z)+Q(X,Y+Z).
+\]
+任取 $\varnothing\ne S\subsetneq U\subsetneq\{1,\ldots,r\}$，按 $S,U\setminus S,U^c$ 排入三种字母，比较系数得 $q_U=q_S$。当 $r\ge3$，任意两个单点可用它们的并相连；$r=2$ 则用对称性。所以 $Q=b((X+Y)^r-X^r-Y^r)$。
+
+令 $u(t)=t-bt^r$，将提升逐坐标共轭。新加法 $u(A(u^{-1}(X),u^{-1}(Y)))$ 的 $r$ 次项恰为 $Q+b(X^r+Y^r)-b(X+Y)^r=0$。逐次复合得到 $s$，每一固定阶只变有限次。此时加法已是通常加法。一元数乘与加法相容，故也必须是通常数乘：一元自由级数若可加，比较混合字 $X^{j-1}Y$ 即消去所有 $j>1$ 的项。于是所有线性箭头均已校正，交换化给出式 (1) 及两条恒等式。\done
+
+\where{这是形式坐标变换，既不假定 $H_n^{-1}$ 为多项式，也不从形式级数推出多项式提升存在。必要性可以在完备化后检验，充分性另行构造。}
+
+\topic{不用插值，怎样取出一个乘法？}
+\key{引理 3}
+若 $\C$ 允许并置且有非线性箭头，则它含有某个
+\[
+                 h(x_1,\ldots,x_d)=c\,x_1\cdots x_d
+                 \qquad (d\ge2,\ c\ne0)
+\]
+且存在 $b\in k$ 满足 $d!b=c,\ b^2=0,\ \ann(b)=\ann(c)$。
+
+\key{取最高非零差分}
+由投影取一个非线性标量分量 $f$。并置再接线性映射，允许同源标量箭头的任意线性组合。对向量变量 $v_i$ 作
+\[
+ B_j(v_1,\ldots,v_j)=
+ \sum_{S\subseteq\{1,\ldots,j\}}(-1)^{j-|S|}
+ f\Bigl(\sum_{i\in S}v_i\Bigr).
+\]
+展开时只留下每组变量都出现的项，故 $j>\deg f$ 时为零，而 $B_1=f$。取最大的非零阶 $d$。把一个槽换为 $u+v$ 后，减去分别放入 $u,v$ 的两项，按子集展开恰得 $B_{d+1}=0$。故 $B_d$ 对每组变量分别可加。
+
+将每个向量拆成坐标之和，至少一组坐标轴限制
+$h=B_d(x_1e_{i_1},\ldots,x_de_{i_d})$ 非零。它是箭头，$P=L(h)$ 也逐槽可加，因为式 (1) 的提升已校正加法，并置的结果逐分量提升。令某槽为零得每个字都含此字母。若出现两次或更多次，将其中一次换成新字母，所得混合字在可加等式左侧有唯一来源，在右侧没有。故
+\[
+ P=\sum_{\sigma\in S_d}b_\sigma X_{\sigma(1)}\cdots X_{\sigma(d)},
+ \qquad \widetilde h=c\,x_1\cdots x_d,\quad c=\sum_\sigma b_\sigma\ne0. \tag{2}
+\]
+
+这里 $c\ne0$ 来自 $h\ne0$ 和式 (1) 的可逆性，而不是自由多项式非零就必有非零交换化。若 $d=1$，对每条轴的限制都是数乘或零，由 $s$ 与数乘可交换，原限制也一样。$f$ 可加，按轴相加即线性，矛盾。因此 $d\ge2$。
+
+\key{比较一个字}
+式 (1) 只改变坐标且保持置换，故由 $\widetilde h$ 对称知 $h$ 对称，进而 $b_\sigma$ 全等于某个 $b$。把 $h$ 嵌入自身第一槽或末槽，对应先合并前 $d$ 个或后 $d$ 个输入。两者经式 (1) 都是 $c^2x_1\cdots x_{2d-1}$，故源中相等。比较
+\[
+                X_d X_1\cdots X_{d-1}X_{d+1}\cdots X_{2d-1}.
+\]
+左边内块连续且排法唯一，系数为 $b^2$；右边编号 $d$ 与 $d+1$ 被隔开，末组不能形成连续内块，系数为零。例如 $d=3$ 时，字 $31245$ 可分成 $(312)45$，却不能把 $3,4,5$ 圈成一个连续块。因此 $b^2=0$。
+\topic{底环什么时候容许非线性例外？}
+\key{引理 3 续证}
+因 $c=d!b$，已有 $c^2=0$。由式 (1) 及 $s$ 与数乘可交换，$\lambda c=0$ 当且仅当 $\lambda h=0$。后一条件迫使 $\lambda P=0$，即 $\lambda b=0$；逆向由 $c=d!b$ 显然。最后，$s(cx)=c\,s(x)$ 左侧等于 $cx$，故 $c\,s(x)=cx$，对逆级数也成立。于是
+\[
+       h=s^{-1}\Bigl(c\prod_i s(x_i)\Bigr)=c\prod_i s(x_i)=c\prod_i x_i.\qquad\square
+\]
+
+若 $k$ 约化，非零的 $c$ 与 $c^2=0$ 矛盾。反之线性箭头照原式提升即足够。定理 1 得证。这里没有在有限域上以点值插值，也没有把正特征的可加多项式直接当作线性式。
+
+\focus{\textbf{定理 4}\quad 给定 $k$，存在一个含全部线性箭头、允许并置、有非线性箭头并可自由算符化的子范畴，当且仅当存在
+\[
+             0\ne b\in k,\qquad b^2=0,\qquad 2:kb\to kb\ \text{单射}.\tag{3}
+\]
+若 $k$ 为 Noether 环，此条件等价于 $k[1/2]$ 非约化。}
+
+\key{证明}
+必要性由引理 3：若 $2\lambda b=0$，则 $\lambda c=0$，再得 $\lambda b=0$。反之设 $I=kb$，取每一分量为任意线性式加上下式的所有元组：
+\[
+       q(x)=\sum_i a_{ii} x_i^2+2\sum_{i<j} a_{ij}x_ix_j,\qquad
+       a_{ij}=a_{ji}\in I .
+\]
+由式 (3)，对称矩阵 $A=(a_{ij})$ 唯一。将 $q$ 提升为 $\sum_{i,j}a_{ij}X_iX_j$。线性预代入 $U$ 在两侧都对应 $U^{\mathsf T}AU$，线性后合成对应矩阵的线性组合。因 $I^2=0$，二次项代入二次项的所有贡献都为零，故得到封闭子范畴及相容提升。它含 $bx^2$。
+
+满足式 (3) 的 $b$ 在局部化中仍非零。反之若局部化有非零平方零元，清分母并乘适当的 $2$ 的幂，可得 $x\in k$ 满足 $x^2=0$ 且局部化后非零。若 $k$ 是 Noether 环，取 $n$ 使 $\ann(2^nx)=\ann(2^{n+1}x)$，则 $b=2^nx$ 满足式 (3)。\done
+
+\where{例如 $\mathbf Z/9$ 可取 $b=3$，而 $\mathbf Z/4$ 虽非约化却不行。不能随意删去 Noether 条件：取 $k=\prod_{n\ge1}\mathbf Z/2^{2n}$，元 $(2^n)_n$ 平方为零且局部化后非零。但对任何非零主理想，投影到某个非零分量再乘适当的 $2$ 的幂，即得该理想内非零的二阶加法挠元。}
+
+\topic{加法无挠时，判定给定的子范畴}
+设 $k$ 的加法群无挠，$\C$ 仍允许并置。令 $I$ 是所有分量中次数至少为二的系数生成的理想。多重指标 $\alpha$ 对应的不同字数记作 $m_\alpha=|\alpha|!/\prod_i\alpha_i!$。
+
+\focus{\textbf{定理 5}\quad $\C$ 可相容提升，当且仅当 $I^2=0$ 且各非线性单项 $a_\alpha x^\alpha$ 都满足 $a_\alpha\in m_\alpha k$。若 $k$ 是 $\mathbf Q$-代数，只检验 $I^2=0$ 即可。}
+
+\key{必要性}
+由 $s(2t)=2s(t)$ 和无挠性，第 2 节的 $s$ 为恒等。$L$ 保持同源标量箭头的线性组合。给定非零标量值箭头 $f$，置 $D=\deg f$。由 $B_{D+1}=0$ 得 $L(f)$ 没有长度超过 $D$ 的字。否则对某个长字的各位置着色，用全 $D+1$ 种颜色，差分中对应的带颜色字唯一来自原字且系数不变，矛盾。
+
+逐变量代入 $0,1,\ldots,D$ 倍该变量。对这些箭头作线性组合，用各 Vandermonde 矩阵的伴随矩阵提取一项，可得某个非零整数 $t$ 使
+\[
+        t a_\alpha x^\alpha\in\C,\qquad
+        L(t a_\alpha x^\alpha)=t\,L(f)_\alpha .
+\]
+右端下标指字母重数。这里 $t$ 可取各行列式之积，不用在 $k$ 中除法。
+
+对 $a_\alpha\ne0$，令 $d=|\alpha|\ge 2$。把 $x_i$ 换成 $\alpha_i$ 个新变量的和（空和取零），用置零的容斥只留每个新变量都出现的部分。在源中得到
+$u x_1\cdots x_d$，其中 $u=t a_\alpha\prod_i\alpha_i!$。由置换不变性，提升中各排列字等系数。每个排列字唯一来自原重数字，将同组新字母还原即可。因此 $t L(f)_\alpha$ 的各字系数也相同。由无挠性消去 $t$，再把 $m_\alpha$ 个等系数字交换化相加，即得 $a_\alpha\in m_\alpha k$。
+
+对任意两个这样提取的乘法，设元数分别为 $d,e\ge2$，系数为 $u,v$，提升中各排列字系数为 $b,b'$。把后者嵌入前者的首槽。复合在源中完全对称，但提升中顺序字的系数为 $bb'$，交换编号 $e,e+1$ 后内块不再连续，系数为零。故 $uv=d!e!bb'=0$，消去非零整数因子得原两系数之积为零。
+
+\key{充分性}
+每个重数的字均赋系数 $a_\alpha/m_\alpha\in k$。嵌入 $k\otimes_{\mathbf Z}\mathbf Q$ 后，这是通常的对称化，与线性代入相容。此时所有非线性字系数都在扩张理想中，因 $I^2=0$，复合只剩线性预、后代入的贡献。等式由嵌入返回 $k$，给出真正的多项式提升。\done
+
+\where{若所有箭头次数 $\le M$ 且乘 $M!$ 单射，同一判据仍成立。由 $s(x+y)=s(x)+s(y)$ 对 $2\le j\le M$ 比较 $x^{j-1}y$ 得 $j s_j=0$，故 $s$ 到 $M$ 阶为恒等。差分仍使 $L(f)$ 无高于 $M$ 次的项，所以其交换化就是 $f$。上述消去只涉及 $1$ 到 $M$ 的因子，充分性则嵌入 $k[1/M!]$ 即可。}
+
+\topic{空出低次项后，障碍最早在哪一阶？}
+回到任意非零交换幺环 $k$。固定 $N\ge1,\ d\ge2$。源中取所有只含一次及 $d$ 至 $N$ 次项的保零元组，复合截到 $N$ 次；自由侧允许所有无常数项的 $N$ 阶元组，按字长截断。此处标记限为保零的可逆交换截断元组。源范畴对复合封闭。
+
+\focus{\textbf{定理 6}\quad 此完整截断范畴有相容提升，当且仅当
+\[
+       N<d\qquad\text{或}\qquad d\le N\le 2d-2\ \text{且}\ N!\in k^\times .
+\]
+这里要求从截断范畴本身出发，并非仅对原来的复合等式作有限阶检验。}
+
+\key{证明}
+直接在 $N$ 阶使用第 2 节第一步的投影归一化，无须平移或校正加法。记 $m_j=x_1\cdots x_j$，$d\le j\le N$。零映射与变量置换均由投影和一元箭头逐分量确定。将任一变量置零得到零，故 $G(m_j)$ 中每个字必须包含全部 $j$ 个字母。其 $j$ 次部分由对称性和交换化确定为
+\[
+         P_j=b_j\sum_{\sigma\in S_j} X_{\sigma(1)}\cdots X_{\sigma(j)},
+         \qquad j!b_j=1 .
+\]
+取 $j=N$ 即得阶乘条件。若 $N\ge 2d-1$，将 $m_d$ 嵌入自身的首槽与末槽。外层各字都用到内槽，故 $2d-1$ 次只来自 $P_d$ 嵌入 $P_d$。第 3 节的字给出 $b_d^2=0$，与 $d!b_d=1$ 矛盾。
+
+若 $N<d$ 则只剩线性箭头。其余允许的情形中，各 $j!$ 可逆，故对 $j$ 个线性形式的乘积取所有次序的平均。此法对称且多线性，按单项式展开即得良定义的提升，与线性预代入及线性后合成均相容。任何非线性项进入另一非线性项都至少有 $2d-1$ 次，截断后全消失。故提升保持复合及恒等。\done
+
+\key{两个检验}
+$d=2$ 恢复\src{46-operatorization/operatorization.tex\#L241}{原稿 46 的二次界限}。取 $d=3$，在 $\mathbf F_5$ 上三、四阶可行，五阶失败；在 $\mathbf Q$ 上五阶也失败，说明即使所有阶乘可逆，嵌套的障碍仍在。
+
+\where{与定理 5 对照：在 $k=\mathbf Z[\eps]/(\eps^2)$ 上，所有线性项加任意 $\eps$ 倍二次项组成的范畴虽满足 $I^2=0$，但 $\eps xy$ 无法对称提升。要求交叉项系数属于 $2\eps k$ 即得到第 4 节的可提升例子。K23 仍保留一般子范畴，以及有加法挠元时给定并置子范畴的判定问题。}
+\end{document}

@@ -4,7 +4,7 @@
 
 ## 收录范围
 
-以可单独回答的问题为单位。沿用 [v4 纲领](../reading/v4/RESEARCH.md) 的 42 项和题号，按篇补入已解决的核心问题、反例、后续讨论与原稿 15–74。旧版纲领作为历史记录保留。定义、例题中的引导问句和重复表述归到相应题目，跨篇复核见 [v5 总审计](../reading/v5/AUDIT.md) 和各卷证据表，v4 逐节证明细节见[原审校记录](../reading/v4/AUDIT.md)。讨论中的建议用“讨论”标注，须与正文已经证明的结论区分。
+以可单独回答的问题为单位。沿用 [v4 纲领](../reading/v4/RESEARCH.md) 的 42 项和题号，按篇补入已解决的核心问题、反例、后续讨论与原稿 15–75。旧版纲领作为历史记录保留。定义、例题中的引导问句和重复表述归到相应题目，跨篇复核见 [v5 总审计](../reading/v5/AUDIT.md) 和各卷证据表，v4 逐节证明细节见[原审校记录](../reading/v4/AUDIT.md)。讨论中的建议用“讨论”标注，须与正文已经证明的结论区分。
 
 | 原稿 | 主题与入口 |
 | --- | --- |
@@ -82,6 +82,7 @@
 | 72 | [几何实现](records.md#a22)、[层化不变性](records.md#a23)、[闭支集](records.md#a24)、[切方向](records.md#a25)、[余切模](records.md#a26)、[信息损失](records.md#a27)、[恢复](records.md#a28)、[理想提升](records.md#a29)、[维数](records.md#a30)、[射影嵌入](records.md#c44)、[相交](records.md#d14)、[曲线检测](records.md#d15) |
 | 73 | [全部系统箭头](records.md#f25)、[几何实现](records.md#f26)、[开限制](records.md#f27)、[开子对象](records.md#f28)、[形式扩充](records.md#f29)、[局部粘合](records.md#f30)、[层化](records.md#f31)、[跨系统比较](records.md#f32)、[群作用对照](records.md#f33)、[测试选择](records.md#f34)、[几何完备化](records.md#f35)、[无穷小恢复](records.md#f36)、[相交](records.md#f37) |
 | 74 | [自然运算](records.md#f38)、[仿射伴随](records.md#f39)、[局部完备化](records.md#f40)、[内部开集](records.md#f41)、[实现比较](records.md#f42)、[模型恢复](records.md#f43)、[局部扩充](records.md#f44)、[零维测试反例](records.md#f45)、[有限图](records.md#a28)、[原问题 F34–F37](records.md#f34) |
+| 75 | [并置与自由算符化](records.md#k23)、[缺次截断](records.md#k20) |
 
 ## 随研究更新
 
@@ -98,6 +99,13 @@ python3 research/index.py --check
 校验覆盖 v4 题号保留、锚点、状态、关联目标、本地文件、源码行号范围和汇总一致性。移动源码段落后仍须人工复核链接指向的命题。
 
 ## 修订记录
+
+### 2027-01-02　原稿 75 · 多项式并置与自由算符化
+
+[K23](records.md#k23) 从待研究改为部分，保留一般子范畴的分类问题。[K20](records.md#k20) 补入缺次截断的判据，原状态与 v5 历史记录不变。
+
+- [定理 1](../raw/75-free-lifts/free-lifts.tex#L68)处理所有约化环，包括有限域。[不要求并置的例子](../raw/75-free-lifts/free-lifts.tex#L70)保留非线性箭头。[引理 2](../raw/75-free-lifts/free-lifts.tex#L83)先校正投影再按字长校正加法；[引理 3](../raw/75-free-lifts/free-lifts.tex#L112)用最高非零差分取代域上的插值，并以[嵌套字](../raw/75-free-lifts/free-lifts.tex#L138)和[零化子](../raw/75-free-lifts/free-lifts.tex#L145)限制乘法系数。
+- [定理 4](../raw/75-free-lifts/free-lifts.tex#L153)判定某个非线性例子是否存在。[定理 5](../raw/75-free-lifts/free-lifts.tex#L174)判定加法无挠环上给定的并置子范畴，另有[次数有界版](../raw/75-free-lifts/free-lifts.tex#L194)。[定理 6](../raw/75-free-lifts/free-lifts.tex#L199)比较阶乘可逆与两次非线性代入造成的不同障碍。
 
 ### 2027-01-02　原稿 74 · 抽象广义空间的内部代数与几何
 

@@ -330,10 +330,12 @@ flowchart TD
   K24 -->|截断塔诱导表示对应| K05["K05 矩阵测试反例"]
   K06["K06 有限维表示的交核"] -.-> K24
   K18 -.-> K20["K20 保持复合的障碍"]
-  K20 -.-> K23["K23 限制可提升的态射"]
+  K20 -.-> K23["K23 并置与可提升的态射"]
 ```
 
 [原稿 61](raw/61-commutator-towers/commutator-towers.pdf) 在同一族中比较 [K22](research/records.md#k22) 和 [K24](research/records.md#k24)：原代数记住整个多项式，逐阶商只记住常数项。有限维表示虽能分离元素，也不能区分这族中的所有代数。检测维数见第 6 节，双向字长判据见第 7、9 节。
+
+[原稿 75](raw/75-free-lifts/free-lifts.pdf) 比较同一对输出能否并置。[K23](research/records.md#k23) 在约化环上有并置时只允许线性映射；不要求并置时，域上有非线性例子。第 4 节问哪些底环允许例外，第 5 节判定加法无挠环上给定的并置子范畴。
 
 **抽象广义空间的开限制与粘合**
 
@@ -430,7 +432,7 @@ flowchart TD
 | 矩阵环上的射影几何 | [K09](research/records.md#k09) 用行空间描述每个秩层，最高秩对应幺模行 | [K14](research/records.md#k14) 追问保持秩和包含关系的双射何时能延拓到所有测试代数。 |
 | 矩阵表示能恢复什么 | [K05](research/records.md#k05) 给出全部有限阶矩阵测试都无法区分的代数 | [K06](research/records.md#k06) 计算有限维模遗忘函子的自然自同态环，区分分离元素与恢复代数。 |
 | 交换空间的算符化 | [K17](research/records.md#k17) 给出典范延拓，[K18](research/records.md#k18) 刻画仿射提升。[K19](research/records.md#k19) 允许任意子函子，[K21](research/records.md#k21) 要求在指定射影空间内可表闭 | [K22](research/records.md#k22) 按标记分类，[K24](research/records.md#k24) 考察逐阶商，[K25](research/records.md#k25) 考察层化。 |
-| 多项式的相容提升 | [K20](research/records.md#k20) 在三次截断中排除全部保原点多项式的相容提升，并判定二次情形 | [原稿 46 定理 6](raw/46-operatorization/operatorization.tex#L257) 处理线性映射，[K23](research/records.md#k23) 追问可加入哪些非线性态射。 |
+| 多项式的相容提升 | [K20](research/records.md#k20) 在三次截断中排除全部保原点多项式的相容提升，并判定二次情形 | [K23](research/records.md#k23) 对允许并置的情形给出约化环与加法无挠环上的判据。[原稿 75 定理 6](raw/75-free-lifts/free-lifts.tex#L199) 处理缺次截断。 |
 
 <!-- index -->
 
@@ -450,10 +452,10 @@ flowchart TD
 | [H　纯净生成性与闭包](research/records.md#h01) | 0 | 1 | 6 | 3 | 10 |
 | [I　纯净参数空间与子模空间](research/records.md#i01) | 2 | 0 | 4 | 0 | 6 |
 | [J　参数化广义空间族](research/records.md#j01) | 7 | 2 | 31 | 8 | 48 |
-| [K　非交换广义空间](research/records.md#k01) | 2 | 5 | 17 | 1 | 25 |
-| **合计** | 19 | 18 | 196 | 33 | 266 |
+| [K　非交换广义空间](research/records.md#k01) | 3 | 4 | 17 | 1 | 25 |
+| **合计** | 20 | 17 | 196 | 33 | 266 |
 
-### 部分（19）
+### 部分（20）
 
 - [A04](research/records.md#a04)　严格相容的有限检验
 - [A05](research/records.md#a05)　局部闭包的有效计算
@@ -473,9 +475,10 @@ flowchart TD
 - [J27](research/records.md#j27)　混合方向给出的微分模比较映射何时可逆，是否等于诱导同态的微分？
 - [J38](research/records.md#j38)　一般 Noether 环上的有限代数能否由张量对角整体恢复？
 - [K22](research/records.md#k22)　固定交换化后，如何分类有限表示的仿射算符化？
+- [K23](research/records.md#k23)　哪些包含线性映射的多项式子范畴允许相容的自由算符化？
 - [K24](research/records.md#k24)　交换子理想的全部逐阶商在什么条件下能恢复原算符化？
 
-### 待研究（18）
+### 待研究（17）
 
 - [A29](research/records.md#a29)　有限型仿射图上哪些相容根理想系统能提升为严格理想系统？
 - [A30](research/records.md#a30)　何时底空间局部维数、茎的 Krull 维数与切空间维数相等？
@@ -493,7 +496,6 @@ flowchart TD
 - [K13](research/records.md#k13)　固定万有代表的一次项轨道后，还能有多少个保零态射？
 - [K14](research/records.md#k14)　矩阵点上保持秩与包含关系的双射族何时可延拓为轨道自同构？
 - [K15](research/records.md#k15)　只按指定中心子环的单位缩放时，能否从射影零点函子恢复高次方程？
-- [K23](research/records.md#k23)　哪些包含线性映射的多项式子范畴允许相容的自由算符化？
 - [K25](research/records.md#k25)　交换限制和两种典范算符化何时与层化相容？
 
 ### 已证（196）
