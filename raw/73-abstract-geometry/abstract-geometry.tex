@@ -1,0 +1,408 @@
+% !TeX program = xelatex
+% UTF-8. Run XeLaTeX twice. Fonts: Noto Serif CJK SC and Noto Sans CJK SC.
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec,amsmath,amssymb,mathtools,array,booktabs,xcolor,fancyhdr,lastpage}
+\usepackage[left=25mm,right=25mm,top=25.5mm,bottom=24mm,headheight=26pt,headsep=8mm,footskip=12mm]{geometry}
+\definecolor{ink}{HTML}{193749}
+\definecolor{accent}{HTML}{006966}
+\definecolor{muted}{HTML}{506577}
+\definecolor{wash}{HTML}{EEF6F5}
+\definecolor{ochre}{HTML}{AB4C24}
+\usepackage[unicode,colorlinks,urlcolor=accent,linkcolor=accent,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={抽象广义空间的几何结构},pdfsubject={广义空间原始笔记 73 · 测试、开限制与局部粘合}}
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\newfontfamily\refroman{Latin Modern Roman}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1.4pt
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}广义空间\quad{\color{accent} / }\quad 抽象几何与开限制}
+\fancyhead[R]{\small\sffamily\color{accent}原始笔记\quad 73}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}抽象广义空间的几何结构}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage\enspace{\color{muted}/\enspace\pageref*{LastPage}}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\linespread{1.29}\raggedbottom\emergencystretch=3em
+\newcommand{\topic}[1]{\clearpage\section[#1]{\color{ink}\sffamily #1}}
+\newcommand{\key}[1]{\par\smallskip{\sffamily\bfseries\color{accent}#1}\quad}
+\newcommand{\focus}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}%
+\noindent\colorbox{wash}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\K}{\mathcal K}
+\newcommand{\G}{\mathsf{GSp}(\K)}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\T}{\mathcal T}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\LRS}{\mathbf{LRS}}
+\newcommand{\Set}{\mathbf{Set}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\co}{\C^{\mathrm{open}}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\iso}{\xrightarrow{\sim}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ra}{\longrightarrow}
+\newcommand{\rr}{\rightrightarrows}
+\newcommand{\src}[2]{\href{https://github.com/iH-3/General-Space/blob/f1cea6312fc9d49953ec643dc153e86689c770d9/raw/#1}{#2}}
+\newcommand{\stacks}[1]{\href{https://stacks.math.columbia.edu/tag/#1}{\textsf{Stacks, Tag #1}}}
+\newcommand{\where}[1]{\par\smallskip{\small\color{muted}#1\par}}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Nat}{Nat}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Fun}{Fun}
+\DeclareMathOperator{\Op}{Op}
+\DeclareMathOperator{\Lan}{Lan}
+\DeclareMathOperator*{\colim}{colim}
+\DeclareMathOperator{\Siv}{Siv}
+\begin{document}
+{\sffamily\bfseries\color{ink}\LARGE 抽象广义空间的几何结构\par}
+{\sffamily\color{accent}广义空间原始笔记 73\quad 2027 年 1 月 2 日\quad 测试、开限制与局部粘合}
+
+\section[从广义点到几何实现]{\sffamily\color{ink}从广义点到几何实现}
+从一条直线删去原点，还能用原来的测试描述它吗？所有线性映射都经过原点。若只看像落在开集内的线性测试，去原点直线和空集给出的答案完全相同。即使测试能恢复每个线性空间和每个线性映射，局部几何也可能丢失。
+
+\focus{第 3--6 节分别判定模型的开集能否由测试恢复、相应开子空间能否在原范畴中实现。第 7--10 节讨论怎样补入开限制，以及怎样从测试对象上的粘合推出一般空间上的粘合。第 13 节用有限群作用检验实现丢失的信息。}
+
+\key{约定}取有严格终对象 $\one$ 的严格 $2$-范畴 $\K$，置 $\Gamma(X)=\K(\one,X)$。按\src{10-higher-spaces/higher.tex\#L46}{原稿 10}，$\G$ 的对象为 $(X,x:\one\to X)$，箭头为
+\[
+ (f,\alpha):(X,x)\to(Y,y),\qquad f:X\to Y,\quad \alpha:f_!x\to y,\quad f_!=\Gamma(f).
+\]
+复合比较为 $\beta\circ g_!\alpha$。从 $(f,\alpha)$ 到 $(g,\beta)$ 的二阶态射为满足 $\beta\circ(\theta x)=\alpha$ 的 $\theta:f\Rightarrow g$。除明确讨论二阶态射外，保留全部一阶态射，不按同构取商。固定系统时只用 $f=1_X$，所得范畴为 $\C=\Gamma(X)$。
+
+\key{命题 1\quad 广义点与筛}从 $(\one,1_{\one})$ 到 $(X,x)$ 的态射范畴为 $\C_{/x}$，因为二阶态射恰为交换三角形。以 $x$ 为靶且对预合成封闭的箭头族称为筛。筛格 $\Siv(x)$ 的并、交逐项计算，故有限交分配于任意并。沿 $a\mapsto\alpha\circ f_!a$ 取逆像保持这些运算，并与复合相容。含 $1_x$ 的筛必是全筛，所以并为全筛的族必有一项为全筛。
+
+\key{定理 1\quad 全部系统箭头的限制}从 $\G$ 到拓扑空间的普通函子，其值或者全空，或者全非空。事实上，任意两对象间可取 $f=y\circ {!}_X$ 和比较 $1_y$，反向同理，而非空空间不能连续映到空空间。故下文先在固定系统中实现，再于第 12 节检验哪些系统箭头可用。\done
+
+\topic{固定系统中的测试与恢复}
+\key{定义 1\quad 几何测试系统}选取一对函子
+\[
+                    \C\xleftarrow{\ i\ }\T\xrightarrow{\ S\ }\LRS .
+\]
+$iT$ 是测试对象，$S(T)$ 是它的几何模型。$\LRS$ 为局部环化空间及局部态射的范畴。也可固定共同的底空间，在相应切片中计算。若只考虑拓扑空间，以下余极限构造保留底空间部分即可。
+
+\key{大小与方向}在足够大的宇宙中使 $\T$、用到的元素范畴和筛为小，必要时另升宇宙取函子范畴。写 $\widehat\T=\Fun(\T^{\op},\Set)$，$h_T=\T(-,T)$。预层 $P$ 的元素范畴 $\int P$ 的对象是 $(T,a)$，其中 $a\in P(T)$。箭头 $(D,b)\to(T,a)$ 是满足 $b=P(u)a$ 的 $u:D\to T$，下文简写为 $b=au$。
+
+\key{定义 2\quad 测试预层}对 $x\in\C$ 置
+\[
+                N x(T)=\Hom_\C(iT,x),\qquad \T_x=\int Nx .
+\]
+此时 $au=a\circ i(u)$。写 $N=N_i$。区分两个假设：$i$ 全忠实时有 $N(iT)\simeq h_T$；$i$ 稠密指 $N$ 全忠实。两者在证明中用途不同。
+
+\key{定理 2\quad 稠密性}函子 $i$ 稠密当且仅当对每个 $x$，所有 $a:iT\to x$ 组成的典范余锥是余极限余锥，即
+\[
+                         x\simeq\colim_{(T,a)\in\T_x}iT .
+\]
+\textbf{证明}\quad 从该图到 $y$ 的余锥恰为一族 $b_a:iT\to y$，满足 $b_{au}=b_a i(u)$。这就是一个自然变换 $Nx\to Ny$。沿余锥预合成的映射是 $\Hom_\C(x,y)\to\Nat(Nx,Ny)$。对每个 $y$ 双射恰为所述泛性质，故无需预设 $\C$ 余完备。\done
+
+\key{例 2.1\quad 仿射测试}设 $R$ 为交换幺环，取 $\T=\mathbf{Aff}_R$，$\C=\widehat\T$，$i$ 为 Yoneda 嵌入，$S(\Spec A)=\Spec A$。此时 $N$ 同构于恒等函子，$P(\Spec A)$ 即广义 $R$-空间的 $A$ 值点。选取 $i$ 为任意范畴的恒等函子时，$N$ 则为该范畴的 Yoneda 嵌入。
+
+\where{固定系统与取值变化的关系见\src{11-abstract-morphisms/properties.tex\#L50}{原稿 11 第 1--2 节}。用 $\K=\mathbf{Cat}$ 时任一小范畴都可取作 $\Gamma(X)$。仿射测试的方向见\src{72-geometric-realization/geometric-realization.tex\#L72}{原稿 72 第 1 节}。}
+
+\topic{相容截面为什么给出局部环}
+\key{定义 3\quad 几何实现}给预层 $P\in\widehat\T$，沿 $\int P$ 把每个 $(T,a)$ 换成 $S(T)$、每支 $u$ 换成 $S(u)$。记此图在 $\LRS$ 中的余极限为 $\rho_S P$。
+
+\key{定理 3\quad 相容截面与泛性质}上述余极限存在。对任意 $Z\in\LRS$，令 $h_Z^S(T)=\Hom_{\LRS}(S(T),Z)$，沿 $S(u)$ 预合成。则自然地有
+\[
+ \rho_S P=\colim_{(T,a)\in\int P}^{\LRS} S(T),\qquad
+ \boxed{\ \Hom_{\LRS}(\rho_S P,Z)\simeq\Nat(P,h_Z^S)\ } .
+\]
+固定系统中的实现取 $\rho x=\rho_S(Nx)$。此定理不要求 $i$ 稠密或全忠实。
+
+\textbf{证明}\quad \textbf{第一步，点与开集。} 在全部 $|S(T)|$ 的带标记不交并中，按
+\[
+           (D,au,q)\sim(T,a,S(u)q)\qquad (u:D\to T)
+\]
+生成等价关系。给商集 $B$ 终拓扑。记 $j_a:|S(T)|\to B$，$U_a=j_a^{-1}U$。一个子集 $U$ 开恰当且仅当各 $U_a$ 开。这是拓扑空间中的余极限。
+
+\textbf{第二步，层。} 在开集 $U$ 上置
+\[
+ \OO_B(U)=\left\{(s_a)\in\prod_{(T,a)}\OO_{S(T)}(U_a):
+                    s_{au}=S(u)^*s_a\ \text{对所有 }u\right\}. \tag{1}
+\]
+这里 $U_{au}=S(u)^{-1}U_a$。匹配族在各分量唯一粘合。所得两种换基结果在覆盖上相等，故相等。空开上是零环，空图给空空间。
+
+\textbf{第三步，局部性。} 各 $s_a$ 的芽可逆的点组成开集 $D(s_a)$。局部同态保持并反映单位，故 $D(s_{au})=S(u)^{-1}D(s_a)$。沿等价链逐边检验，这些开集恰为同一开集 $D(s)\subseteq U$ 的逆像，逆元在其上相容。对 $p=j_a(q)$，式 (1) 投影诱导
+\[
+                          \OO_{B,p}\longrightarrow\OO_{S(T),q}.
+\]
+若像可逆，取源芽的代表 $s$，则 $p\in D(s)$，故源芽可逆。非单位集恰为右侧极大理想的逆像，因而是一个真理想，源环局部。各 $j_a$ 都成为局部态射。
+
+\textbf{第四步，泛性质。} 到 $Z$ 的相容族 $g_a$ 唯一给出连续映射 $g:B\to|Z|$，开集上的截面拉回为 $s\mapsto(g_a^\sharp s)_a$。在 $p=j_a(q)$ 处，茎同态再复合上式即为 $g_a$ 的局部同态，故第一箭头反映单位。由点的联合满性和 (1) 得唯一性。这样的族恰为 $P\to h_Z^S$，且对应自然。\done
+
+\topic{开限制与余极限}
+\key{定义 4\quad 开子预层}对 $U\subseteq|\rho_S P|$ 开，置 $P_U(T)=\{a\in P(T):U_a=|S(T)|\}$。因 $U_{au}=S(u)^{-1}U_a$，得到子预层。对 $V\subseteq |S(T)|$ 开，特别有
+\[
+ I_T(V)=(h_T)_V,\qquad
+ I_T(V)(D)=\{u:D\to T:\ |S(u)|(|S(D)|)\subseteq V\}.
+\]
+这里用 $\rho_S h_T\simeq S(T)$，因为 $\int h_T$ 有终对象 $(T,1_T)$。令 $\rho_S(P_U)\to(\rho_S P)|_U$ 为各 $j_a$ 限制目标所得的映射。
+
+\key{定理 4\quad 开限制判据}以下两种要求等价：
+\[
+\begin{array}{rll}
+(\mathrm L)&\rho_S I_T(V)\iso S(T)|_V &\text{对所有 }T,V,\\[2pt]
+(\mathrm L')&\rho_S(P_U)\iso(\rho_S P)|_U &\text{对所有 }P,U .
+\end{array}
+\]
+\textbf{证明}\quad 由 $(\mathrm L')$ 取 $P=h_T$ 得 (L)。反向分两步。
+
+\textbf{一、限制测试。} 沿 $(D,au)\to(T,a)$ 后合成 $u$ 将 $I_D(U_{au})$ 送入 $I_T(U_a)$。由此得到
+\[
+                       \colim_{(T,a)\in\int P}I_T(U_a)\iso P_U . \tag{2}
+\]
+在 $E$ 上，代表 $(T,a,v:E\to T)$ 送往 $av$。它与 $(E,av,1_E)$ 沿 $v$ 等价，后者合法因 $av\in P_U(E)$。所有关系保持 $av$，且对应与预合成交换。
+
+\textbf{二、限制几何余锥。} 原等价链若有一点映入 $U$，全链都在各 $U_a$ 内，故受限图的点商恰为 $U$。对子集 $W\subseteq U$，各 $W_a$ 在 $U_a$ 中开等价于在 $|S(T)|$ 中开，故终拓扑为相对拓扑。在该开集上，式 (1) 的分量和相容式逐项不变，因而局部环化空间结构也相同。
+
+由定理 3，$\rho_S$ 是左伴随，保持余极限。对 (2) 逐项使用自然的 (L) 和第二步，得
+\[
+        \rho_S(P_U)\simeq\colim_{(T,a)}S(T)|_{U_a}\simeq(\rho_S P)|_U .
+\]
+复合在每个测试上就是原典范映射。\done
+
+\key{推论 4.1\quad 正则函数}令 $\mathcal A(T)=\Gamma(S(T),\OO_{S(T)})$。式 (1) 在全开上给出 $\Gamma(\rho_S Q,\OO)=\Nat(Q,\mathcal A)$。在 (L) 下取 $Q=P_U$ 即得 $\OO_{\rho_S P}(U)\simeq\Nat(P_U,\mathcal A)$，与开限制相容。
+
+\where{(L) 和 $(\mathrm L')$ 都要求指定的比较为同构。第二步只处理余极限的开限制；推及任意拉回会出错，见反例 8.3。另须区分 $P_\varnothing$ 和空预层。若 $S(T)=\varnothing$，每个 $a\in P(T)$ 都属于 $P_\varnothing(T)$。}
+
+\topic{只用开基检验局部模型}
+\key{推论 4.2\quad 开基判据}对每个 $T$ 任选 $|S(T)|$ 的一组开基 $\mathcal B_T$。在 (L) 中只检验所有基开集就足够。不要求基在交或逆像下封闭。
+
+\textbf{证明}\quad 设 $V\subseteq|S(T)|$ 开，给定任意 $\tau:I_T(V)\to h_Z^S$。对每个 $B\in\mathcal B_T$、$B\subseteq V$，由基开集上的 (L) 和定理 3，$\tau$ 唯一给出 $g_B:S(T)|_B\to Z$。任意两个基开的交上，两种限制在交中的每个更小基开上一致，因为其对应的变换都是 $\tau$ 的限制。局部态射可在源开覆盖上粘合，故得到唯一的 $g:S(T)|_V\to Z$。
+
+还需对任意 $u:D\to T$ 且 $u\in I_T(V)(D)$ 核实 $gS(u)=\tau_D(u)$。用基开 $E\in\mathcal B_D$ 覆盖 $S(D)$，每个 $E$ 落在某个 $S(u)^{-1}B$ 中，其中 $B\subseteq V$ 如上。对每个 $v\in I_D(E)(F)$ 有 $uv\in I_T(B)(F)$。两态射预合成 $S(v)$ 后都等于 $\tau_F(uv)$。由 $E$ 上的 (L) 知两者在 $E$ 上相同。空源时唯一性自动成立。对 $Z$ 用 Yoneda 引理即得 (L)。\done
+
+\key{仿射主开}若 $I_T(B)$ 由 $b:T_B\to T$ 表示且 $S(b)$ 将 $S(T_B)$ 识别为 $S(T)|_B$，则该基开通过检验。对 $T=\Spec A$、$B=D(f)$，映入 $B$ 恰好要求 $f$ 的像可逆，故 $T_B=\Spec A_f$。这就把定理 4 和推论 4.1 应用于例 2.1，恢复\src{72-geometric-realization/geometric-realization.tex\#L122}{原稿 72 的结构层}。
+
+\key{反例 4.3\quad 只允许线性映射}取 $\T=\C$ 为域 $k$ 上有限维线性空间范畴，$i=\id$，$S(W)=\Spec\operatorname{Sym}_k(W^\vee)$。对 $V=\mathbb A^1_k\setminus\{0\}$，每个 $W\to k$ 都把原点送到原点，包括 $W=0$。故 $I_k(V)$ 是空预层，其实现为空，尽管 $i$ 全忠实且稠密。
+
+\key{开集怎样由筛识别}在 (L) 下，$V$ 是 $I_T(V)$ 中所有测试的像之并。因此 $V\mapsto I_T(V)$ 反映包含。若 $Q\subseteq P$ 沿每个 $a:h_T\to P$ 拉回为 $I_T(V_a)$，则 $V_{au}=S(u)^{-1}V_a$，因为两侧给出同一筛。按点商和终拓扑，这族开集唯一给出 $U\subseteq|\rho_S P|$ 开。在 $1_T$ 上检验即得 $Q=P_U$。反向由定义直接成立。\par
+\key{开集的并}$U\mapsto P_U$ 保持有限交且反映包含。但 $P_{U\cup V}$ 可以大于 $P_U\cup P_V$。例如取例 2.1 中两个非空仿射谱的不交并 $T$，以两个分量为 $U,V$。恒等测试属于 $(h_T)_{U\cup V}$，却不属于两项的并。第 9 节的覆盖筛正是用逐对象的并记录那些已落入某一个开集的测试。
+
+\where{可表开子函子的经典形式见 \stacks{01JI}。这里的开集对应于测试筛，原范畴中是否有相应对象另见下一节。}
+
+\topic{开子空间何时属于原范畴}
+本节设 $i$ 全忠实且稠密，$S$ 满足 (L)。于是 $N(iT)\simeq h_T$，$\rho(iT)\simeq S(T)$，而 $a:iT\to x$ 的实现恰为 $j_a$。以下用 $|x|$ 简记 $|\rho x|$。
+
+\key{定理 5\quad 开子空间的存在判据}给定 $U\subseteq|x|$ 开，以下条件等价。
+\begin{enumerate}
+\item 存在单态射 $m:x_U\hookrightarrow x$，其实现识别为 $(\rho x)|_U\hookrightarrow\rho x$，且任意 $g:z\to x$ 经过 $m$ 分解恰当且仅当 $|\rho g|(|z|)\subseteq U$。
+\item 子预层 $(Nx)_U$ 作为预层属于 $N$ 的本质像。
+\end{enumerate}
+
+\textbf{证明}\quad 由第一项在 $z=iT$ 上检验，因 $m$ 单，恰得 $N(x_U)\simeq(Nx)_U$。反向选取同构 $Nw\simeq(Nx)_U$，与包含复合。由 $N$ 全忠实，复合唯一提升为 $m:w\to x$。因 $N$ 忠实且 $Nm$ 单，$m$ 单。定理 4 沿这个包含给出所要求的开浸入。
+
+再用全忠实性，$g$ 经 $m$ 分解等价于 $Ng$ 经上述包含分解。后者等价于对每个 $a:iT\to z$，有 $|\rho g|j_a(|S(T)|)\subseteq U$。由点商构造，各 $j_a$ 的像联合覆盖 $|z|$。这就给出第一项，且分解唯一。\done
+
+\key{推论 5.1\quad 开拉回}当所需开子空间均存在时，沿 $g:z\to x$ 拉回 $x_U$ 得 $z_{|\rho g|^{-1}U}$。因为对任意 $t\to z$，两种分解都等价于复合到 $x$ 的像落入 $U$。同理 $(x_U)_V\simeq x_V$ 对开 $V\subseteq U$ 成立。这些同构在环境对象上唯一，故在连续限制中相容。
+
+\key{反例 5.2\quad 去原点平面}取 $\C=\T=\mathbf{Aff}_k$，$i=\id$，$S$ 取通常模型。主开判据保证 (L)。开集 $U=D(s)\cup D(t)\subseteq\Spec k[s,t]$ 的截面环为
+\[
+          k[s,t]_s\cap k[s,t]_t=k[s,t]\quad\text{在 }k(s,t)\text{ 中}.
+\]
+交式由层条件得到，等号由 $s,t$ 互素得到。若 $U$ 仿射，则包含在截面环上诱导同构，因而自身是同构，和漏掉原点矛盾。故 $(Nx)_U$ 无法由仿射对象表示。参见 \stacks{01IL}。
+
+\key{反例 5.3\quad 若只假设稠密}令 $\T=(A\to B)$，$\C=\Set$，$i$ 恒取单点，$S(A)=\varnothing$，$S(B)=\Spec k$。$Nx$ 为常值图，$N$ 全忠实，$i$ 却不全忠实。(L) 对全开显然，对 $B$ 的空开其筛为 $h_A$，故也成立。$\rho x$ 为按 $x$ 编号的单点谱的不交并。单点集的空开由空集表示且满足分解条件，但对应开子预层在 $A$ 上为单点，在 $B$ 上为空，不是常值图。因此定理 5 不能只留稠密性。
+
+\topic{在原范畴中补入形式开限制}
+本节从任意函子 $\rho:\C\to\LRS$ 出发。即使反例 4.3 中的模型不能用原测试恢复开集，仍可把开集本身记入对象。
+
+\key{定义 5\quad 形式开限制}记 $\co$ 的对象为 $(x,U)$，其中 $U\subseteq|x|$ 开，态射集为
+\[
+ \Hom_{\co}((x,U),(y,V))=
+       \{f:x\to y:\ |\rho f|(U)\subseteq V\}.
+\]
+箭头相等按 $\C$ 中的箭头判定。令 $\widetilde\rho(x,U)=(\rho x)|_U$，箭头取限制。这是反变偏序值函子 $x\mapsto\Op(|x|)$ 的 Grothendieck 构造，逆像给出重索引。
+
+\key{定理 6\quad 形式开限制的性质}全开嵌入 $J:x\mapsto(x,|x|)$ 全忠实，且 $\widetilde\rho J=\rho$。对开集 $W\subseteq V$，沿任意 $f:(x,U)\to(y,V)$ 有
+\[
+       (x,U)\times_{(y,V)}(y,W)
+           \simeq(x,U\cap|\rho f|^{-1}W).
+\]
+在同一范畴内，沿 $W\subseteq V\subseteq U$ 先后限制 $(x,U)$，所得对象就是 $(x,W)$。
+
+\textbf{证明}\quad 在全开上对箭头没有附加条件。开包含的底层箭头为 $1_y$，故为单态射。对 $g:(z,B)\to(x,U)$，$fg$ 能经 $(y,W)$ 分解恰当且仅当 $|\rho g|(B)$ 落入右端所示开集；分解的底层箭头唯一。取 $f$ 为开包含即得重复限制公式。\done
+
+\key{反例 6.1\quad 两次扩充的比较}若对整个范畴再次作上述构造，有函子
+\[
+ \mu:(\co)^{\mathrm{open}}\longrightarrow\co,\qquad
+               ((x,U),V)\longmapsto(x,V).
+\]
+它保几何实现、忠实且在对象上满。它可能不满。取 $\C$ 为有限集范畴，实现为按元素编号的 $\Spec k$ 的不交并。令 $x=\{0,1\}$，$V=\{0\}$。从 $((x,x),V)$ 到 $((x,V),V)$ 的箭头须满足 $f(x)\subseteq V$，故压平后 $(x,V)$ 的恒等没有原像。
+
+\key{两个伴随}令 $K(x,V)=((x,V),V)$，$H(x,V)=((x,|x|),V)$，箭头仍取原箭头。则 $K\dashv\mu\dashv H$。从 $K(x,V)$ 映到 $((y,B),W)$，两项限制合为 $|\rho f|(V)\subseteq W$，因 $W\subseteq B$。映到 $H(y,W)$ 时对中间开集的限制自动满足。两次 Hom 对应都保持原箭头，故自然。
+
+\focus{合并同一对象上的连续开限制只用拉回公式。对整个范畴重复扩充还保留了中间开集对箭头的约束，遗忘这项约束通常不能给出等价。}
+
+\topic{形式开限制的泛性质}
+给定一个已有开限制的几何系统，如何把 $\C$ 上的函子延拓到 $\co$？下面只要求延拓保持指定的开限制。
+
+\key{笛卡尔提升}给定 $p:\D\to\LRS$。称 $c:d'\to d$ 在 $u:p(d')\to p(d)$ 上方为笛卡尔箭头，若每当 $b:e\to d$ 及 $v:p(e)\to p(d')$ 满足 $p(b)=uv$，就有唯一的 $a:e\to d'$ 满足 $ca=b$ 且 $p(a)=v$。假设每个 $d$ 沿 $p(d)$ 的每个开包含均有选定的这种提升，全开取恒等。
+
+\key{命题 6.2\quad 保持开限制的延拓}沿 $J$ 限制函子给出等价
+\[
+ J^*:\Fun^{\mathrm{open}}_{/\LRS}(\co,\D)
+          \xrightarrow{\ \simeq\ }\Fun_{/\LRS}(\C,\D).
+\]
+左侧要求把 $(x,V)\to(x,U)$ 这类形式开包含送到 $p$-笛卡尔箭头。两边的自然变换都要求投影为恒等。$\co$ 自身的形式开包含也是 $\widetilde\rho$-笛卡尔的，因为像落入小开集便可分解，局部环化空间中的开包含是单态射。
+
+\textbf{证明}\quad 给定 $pF=\rho$，选提升
+\[
+                  c_{x,U}:F(x)|_U\to F(x).
+\]
+对 $f:(x,U)\to(y,V)$，令 $\widetilde F(f)$ 为位于 $\widetilde\rho(f)$ 上方的唯一箭头，使
+\[
+             c_{y,V}\widetilde F(f)=F(f)c_{x,U}.
+\]
+唯一性给出恒等与复合律。对 $V\subseteq U$，有 $c_{x,V}=c_{x,U}\widetilde F(1_x)$。要经右因子提升，先复合 $c_{x,U}$，再沿 $c_{x,V}$ 提升；由 $c_{x,U}$ 的唯一性核对原等式，由 $c_{x,V}$ 的唯一性知提升唯一。因此右因子笛卡尔。全开处恢复 $F$。
+
+若 $A,B$ 是左侧两个函子，给定 $\eta:AJ\to BJ$，对形式开包含 $l:(x,U)\to Jx$，唯一规定 $B(l)\widetilde\eta_{x,U}=\eta_x A(l)$，且 $\widetilde\eta_{x,U}$ 垂直。对任一 $f$，自然性方块的两边后接目标的 $B(l)$ 后相等，因其投影相同，笛卡尔唯一性给出自然性。故 $J^*$ 全忠实且本质满。\done
+
+\key{保留全局箭头的代价}在反例 6.1 中，恒等与常值 $0$ 从 $(x,V)$ 到 $Jx$ 是不同箭头，几何限制却相同。上述泛性质只补入开限制，未将局部取值相同的箭头等同。第 9 节说明这对粘合也有影响。
+
+\topic{如何把态射粘合归结到测试对象}
+\key{定义 6\quad 几何局部性}沿用定理 5 的假设，且对每个 $x$ 和开集 $U$ 存在 $x_U$。用推论 5.1 作限制。开覆盖允许空指标族。称 $\C$ 满足几何局部性，若对每个 $|x|=\bigcup_j U_j$ 及 $y$，以下为等化子：
+\[
+ \Hom_\C(x,y)\longrightarrow\prod_j\Hom_\C(x_{U_j},y)
+       \rr\prod_{j,k}\Hom_\C(x_{U_j\cap U_k},y). \tag{3}
+\]
+\key{定理 7\quad 局部性的测试判据}下列条件等价。
+\begin{enumerate}
+\item $\C$ 满足 (3)。
+\item (3) 对所有 $x=iT$ 和所有 $y$ 成立。
+\item 对 $|S(T)|=\bigcup_j V_j$，令 $R_{\mathcal V}=\bigcup_j I_T(V_j)\subseteq h_T$。对所有这样的覆盖与所有 $y$，限制映射
+\[
+                     Ny(T)\longrightarrow\Nat(R_{\mathcal V},Ny) \tag{4}
+\]
+为双射。这里取逐对象的并，开集 $V_j$ 本身无需属于 $\T$。
+\end{enumerate}
+\textbf{证明}\quad 第一项蕴含第二项。由 $N((iT)_V)\simeq I_T(V)$ 和 $N$ 全忠实，$V$ 上的态射就是 $I_T(V)\to Ny$。两个这样的筛的交是相应交集的筛。在并上定义自然变换等价于在各筛上定义并在交上相同。这就给出后两项的等价。
+
+设第三项成立，给定 (3) 中的匹配族 $f_j$。对 $a:iT\to x$，令 $V_j=j_a^{-1}U_j$。把 $u:D\to T$ 属于 $I_T(V_j)$ 送到 $f_j\overline{au}$，其中 $\overline{au}$ 是 $au$ 向 $x_{U_j}$ 的唯一分解。落在两个开集时可经交分解，故结果与 $j$ 的选择无关。分解的唯一性又保证它与预合成相容。
+
+由 (4) 得唯一 $b_a:iT\to y$。对 $v:E\to T$，有 $v^*R_{\mathcal V}=\bigcup_j I_E(S(v)^{-1}V_j)$。在此筛上 $b_{av}$ 与 $b_ai(v)$ 限制相同，故相等。稠密性给出唯一 $f:x\to y$ 满足 $fa=b_a$。若 $a$ 经 $x_{U_j}$ 分解，$1_T\in I_T(V_j)$，故 $fa=f_j\bar a$。由 $N$ 忠实知 $f$ 确实限制为 $f_j$。任何粘合的所有测试分量都由 (4) 唯一确定，故粘合唯一。\done
+
+\key{空覆盖}若 $|S(T)|$ 为空，空指标族给空筛，(4) 要求 $iT$ 为始对象；单项覆盖 $\{\varnothing\}$ 给全筛。形式开限制中，非空指标族的匹配迫使原箭头全相等，因为空交上仍保留原箭头。它们遂唯一粘合。空覆盖却要求 $\Hom_\C(x,y)=\Hom_{\co}((x,\varnothing),(y,V))$ 恒为单点，一般不成立。
+
+\topic{覆盖筛、层化与几何实现}
+第 9 节要求的是给定目标 $y$ 的态射能否粘合。另一问题是给测试预层作层化后，局部环化空间是否改变。两者分别检验 $Ny$ 和 $h_Z^S$ 的层性。
+
+\key{引理 7.1\quad 从开覆盖生成拓扑}记 $J_S$ 为所有 $R_{\mathcal V}$ 生成的 Grothendieck 拓扑。对预层 $F$，式 (4) 中把 $Ny$ 换成 $F$，所得双射条件等价于 $F$ 为 $J_S$-层。
+
+\textbf{证明}\quad 称一个筛 $R\subseteq h_T$ 合格，若对每支 $v:E\to T$，包括恒等箭头，$F(E)\to\Nat(v^*R,F)$ 均为双射。全筛合格，合格性在拉回下稳定。
+
+为证传递性，设 $R$ 合格，$Q$ 为另一筛，且对每个 $u\in R$，$u^*Q$ 合格。给 $\tau:Q\to F$，先沿每个 $u$ 把限制唯一延拓到 $u$ 的源。唯一性使延拓组成 $R$ 上的匹配族，再延拓为 $s\in F(T)$。对 $v\in Q$，$s|_v$ 与 $\tau(v)$ 在 $v^*R$ 上相同，故相等。任一其他延拓在 $R$ 上有相同限制，故等于 $s$。任意拉回后可重复此论证，所以 $Q$ 合格。
+
+由此合格筛构成拓扑。$R_{\mathcal V}$ 的拉回仍是逆像覆盖给出的筛，故双射条件使该拓扑包含 $J_S$。逆向直接取生成筛。\done
+
+\key{命题 7.2\quad 层化不变的充要条件}给定 $\T$ 上任意 Grothendieck 拓扑 $J$，将层化 $a_J$ 的值仍视为预层。以下等价：
+\begin{enumerate}
+\item 对所有 $P$，层化单位诱导 $\rho_S P\iso\rho_S(a_J P)$；
+\item 对所有 $J$-覆盖筛 $R\hookrightarrow h_T$，该包含诱导 $\rho_S R\iso\rho_S h_T\simeq S(T)$；
+\item 对所有 $Z\in\LRS$，预层 $h_Z^S$ 是 $J$-层。
+\end{enumerate}
+\textbf{证明}\quad 对任一层 $F$，$\Nat(h_T,F)\to\Nat(R,F)$ 为双射，由层化伴随和 Yoneda 引理得 $a_J R\simeq a_J h_T$。单位的自然性给出第一项到第二项。由定理 3 对所有 $Z$ 测试即得第二、三项等价。若第三项成立，沿层化单位预合成对目标 $h_Z^S$ 均给出双射。再用定理 3 和 Yoneda 引理即得第一项。\done
+
+\key{应用}在 (L) 下，$\Nat(I_T(V),h_Z^S)$ 恰为 $S(T)|_V\to Z$ 的态射集。由开覆盖上的粘合和引理 7.1，$J_S$-层化保持实现。仿射测试上更强的纯净层化结论见\src{72-geometric-realization/geometric-realization.tex\#L212}{原稿 72 推论 4.3}。这里没有断言 $a_J(Nx)$ 仍在 $N$ 的本质像中。
+
+\topic{闭结构、相交与无穷小测试}
+\key{闭结构怎样成为子预层}给定预层 $L$，其中 $L(T)$ 记录允许的闭结构，并给定自然的零方程 $0:1\to L$，表示整个测试对象。对 $\Phi:P\to L$，令
+\[
+ Z(\Phi)=P\times_L1,\qquad Z(\Phi)(T)=\{a\in P(T):\Phi_T(a)=0_T\}.
+\]
+设 $\Omega(T)$ 为 $T$ 上的筛集，换基为筛的拉回。定义
+\[
+       q_T(c)=\{u:D\to T:\ L(u)c=0_D\},\qquad q:L\to\Omega .
+\]
+零方程的自然性保证这是筛，而且 $v^*q_T(c)=q_E(L(v)c)$ 对 $v:E\to T$ 成立。
+
+\key{命题 7.3\quad 闭结构的检测}对所有 $P$，嵌入的子预层 $Z(\Phi)\subseteq P$ 能唯一决定 $\Phi$，当且仅当每个 $q_T$ 单射。事实上，$a:h_T\to P$ 拉回此子预层所得的筛就是 $q_T(\Phi_T(a))$。单射时逐项恢复；反向取 $P=h_T$，同筛给出同一零子预层，故元素相等。\done
+
+\key{理想与相交}仿射测试取 $L(\Spec A)$ 为理想集，沿换环扩张。在全部仿射测试中，$\Spec(A/I)\to\Spec A$ 落在 $q_{\Spec A}(J)$ 中恰当且仅当 $J\subseteq I$，交换 $I,J$ 即知 $q$ 单射。只允许约化仿射测试时，$k[t]$ 上的 $(t)$ 与 $(t^2)$ 给同一筛，尽管主开仍可检验 (L)。若有自然运算 $+$，且 $c+d=0$ 当且仅当 $c=d=0$，则 $Z(\Phi)\times_P Z(\Psi)=Z(\Phi+\Psi)$。对原范畴中已有的拉回，$N$ 按定义逐测试保拉回；$\rho$ 则可能失效，见第 13 节。
+
+\key{喷射与长度}指定 $D_0\to D_1\to\cdots$ 和 $p\in P(D_0)$。置
+\[
+ J^m_p(P)=\operatorname{fib}_p(P(D_m)\to P(D_0)),\qquad
+ J^\infty_p(P)=\varprojlim_m J^m_p(P).
+\]
+$J_p^1(P)$ 为一阶切方向集。若指定 $D_0\to D_1$ 的左逆，拉回 $p$ 便给出零方向。切方向的加法还需额外结构，平方零拉回判据见\src{72-geometric-realization/geometric-realization.tex\#L314}{原稿 72 定理 6}。对弧 $\gamma$ 及 $Q\subseteq P$，令 $d=\sup(\{m+1:\gamma_m\in Q(D_m)\}\cup\{0\})$。在 $D_m=\Spec k[t]/(t^{m+1})$ 上，方程沿实际弧拉回为 $(t^\mu)$ 时（约定 $(t^\infty)=0$），成员条件为 $m+1\le\mu$，故 $d=\mu$。若把 $D_{2m}$ 重新编号为第 $m$ 项，逆极限不变，有限 $d$ 却变为 $\lceil d/2\rceil$。深度取决于编号。
+
+\topic{改变取值系统时的几何比较}
+对每个系统 $X$ 给定 $\rho_X:\Gamma(X)\to\LRS$。选取含恒等且对复合封闭的一类系统箭头，保留其上全部比较。对 $f:X\to Y$ 记 $f_!=\Gamma(f)$。
+
+\key{定理 8\quad 跨系统的相容性}在所选总范畴上延拓各 $\rho_X$ 的普通函子，与自然变换族 $\lambda_f:\rho_X\to\rho_Y f_!$ 一一对应，其中
+\[
+   \lambda_{1_X}=1_{\rho_X},\qquad
+   \lambda_{gf}=(\lambda_g f_!)\circ\lambda_f .
+\]
+给定此族，延拓公式为 $\rho(f,\alpha)=\rho_Y(\alpha)\lambda_{f,x}$。
+
+\textbf{证明}\quad 将 $(f,\alpha)$ 分解为 $(f,1)$ 后接 $(1_Y,\alpha)$，延拓必给出 $\lambda_{f,x}=\rho(f,1)$。先作垂直箭头 $a$ 再传递与先传递再作 $f_!a$ 相同，故 $\lambda_f$ 自然。恒等和复合给出所列约束。反向由自然性，
+\[
+ \rho_Z(\beta)\lambda_{g,y}\rho_Y(\alpha)\lambda_{f,x}
+ =\rho_Z(\beta\circ g_!\alpha)\lambda_{gf,x}.
+\]
+这就是复合律，恒等律直接成立。\done
+
+\key{二阶相容}若还要求允许的二阶态射在局部离散的目标中映为恒等，恰需 $\lambda_g=\rho_Y(\Gamma(\theta))\lambda_f$ 对同源同靶的 $\theta:f\Rightarrow g$ 成立。必要性取 $(f,\theta x)\Rightarrow(g,1)$。充分性由比较条件 $\beta\circ(\theta x)=\alpha$ 得到。
+
+\key{只在测试上给出比较}由定理 3，$\rho_X=\Lan_{i_X} S_X$。确切地说，对任何函子 $H:\Gamma(X)\to\LRS$，给 $S_X\to Hi_X$，后接每个 $H(a)$ 即得相容余锥，故唯一给出 $\rho_X\to H$。反向在 $i_XT$ 处预合成恒等测试的入射，两个操作由自然性互逆。取 $H=\rho_Y f_!$ 即得所求对应。不同 $f$ 间还须满足定理 8 的约束。
+
+\key{例 8.1\quad 换环的方向}对 $R\to B$，把广义 $R$-空间 $P$ 限制到 $B$-代数，记为 $P_B$。遗忘到底 $\Spec R$ 后，各 $B$-测试均为 $R$-测试，故有自然投影 $\rho_B(P_B)\to\rho_R(P)$。它的自然截面与 $R$-代数收缩 $\sigma:B\to R$ 一一对应。
+
+在 $P=h_A$ 上，投影对应于 $A\to A\otimes_R B$。由 $h_A\to h_R$ 的自然性，截面只能对应于 $a\otimes b\mapsto a\sigma(b)$，其中 $\sigma$ 在 $h_R$ 处读出。反向将这些截面后接每个 $(h_A)_B\to P_B$ 的实现，由源的测试余锥唯一延拓。投影后逐测试为恒等，且任一自然截面都由这些分量决定。譬如双数扩张有收缩，$\mathbb R\to\mathbb C$ 没有。
+
+\topic{相同的开集与不同的恢复能力}
+\key{命题 8.2\quad 逐目标的判据}设 $i$ 全忠实且稠密。对固定 $y$，给定源 $x$ 时实现诱导的映射为
+\[
+    \Hom_\C(x,y)\longrightarrow\Hom_{\LRS}(\rho x,\rho y).
+\]
+它对所有 $x$ 都单射（分别为双射），当且仅当下列自然变换逐项单射（分别为同构）：
+\[
+ \eta_y:Ny\longrightarrow h^S_{\rho y},\qquad
+          (a:iT\to y)\longmapsto j_a .
+\]
+\textbf{证明}\quad 必要性取 $x=iT$，用 $\rho(iT)\simeq S(T)$。反向由定理 2、3 将所考察的映射识别为 $\Nat(Nx,\eta_y)$，因为 $\rho(g)j_a=j_{ga}$。后合成逐项单射或同构分别保持单射或给出双射。\done
+
+\key{一组对照}令 $G=\{1,\sigma\}$，$\sigma\ne 1$，$\sigma^2=1$。$\T=BG$ 只有一个对象，箭头为群元素。$\C=\widehat\T$ 是右 $G$-集范畴，$i$ 为 Yoneda 嵌入。取 $\Spec\mathbb R$ 上的局部环化空间为目标。比较下列两个模型，记相应实现为 $\rho_0,\rho_1$。
+\[
+\begin{array}{c|cc}
+ &S(*)&S(\sigma)\\ \hline
+ S_0&\Spec\mathbb R&\id\\
+ S_1&\Spec\mathbb C&\text{复共轭诱导的态射}
+\end{array}
+\]
+两个测试模型都只有一个点，空开与全开对应空筛与全筛，故 (L) 成立。元素范畴的连通分支正是轨道，各实现的底空间都是离散的轨道集。任意开子空间由相应轨道的并表示；等变映射在不变子集的覆盖上逐点唯一粘合，包括空覆盖。定理 5、7 的要求全部满足。
+
+\key{反例 8.3\quad 平凡作用的模型}对 $S_0$，每个轨道实现为一份 $\Spec\mathbb R$。正则右 $G$-集 $G$ 的恒等与左乘 $\sigma$ 给出同一实现，且 $G\to *$ 的实现为同构，原箭头却不是同构。又
+\[
+       \rho_0(G\times_*G)\longrightarrow
+                     \rho_0G\times_{\rho_0*}\rho_0G
+\]
+左侧有两个点，因为对角作用的轨道由 $gh^{-1}$ 编号；右侧只有一个点。故即使开限制和粘合都成立，实现也未必忠实、反映同构或保持拉回。
+
+\topic{共轭作用怎样保留两种相交}
+\key{例 8.4\quad 带共轭的模型}改用 $S_1$，则 $\rho_1$ 全忠实并保持拉回。
+
+\textbf{证明}\quad \textbf{轨道的实现。} 每个自由轨道的元素范畴在选定一个元素后以该元素为终对象，故实现为 $\Spec\mathbb C$。换选另一个元素相差复共轭。不动单点的元素范畴为 $BG$，其实现由式 (1) 给出一支局部环 $\mathbb C^{G}=\mathbb R$，故为 $\Spec\mathbb R$。不同轨道取不交并。
+
+\textbf{态射的恢复。} 从 $\Spec\mathbb C$ 到该不交并的态射只落入一个分量。在 $\Spec\mathbb R$ 分量中恰有一个，在 $\Spec\mathbb C$ 分量中恰有两个，因为实代数自同态由虚数单位的像 $\pm\sqrt{-1}$ 决定。后两者恰为自由轨道两个元素的测试映射，在预合成共轭下互换。故 $\eta$ 逐项双射，由命题 8.2 得全忠实。
+
+\textbf{拉回。} 两个源分别按轨道分解，拉回按映入同一目标轨道的分量对分解。这在集合侧逐点成立，在几何侧由不交开分量的逆像覆盖得到。若目标轨道自由，映向它的每个轨道都是自由轨道且箭头为同构。若目标轨道固定，其中一支为单点时仍有一支同构。剩下两支自由轨道映到同一不动点的情形。选定两个源的基点，集合拉回分成同向和反向的两条自由轨道，对应的几何比较在环上为
+\[
+ \mathbb C\otimes_{\mathbb R}\mathbb C\ra\mathbb C\times\mathbb C,\qquad
+                z\otimes w\longmapsto(zw,z\overline w).
+\]
+左侧作为 $\mathbb C$-代数为 $\mathbb C[t]/(t^2+1)$，上式正是在两个不同根处取值，故为同构。仿射拉回的公式见 \stacks{01JQ}。\done
+
+\focus{两个模型观察到的开集、开限制和覆盖完全相同。复共轭在测试点上也不移动任何点，却在截面环上区分两支箭头。这恰好保留了同一个拉回中的两条轨道。}
+
+\key{后续问题}以下四个问题需在指定的测试系统中进一步研究。
+
+\textbf{F34\quad 测试的选择。} 给定范畴、生成元与覆盖，哪些附加数据能把满足 (L) 的几何模型确定到自然同构？仅凭开集与覆盖无法区分第 13 节的两个模型。
+
+\textbf{F35\quad 局部几何的完备化。} 在命题 6.2 的扩充之后，若要求几何上相同的局部限制被识别并允许粘合，何时还能全忠实保留原范畴？应同时检验空覆盖和原有的拉回。
+
+\textbf{F36\quad 无穷小恢复。} 在允许平方零扩张和有限阶加厚的测试系统中，何时由实现连同各阶测试及换参恢复对象并反映同构？与\src{72-geometric-realization/geometric-realization.tex\#L454}{原稿 72 的 A28} 对照，须说明保留了哪些标记。
+
+\textbf{F37\quad 相交。} 推论 5.1 处理开限制。对指定的闭浸入或有限态射，能否从模型和测试上的条件判定实现保持沿这些态射的拉回？曲线上的有限长度问题另见\src{72-geometric-realization/geometric-realization.tex\#L462}{原稿 72 的 D14}。
+\end{document}

@@ -104,11 +104,11 @@
 
 ### A09　在全部仿射测试上能恢复定义理想吗？
 
-**已证** · 专题 · [原稿 01 §4–5](../raw/01-foundations/general-spaces.tex#L109) · [原稿 72 定理 5](../raw/72-geometric-realization/geometric-realization.tex#L251)
+**已证** · 专题 · [原稿 01 §4–5](../raw/01-foundations/general-spaces.tex#L109) · [原稿 72 定理 5](../raw/72-geometric-realization/geometric-realization.tex#L251) · [原稿 73 命题 7.3](../raw/73-abstract-geometry/abstract-geometry.tex#L318)
 
-商环点检测任意理想；严格相容理想系统与可表闭子空间反序对应。
+商环点检测任意理想；严格相容理想系统与可表闭子空间反序对应。一般测试中，闭结构能从嵌入的零子预层恢复，当且仅当不同闭结构的零筛互异。只用约化仿射测试时，此条件已在一元多项式环上失效。
 
-关联　[A01](#a01) · [A02](#a02) · [G04](#g04) · [K02](#k02) · [K18](#k18) · [A24](#a24)
+关联　[A01](#a01) · [A02](#a02) · [G04](#g04) · [K02](#k02) · [K18](#k18) · [A24](#a24) · [F37](#f37)
 
 <a id="a10"></a>
 
@@ -242,7 +242,7 @@
 
 **结论**　实现 $\rho X$ 是全部测试谱在局部环化空间中的余极限。对任意局部环化空间 $T/R$，有 $\operatorname{Hom}(\rho X,T)\simeq\operatorname{Nat}(X,h_T)$。对有小坐标环仿射开覆盖的概形，余单位是同构。由这类概形表示的充要条件是 Zariski 层性及配有小截面环、评价为同构的开覆盖。
 
-关联　[A08](#a08) · [A14](#a14) · [A23](#a23) · [A27](#a27) · [A28](#a28)
+关联　[A08](#a08) · [A14](#a14) · [A23](#a23) · [A27](#a27) · [A28](#a28) · [F26](#f26) · [F27](#f27)
 
 <a id="a23"></a>
 
@@ -254,7 +254,7 @@
 
 **结论**　若 $J\subseteq J_{\rm pur}$，层化单位诱导 $\rho X\simeq\rho(a_J X)$。包含 Zariski、fpqc 与有限纯净层化。此结论不涉及概形对象下降数据的有效性。
 
-关联　[A15](#a15) · [A21](#a21) · [A22](#a22) · [A27](#a27)
+关联　[A15](#a15) · [A21](#a21) · [A22](#a22) · [A27](#a27) · [F31](#f31)
 
 <a id="a24"></a>
 
@@ -308,7 +308,7 @@
 
 对有限型仿射概形的有限图，先取点函子的余极限再作纯净层化。寻求只用图中代数与关系判定 $X\to h_{\rho X}$ 单射、满射的条件，并在实现固定时区分所得纯净层。A22 处理有可表仿射开覆盖的情形，A27 说明仅凭层条件不够。
 
-关联　[A22](#a22) · [A23](#a23) · [A27](#a27)
+关联　[A22](#a22) · [A23](#a23) · [A27](#a27) · [F36](#f36)
 
 <a id="a29"></a>
 
@@ -1169,13 +1169,13 @@
 
 ### D12　一般广义空间的幂级数点与相容的各阶喷射总是等价吗？
 
-**反例** · 专题 · [原稿 71 第 2 节](../raw/71-general-curves/general-curves.tex#L93) · [形式参数的泛性质](../raw/71-general-curves/general-curves.tex#L102) · [两个方向的反例](../raw/71-general-curves/general-curves.tex#L109)
+**反例** · 专题 · [原稿 71 第 2 节](../raw/71-general-curves/general-curves.tex#L93) · [形式参数的泛性质](../raw/71-general-curves/general-curves.tex#L102) · [两个方向的反例](../raw/71-general-curves/general-curves.tex#L109) · [原稿 73 截断长度](../raw/73-abstract-geometry/abstract-geometry.tex#L322)
 
 比较 $\mathbb X(A[[t]])$ 与 $\varprojlim_m\mathbb X(A[t]/(t^m))$。后者由带参数的幂零元函子到 $\mathbb X$ 的自然变换描述。
 
 **结论**　仿射可表时比较映射是双射。取域作底环和系数环，对幂零元函子，相容的 $t$ 没有提升。对约化环的底集函子，比较映射只取常数项。一般情形既不保证满射，也不保证单射。
 
-关联　[C30](#c30) · [D13](#d13) · [J09](#j09)
+关联　[C30](#c30) · [D13](#d13) · [J09](#j09) · [F36](#f36)
 
 <a id="d13"></a>
 
@@ -1197,7 +1197,7 @@
 
 给定广义空间、映入它的概形曲线和一个可表闭子空间，假设曲线上的拉回有限长。求使实现后的方块仍为局部环化空间拉回的条件。在概形情形可以直接计算，局部主理想层上已有同一实现对应任意接触长度的反例。
 
-关联　[A27](#a27) · [D08](#d08) · [D13](#d13) · [D15](#d15)
+关联　[A27](#a27) · [D08](#d08) · [D13](#d13) · [D15](#d15) · [F37](#f37)
 
 <a id="d15"></a>
 
@@ -1345,7 +1345,7 @@
 
 关联　[E05](#e05) · [A15](#a15) · [A19](#a19)
 
-## F　索引系统、正则性与正合性
+## F　索引系统、正则性、正合性与抽象几何
 
 <a id="f01"></a>
 
@@ -1467,7 +1467,7 @@
 
 在给定严格模型中分别比较基箭头和二阶数据；遗忘后的单性需要额外测试对象。
 
-关联　[B13](#b13) · [E06](#e06)
+关联　[B13](#b13) · [E06](#e06) · [F25](#f25) · [F32](#f32)
 
 <a id="f12"></a>
 
@@ -1600,6 +1600,140 @@ $JA/JD$ 到旧对象有普遍箭头，等价于 $D$ 在旧范畴有余等化子�
 在 F06 的假设下，另设到终指标的逆像保持始对象。令 $\mathcal H=\mathcal F(1)$，$\Sigma_B$ 为沿 $B\to1$ 的正向传递，$TB=\Sigma_B1_B$。总范畴是 Grothendieck 拓扑斯，当且仅当 $T$ 左正合且可达，所有 $X\mapsto(\Sigma_BX\to TB)$ 给出到 $\mathcal H/TB$ 的等价。可达性又等价于式 (11) 的小集联合满检验。
 
 关联　[F05](#f05) · [F06](#f06) · [F19](#f19) · [F23](#f23)
+
+<a id="f25"></a>
+
+### F25　允许全部松保点态射时，能否同时实现空空间和非空空间？
+
+**反例** · 专题 · [原稿 73 命题 1](../raw/73-abstract-geometry/abstract-geometry.tex#L72) · [定理 1](../raw/73-abstract-geometry/abstract-geometry.tex#L74)
+
+严格终对象给出任意两空间之间的常值系统箭头和恒等比较，两个方向都存在。因此任何取值于拓扑空间的普通函子要么处处取空空间，要么处处取非空空间。广义点组成的切片仍给出筛格，但含泛点的筛已经是全筛。
+
+关联　[F11](#f11) · [F26](#f26) · [F32](#f32)
+
+<a id="f26"></a>
+
+### F26　从抽象测试预层如何构造局部环化空间，何时能恢复原范畴的态射？
+
+**已证** · 专题 · [原稿 73 定理 2](../raw/73-abstract-geometry/abstract-geometry.tex#L91) · [定理 3](../raw/73-abstract-geometry/abstract-geometry.tex#L104) · [命题 8.2](../raw/73-abstract-geometry/abstract-geometry.tex#L355)
+
+测试函子 $i$ 稠密恰当且仅当每个对象为其测试图的典范余极限。给定局部环化空间模型 $S$，对任意预层 $P$，按测试图作点商、终拓扑与相容截面层。截面芽的可逆性沿局部同态双向传递，可逆域在点商上开，由此证明每个茎局部。实现满足 $\operatorname{Hom}(\rho_S P,Z)\simeq\operatorname{Nat}(P,h_Z^S)$。
+
+**结论**　若 $i$ 全忠实且稠密，对固定目标 $y$，所有源的态射在实现后可区分（分别可唯一恢复全部几何态射），当且仅当 $Ny\to h_{\rho y}^S$ 逐项单射（分别为同构）。
+
+关联　[A22](#a22) · [A28](#a28) · [F25](#f25) · [F27](#f27) · [F31](#f31) · [F33](#f33) · [F36](#f36)
+
+<a id="f27"></a>
+
+### F27　何时几何实现与所有预层的开限制交换？
+
+**已证** · 专题 · [原稿 73 定理 4](../raw/73-abstract-geometry/abstract-geometry.tex#L140) · [推论 4.1](../raw/73-abstract-geometry/abstract-geometry.tex#L163) · [开基判据](../raw/73-abstract-geometry/abstract-geometry.tex#L168) · [线性测试反例](../raw/73-abstract-geometry/abstract-geometry.tex#L176)
+
+充要条件是每个模型的每个开集都由像落入其中的测试筛实现，即条件 (L)。按测试分解开子预层，沿等价链、相对拓扑和相容截面逐项限制。只需在任选开基上验证，不要求开基对交或逆像封闭。开集上的函数由开子预层到标量预层的自然变换给出。仅用线性箭头时，去原点直线对应空筛，稠密性不能推出 (L)。
+
+关联　[A22](#a22) · [F26](#f26) · [F28](#f28) · [F30](#f30) · [F31](#f31) · [F34](#f34)
+
+<a id="f28"></a>
+
+### F28　模型上的开集何时由原取值系统的开子对象实现？
+
+**已证** · 专题 · [原稿 73 定理 5](../raw/73-abstract-geometry/abstract-geometry.tex#L186) · [开拉回](../raw/73-abstract-geometry/abstract-geometry.tex#L196) · [去原点平面](../raw/73-abstract-geometry/abstract-geometry.tex#L198) · [稠密但非全忠实](../raw/73-abstract-geometry/abstract-geometry.tex#L204)
+
+在 $i$ 全忠实且稠密及 (L) 下，具有唯一分解性质的开子对象存在，恰当且仅当对应的开子预层在 $N$ 的本质像中。由测试像联合满检验分解。存在所需开子对象时，开限制可沿任意箭头拉回。去原点平面无法由仿射对象表示。只假设稠密也不足以识别测试对象的实现。
+
+关联　[F27](#f27) · [F29](#f29) · [F30](#f30) · [F37](#f37)
+
+<a id="f29"></a>
+
+### F29　怎样自由补入形式开限制，重复扩充会保留哪些信息？
+
+**已证** · 专题 · [原稿 73 定理 6](../raw/73-abstract-geometry/abstract-geometry.tex#L216) · [二点反例](../raw/73-abstract-geometry/abstract-geometry.tex#L225) · [两个伴随](../raw/73-abstract-geometry/abstract-geometry.tex#L232) · [命题 6.2](../raw/73-abstract-geometry/abstract-geometry.tex#L241)
+
+以对象及其实现的一个开集组成新对象，保留将源开集送入目标开集的全局箭头。全开嵌入全忠实，开拉回按逆像计算。向沿开包含有笛卡尔提升的系统延拓并保持指定开限制，等价于在原范畴上给出实现之上的函子。连续限制可以合并，但从二次扩充遗忘中间开集的函子虽有左右伴随，通常不满。
+
+关联　[F08](#f08) · [F28](#f28) · [F30](#f30) · [F35](#f35)
+
+<a id="f30"></a>
+
+### F30　一般对象上的态射粘合何时可归结到测试对象？
+
+**已证** · 专题 · [原稿 73 定理 7](../raw/73-abstract-geometry/abstract-geometry.tex#L268) · [空覆盖](../raw/73-abstract-geometry/abstract-geometry.tex#L284) · [生成拓扑](../raw/73-abstract-geometry/abstract-geometry.tex#L289)
+
+在 F28 的假设下再设所有开限制均存在。任意源的开覆盖上能唯一粘合态射，等价于只对源 $iT$ 检验，也等价于每个 $Ny$ 是由开覆盖筛生成的拓扑的层。筛取各开集对应筛的逐对象并。拉回覆盖后逐测试延拓，唯一性保证自然性，再由稠密性粘合。空覆盖要求空实现对象为始对象，单项空开覆盖不能代替它。
+
+关联　[F27](#f27) · [F28](#f28) · [F29](#f29) · [F31](#f31) · [F35](#f35)
+
+<a id="f31"></a>
+
+### F31　哪些测试拓扑的层化对所有预层保持几何实现？
+
+**已证** · 专题 · [原稿 73 命题 7.2](../raw/73-abstract-geometry/abstract-geometry.tex#L297) · [开覆盖拓扑](../raw/73-abstract-geometry/abstract-geometry.tex#L305)
+
+要求层化单位在实现后总是同构，等价于每个覆盖筛的包含在实现后给出同构，也等价于对所有局部环化空间 $Z$，$h_Z^S$ 为层。在 (L) 下，模型的开覆盖生成的拓扑满足此条件。这里不保证层化后仍由原系统中的对象表示。
+
+关联　[A23](#a23) · [F26](#f26) · [F27](#f27) · [F30](#f30)
+
+<a id="f32"></a>
+
+### F32　固定系统的几何实现如何延拓到指定的取值系统变化？
+
+**已证** · 专题 · [原稿 73 定理 8](../raw/73-abstract-geometry/abstract-geometry.tex#L332) · [测试上构造](../raw/73-abstract-geometry/abstract-geometry.tex#L348) · [换环截面](../raw/73-abstract-geometry/abstract-geometry.tex#L350)
+
+对含恒等且对复合封闭的一类系统箭头，保留其上全部比较。延拓等价于给出满足单位律与复合律的自然比较 $\lambda_f:\rho_X\to\rho_Y f_!$，若保二阶结构还要检验二阶相容。左 Kan 扩张将比较的构造归结到源测试。沿 $R\to B$ 换基的自然投影，其自然截面与 $R$-代数收缩 $B\to R$ 一一对应。
+
+关联　[A13](#a13) · [F07](#f07) · [F11](#f11) · [F25](#f25) · [F26](#f26)
+
+<a id="f33"></a>
+
+### F33　开限制和态射粘合能否保证实现忠实、反映同构或保持拉回？
+
+**反例** · 专题 · [原稿 73 命题 8.2](../raw/73-abstract-geometry/abstract-geometry.tex#L355) · [反例 8.3](../raw/73-abstract-geometry/abstract-geometry.tex#L376) · [例 8.4](../raw/73-abstract-geometry/abstract-geometry.tex#L384)
+
+对同一个二阶循环群的作用集，常值实点模型只见轨道，既不能区分非平凡平移与恒等，也把自由轨道到单点实现为同构。自由轨道在单点上的自拉回实现为两个点，两个实现的拉回只有一个点。
+
+**对照**　取带共轭的复点模型，底拓扑和开覆盖不变，但两种实代数自同态区分自由轨道的元素，且 $\mathbb C\otimes_{\mathbb R}\mathbb C\simeq\mathbb C\times\mathbb C$ 区分两条轨道。此实现全忠实且保持拉回。
+
+关联　[A27](#a27) · [F26](#f26) · [F34](#f34) · [F36](#f36) · [F37](#f37)
+
+<a id="f34"></a>
+
+### F34　给定生成元与覆盖，还需哪些内在数据才能确定测试模型？
+
+**待研究** · 讨论 · [原稿 73 测试的选择](../raw/73-abstract-geometry/abstract-geometry.tex#L401) · [模型对照](../raw/73-abstract-geometry/abstract-geometry.tex#L366)
+
+固定范畴、生成元和允许的覆盖，寻找能把满足开限制条件的几何模型确定到自然同构的条件。应能区分相同底空间与不同结构层作用，并说明模型变化对开子对象的影响。
+
+关联　[F26](#f26) · [F27](#f27) · [F33](#f33)
+
+<a id="f35"></a>
+
+### F35　补入开限制之后，能否全忠实地补入局部态射与粘合？
+
+**待研究** · 讨论 · [原稿 73 局部几何的完备化](../raw/73-abstract-geometry/abstract-geometry.tex#L403) · [形式延拓](../raw/73-abstract-geometry/abstract-geometry.tex#L241) · [空覆盖](../raw/73-abstract-geometry/abstract-geometry.tex#L284)
+
+形式扩充保留原全局箭头。若识别几何上相同的局部限制，并要求开覆盖上的局部态射可唯一粘合，求具有相应泛性质的扩充及其全忠实性判据。区分空覆盖、局部相等与原有拉回的保持。
+
+关联　[F29](#f29) · [F30](#f30) · [F37](#f37)
+
+<a id="f36"></a>
+
+### F36　在几何实现上补充哪些无穷小测试及换参能恢复原对象？
+
+**待研究** · 讨论 · [原稿 73 无穷小恢复](../raw/73-abstract-geometry/abstract-geometry.tex#L405) · [喷射与长度](../raw/73-abstract-geometry/abstract-geometry.tex#L322) · [逐目标判据](../raw/73-abstract-geometry/abstract-geometry.tex#L355)
+
+在指定的平方零扩张和有限阶加厚系统上，研究实现连同各阶测试值与换参何时反映同构，何时能恢复原对象。需区分仅保留各阶集合、保留相容箭头和保留全部测试预层。A28 对有限型仿射图另有范围限制。
+
+关联　[A28](#a28) · [D12](#d12) · [F26](#f26) · [F33](#f33)
+
+<a id="f37"></a>
+
+### F37　如何由测试数据判定实现保持沿闭浸入或有限态射的拉回？
+
+**待研究** · 讨论 · [原稿 73 相交问题](../raw/73-abstract-geometry/abstract-geometry.tex#L407) · [开拉回](../raw/73-abstract-geometry/abstract-geometry.tex#L196) · [闭结构的检测](../raw/73-abstract-geometry/abstract-geometry.tex#L318) · [轨道反例](../raw/73-abstract-geometry/abstract-geometry.tex#L376)
+
+已知开子空间在推论 5.1 的条件下可作任意拉回。对给定闭浸入或有限态射类，求测试模型上的判据，说明哪些闭结构能在实现后保持相交。D14 另问与概形曲线相交且拉回有限长的情形。
+
+关联　[A09](#a09) · [A27](#a27) · [D14](#d14) · [F28](#f28) · [F33](#f33) · [F35](#f35)
 
 ## G　纯净映射与闭浸入
 

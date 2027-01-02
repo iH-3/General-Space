@@ -4,7 +4,7 @@
 
 ## 收录范围
 
-以可单独回答的问题为单位。沿用 [v4 纲领](../reading/v4/RESEARCH.md) 的 42 项和题号，按篇补入已解决的核心问题、反例、后续讨论与原稿 15–72。旧版纲领作为历史记录保留。定义、例题中的引导问句和重复表述归到相应题目，跨篇复核见 [v5 总审计](../reading/v5/AUDIT.md) 和各卷证据表，v4 逐节证明细节见[原审校记录](../reading/v4/AUDIT.md)。讨论中的建议用“讨论”标注，须与正文已经证明的结论区分。
+以可单独回答的问题为单位。沿用 [v4 纲领](../reading/v4/RESEARCH.md) 的 42 项和题号，按篇补入已解决的核心问题、反例、后续讨论与原稿 15–73。旧版纲领作为历史记录保留。定义、例题中的引导问句和重复表述归到相应题目，跨篇复核见 [v5 总审计](../reading/v5/AUDIT.md) 和各卷证据表，v4 逐节证明细节见[原审校记录](../reading/v4/AUDIT.md)。讨论中的建议用“讨论”标注，须与正文已经证明的结论区分。
 
 | 原稿 | 主题与入口 |
 | --- | --- |
@@ -80,6 +80,7 @@
 | 70 | [圆锥曲线与额外喷射的混合恢复](records.md#c40) |
 | 71 | [形式弧](records.md#d12)、[分歧换参](records.md#d13)、[正特征密切对偶](records.md#c41)、[有理正规曲线判据](records.md#c42)、[剩余插值](records.md#c43) |
 | 72 | [几何实现](records.md#a22)、[层化不变性](records.md#a23)、[闭支集](records.md#a24)、[切方向](records.md#a25)、[余切模](records.md#a26)、[信息损失](records.md#a27)、[恢复](records.md#a28)、[理想提升](records.md#a29)、[维数](records.md#a30)、[射影嵌入](records.md#c44)、[相交](records.md#d14)、[曲线检测](records.md#d15) |
+| 73 | [全部系统箭头](records.md#f25)、[几何实现](records.md#f26)、[开限制](records.md#f27)、[开子对象](records.md#f28)、[形式扩充](records.md#f29)、[局部粘合](records.md#f30)、[层化](records.md#f31)、[跨系统比较](records.md#f32)、[群作用对照](records.md#f33)、[测试选择](records.md#f34)、[几何完备化](records.md#f35)、[无穷小恢复](records.md#f36)、[相交](records.md#f37) |
 
 ## 随研究更新
 
@@ -96,6 +97,15 @@ python3 research/index.py --check
 校验覆盖 v4 题号保留、锚点、状态、关联目标、本地文件、源码行号范围和汇总一致性。移动源码段落后仍须人工复核链接指向的命题。
 
 ## 修订记录
+
+### 2027-01-02　原稿 73 · 抽象广义空间的几何结构
+
+新增 [F25–F37](records.md#f25)。[F26–F32](records.md#f26) 七项已证，[F25](records.md#f25)、[F33](records.md#f33) 两项反例，[F34–F37](records.md#f34) 四项待研究。共 258 项。补充 [A09](records.md#a09) 的闭结构检测与 [D12](records.md#d12) 的截断长度说明，原题状态均未改变。
+
+- [定理 3](../raw/73-abstract-geometry/abstract-geometry.tex#L104)由可逆域的饱和性检验茎的局部性。[定理 4](../raw/73-abstract-geometry/abstract-geometry.tex#L140)分别核对开子预层的余极限、点的等价链、相对拓扑与相容截面，另给出[开基检验](../raw/73-abstract-geometry/abstract-geometry.tex#L168)。
+- [定理 5](../raw/73-abstract-geometry/abstract-geometry.tex#L186)区分测试函子全忠实与稠密性。[反例 5.3](../raw/73-abstract-geometry/abstract-geometry.tex#L204)说明只留稠密性会失败。[定理 7](../raw/73-abstract-geometry/abstract-geometry.tex#L268)用开覆盖筛的逐对象并延拓匹配族，分开处理[空覆盖和单项空开覆盖](../raw/73-abstract-geometry/abstract-geometry.tex#L284)。
+- 修正重复扩充的表述。[定理 6](../raw/73-abstract-geometry/abstract-geometry.tex#L216)中同一对象的连续限制可以合并，[二点反例](../raw/73-abstract-geometry/abstract-geometry.tex#L225)说明遗忘中间开集的函子可能不满。[命题 6.2](../raw/73-abstract-geometry/abstract-geometry.tex#L241)只对保持开限制的延拓给出泛性质。
+- [定理 8](../raw/73-abstract-geometry/abstract-geometry.tex#L332)核对跨系统的自然性、复合和二阶比较。[反例 8.3](../raw/73-abstract-geometry/abstract-geometry.tex#L376)与[例 8.4](../raw/73-abstract-geometry/abstract-geometry.tex#L384)比较二阶循环群的两种模型，分别计算态射与拉回。保留 [A28](records.md#a28)、[D14](records.md#d14) 原有的研究范围。
 
 ### 2027-01-02　原稿 72 · 广义空间的几何结构
 

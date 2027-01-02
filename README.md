@@ -107,6 +107,7 @@
 | 70 | 从一条六重接触圆锥曲线恢复三次曲线 | [PDF](raw/70-mixed-contact/mixed-contact.pdf) · [TeX](raw/70-mixed-contact/mixed-contact.tex) |
 | 71 | 广义空间中的曲线、接触与恢复 | [PDF](raw/71-general-curves/general-curves.pdf) · [TeX](raw/71-general-curves/general-curves.tex) · [核验](raw/71-general-curves/verify.py) |
 | 72 | 广义空间的几何结构 | [PDF](raw/72-geometric-realization/geometric-realization.pdf) · [TeX](raw/72-geometric-realization/geometric-realization.tex) |
+| 73 | 抽象广义空间的几何结构 | [PDF](raw/73-abstract-geometry/abstract-geometry.pdf) · [TeX](raw/73-abstract-geometry/abstract-geometry.tex) |
 
 第 01 篇第 1–3 节讨论广义点、仿射化与态射，第 4–5 节讨论零点闭包和理想系统，第 6–7 节讨论基变换与下降，第 8–11 节讨论朴素射影化、齐次理想与射影态射。
 
@@ -252,6 +253,8 @@
 
 第 72 篇用仿射测试构造[局部环化空间](research/records.md#a22)，证明[纯净层化保持这一实现](research/records.md#a23)。[平方零拉回](research/records.md#a25)给出切方向的加法和提升间的差，[保积判据](research/records.md#a26)刻画普通余切模的存在性。第 11 节的[局部主理想层](research/records.md#a27)中，闭子空间实现为同一个点，沿同一曲线却有任意正接触重数。
 
+第 73 篇用[任意测试模型](research/records.md#f26)实现抽象广义空间，分别检验[开限制](research/records.md#f27)、[开子对象](research/records.md#f28)与[态射粘合](research/records.md#f30)。第 7–8 节给出[形式开限制的泛性质](research/records.md#f29)和重复扩充的反例。第 12 节刻画[系统变化时的几何比较](research/records.md#f32)。最后用[实点和带共轭的复点](research/records.md#f33)说明，开集和覆盖相同，恢复态射与保持相交的能力仍可不同。
+
 ## 编译
 
 各篇均使用 XeLaTeX，需安装 Noto Serif CJK SC 和 Noto Sans CJK SC 字体。在仓库根目录运行
@@ -338,4 +341,5 @@ python3 raw/69-sextactic-points/verify.py  # 可选，需 SymPy
 (cd raw/71-general-curves && latexmk -xelatex general-curves.tex)
 python3 raw/71-general-curves/verify.py  # 可选，Python 3.10+，需 SymPy
 (cd raw/72-geometric-realization && latexmk -xelatex geometric-realization.tex)
+(cd raw/73-abstract-geometry && latexmk -xelatex abstract-geometry.tex)
 ```
