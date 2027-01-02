@@ -1,0 +1,355 @@
+% !TeX program = xelatex
+% UTF-8. Run XeLaTeX twice. Fonts: Noto Serif CJK SC and Noto Sans CJK SC.
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec,amsmath,amssymb,mathtools,array,booktabs,xcolor,fancyhdr,lastpage}
+\usepackage[left=25mm,right=25mm,top=25.5mm,bottom=24mm,headheight=26pt,headsep=8mm,footskip=12mm]{geometry}
+\definecolor{ink}{HTML}{193749}
+\definecolor{accent}{HTML}{006966}
+\definecolor{muted}{HTML}{506577}
+\definecolor{wash}{HTML}{EEF6F5}
+\definecolor{ochre}{HTML}{AB4C24}
+\usepackage[unicode,colorlinks,urlcolor=accent,linkcolor=accent,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={几何实现何时保持相交},pdfsubject={广义空间原始笔记 78 · 闭浸入与有限态射的换基}}
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\newfontfamily\refroman{Latin Modern Roman}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1.4pt
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}广义空间\quad{\color{accent} / }\quad 闭浸入与有限态射的换基}
+\fancyhead[R]{\small\sffamily\color{accent}原始笔记\quad 78}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}几何实现何时保持相交}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage\enspace{\color{muted}/\enspace\pageref*{LastPage}}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{8pt}
+\linespread{1.52}\raggedbottom\emergencystretch=3em
+\newcommand{\topic}[1]{\clearpage\section[#1]{\color{ink}\sffamily #1}}
+\newcommand{\key}[1]{\par\smallskip{\sffamily\bfseries\color{accent}#1}\quad}
+\newcommand{\focus}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}%
+\noindent\colorbox{wash}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\K}{\mathcal K}
+\newcommand{\G}{\mathsf{GSp}(\K)}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\T}{\mathcal T}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\LRS}{\mathbf{LRS}}
+\newcommand{\Set}{\mathbf{Set}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\co}{\C^{\mathrm{open}}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\iso}{\xrightarrow{\sim}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ra}{\longrightarrow}
+\newcommand{\rr}{\rightrightarrows}
+\newcommand{\src}[2]{\href{https://github.com/iH-3/General-Space/blob/dce3b4f83d2fa2d25dccf2f61d2059591e25dfda/raw/#1}{#2}}
+\newcommand{\stacks}[1]{\href{https://stacks.math.columbia.edu/tag/#1}{\textsf{Stacks, Tag #1}}}
+\newcommand{\where}[1]{\par\smallskip{\small\color{muted}#1\par}}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Nat}{Nat}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Fun}{Fun}
+\DeclareMathOperator{\Op}{Op}
+\DeclareMathOperator{\Lan}{Lan}
+\DeclareMathOperator*{\colim}{colim}
+\DeclareMathOperator{\Siv}{Siv}
+\newcommand{\E}{\mathcal E}
+\newcommand{\A}{\mathcal A}
+\newcommand{\LR}{\mathbf{LRLoc}}
+\newcommand{\Sh}{\operatorname{Sh}}
+\newcommand{\sub}{\operatorname{Sub}}
+\newcommand{\pt}{\operatorname{pt}}
+\newcommand{\Par}{\mathsf{Par}}
+\newcommand{\GL}{\mathsf L}
+\newcommand{\B}{\mathsf B}
+\newcommand{\M}{\mathcal M}
+\newcommand{\W}{\mathcal W}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\yy}{\mathsf y}
+\newcommand{\inc}{\hookrightarrow}
+\newcommand{\pf}{\mathsf{PF}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\old}[2]{\src{74-internal-geometry/internal-geometry.tex\#L#1}{#2}}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\pp}{\mathfrak p}
+\newcommand{\qq}{\mathfrak q}
+\newcommand{\rlz}[2]{\src{72-geometric-realization/geometric-realization.tex\#L#1}{#2}}
+\newcommand{\cok}{\operatorname{coker}}
+\newcommand{\Ann}{\operatorname{Ann}}
+\newcommand{\len}{\operatorname{length}}
+\begin{document}
+{\sffamily\color{ink}\LARGE 几何实现何时保持相交\par}
+{\sffamily\color{accent}广义空间原始笔记 78\quad 2027 年 1 月 2 日\quad F37 与 D14\quad 仿射测试模型}
+
+\section[两种相交的比较]{\sffamily\color{ink}两种相交的比较}
+固定交换幺环 $R$。全部小交换幺 $R$-代数作测试，概形均取有小坐标环的仿射开覆盖，必要时扩大宇宙。广义空间为测试代数上的协变集合值函子。以 $h_A$ 记 $\Spec A$ 的点函子，以 $\rho$ 记\rlz{149}{原稿 72 定理 4}的局部环化空间实现。给定 $i:Z\to X$，比较
+\[
+  \rho(P\times_X Z)\longrightarrow
+                 \rho P\times_{\rho X}\rho Z.                 \tag{1}
+\]
+右侧在局部环化空间范畴中计算。若对每个 $P\to X$ 此箭头都同构，称 $i$ 满足条件 $(*)$。若只固定一支 $P\to X$，称之为单次比较。
+
+\focus{可表闭浸入满足 $(*)$，当且仅当逐仿射测试由幂等元定义。对概形间的有限态射，答案由有限局部自由性、剩余域扩张和局部幂等分解决定。固定一条曲线时，有限长度的相交只需额外检验一步平方零加厚。}
+
+\key{阅读顺序}第 2 节列出实现与换基规则。第 3 节证明闭浸入的分类，不假设有限生成。第 4--9 节证明有限态射的分类，尤其处理无限族关系与非 Noether 环。第 10 节给出三个区分条件的例子。第 11--14 节回到固定的曲线，给出局部判据和计算。
+
+\key{边界}本文讨论全部仿射测试及其通常谱模型。原稿 77 的余张量公式计算左端实现之前的相交。本稿检验所得方块是否仍有拉回泛性质。原稿 76 所讨论的在范畴扩充中保极限是另一个问题。
+
+\topic{实现、余极限与测试换基}
+\key{实现的计算}设 $P\to h_A$。按所有 $h_D\to P$ 作图，有
+\[
+ \rho P=\colim_{h_D\to P}\Spec D,\qquad
+ \rho(P\times_{h_A}h_B)=\colim_{h_D\to P}\Spec(D\otimes_A B).     \tag{2}
+\]
+第一式由实现的伴随性。第二式先把 $P$ 写成可表函子的典范余极限，在切片中逐集合拉回保余极限，再取实现。点集是各谱的点按图中箭头生成的等价关系所得的商，拓扑为终拓扑。开集上的环取各测试逆像上的截面组成的相容族。相容截面由逐片粘合成层，其可逆域逐项给出，因而确为局部环化空间的余极限。该计算也适用于下文指定的余等化子图。
+
+\key{引理 1\quad 三条换基规则}
+\begin{enumerate}
+\item 若 $i$ 满足 $(*)$，则任意换基 $X'\to X$ 后仍满足 $(*)$。事实上先对 $X'$ 用 (1)，再对 $P\to X'\to X$ 用 (1)，由拉回粘贴即得。
+\item 对可表开浸入，(1) 总是同构。由域点及扩域边，子函子的像给出底空间的子集。各测试的逆像是开，故该子集开。它在任意换基后仍是相应逆像，截面由开限制公式计算。于是目标是概形时，可按仿射开覆盖检验 $(*)$。
+\item 在下文涉及的可表目标和可表换基态射上，可将反例中的 $P$ 层化。对不强于纯净拓扑的测试拓扑，层化左正合、保留可表函子，并且由\rlz{212}{原稿 72 推论 4.3}不改变实现。因此仿射目标下，量化一切 $P$ 或只量化这些层，所给条件相同。
+\end{enumerate}
+
+\where{概形实现见\rlz{170}{原稿 72 推论 4.1}。对一般广义底上的层化，第三条要求固定的底和被拉回的对象已经是层。}
+
+\topic{可表闭浸入的完整分类}
+\key{定理 2}设 $Z\inc X$ 可表为闭浸入。记沿 $h_A\to X$ 的拉回为 $h_{A/I}\inc h_A$。条件 $(*)$ 等价于每个这样的 $I$ 都形如 $eA$，$e^2=e$。
+
+\textbf{充分性}\quad 此时各测试上的闭浸入也是开浸入，故用引理 1。反向由换基规则只须处理 $X=h_A$，$Z=h_{A/I}$。
+
+\textbf{必要性}\quad 令 $D=A[\epsilon]/(\epsilon^2)$。对每个 $a\in I$，在 $h_D$ 上同时余等化两支由下列 $A$-代数同态给出的箭头
+\[
+             \epsilon\mapsto0,\qquad \epsilon\mapsto a\epsilon.
+\]
+记所得对象为 $P$。换基至 $A/I$ 后所有关系都消失，故左端为 $\Spec((A/I)[\epsilon]/(\epsilon^2))$。两支在底空间相同，$\rho P$ 的底空间仍为 $\Spec A$。在主开 $D(s)$ 上其环为
+\[
+      A_s\oplus\{b\in A_s:\ ba=0\text{ 对每个 }a\in I\}\epsilon .
+\]
+右端沿闭浸入求拉回，结构层是限制后模掉 $I$ 生成的理想。确实，任意锥在各茎杀掉该理想，故经此商唯一分解。若 (1) 同构，则对每个 $\pp\supset I$，左端的 $\epsilon$ 必能从 $\rho P$ 的茎提升。于是某个 $s\notin\pp$ 上有上式的 $b$，且 $b\equiv1\bmod IA_\pp$。再缩小一次使 $b$ 可逆，便在同一个邻域上有 $I_s=0$。
+
+故 $V(I)$ 为开闭集，且 $I$ 在其上为零，其余处为单位理想。令截面 $e$ 在两部分分别为 $0,1$，粘合得 $e\in A$，逐茎得 $I=eA$。\done
+
+\focus{这里同时施加全部关系。逐个 $a$ 寻找使 $a$ 消失的邻域，不能保证同一邻域上 $I$ 消失。}
+
+\topic{有限态射的三个条件}
+\key{定理 3\quad 普遍比较}给定有限 $A$-代数 $B$。则 $h_B\to h_A$ 满足 $(*)$，当且仅当下列三条同时成立。
+\begin{enumerate}
+\item[(F)] $B$ 作为 $A$-模有限投射。
+\item[(K)] 每个 $\qq\in\Spec B$ 对 $\pp=\qq\cap A$ 的剩余域扩张 $\kappa(\qq)/\kappa(\pp)$ 纯不可分。特征零时即为同构。
+\item[(E)] 对每个 $\pp\in\Spec A$，$B_\pp=B\otimes_A A_\pp$ 为有限个局部环的直积。允许空积为零环。
+\end{enumerate}
+条件 (E) 等价于 $B_\pp$ 内存在正交幂等元，将 $\pp$ 上方的各点分别隔开。因为有限代数的全部极大理想都在局部底的闭点上方。清除有限组分母，可把分解扩张到 $\pp$ 的某个主开邻域。只要求每个分量在 $\pp$ 上至多有一个点，邻域中其他纤维仍可分裂。
+
+\key{推论 3.1}对概形之间的有限态射，只须在目标的每个仿射开上检验这三条。必要性来自引理 1 的换基，充分性由仿射开覆盖粘合。若底为域，结论化为每个剩余域扩张纯不可分，因为有限维代数自动分解为 Artin 局部环的直积。
+
+\key{证明安排}第 5 节以一对平方零箭头检测平坦性，以无限族检测有限表示。第 6 节利用多项式参数证明 (E)。第 7 节用只在泛点施加的关系证明 (K)。第 8--9 节从三条件构造拉回的泛性质。
+
+\where{有限投射模与有限表示平坦模的等价见 \stacks{00NX}。一般局部环化空间拉回的背景见 \href{https://arxiv.org/abs/1103.2139}{W. D. Gillam, Localization of ringed spaces, Theorem 9}。下文用锥的泛性质直接证明。}
+
+\topic{有限投射性从哪里来}
+\key{证明 (F)}给一族 $A$-线性映射 $f_i:M\to N_i$。令 $P$ 同时余等化 $h_{A\oplus N_i}\rr h_{A\oplus M}$，分别由 $f_i$ 和零映射给出。这里环的第二项平方为零。由第 2 节，$\rho P$ 的底空间是 $\Spec A$，环层为 $\OO_A\oplus H$，其中
+\[
+      H=\bigcap_i\ker\bigl(\widetilde M\longrightarrow\widetilde{N_i}\bigr).
+\]
+换到 $B$ 后得到类似的 $H_B$，先张量各模再在 $\Spec B$ 上取共同核。若 $(*)$ 成立，对每个 $\qq\mid\pp$ 都有
+\[
+               B_\qq\otimes_{A_\pp}H_\pp\iso(H_B)_\qq .         \tag{3}
+\]
+这是因为平方零环层沿概形映射的拉回是环层加上拉回模。具体地，拉回的底空间为 $\Spec B$，拉回模为 $\OO_B\otimes_{f^{-1}\OO_A} f^{-1}H$，$f:\Spec B\to\Spec A$。任一锥的两支在底环上一致，由张量泛性质延拓到平方零项。像的乘积为零，且局部性只须在商去幂零项后检验。
+
+只有一个 $i$ 时，共同核就是核的伴随层。由 (3) 在所有茎处检验得与 $B$ 张量保核，故 $B$ 平坦。为证有限表示，取 $A^d\twoheadrightarrow B$，核记 $K$。令 $M=A^K$ 为直积，$f_k:M\to A$ 取第 $k$ 个坐标。按列放入每个 $k\in K$ 得 $x\in M^d$。其像 $t\in B\otimes_A M$ 的每个坐标都是零，故 $t\in H_B(\Spec B)$。
+
+固定 $\pp$。在 $B_\pp\otimes M_\pp$ 中，$t_\pp$ 属于 $B_\pp\otimes H_\pp$ 的像，因为在 $B_\pp$ 的每个极大理想处均由 (3) 成立。具体地，在 $B_\pp$ 上取该映射的余核，$t_\pp$ 的类在所有极大理想处为零，因而为零。由 $A^d\twoheadrightarrow B$ 取提升 $h\in H_\pp^d$。由右正合性，
+\[
+             x_\pp-h=\sum_{j=1}^r k_j m_j,\qquad
+                     k_j\in K,\quad m_j\in M_\pp.
+\]
+在同一主开上实现有限个茎和这条等式。$h$ 的各分量在该开上都是 $H$ 的截面，施每个 $f_k$ 后都为零。于是每个 $k$ 在该主开上都由这有限个 $k_j$ 生成。这里无需断言 $h$ 本身为零。拟紧性给出 $K$ 有限生成。因此 $B$ 有限表示且平坦，得 (F)。\done
+
+\topic{怎样把一条纤维的各点分开}
+\key{证明 (E)}换基后可设 $A$ 局部，极大理想为 $\mm$。若 $B=0$，结论显然。否则选其一个极大理想 $z$。由中国剩余定理取 $b\in B$ 在 $z$ 处为 $1$，在其余极大理想 $w$ 处为 $0$。再换基到
+\[
+ A'=A[t]_{(\mm,t)},\quad B'=B\otimes_A A',\quad s=t-b,
+ \quad D=\Hom_{A'}(B',A').
+\]
+对偶上的 $B'$ 作用为 $(c\lambda)(v)=\lambda(cv)$。因 (F)，$D$ 是有限忠实 $B'$-模，忠实性由双对偶识别得到。
+
+取 $N_n=D/s^nD$，$n\ge1$，$M=\prod_n N_n$，取全部投影。由有限投射性，商映射组成的 $D\to M$ 对应
+\[
+                       \tau\in B'\otimes_{A'}M.
+\]
+在对偶描述中乘 $s^n$ 是预合成 $D$ 上的乘 $s^n$，故第 $n$ 支被 $s^n$ 杀掉，故 $\tau$ 在 $D(s)$ 上属于共同核。$z'=(z,t)$ 落在此开。底的闭点处 $H$ 的茎为零，因为局部谱的闭点只有全空间这一开邻域，而全部投影共同单。不能据此认定换基后的共同核为零，但由 (3)，$\tau_{z'}=0$。在 $B'\otimes_{A'}M$ 中清去分母，得到 $u\notin z'$ 使 $u\tau=0$。写回对偶同态，得
+\[
+                         uD\subseteq\bigcap_{n\ge1}s^nD .
+\]
+
+对其余每个 $w'=(w,t)$，记 $D_0=\Hom_A(B,A)$。代换 $t=b+v$ 给出嵌入
+\[
+ D_{w'}\simeq (D_0)_w[t]_{(w,t)}
+                    \inc (D_0)_w[[v]] .
+\]
+多项式平移可逆，分母代入后常数项在 $B_w$ 中可逆，故局部化后仍单。右端各 $v^n$ 倍的交为零，得 $uD_{w'}=0$。有限忠实模局部化仍忠实，故 $u_{w'}=0$。
+
+令 $a_z=u(0)\in B$。它在 $z$ 处可逆，在其余 $B_w$ 中为零。逐个 $z$ 重做，得两两乘积为零的 $a_z$，因乘积在每个极大理想处消失。总和为单位。以总和归一化便得所求幂等分解。\done
+
+\topic{泛点上的关系为何影响闭点}
+\key{证明 (K)}由引理 1 换基到 $\kappa(\pp)=k$，继续用 $B$ 表示有限维纤维代数。若某个剩余域 $L=\kappa(z)$ 并非纯不可分扩张，则可取在 $k$ 上可分的 $\alpha\in L\setminus k$。正特征时，对一个不纯不可分的元素取适当的特征次幂即可。记 $m$ 为 $\alpha$ 的最小多项式。取
+\[
+       C=k[t]_{(m)},\qquad K=k(t,u),
+\]
+其中 $t,u$ 为代数独立的元。以 $t\mapsto t$ 和 $t\mapsto u$ 给出 $C\rr K$，令 $P$ 为相应两支 $h_K\rr h_C$ 的余等化子。
+
+两支只落在 $\Spec C$ 的泛点。故 $\rho P$ 的底空间仍为有一个泛点和一个闭点 $c$ 的局部谱。闭点处茎等于全局截面环，即
+\[
+          \{r(t)\in C:r(t)=r(u)\text{ 于 }K\}=k.
+\]
+最后一步因两个变量独立，亦可对分式交叉相乘后逐项比较系数。
+
+换基至 $B$ 后，两支关系仍然只碰到泛点上方。闭点 $c$ 与 $z$ 的上方至少有两个不同的点，因为
+\[
+       k(\alpha)\otimes_k L\simeq L[T]/(m(T))
+\]
+有因子 $T-\alpha$ 及与它互素的非常数余因子。这两点在余等化子中不会识别。
+
+取 $L$ 的代数闭包。在第二因子 $L$ 上固定给定的嵌入，在第一因子 $k(\alpha)$ 上将 $\alpha$ 分别送到两个不同的根。由此得到两支从同一个域谱到 $\rho(P\times_{h_k}h_B)$ 的箭头，像点不同。但到 $\Spec B$ 的复合相同，到 $\rho P$ 的复合也相同，因为都落在 $c$ 且茎为 $k$。与拉回的唯一性矛盾。\done
+
+\focus{对于这里的概形底和概形间的态射，只用仿射概形作源总能正确计算。这里的余等化子使得闭点仍在原处，闭点可见的函数却只剩基域。}
+
+\topic{从点的提升得到开邻域基}
+假设 (F)、(K)、(E)。给定 $P\to h_A$，记
+\[
+         Y=\rho P,\qquad W=\rho(P\times_{h_A}h_B),
+         \qquad \pi:W\to Y .
+\]
+先证明集合双射
+\[
+           |W|\iso |Y|\times_{|\Spec A|}|\Spec B| .           \tag{4}
+\]
+这里暂时不对右端指定拓扑。
+
+\textbf{点的提升}\quad 给定测试 $h_D\to P$、点 $d\in\Spec D$ 及 $z\in\Spec B$，后二者在底上同为 $\pp$。张量积谱中在它们上方的点由
+\[
+               \Spec(\kappa(d)\otimes_{\kappa(\pp)}\kappa(z))
+\]
+给出。因 (K) 恰有一个点。事实上在正特征时每个元素取充分高的特征次幂即落入第一域的像，故每个元素或幂零或可逆。环非零，因域扩张忠实平坦。特征零时该张量积就是第一域。
+
+提升沿每条测试箭头保持同一个 $z$。按 (2) 中生成点等价关系的每一条边提升，得 (4) 的单射性。取代表则给出满射性。同一证明还表明，对每个给定测试，这个点集方块与测试谱的换基相容。
+
+\textbf{闭映射}\quad 若 $F\subset |W|$ 闭，则 $\pi(F)$ 在 $\Spec D$ 上的逆像恰等于 $F$ 在 $\Spec(D\otimes_A B)$ 上的逆像的投影。这里用到刚证的逐测试点集描述。有限谱映射为闭，所以由终拓扑知 $\pi(F)$ 闭。
+
+\textbf{共尾邻域}\quad 在 $(y,z)$ 处，取 (E) 给出的底主开 $D(a)$ 和直积分量 $B_i$，使 $z$ 是该分量在 $\pp$ 上的唯一点。将 $Y$ 限制到此主开的逆像，$W_i$ 为对应的开闭部分。闭映射 $\pi_i:W_i\to Y$ 在 $y$ 上只有这一个点。因此 $\pi_i^{-1}U$ 在 $(y,z)$ 的开邻域中共尾，只须对给定邻域的补集取闭像，再从底空间删去它。
+
+\topic{从截面张量公式得到拉回泛性质}
+记 $A'=A_a$。沿用上节的局部分量。对任意底开集 $U\subseteq Y$，有自然环同构
+\[
+   \Gamma(\pi_i^{-1}U,\OO_W)
+          \simeq \Gamma(U,\OO_Y)\otimes_{A'}B_i.             \tag{5}
+\]
+事实上，取对应的开子函子 $P_U$。以全部 $h_D\to P_U$ 为指标，左端是 $D\otimes_{A'} B_i$ 的相容族，底的截面是 $D$ 的相容族。由 (F)，$B_i$ 是有限自由 $A'$-模的直和因子，故张量它与任意小极限交换。这先给出模同构，典范箭头逐项为环同态，因而得到环同构。由邻域共尾，
+\[
+                \OO_{W,(y,z)}\simeq\OO_{Y,y}\otimes_{A'}B_i.  \tag{6}
+\]
+此环在局部底上有限，闭纤维仅有一个点，因而是局部环。
+
+\textbf{泛性质}\quad 给定任一局部环化空间 $T$ 与相容的 $u:T\to Y$、$v:T\to\Spec B$。由 (4) 仅有一种点映射。上节的邻域基在 $T$ 中的逆像为 $u^{-1}U\cap v^{-1}(\Spec B_i)$，故它连续。由 (5)，两支截面拉回在这些邻域上经张量积唯一给出环映射。
+
+交叠时先缩小底主开再取两个分量的交，即取两个幂等元的乘积。在这个共同细化上，环映射均由原两支给出，故可粘合且唯一。茎上，(6) 到 $\OO_{T,t}$ 的映射在 $\OO_{Y,y}$ 上局部。其极大理想的逆像在底上收缩到极大理想，由有限性它本身极大，故映射局部。这就证明 $W$ 为所求拉回，完成定理 3。\done
+
+\key{对照}在 $\Spec B$ 为有限个 $\Spec A$ 的不交并时，(5) 就是有限份底开集的截面取直积，(6) 则只留下当前点所在的那一份。一般情形用局部幂等元替代这组全局分量。
+
+\where{(5) 对整个分量上方的逆像开集成立。(E) 的作用是使这类开集足以计算单点的茎。单纯用有限自由模与极限交换，尚不能完成此步。}
+
+\topic{三个区分条件的例子}
+\key{例 4.1\quad 允许分支合并}设 $A=k[x]$，
+\[
+                    B=A[t]/(t(t-x)).
+\]
+它自由秩二。$x$ 可逆时由中国剩余定理分成两份底环。$x=0$ 上方的纤维是对偶数环，只有一个点。故 (F)、(K)、(E) 全部成立。尽管两条分支在原点合并，任意广义源的比较仍为同构。
+
+\key{例 4.2\quad 自由且每点剩余域不变仍不够}令 $A$ 为下列子环在 $\mm$ 处的局部化
+\[
+ A_0=\{f\in k[t]:f(0)=f(1)\},\qquad
+ \mm=\ker(A_0\xrightarrow{f\mapsto f(0)}k).
+\]
+写 $r=t(t-1)$，$a=rt$。由于 $t$ 满足 $t^2-t=r$，$A_0=k+r k[t]=k[r,a]$。故 $A$ 为一维局部整环，分式域 $k(t)$。取有限自由代数
+\[
+                   B=A[u]/(u^2-u-r).
+\]
+泛纤维中两根为 $t,1-t$，闭纤维中为 $0,1$，所以 (K) 成立，包括特征二。若存在分开闭纤维的幂等元，其在泛纤维上也须非平凡，因为 $B$ 无挠。写此元为 $c+du$。在两根上取值之差给出 $d(2t-1)=\pm1$。当特征不为二时，$1/(2t-1)$ 在 $0,1$ 处取值不同，不属于 $A$。当特征为二时 $d=1$，$c$ 只可能为 $t$ 或 $1-t$，同样不属于 $A$。故 (E) 失败。
+
+\key{例 4.3\quad 域扩张}对 $\mathbb R\to\mathbb C$，(F)、(E) 成立，(K) 失败。第 7 节取 $m=t^2+1$，闭点上方的两支分别由 $i$ 与 $-i$ 给出。对比有限纯不可分域扩张，它们满足定理 3 的全部条件。
+
+\topic{单次比较只须检验局部环}
+回到一般的可表闭浸入 $i:Z\inc X$。给定概形 $C$ 到 $X$ 的点函子态射，设 $h_W=h_C\times_X Z$。于是 $W\inc C$ 是概形闭浸入。具体地，仿射开上的测试理想按换基粘合。任意仿射到 $C$ 的映射可在源上用主开细化，而拉回理想是否为零可在这些主开上检验，故表示公式也适用于非层 $X$。
+
+对每个 $c\in |W|$，以 $x,z$ 记其在 $\rho X,\rho Z$ 中的像，写
+\[
+    S=\OO_{\rho X,x},\quad B=\OO_{\rho Z,z},\quad
+    A=\OO_{C,c},\quad A/I=\OO_{W,c},\quad \mm=\mm_A .
+\]
+各箭头给出相容的局部环同态 $S\to B$、$S\to A$ 和 $\theta:B\to A/I$。以下不假设 $S\to B$ 满。
+
+\key{引理 5}比较 (1) 对 $P=h_C$ 为同构，当且仅当在每个这样的 $c$，对任意局部环 $T$ 及相容的局部同态 $u:A\to T$、$v:B\to T$，均有
+\[
+             u(I)=0,\qquad v=\bar u\,\theta,                 \tag{7}
+\]
+其中 $\bar u:A/I\to T$ 由 $u$ 诱导。
+
+\textbf{证明}\quad 点集上 $\rho Z\to\rho X$ 为单，其像在每个测试上是相应的闭集。确实，在域扩张边上，测试理想是否为零双向不变，且提升唯一。故一个锥在 $C$ 上的像逐点落在 $W$，另一支的点像也已唯一确定。
+
+必要性用带局部环 $T$ 的一点局部环化空间测试。它到任意局部环化空间的态射，恰为一个点及该点茎到 $T$ 的局部同态。反向，给定源为任意局部环化空间的锥，取它在每点的茎作 $T$。由 (7) 的第一式，定义 $W$ 的理想层在源上逐茎为零，故到 $C$ 的态射经 $W$ 唯一分解。第二式保证到 $\rho Z$ 的复合在点和茎上与另一支完全一致。\done
+
+\key{直接应用}若 $S\to B$ 满，写 $J$ 为核，则恰须 $I=JA$。确有 $JA\subseteq I$，必要性取 $T=A/JA$，充分性直接代入 (7)。
+
+\topic{不限制长度的茎判据}
+\key{命题 5.1}在引理 5 的记号下，写 $k=\kappa(x)$、$L=\kappa(c)$、$D=B/\mm_S B$ 和 $F=A\otimes_S B$。式 (7) 在每个相交点处的检验，等价于该点的两个环条件
+\[
+       k\iso D,\qquad F_{\mm F}\iso A/I .
+\]
+先验第一式。成立时 $F/\mm F=L$，所以第二式中的局部化有意义。这里两式均为典范映射。
+
+\textbf{必要性}\quad 先证明 $D=k$。取 $E=L\otimes_k D$，映射 $E\to L$ 由 $\theta$ 的剩余值诱导，核为 $\mathfrak n$。取 $T=E_{\mathfrak n}$，自然映射从 $A,B$ 出发均局部且相容。式 (7) 说明 $\mm_B$ 在 $T$ 内为零。$D\to T$ 是域扩张换基再局部化，且为局部平坦同态，故忠实平坦。因此 $\mm_D=0$，即 $D$ 是域。
+
+此时在 $E$ 的任一素理想处局部化，两支仍局部。再用 (7)，$1\otimes d$ 在每处都等于 $\bar\theta(d)\otimes1$，其中 $\bar\theta:D\to L$ 为剩余映射。于是等式在 $E$ 中成立，$L\to E$ 满。取 $D$ 的一组 $k$-基，扩标量后得到 $E$ 的一组 $L$-基，故 $\dim_k D=\dim_L E=1$，即 $D=k$。
+
+第一式成立后，$F_{\mm F}$ 给出从 $A,B$ 来的相容局部同态。从 $A$ 来的箭头局部由构造即知。从 $B$ 来的箭头再到 $L$，恰为 $B\to D=k\to L$，也是局部的。由 (7) 得 $A/I\to F_{\mm F}$。它与第二式的典范箭头互逆，在两个张量因子和所倒置的元上核对即可。
+
+\textbf{充分性}\quad 对任意相容局部锥 $A\to T\leftarrow B$，所得 $F\to T$ 下极大理想的逆像含 $\mm F$，后者已经极大，故恰是 $\mm F$。于是锥经 $F_{\mm F}$ 分解，由第二式即得 (7)。\done
+
+\focus{第一个条件同时排除剩余域的改变和垂直纤维中的幂零厚度。第二个条件检查沿当前源的方程。即使源的局部环或实现的茎不满足 Noether 性，判据仍然适用。}
+
+\topic{有限长度相交的一步加厚判据}
+\key{定理 6\quad D14}在每个相交点处，设 $I$ 有限生成且 $\mm^r\subseteq I$ 对某个 $r\ge1$ 成立。特别地，这包括 $A$ 为 Noether 局部环且 $A/I$ 有限长的情形。单次比较是同构，当且仅当逐个 $c$ 有典范同构
+\[
+          \boxed{\ (A/\mm I)\otimes_S B
+                   \xrightarrow{\ \sim\ } A/I\ }.             \tag{8}
+\]
+不需要对 $S,B$ 加 Noether 或有限性假设。若 $W$ 为空，条件为空且比较成立。
+
+\textbf{必要性}\quad 记左环为 $H$。由命题 5.1，$B/\mm_S B=k$。由 $\mm^{r+1}\subseteq\mm I$ 知 $\mm H$ 幂零。又 $H/\mm H=L$，所以 $H$ 局部，从 $A,B$ 来的映射均局部。对 $T=H$ 用 (7)，得 $A/I\to H$。它与 (8) 互逆，因为在两个张量因子上复合均为恒等。
+
+\textbf{充分性}\quad 对 (7) 中任意 $T$，用 $u$ 给出其 $A$-代数结构。模去 $\mm IT$ 后两支经 $H$ 分解，故 (8) 给出 $IT=\mm IT$。$IT$ 有限生成且 $\mm T$ 落在极大理想内，Nakayama 引理给出 $IT=0$。现在两支本身经 $H=A/I$ 分解，得 (7) 第二式。\done
+
+\key{厚度为何选为 $\mm I$}理想 $I$ 的像在 $A/\mm I$ 中平方为零，因为 $I\subseteq\mm$。若把 $I$ 换成更小的 $J$ 并要求 $I/J$ 被 $\mm$ 杀掉，则必有 $\mm I\subseteq J$。因而 $A/\mm I$ 同时保留所有这些一阶加厚的方向。
+
+\key{退化情形}若 $I=0$ 且 $A$ 是 Artin 局部环，式 (8) 只要求 $A\otimes_S B\to A$ 同构。若 $I=\mm$，第一次需要检查的是 $A/\mm^2$，保留全部余切方向。两种情形都由同一证明处理。
+
+\topic{曲线上的提升障碍及接触长度}
+\key{推论 6.1\quad 只多检验一阶}在定理 6 条件下，逐点等价判据如下。
+\begin{enumerate}
+\item $B/\mm_S B=\kappa(x)$。
+\item 对每个 $\mm I\subseteq J\subsetneq I$ 且 $\dim_{\kappa(c)} I/J=1$ 的理想 $J$，不存在将 $\theta$ 提升到 $A/J$ 的 $S$-代数同态 $B\to A/J$。
+\end{enumerate}
+若 $A$ 为离散赋值环且 $I=(t^n)$，第二条只须排除到 $A/(t^{n+1})$ 的提升。
+
+\textbf{证明}\quad 设第一条成立，沿用 $H$ 的记号。$A/\mm I\to H$ 模 $\mm$ 后满，且 $\mm H$ 幂零。由反复代入 $H=\im(A/\mm I)+\mm H$ 得该映射满，不需 $H$ 有限生成。于是 $H=A/K$，其中 $\mm I\subseteq K\subseteq I$。由张量泛性质，所述提升存在当且仅当 $K\subseteq J$。若 $K\ne I$，向量空间 $I/\mm I$ 中有包含 $K/\mm I$ 的超平面，逆像即所需理想。故第二条等价于 $K=I$。使用命题 5.1 及定理 6，得到结论。\done
+
+\key{例 6.2\quad 同一条曲线的两种环境}取 $A=k[t]_{(t)}$。在通常仿射直线上，由 $t^n=0$ 定义闭子空间，则 $B=S/(t^n)$。映射不能提升到 $A/(t^{n+1})$，因为 $t^n$ 在那里非零，比较成立。
+
+在\rlz{381}{原稿 72 的局部主理想层}上，沿 $t\mapsto(t)$ 拉回由 $I^n=0$ 给出的闭结构，仍得长度 $n$。但此时 $S=B=k$，到 $A/(t^{n+1})$ 的提升总存在，比较对每个 $n\ge1$ 都失败。仅在 $A/(t^n)$ 上检验，两例的目标映射都已存在，无法作出这个判断。
+
+\focus{通常仿射直线上的 $t^n=0$ 通过了这条曲线的单次比较，却不满足定理 2 的普遍比较。改变源以后，能否保持拉回有不同的答案。}
+
+\where{本文所引原稿均据 \href{https://github.com/iH-3/General-Space/tree/dce3b4f83d2fa2d25dccf2f61d2059591e25dfda}{仓库 dce3b4f}。任意抽象测试模型和非概形目标上的一般有限态射仍须另行研究。}
+\end{document}

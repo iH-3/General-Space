@@ -1,0 +1,303 @@
+% !TeX program = xelatex
+% UTF-8. Run XeLaTeX twice. Fonts: Noto Serif CJK SC and Noto Sans CJK SC.
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec,amsmath,amssymb,mathtools,array,booktabs,xcolor,fancyhdr,lastpage}
+\usepackage[left=25mm,right=25mm,top=25.5mm,bottom=24mm,headheight=26pt,headsep=8mm,footskip=12mm]{geometry}
+\definecolor{ink}{HTML}{193749}
+\definecolor{accent}{HTML}{006966}
+\definecolor{muted}{HTML}{506577}
+\definecolor{wash}{HTML}{EEF6F5}
+\definecolor{ochre}{HTML}{AB4C24}
+\usepackage[unicode,colorlinks,urlcolor=accent,linkcolor=accent,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={抽象广义空间的模范畴与余代数恢复},pdfsubject={广义空间原始笔记 77 · 模范畴与余代数恢复}}
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\newfontfamily\refroman{Latin Modern Roman}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1.4pt
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}广义空间\quad{\color{accent} / }\quad 模范畴与余代数恢复}
+\fancyhead[R]{\small\sffamily\color{accent}原始笔记\quad 77}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}抽象广义空间的模范畴与余代数恢复}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage\enspace{\color{muted}/\enspace\pageref*{LastPage}}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{8pt}
+\linespread{1.52}\raggedbottom\emergencystretch=3em
+\newcommand{\topic}[1]{\clearpage\section[#1]{\color{ink}\sffamily #1}}
+\newcommand{\key}[1]{\par\smallskip{\sffamily\bfseries\color{accent}#1}\quad}
+\newcommand{\focus}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}%
+\noindent\colorbox{wash}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\K}{\mathcal K}
+\newcommand{\G}{\mathsf{GSp}(\K)}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\T}{\mathcal T}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\LRS}{\mathbf{LRS}}
+\newcommand{\Set}{\mathbf{Set}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\co}{\C^{\mathrm{open}}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\iso}{\xrightarrow{\sim}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ra}{\longrightarrow}
+\newcommand{\rr}{\rightrightarrows}
+\newcommand{\src}[2]{\href{https://github.com/iH-3/General-Space/blob/dce3b4f83d2fa2d25dccf2f61d2059591e25dfda/raw/#1}{#2}}
+\newcommand{\stacks}[1]{\href{https://stacks.math.columbia.edu/tag/#1}{\textsf{Stacks, Tag #1}}}
+\newcommand{\where}[1]{\par\smallskip{\small\color{muted}#1\par}}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Nat}{Nat}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Fun}{Fun}
+\DeclareMathOperator{\Op}{Op}
+\DeclareMathOperator{\Lan}{Lan}
+\DeclareMathOperator*{\colim}{colim}
+\DeclareMathOperator{\Siv}{Siv}
+\newcommand{\E}{\mathcal E}
+\newcommand{\A}{\mathcal A}
+\newcommand{\LR}{\mathbf{LRLoc}}
+\newcommand{\Sh}{\operatorname{Sh}}
+\newcommand{\sub}{\operatorname{Sub}}
+\newcommand{\pt}{\operatorname{pt}}
+\newcommand{\Par}{\mathsf{Par}}
+\newcommand{\GL}{\mathsf L}
+\newcommand{\B}{\mathsf B}
+\newcommand{\M}{\mathcal M}
+\newcommand{\W}{\mathcal W}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\yy}{\mathsf y}
+\newcommand{\inc}{\hookrightarrow}
+\newcommand{\pf}{\mathsf{PF}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\old}[2]{\src{74-internal-geometry/internal-geometry.tex\#L#1}{#2}}
+\newcommand{\Mod}{\operatorname{Mod}}
+\newcommand{\Co}{\operatorname{Coalg}}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\Eq}{\operatorname{Eq}}
+\newcommand{\I}{\mathcal I}
+\newcommand{\prev}[2]{\src{76-partial-geometry/partial-geometry.tex\#L#1}{#2}}
+\begin{document}
+{\sffamily\color{ink}\LARGE 抽象广义空间的模范畴与余代数恢复\par}
+{\sffamily\color{accent}广义空间原始笔记 77\quad 2027 年 1 月 2 日\quad 接续原稿 74、76\quad F57}
+
+\section[恢复问题]{\sffamily\color{ink}恢复问题}
+\prev{530}{原稿 76 末尾}提出，切片中全部内部模的张量范畴，连同基底作用，能否恢复原层？给定层 $P$，若只记几何开覆盖上平凡的向量丛，甚至附加所有零维测试，也可能无法区分 $P$ 与终层。
+
+\focus{本稿的答案是肯定的。只要记住从张量单位到各基底拉回模的映射，以及这些映射怎样相乘，就能恢复 $P$。相乘给出余乘法，它使我们能在自由模中重新认出每个基向量。}
+
+\key{假设与记号}固定 Grothendieck 拓扑斯 $\E=\Sh(\T,J)$ 及其内部交换幺环 $\A$。沿用\prev{83}{原稿 76}的内部局部环条件。在每个参数上，零元可逆域为空，且 $a$ 与 $1-a$ 的可逆域覆盖全体。这里只用层意义的覆盖，无须足够多的点。取适当的宇宙。对 $p:P\to1$ 记
+\[
+ \M=\Mod_{\A}(\E),\qquad
+ \M_P=\Mod_{p^*\A}(\E/P),\qquad
+ b_P=p^*:\M\to\M_P.
+\]
+以 $\one_P=p^*\A$ 为张量单位。已知数据为 $\M_P$ 的对称张量结构与强对称幺半函子 $b_P$，并固定基底 $(\E,\A)$。等价须带与张量相容的基底识别。若给出的是外作用 $N\odot M=b_PN\otimes M$ 及其与内部张量的相容结构，在 $M=\one_P$ 处便得这个标记。
+
+\key{路线}第 2--3 节恢复对象。第 4--6 节描述全部模及空间态射。第 7--9 节恢复子对象、相交与局部几何。第 10 节检验假设的边界。
+
+\topic{从带参数截面到余代数}
+给出基底模 $N$ 后，考虑集合
+\[
+        S_P(N)=\Hom_{\M_P}(\one_P,b_PN).
+\]
+它有自然配对 $S_P(N)\times S_P(N')\to S_P(N\otimes_\A N')$，即张量两支箭头。另有单位 $1\in S_P(\A)$。这只是已知数据的一部分。
+
+\key{定理 1\quad 自由余代数的恢复}函子 $S_P$ 在 $\M$ 中由自由模 $C_P=\A[P]$ 表示。配对和单位确定其带余单位的余交换余代数结构
+\[
+       \Delta[p]=[p]\otimes[p],\qquad \varepsilon[p]=1.       \tag{1}
+\]
+这里 $[p]$ 指任意参数上的生成元。
+
+\textbf{证明}\quad 设 $|N|$ 是底层对象。由截面与自由模的泛性质，
+\[
+ S_P(N)\simeq\Hom_\E(P,|N|)\simeq\Hom_\M(C_P,N).
+\]
+若从给定张量范畴出发，先取一个表示对象 $C$ 及对应于 $\id_C$ 的通用元 $e\in S_P(C)$。把 $e$ 与自身配对，得到 $C\to C\otimes C$。单位给出 $C\to\A$。表示同构下，$e$ 是 $x\mapsto[x]$，故这两支正是 (1)。余结合、余交换和余单位律在生成元上成立。表示对象的唯一同构保持两支结构箭头。\done
+
+\key{二点例子}设 $\E=\Set$、$\A=k$ 为域，$P=\{x,y\}$。配对对应逐点作张量。对 $v=a[x]+b[y]$，比较 $\Delta v$ 与 $v\otimes v$ 时，交叉项强制 $ab=0$，而余单位条件强制 $a+b=1$。因此两个点在二维向量空间中有了内在刻画。
+
+\key{群状元}对基底中的余代数 $C$，在 $\E$ 中定义子对象
+\[
+ \Gr(C)=\{v\in |C|:\Delta(v)=v\otimes v,\ \varepsilon(v)=1\}.
+\]
+方程在所有参数上取等化子。仅计算从终对象来的解，通常只看得到全局截面。以下证明自然映射 $P\to\Gr(C_P)$ 是同构。
+
+\where{自由层的预层构造可与 \stacks{03CQ} 对读。全文的 $\otimes$ 都在所在切片的标量环上取，除非另有注明。}
+
+\topic{无须在内部判定两个指标是否相等}
+\key{定理 2\quad 群状元恢复}在第 1 节条件下，自然地有
+\[
+       P\iso\Gr(C_P),\qquad
+       \Hom_\E(P,Q)\simeq\Hom_{\Co_\A}(C_P,C_Q).             \tag{2}
+\]
+因此带基底标记的张量等价恢复原层的同构。
+
+\textbf{证明}\quad 在站点上，$C_P$ 是预层 $T\mapsto\A(T)[P(T)]$ 的层化，由自由模泛性质即得。张量平方是 $C_{P\times P}$。任一群状截面局部有预层代表，再细化覆盖，令两条等式都成为预层中的等式。此时只在外部集合 $P(T)$ 合并同类项，写成 $\sum_x a_x[x]$。比较系数得
+\[
+       \sum_x a_x=1,\qquad a_x^2=a_x,\qquad a_xa_y=0\quad(x\ne y).
+\]
+非零候选只有有限项。对每个幂等系数，用它与其补元的可逆域细化。在这些分支上它等于 $1$ 或 $0$。再作有限共同细化，每支只剩一个基向量。若出现 $0=1$，则该测试由空筛覆盖，结论仍成立。
+
+若 $[x]=[y]$，同样局部转成自由模等式。指标不同将迫使 $0=1$，此时空覆盖的层条件已给出指标相等。由层的分离性 $x=y$。所以局部选出的指标唯一粘合。余代数映射恰把生成元送到群状元，反向用自由性线性延拓，得第二式。\done
+
+\key{推论 2.1\quad 精确的标量条件}对一般内部交换幺环，(2) 第一式对一切 $P$ 成立，当且仅当典范箭头
+\[
+               1\amalg1\longrightarrow\operatorname{Idem}(\A)
+\]
+为同构，两支取 $0,1$。充分性正是上证所用的局部二值性与两值不交。必要性取 $P=1\amalg1$，群状元恰为 $(a,1-a)$，其中 $a^2=a$。这条弱化只针对 (2)。第 7 节仍使用内部局部环条件。
+
+\topic{切片模的逐指标表示}
+\key{引理 3\quad 沿投影求和}对 $q:Q\to1$，$b_Q$ 有正合且反映同构的左伴随 $L_Q$。若 $M\in\M_Q$，则
+\[
+ L_QM=a_J\left(T\longmapsto\bigoplus_{x\in Q(T)}M(T,x)\right),
+ \qquad L_Qb_Q N\simeq C_Q\otimes N.                           \tag{3}
+\]
+这里 $M(T,x)$ 为测试 $x$ 上的截面模。同一指标在换参后可以与其他指标相同，此时对应分量相加。
+
+\textbf{证明}\quad 切片的层可按 $(T,x)$ 记录。覆盖取 $T$ 的覆盖，指标随之限制。确实，在各纤维忘掉指标再取不交并，就得到带到 $Q$ 的映射的层。反向取纤维，两构造互逆。因而 $b_Q$ 在 $(T,x)$ 取 $N(T)$，且与层化交换。逐项给出从上式的直和到 $N(T)$ 的相容映射，等价于给出 $M\to b_Q N$。
+
+逐测试直和保核，再用层化正合及左伴随保余核，得正合性。若某支截面在求和层中为零，局部在预层直和中已为零。单个分量在限制后仍只有一个指标，故该截面局部为零。得 $L_Q$ 检测零对象，结合正合性便反映同构。第二式逐项张量后层化即得。\done
+
+\key{典范等化子}记 $e_Q:\one_Q\to b_Q C_Q$ 为通用元，$\eta_M:M\to b_Q L_QM$ 为伴随单位，$\delta_M=L_Q\eta_M$。则
+\[
+ M\xrightarrow{\eta_M}b_Q L_Q M
+ \ \substack{\xrightarrow{\ e_Q\otimes1\ }\\[-2pt]
+             \xrightarrow[\ b_Q\delta_M\ ]{}}\,
+ b_Q(C_Q\otimes L_QM)                                         \tag{4}
+\]
+为等化子。逐测试固定 $x$，两支在第 $y$ 个分量上分别附加指标 $x$ 和 $y$。只有第 $x$ 个分量可以留下。这个计算在预层中完成，层化保等化子，所以无须假设内部等号可判定。若 $Q$ 的对角线可补，可逐指标投影到当前分量。在一般情形，换参可能使不同指标合并，这样的投影未必自然。
+
+\where{式 (3) 是站点局部化中按指标求和的版本，参见 \stacks{03DH}。}
+
+\topic{全部内部模等价于余模}
+\key{定理 4\quad 余模与余张量积}对任意内部交换幺环，$M\mapsto(L_QM,\delta_M)$ 给出等价
+\[
+                  \M_Q\simeq\operatorname{Comod}(C_Q).
+\]
+右端取左余模，即给出 $N\in\M$ 及满足余结合与余单位律的 $\delta:N\to C_Q\otimes N$。切片张量积对应右侧的余张量积。基底标记对应 $N\mapsto(C_Q\otimes N,\Delta\otimes1)$。
+
+\textbf{证明}\quad $\delta_M$ 把第 $x$ 支送到 $[x]$ 与该支的张量，故满足两条律。给定 $(N,\delta)$，定义
+\[
+        M=\Eq\bigl(b_QN
+            \ \substack{\xrightarrow{\ e_Q\otimes1\ }\\[-2pt]
+                 \xrightarrow[\ b_Q\delta\ ]{}}\ b_Q(C_Q\otimes N)\bigr).
+\]
+对它施 $L_Q$，由正合性得 $\Delta\otimes1$ 与 $1\otimes\delta$ 的等化子。这个等化子正是 $\delta:N\to C_Q\otimes N$。余结合给出包含，在等化子等式上施 $\varepsilon\otimes1\otimes1$ 得逆映射 $\varepsilon\otimes1$ 的限制。它识别两边的余作用，因为等化子到 $C_Q\otimes N$ 的包含是余模映射，且 $\delta$ 以 $\Delta\otimes1$ 为目标余作用。这里用到 $C_Q\otimes -=L_Q b_Q$ 正合，故可在张量后的单态射上检验余作用的相容性。另一复合由 (4) 复原 $M$，均自然。
+
+对两个余模 $N,N'$，定义 $N\square_{C_Q}N'$ 为两种插入余作用的映射
+\[
+                  N\otimes N'\rr N\otimes C_Q\otimes N'
+\]
+的等化子，第一支借对称性调整次序。在等化子上两种余作用移到左端后相同，由余结合、余交换及 $C_Q\otimes-$ 保等化子，唯一诱导其左余作用。代入来自切片的模，在预层直和中恰留下 $(x,x)$ 分量，即 $L_Q(M\otimes M')$。单位为 $C_Q$，交换与结合比较逐项保持相同指标。因此所得等价是对称张量等价。\done
+
+\key{推论}不加局部环假设，带标记张量等价存在仍等价于 $C_P\simeq C_Q$ 为余代数同构。必要性由定理 1，充分性由沿余代数同构搬运余作用，等化子和基底标记随之识别。
+
+\topic{从强张量函子恢复空间态射}
+令 $\mathcal F(Q,P)$ 的对象为强对称幺半函子 $F:\M_Q\to\M_P$ 连同幺半自然同构 $\alpha:Fb_Q\simeq b_P$。箭头为与标记相容的幺半自然变换，允许不可逆。写 $\pi_0$ 为忽略方向后的连通分支集。
+
+\key{定理 5\quad 态射恢复}在第 1 节的假设下，
+\[
+        \pi_0\mathcal F(Q,P)\simeq\Hom_\E(P,Q).
+\]
+每个对应 $f$ 的分支都有终对象 $f^*$。若只取保持 (4) 的函子，则整个范畴等价于右端的离散范畴。特别地，带基底标记的张量等价来自唯一的空间同构，比较同构也唯一。
+
+\textbf{证明}\quad 通过 $\alpha$ 识别基底对象。$F(e_Q)$ 仍满足 (1) 的群状等式，故给出 $P\to\Gr(C_Q)$，由 (2) 得 $f:P\to Q$。任一相容变换保持此元，且复合按同一方式给出态射的复合。事实上，任一 $b_Q N\to b_Q N'$ 均可分解为
+\[
+ b_Q N\xrightarrow{e_Q\otimes1} b_Q(C_Q\otimes N)
+                       \xrightarrow{b_Q h} b_Q N'
+\]
+而 $h$ 由 (3) 的伴随给出。故 $F$ 与 $f^*$ 在这些箭头上相同。
+
+$f^*$ 在 $(T,x)$ 取 $(T,f(x))$ 处的值，故对 (4) 施 $f^*$ 仍是等化子。$F\eta_M$ 等化相同两支，唯一诱导 $\beta_M:FM\to f^*M$。由自然性与单态性，$\beta$ 自然。在 $M=b_QN$ 时，$\eta_{b_QN}=e_Q\otimes1$，故 $\beta$ 就是基底识别。对基底目标的任一 $j:M\to b_QN$，自然性给出 $f^*j\,\beta_M=Fj$。
+
+取 $j=\eta_M\otimes\eta_{M'}$。此箭头为单，因层化前它把 $(x,x)$ 分量嵌入所有分量之和。用 $f^*j$ 消去可知 $\beta$ 保张量，单位由标记保证。任一相容变换到 $f^*$ 都由 $\eta_M$ 唯一决定。若 $F$ 保持 (4)，等化子唯一性使 $\beta$ 可逆。等价及其逆均保等化子，故对应的空间态射互逆。\done
+
+\key{可判定等号的情形}若 $Q$ 的对角线可补，(4) 是分裂等化子。逐指标取第 $x$ 个分量作回缩，在右端定义 $[y]\otimes v\mapsto\mathbf{1}_{x=y}v$。它复合第一支得恒等，复合第二支得先回缩再嵌入。故每个函子都保持此等化子。
+
+\topic{怎样在模范畴中辨认子对象}
+\key{定义}称张量单位的子模 $i:I\inc\one_P$ 为纯的，若对每个内部模 $M$，$M\otimes i$ 都是单态射。对 $U\inc P$ 写 $I_U=\A_P[U]$，即在 $\E/P$ 中对亚终对象 $U$ 取自由模，$\A_P=p^*\A$。自然映射由 $U\to 1_{\E/P}$ 给出。
+
+\key{定理 6\quad 纯子对象分类}有保序同构
+\[
+ \sub_\E(P)\ \simeq\ \{I\inc\one_P:I\text{ 纯}\},\qquad
+ U\longmapsto I_U,\quad I\longmapsto\{1\in I\}.              \tag{5}
+\]
+在右端，交两项取张量积，任意并取子模之和。给定开集分类对象 $\Sigma\inc\Omega$ 后，只有分类箭头经 $\Sigma$ 分解者才是指定的几何开集。
+
+\textbf{证明}\quad 在切片站点上，$I_U\otimes M$ 由以下预层层化得到。指标属于 $U$ 时取 $M$，其余取零。到 $M$ 逐项单，故 $I_U$ 纯。由内部 $0\ne1$，单位局部落入 $I_U$ 恰在 $U$ 上。此描述也直接给出交与并的公式。
+
+反向先证明纯性可拉回任意参数 $r:X\to1$，此处把 $\E/P$ 临时记作基底。对 $X$ 上的任一模 $N$，式 (3) 的逐指标计算给出
+\[
+        L_X(N\otimes r^*I)\simeq L_XN\otimes I.
+\]
+因此拉回后待验映射经正合保守的 $L_X$ 变成单态射，原映射也单。
+
+现在对局部截面 $a\in I$，在其参数上用 $\A_P/(a)$ 测纯性，得到 $I/aI\inc\A_P/(a)$。故 $a$ 局部可写作 $ab$，$b\in I$。在 $b$ 可逆处有 $1\in I$，在 $1-b$ 可逆处有 $a=0$。二者覆盖全体，故 $I=I_{\{1\in I\}}$。\done
+
+\where{普通环的纯理想判据见 \stacks{04PQ}。本文在参数切片上测试，未将层上的局部等式假定成全局因式分解。}
+
+\topic{相交、关系与部分态射}
+\key{定理 7\quad 纤维积的余张量公式}对任意图 $P\xrightarrow f S\xleftarrow g Q$，有
+\[
+ C_{P\times_S Q}
+ \simeq C_P\square_{C_S} C_Q
+ =\Eq\bigl(C_P\otimes C_Q\rr C_P\otimes C_S\otimes C_Q\bigr).
+                                                               \tag{6}
+\]
+两箭头把 $[x,y]$ 分别送到 $[x,f(x),y]$ 与 $[x,g(y),y]$。该等化子自然带来自左边的余代数结构。
+
+\textbf{证明}\quad 在各测试的外部自由模中，不同 $(x,y)$ 的首末坐标不同，不会抵消。相同坐标的两项恰在 $f(x)=g(y)$ 时相等。故等化子由满足该条件的指标自由生成。层化保等化子，得式 (6)。沿生成元核对余乘和余单位即得相容性。此式对任意交换标量成立。\done
+
+\key{为何须保留两个端点}若直接取 $C_P\rr C_S$ 的线性等化子，两个不同指标的差可能被消掉。例如在非零域上的普通集合情形，取 $P=\{a,b\}$，$S=\{0,1\}$，两映射分别恒为 $0,1$，集合等化子为空。对应线性映射的等化子却包含 $[a]-[b]$。式 (6) 避免了这种跨指标抵消。
+
+\key{关系的复合}给定 $R\inc P\times Q$、$T\inc Q\times Z$，复合关系由下式恢复
+\[
+               C_{T\circ R}\ \simeq\
+        \im\bigl(C_R\square_{C_Q}C_T\to C_P\otimes C_Z\bigr).
+\]
+由 (6)，源给出同时满足两项关系的三元组。投影分解为满射再接单射。自由模函子保满射，因为局部可提生成元。逐测试自由模嵌入经层化仍单，故公式成立。一个关系是部分态射的图，当且仅当第一投影为单且其像是指定开子对象。由 (2)、(5) 可检验这两件事。
+
+\key{接触长度}例如 $k$ 为域，在仿射测试的 Zariski 站点上，以 $h_D$ 记 $\Spec D$ 的点函子。固定 $n\ge1$，取 $S=h_{k[x]}$，$P=h_{k[t]}$ 由 $x\mapsto t^n$ 映到 $S$，$Q=h_k$ 为原点。此时式 (6) 得
+\[
+             C_P\square_{C_S}C_Q\simeq C_{h_{k[t]/(t^n)}} .
+\]
+在满足第 1 节假设的标量下取群状元，可恢复带全部厚度的点函子。原稿 78 将讨论其他环境空间里这一厚度为何可能在实现后消失。
+
+\topic{从内部相交到几何函数}
+\key{推论 7.1\quad 两种截面公式}对任意 $U\inc P$ 有环同构
+\[
+ \Hom_\E(U,\A)
+ \simeq \operatorname{End}_{\M_P}(I_U)
+ \simeq \Hom_\M(C_U,\A).
+\]
+中间用复合，右端用卷积 $a*b=\mu_\A(a\otimes b)\Delta$。从 $U$ 到 $V\le U$ 的限制在中间由张量 $I_V$ 给出，在右端由 $C_V\to C_U$ 预合成给出。
+
+\textbf{证明}\quad 由自由性，$I_U$ 的自同态对应 $U$ 上的 $I_U$ 截面。在 $U$ 上它是秩一自由模，自同态即乘以一个标量。右端是定理 1 的自由性，卷积在每个生成元上逐点相乘。限制公式由 $I_U\otimes I_V\simeq I_V$ 及生成元公式得到。\done
+
+\key{指定开集}原稿 76 的 $\Sigma$ 要满足有限交、任意并、开复合以及单位群为开等条件。给定这样的基底标记，每个 $P\to\Sigma$ 对应一支余代数箭头 $\chi:C_P\to C_\Sigma$。用顶元素给出的 $\A\to C_\Sigma$ 作另一腿，式 (6) 直接算出
+\[
+                 C_U=C_P\square_{C_\Sigma}\A.
+\]
+因此可恢复开框架、逐开的截面环和限制。把这些环作不交并，在交集上运算，在最大可逆域上求逆，就恢复\prev{137}{原稿 76 定理 2}的部分函数代数。额外标记有实际用处，同一内部环可能允许多种开结构，见\old{279}{原稿 74 反例 5.1}。
+
+\key{例}在通常仿射模型上取 $P=h_{k[t]}$，$U$ 为 $t$ 可逆的部分。逆像公式选出 $U=h_{k[t,t^{-1}]}$。当 $\A$ 为通常的仿射直线标量时，Yoneda 引理在上式给出截面环 $k[t,t^{-1}]$。由 $P$ 到 $U$ 的环限制是局部化。
+
+\focus{式 (6) 计算原层范畴中的相交。把各对象先送到局部环化空间，再在那边求交，可能得到不同的结果。原稿 78 给出两种运算一致的条件。}
+
+\topic{假设的边界与一个后续问题}
+\key{例 8.1\quad 忘记基底标记}令 $G=C_2\times C_2$，$\E=G\text{-}\Set$，$\A=k$ 带平凡作用，$\operatorname{char}k\ne2$，$\Sigma=\Omega$。记两个坐标子群为 $H_1,H_2$。两个传递对象 $G/H_i$ 不同构，因为稳定子不同且 $G$ 交换。取基点纤维将相应切片模范畴识别为 $\operatorname{Rep}_k(H_i)$，逆由 $G\times_{H_i}V$ 给出。二者抽象张量等价，几何实现也都只有一个带环 $k$ 的点。
+
+基底标记则给出限制表示。第一坐标的符号表示在一侧限制为非平凡表示，在另一侧限制为单位对象。保单位的等价不可能将两者识别。故忘记基底标记确会丢失原对象。
+
+\key{例 8.2\quad 只检查全局环}改取 $\E=C_2\text{-}\Set$，$\A=k^{C_2}$，群按左平移置换两个坐标。全局环为 $k$，内部却有额外幂等元。对任一 $P$，按两个原始幂等元分解各点上的模，得到带等变结构的 $(g,x)$ 分量。群同时平移两坐标，每个轨道唯一遇到 $(1,x)$ 形的指标，故
+\[
+ \M\simeq\operatorname{Vect}_k,\qquad
+ \M_P\simeq\prod_{x\in |P|}\operatorname{Vect}_k .
+\]
+这里 $|P|$ 是底层集合，向量空间允许无限维。张量逐项计算，基底拉回为对角函子。正则二点集和平凡二点集遂给出带标记张量等价，却不同构。此例不满足第 1 节的内部局部环公理。
+
+\key{后续问题（F64）}定理 1 只需 $S_P$ 的配对。设基底范畴中 $\Hom(N,-)$ 保滤过余极限的模 $N$ 构成含单位且对张量封闭的满子范畴。若只知道 $S_P$ 在该子范畴上的限制与配对，何种有限性条件使它仍能识别 $P$？需另验限制后的表示对象唯一性，不能直接套用定理 2。
+
+\where{本文引用仓库 \href{https://github.com/iH-3/General-Space/tree/dce3b4f83d2fa2d25dccf2f61d2059591e25dfda}{dce3b4f} 的原稿 74、76。定理编号为本文内部编号。}
+\end{document}

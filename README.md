@@ -111,6 +111,8 @@
 | 74 | 抽象广义空间的内部代数与几何 | [PDF](raw/74-internal-geometry/internal-geometry.pdf) · [TeX](raw/74-internal-geometry/internal-geometry.tex) |
 | 75 | 多项式并置与自由算符化 | [PDF](raw/75-free-lifts/free-lifts.pdf) · [TeX](raw/75-free-lifts/free-lifts.tex) |
 | 76 | 抽象广义空间的部分函数与局部态射 | [PDF](raw/76-partial-geometry/partial-geometry.pdf) · [TeX](raw/76-partial-geometry/partial-geometry.tex) |
+| 77 | 抽象广义空间的模范畴与余代数恢复 | [PDF](raw/77-module-reconstruction/module-reconstruction.pdf) · [TeX](raw/77-module-reconstruction/module-reconstruction.tex) |
+| 78 | 几何实现何时保持相交 | [PDF](raw/78-base-change/base-change.pdf) · [TeX](raw/78-base-change/base-change.tex) |
 
 第 01 篇第 1–3 节讨论广义点、仿射化与态射，第 4–5 节讨论零点闭包和理想系统，第 6–7 节讨论基变换与下降，第 8–11 节讨论朴素射影化、齐次理想与射影态射。
 
@@ -264,6 +266,10 @@
 
 第 76 篇从[部分函数](research/records.md#f46)的定义域恢复开集与标量，给出[测试模型的分类](research/records.md#f34)和[取点的判据](research/records.md#f49)。即使原开图不成基，也能判定[全忠实扩充](research/records.md#f35)是否存在。[保持拉回](research/records.md#f53)可能迫使扩充加入新的全域箭头。最后比较[内部模与几何向量丛](research/records.md#f55)，用[符号表示](research/records.md#f56)说明平凡化所用的覆盖为何重要。
 
+第 77 篇从[带基底标记的内部模范畴](research/records.md#f57)恢复原层。截面的配对给出自由余代数，[群状元](research/records.md#f58)识别原空间的点。[纯子模](research/records.md#f61)恢复子对象，[余张量积](research/records.md#f62)计算层中的相交。
+
+第 78 篇检验取几何实现以后如何求交。对任意广义源，[可表闭浸入](research/records.md#f65)与[概形间有限态射](research/records.md#f66)各有一个分类。固定一条曲线后，[有限长度相交](research/records.md#d14)只需检验一步平方零加厚。
+
 ## 编译
 
 各篇均使用 XeLaTeX，需安装 Noto Serif CJK SC 和 Noto Sans CJK SC 字体。在仓库根目录运行
@@ -354,4 +360,6 @@ python3 raw/71-general-curves/verify.py  # 可选，Python 3.10+，需 SymPy
 (cd raw/74-internal-geometry && latexmk -xelatex internal-geometry.tex)
 (cd raw/75-free-lifts && latexmk -xelatex free-lifts.tex)
 (cd raw/76-partial-geometry && latexmk -xelatex partial-geometry.tex)
+(cd raw/77-module-reconstruction && latexmk -xelatex module-reconstruction.tex)
+(cd raw/78-base-change && latexmk -xelatex base-change.tex)
 ```

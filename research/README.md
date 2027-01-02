@@ -4,7 +4,7 @@
 
 ## 收录范围
 
-以可单独回答的问题为单位。沿用 [v4 纲领](../reading/v4/RESEARCH.md) 的 42 项和题号，按篇补入已解决的核心问题、反例、后续讨论与原稿 15–76。旧版纲领作为历史记录保留。定义、例题中的引导问句和重复表述归到相应题目，跨篇复核见 [v5 总审计](../reading/v5/AUDIT.md) 和各卷证据表，v4 逐节证明细节见[原审校记录](../reading/v4/AUDIT.md)。讨论中的建议用“讨论”标注，须与正文已经证明的结论区分。
+以可单独回答的问题为单位。沿用 [v4 纲领](../reading/v4/RESEARCH.md) 的 42 项和题号，按篇补入已解决的核心问题、反例、后续讨论与原稿 15–78。旧版纲领作为历史记录保留。定义、例题中的引导问句和重复表述归到相应题目，跨篇复核见 [v5 总审计](../reading/v5/AUDIT.md) 和各卷证据表，v4 逐节证明细节见[原审校记录](../reading/v4/AUDIT.md)。讨论中的建议用“讨论”标注，须与正文已经证明的结论区分。
 
 | 原稿 | 主题与入口 |
 | --- | --- |
@@ -84,6 +84,8 @@
 | 74 | [自然运算](records.md#f38)、[仿射伴随](records.md#f39)、[局部完备化](records.md#f40)、[内部开集](records.md#f41)、[实现比较](records.md#f42)、[模型恢复](records.md#f43)、[局部扩充](records.md#f44)、[零维测试反例](records.md#f45)、[有限图](records.md#a28)、[原问题 F34–F37](records.md#f34) |
 | 75 | [并置与自由算符化](records.md#k23)、[缺次截断](records.md#k20) |
 | 76 | [模型分类](records.md#f34)、[全忠实扩充](records.md#f35)、[部分函数](records.md#f46)、[指定极限](records.md#f52)、[向量丛与换参](records.md#f55) |
+| 77 | [模范畴恢复](records.md#f57)、[群状元](records.md#f58)、[余模](records.md#f59)、[态射](records.md#f60)、[纯子模](records.md#f61)、[相交](records.md#f62)、[恢复的边界](records.md#f63)、[有限模测试](records.md#f64) |
+| 78 | [几何实现与相交](records.md#f37)、[闭浸入](records.md#f65)、[有限态射](records.md#f66)、[条件的独立性](records.md#f67)、[固定曲线](records.md#d14) |
 
 ## 随研究更新
 
@@ -100,6 +102,14 @@ python3 research/index.py --check
 校验覆盖 v4 题号保留、锚点、状态、关联目标、本地文件、源码行号范围和汇总一致性。移动源码段落后仍须人工复核链接指向的命题。
 
 ## 修订记录
+
+### 2027-01-02　原稿 77、78 · 模范畴恢复与相交
+
+[F57](records.md#f57)、[D14](records.md#d14) 从待研究改为已证。[F37](records.md#f37) 从待研究改为部分，限于通常仿射测试模型中的两类态射。新增 [F58](records.md#f58)–[F67](records.md#f67)，其中已证 7 项、反例 2 项、待研究 1 项。
+
+- [原稿 77 定理 1](../raw/77-module-reconstruction/module-reconstruction.tex#L106) 由张量配对复原余代数。[定理 2](../raw/77-module-reconstruction/module-reconstruction.tex#L129) 在覆盖上合并指标，[定理 4](../raw/77-module-reconstruction/module-reconstruction.tex#L174) 以等化子重建切片模，[定理 5](../raw/77-module-reconstruction/module-reconstruction.tex#L199) 处理函子与态射的对应。[定理 6](../raw/77-module-reconstruction/module-reconstruction.tex#L221) 在任意参数切片上检验纯性，[定理 7](../raw/77-module-reconstruction/module-reconstruction.tex#L241) 计算纤维积。
+- [原稿 78 定理 2](../raw/78-base-change/base-change.tex#L117) 同时施加全部平方零关系。[定理 3](../raw/78-base-change/base-change.tex#L136) 对有限态射分别验证[有限投射性](../raw/78-base-change/base-change.tex#L151)、[局部幂等分解](../raw/78-base-change/base-change.tex#L171)和[剩余域条件](../raw/78-base-change/base-change.tex#L197)。必要性不要求底环 Noether。
+- [命题 5.1](../raw/78-base-change/base-change.tex#L306) 检验单次拉回的局部环。[定理 6](../raw/78-base-change/base-change.tex#L323) 将有限长度情形缩到一步加厚，[推论 6.1](../raw/78-base-change/base-change.tex#L339) 说明在离散赋值环上只须比接触长度多检验一阶。
 
 ### 2027-01-02　原稿 76 · 抽象广义空间的部分函数与局部态射
 
