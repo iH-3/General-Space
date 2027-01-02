@@ -4,7 +4,7 @@
 
 ## 收录范围
 
-以可单独回答的问题为单位。沿用 [v4 纲领](../reading/v4/RESEARCH.md) 的 42 项和题号，按篇补入已解决的核心问题、反例、后续讨论与原稿 15–71。旧版纲领作为历史记录保留。定义、例题中的引导问句和重复表述归到相应题目，跨篇复核见 [v5 总审计](../reading/v5/AUDIT.md) 和各卷证据表，v4 逐节证明细节见[原审校记录](../reading/v4/AUDIT.md)。讨论中的建议用“讨论”标注，须与正文已经证明的结论区分。
+以可单独回答的问题为单位。沿用 [v4 纲领](../reading/v4/RESEARCH.md) 的 42 项和题号，按篇补入已解决的核心问题、反例、后续讨论与原稿 15–72。旧版纲领作为历史记录保留。定义、例题中的引导问句和重复表述归到相应题目，跨篇复核见 [v5 总审计](../reading/v5/AUDIT.md) 和各卷证据表，v4 逐节证明细节见[原审校记录](../reading/v4/AUDIT.md)。讨论中的建议用“讨论”标注，须与正文已经证明的结论区分。
 
 | 原稿 | 主题与入口 |
 | --- | --- |
@@ -79,6 +79,7 @@
 | 69 | [二点重数与标记校准](records.md#c38)、[五个无标号的六重接触点](records.md#c39) |
 | 70 | [圆锥曲线与额外喷射的混合恢复](records.md#c40) |
 | 71 | [形式弧](records.md#d12)、[分歧换参](records.md#d13)、[正特征密切对偶](records.md#c41)、[有理正规曲线判据](records.md#c42)、[剩余插值](records.md#c43) |
+| 72 | [几何实现](records.md#a22)、[层化不变性](records.md#a23)、[闭支集](records.md#a24)、[切方向](records.md#a25)、[余切模](records.md#a26)、[信息损失](records.md#a27)、[恢复](records.md#a28)、[理想提升](records.md#a29)、[维数](records.md#a30)、[射影嵌入](records.md#c44)、[相交](records.md#d14)、[曲线检测](records.md#d15) |
 
 ## 随研究更新
 
@@ -95,6 +96,15 @@ python3 research/index.py --check
 校验覆盖 v4 题号保留、锚点、状态、关联目标、本地文件、源码行号范围和汇总一致性。移动源码段落后仍须人工复核链接指向的命题。
 
 ## 修订记录
+
+### 2027-01-02　原稿 72 · 广义空间的几何结构
+
+新增 [A22](records.md#a22)、[A23](records.md#a23)、[A25](records.md#a25)、[A26](records.md#a26) 四项已证，[A24](records.md#a24)、[A27](records.md#a27) 两项反例。将 [A28–A30](records.md#a28)、[C44](records.md#c44)、[D14–D15](records.md#d14) 六项后续问题列为待研究。共 245 项。原有 [A08](records.md#a08)、[A09](records.md#a09)、[A14](records.md#a14) 补入对应证明，既有题目状态不变。
+
+- [定理 3](../raw/72-geometric-realization/geometric-realization.tex#L122) 用主开覆盖验证相容截面的双向构造及茎的单位判据。[定理 4](../raw/72-geometric-realization/geometric-realization.tex#L149) 对任意局部环化空间目标检验泛性质。[概形恢复](../raw/72-geometric-realization/geometric-realization.tex#L170) 和[定理 7](../raw/72-geometric-realization/geometric-realization.tex#L418) 明确测试宇宙对仿射坐标环的要求。
+- [推论 4.3](../raw/72-geometric-realization/geometric-realization.tex#L212) 分开证明[纯净覆盖的商拓扑](../raw/72-geometric-realization/geometric-realization.tex#L186)与[环层等化子](../raw/72-geometric-realization/geometric-realization.tex#L201)，在任意开上下降截面拉回，并沿谱满射检验局部性。与 [A21](records.md#a21) 的对象下降问题分开。
+- [定理 6](../raw/72-geometric-realization/geometric-realization.tex#L314) 用三重拉回验证差向量的加法，[命题 6.1](../raw/72-geometric-realization/geometric-realization.tex#L345) 用余生成元构造小余切模。[第 12 节](../raw/72-geometric-realization/geometric-realization.tex#L389) 分别检验线性、提升存在性、切模张量换基和保积。
+- [反例 5.1](../raw/72-geometric-realization/geometric-realization.tex#L261) 以平方关系阻止闭支集的严格提升。[第 11 节](../raw/72-geometric-realization/geometric-realization.tex#L359) 计算局部主理想层上的曲线拉回，[例 7.1](../raw/72-geometric-realization/geometric-realization.tex#L443) 分别检验恢复映射的单射性与满射性。
 
 ### 2027-01-02　原稿 71 · 广义空间中的曲线、接触与恢复
 

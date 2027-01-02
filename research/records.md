@@ -94,21 +94,21 @@
 
 ### A08　广义点如何恢复空间与态射？
 
-**已证** · 专题 · [原稿 01 §1–3](../raw/01-foundations/general-spaces.tex#L43)
+**已证** · 专题 · [原稿 01 §1–3](../raw/01-foundations/general-spaces.tex#L43) · [原稿 72 定理 1](../raw/72-geometric-realization/geometric-realization.tex#L74)
 
 以仿射测试和万有元描述广义点，按元素范畴作仿射余极限；与全局函数给出的仿射化区分。
 
-关联　[A03](#a03) · [B07](#b07)
+关联　[A03](#a03) · [B07](#b07) · [A22](#a22)
 
 <a id="a09"></a>
 
 ### A09　在全部仿射测试上能恢复定义理想吗？
 
-**已证** · 专题 · [原稿 01 §4–5](../raw/01-foundations/general-spaces.tex#L109)
+**已证** · 专题 · [原稿 01 §4–5](../raw/01-foundations/general-spaces.tex#L109) · [原稿 72 定理 5](../raw/72-geometric-realization/geometric-realization.tex#L251)
 
 商环点检测任意理想；严格相容理想系统与可表闭子空间反序对应。
 
-关联　[A01](#a01) · [A02](#a02) · [G04](#g04) · [K02](#k02) · [K18](#k18)
+关联　[A01](#a01) · [A02](#a02) · [G04](#g04) · [K02](#k02) · [K18](#k18) · [A24](#a24)
 
 <a id="a10"></a>
 
@@ -154,11 +154,11 @@
 
 ### A14　如何描述点附近的芽与无穷小邻域？
 
-**已证** · 专题 · [原稿 02 §1–2](../raw/02-local-geometry/local-geometry.tex#L56)
+**已证** · 专题 · [原稿 02 §1–2](../raw/02-local-geometry/local-geometry.tex#L56) · [原稿 72 定理 2](../raw/72-geometric-realization/geometric-realization.tex#L97) · [内在结构层](../raw/72-geometric-realization/geometric-realization.tex#L122)
 
 沿测试仿射开集取芽，分别使用局部环、剩余域和无穷小测试；有限表示性控制与滤过余极限的比较。
 
-关联　[B04](#b04) · [D03](#d03)
+关联　[B04](#b04) · [D03](#d03) · [A22](#a22) · [A25](#a25)
 
 <a id="a15"></a>
 
@@ -168,7 +168,7 @@
 
 普遍零元检测、理想粘合与模有效下降在有限生成筛上选出同一类覆盖。模的部分引用 Joyal–Tierney 定理。有限性指支数。
 
-关联　[A12](#a12) · [A16](#a16) · [A18](#a18) · [D13](#d13)
+关联　[A12](#a12) · [A16](#a16) · [A18](#a18) · [D13](#d13) · [A23](#a23)
 
 <a id="a16"></a>
 
@@ -230,7 +230,105 @@
 
 沿有限纯净仿射覆盖，一般概形下降数据有效当且仅当具有不变仿射开覆盖。[引理 1](../raw/28-scheme-descent/scheme-descent.tex#L59) 直接证明普遍商拓扑，命题 2 下降已有概形之间的态射。二次 Galois 扩张的双原点直线给出经典非有效数据（Stacks Tag 03FN），说明普通仿射开覆盖不足。此结论不涉及任意无限理想下降覆盖。
 
-关联　[A20](#a20) · [A19](#a19)
+关联　[A20](#a20) · [A19](#a19) · [A23](#a23)
+
+<a id="a22"></a>
+
+### A22　全部测试谱怎样实现为局部环化空间，何时恢复概形？
+
+**已证** · 专题 · [原稿 72 定理 2](../raw/72-geometric-realization/geometric-realization.tex#L97) · [定理 3](../raw/72-geometric-realization/geometric-realization.tex#L122) · [定理 4](../raw/72-geometric-realization/geometric-realization.tex#L149) · [推论 4.1](../raw/72-geometric-realization/geometric-realization.tex#L170) · [定理 7](../raw/72-geometric-realization/geometric-realization.tex#L418)
+
+对任意广义 $R$-空间 $X$，用域值点对扩域取商，按全部测试谱给终拓扑。开集与可表开子函子对应。相容正则截面构成结构层，茎的单位由域值求值检测。内在局部环到测试局部环的典范同态未必可逆。
+
+**结论**　实现 $\rho X$ 是全部测试谱在局部环化空间中的余极限。对任意局部环化空间 $T/R$，有 $\operatorname{Hom}(\rho X,T)\simeq\operatorname{Nat}(X,h_T)$。对有小坐标环仿射开覆盖的概形，余单位是同构。由这类概形表示的充要条件是 Zariski 层性及配有小截面环、评价为同构的开覆盖。
+
+关联　[A08](#a08) · [A14](#a14) · [A23](#a23) · [A27](#a27) · [A28](#a28)
+
+<a id="a23"></a>
+
+### A23　纯净层化是否保持局部环化空间实现？
+
+**已证** · 专题 · [原稿 72 商拓扑](../raw/72-geometric-realization/geometric-realization.tex#L186) · [结构层等化子](../raw/72-geometric-realization/geometric-realization.tex#L201) · [推论 4.3](../raw/72-geometric-realization/geometric-realization.tex#L212)
+
+沿原稿 26 的有限纯净覆盖，任意局部环化空间 $T/R$ 的受限点函子都是层。用商拓扑下降连续映射，再在任意开集上用环层等化子下降截面拉回，沿满射检验茎的局部性。目标无需有仿射开覆盖。
+
+**结论**　若 $J\subseteq J_{\rm pur}$，层化单位诱导 $\rho X\simeq\rho(a_J X)$。包含 Zariski、fpqc 与有限纯净层化。此结论不涉及概形对象下降数据的有效性。
+
+关联　[A15](#a15) · [A21](#a21) · [A22](#a22) · [A27](#a27)
+
+<a id="a24"></a>
+
+### A24　每个拓扑闭集都能作为可表闭子空间的支集吗？
+
+**反例** · 专题 · [原稿 72 定理 5](../raw/72-geometric-realization/geometric-realization.tex#L251) · [反例 5.1](../raw/72-geometric-realization/geometric-realization.tex#L261)
+
+根理想系统在换环后要再取根，而可表闭浸入要求理想严格扩张。在域上把仿射直线按 $a\sim a^2$ 生成的关系取商。零类是闭点。若有可表闭结构，其在仿射直线上的理想须满足 $(t^d)=(t^{2d})$，其中 $d\ge1$，矛盾。沿层化单位拉回表明 Zariski 层化后反例仍成立。
+
+关联　[A09](#a09) · [A22](#a22) · [A23](#a23) · [A29](#a29)
+
+<a id="a25"></a>
+
+### A25　平方零拉回条件如何给出切模、换基和提升之间的差？
+
+**已证** · 专题 · [原稿 72 定理 6](../raw/72-geometric-realization/geometric-realization.tex#L314) · [边界例](../raw/72-geometric-realization/geometric-realization.tex#L389) · [张量换基反例](../raw/72-geometric-realization/geometric-realization.tex#L398)
+
+若 $X$ 保持沿平方零满射的拉回，$D_x(M)$ 为 $X(A\ltimes M)\to X(A)$ 在 $x$ 处的纤维，则它对 $M$ 加性。对 $A\to B$ 和 $B$-模 $N$ 有 $D_x(\operatorname{Res}_A N)\simeq D_{x_B}(N)$。这不保证切模直接张量换基。
+
+**结论**　核为 $I$ 的平方零扩张上的提升集若非空，是 $D_x(I)$ 的主齐性集。双重拉回给出唯一差向量，三重拉回给出加法公式。提升存在性还需另外检验。
+
+关联　[A14](#a14) · [A26](#a26) · [A30](#a30) · [B10](#b10)
+
+<a id="a26"></a>
+
+### A26　平方零拉回条件下，小余切模存在的充要条件是什么？
+
+**已证** · 专题 · [原稿 72 余切换基](../raw/72-geometric-realization/geometric-realization.tex#L337) · [命题 6.1](../raw/72-geometric-realization/geometric-realization.tex#L345) · [有限支撑序列](../raw/72-geometric-realization/geometric-realization.tex#L408)
+
+在 A25 的假设下，$D_x$ 由小 $A$-模表示当且仅当它保所有小积且在余生成元 $E=\operatorname{Hom}_{\mathbb Z}(A,\mathbb Q/\mathbb Z)$ 处的取值小。先由平方零拉回得到保核，再在 $E$ 的幂中取承载通用元的最小子模。各测试均可表时，余切模满足张量换基。有限支撑序列给出满足平方零拉回却不保无限积的例子。
+
+关联　[A25](#a25) · [A30](#a30)
+
+<a id="a27"></a>
+
+### A27　几何实现对纯净层总能恢复原函子并保持曲线与闭子空间的拉回吗？
+
+**反例** · 专题 · [原稿 72 第 11 节](../raw/72-geometric-realization/geometric-realization.tex#L359) · [曲线拉回](../raw/72-geometric-realization/geometric-realization.tex#L381) · [例 7.1](../raw/72-geometric-realization/geometric-realization.tex#L443)
+
+取域上 Zariski 局部主理想的纯净层 $X$。两点底空间的两个茎都是 $k$，恢复映射逐测试为 $I\mapsto D(I)$。它在双数环上不单，在二元多项式环上不满。
+
+**结论**　$I^m=0$ 给出的闭子空间都实现为指向同一零点的 $\operatorname{Spec}k$，而沿 $t\mapsto(t)$ 的拉回分别有长度 $m$。所以即使对纯净层，几何实现也会丢失厚度，且一般不保持纤维积。
+
+关联　[A22](#a22) · [A23](#a23) · [A28](#a28) · [C29](#c29) · [I01](#i01) · [D14](#d14)
+
+<a id="a28"></a>
+
+### A28　有限型仿射图生成的纯净层何时由几何实现恢复？
+
+**待研究** · 讨论 · [原稿 72 第 14 节](../raw/72-geometric-realization/geometric-realization.tex#L454)
+
+对有限型仿射概形的有限图，先取点函子的余极限再作纯净层化。寻求只用图中代数与关系判定 $X\to h_{\rho X}$ 单射、满射的条件，并在实现固定时区分所得纯净层。A22 处理有可表仿射开覆盖的情形，A27 说明仅凭层条件不够。
+
+关联　[A22](#a22) · [A23](#a23) · [A27](#a27)
+
+<a id="a29"></a>
+
+### A29　有限型仿射图上哪些相容根理想系统能提升为严格理想系统？
+
+**待研究** · 讨论 · [原稿 72 闭支集问题](../raw/72-geometric-realization/geometric-realization.tex#L456)
+
+给定有限图上的根理想，沿每条箭头扩张后取根相容。要求选取同根的理想，使全部箭头同时满足严格扩张等式。求可检验的存在判据，尤其要处理同一对对象间两条不同箭头造成的约束。
+
+关联　[A09](#a09) · [A24](#a24)
+
+<a id="a30"></a>
+
+### A30　何时底空间局部维数、茎的 Krull 维数与切空间维数相等？
+
+**待研究** · 讨论 · [原稿 72 维数与正则性](../raw/72-geometric-realization/geometric-realization.tex#L458)
+
+在域上考虑满足 A25 假设且余切模有限局部自由的纯净层。先固定有理闭点，比较底空间上过该点的不可约闭集链、内在茎的素理想链及双数测试给出的切空间维数。求维数相等的条件，并在茎为 Noether 局部环时比较正则性与平方零提升存在性。
+
+关联　[A22](#a22) · [A25](#a25) · [A26](#a26)
 
 ## B　理想运算、代数值与截面
 
@@ -761,7 +859,7 @@
 
 **结论**　对任意 $R$-模 $M$，映射 $[x]\mapsto Ax$ 把 Zariski、fpqc 及有限纯净拓扑下的集合层化典范地识别为 $M\otimes_R A$ 中 Zariski 局部循环的子模，换环取像。更一般地，$d$ 元组按 $\operatorname{GL}_d$ 换基的轨道层对应局部至多有 $d$ 个生成元的子模。不能仅以每个茎循环替代开覆盖上的局部循环。
 
-关联　[C03](#c03) · [C25](#c25) · [C26](#c26) · [A16](#a16) · [K16](#k16)
+关联　[C03](#c03) · [C25](#c25) · [C26](#c26) · [A16](#a16) · [K16](#k16) · [A27](#a27)
 
 <a id="c30"></a>
 
@@ -931,6 +1029,16 @@
 
 关联　[C40](#c40) · [D07](#d07) · [D03](#d03)
 
+<a id="c44"></a>
+
+### C44　线丛的有限组生成截面何时给出到通常射影空间的闭浸入？
+
+**待研究** · 讨论 · [原稿 72 测试上的模](../raw/72-geometric-realization/geometric-realization.tex#L271) · [射影嵌入问题](../raw/72-geometric-realization/geometric-realization.tex#L460)
+
+在线丛逐测试可逆且换基相容的前提下，有限组生成截面给出秩一商，因而定义到通常射影空间的映射。寻求在测试上的截面与关系中识别可表闭浸入的判据，区分域值点分离和任意测试上的闭结构。
+
+关联　[A09](#a09) · [A22](#a22) · [C25](#c25) · [H05](#h05)
+
 ## D　相交、退化与取值变化
 
 <a id="d01"></a>
@@ -1079,7 +1187,27 @@
 
 **结论**　总有 $\mu'\ge e\mu$。若沿纯净扩张反映成员资格，等号成立。仅沿忠实平坦扩张反映时，对 $1\le m=\mu<\infty$ 恰有 $em\le\mu'\le e(m+1)-1$。固定 $e,m$ 和仿射直线上的标准弧，改变子函子即可实现区间内每一个整数。没有反映性时，平方像例使有限重数变成无穷。
 
-关联　[D12](#d12) · [A15](#a15) · [A17](#a17) · [C31](#c31) · [C41](#c41)
+关联　[D12](#d12) · [A15](#a15) · [A17](#a17) · [C31](#c31) · [C41](#c41) · [D14](#d14)
+
+<a id="d14"></a>
+
+### D14　几何实现何时保持曲线与可表闭子空间的有限长度拉回？
+
+**待研究** · 讨论 · [原稿 72 接触子空间](../raw/72-geometric-realization/geometric-realization.tex#L288) · [反例](../raw/72-geometric-realization/geometric-realization.tex#L381) · [相交问题](../raw/72-geometric-realization/geometric-realization.tex#L462)
+
+给定广义空间、映入它的概形曲线和一个可表闭子空间，假设曲线上的拉回有限长。求使实现后的方块仍为局部环化空间拉回的条件。在概形情形可以直接计算，局部主理想层上已有同一实现对应任意接触长度的反例。
+
+关联　[A27](#a27) · [D08](#d08) · [D13](#d13) · [D15](#d15)
+
+<a id="d15"></a>
+
+### D15　允许有限局部系数时，单参数截断测试要多高的系数幂零阶才能检测闭结构？
+
+**待研究** · 讨论 · [原稿 72 曲线检测问题](../raw/72-geometric-realization/geometric-realization.tex#L462)
+
+先固定域 $k$ 上的有限局部代数 $H$，考察所有 $H\to B[t]/(t^n)$ 的共同核，其中 $n\ge1$，$B$ 遍历有限局部 $k$-代数且 $\mathfrak m_B^e=0$。求共同核为零所需的最小 $e$。取 $B=H$ 给出上界，$e=1$ 只使用域系数。对照 D04 中恢复重数与恢复定义理想的差别。
+
+关联　[A01](#a01) · [A09](#a09) · [D04](#d04) · [D13](#d13) · [D14](#d14)
 
 ## E　高阶截面与导出零点
 

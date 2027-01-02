@@ -169,6 +169,25 @@ flowchart TD
 
 [原稿 70](raw/70-mixed-contact/mixed-contact.pdf) 讨论[带标记的圆锥曲线与普通点、喷射的混合恢复](research/records.md#c40)。第 2 节直接解一次方程，第 3–4 节区分方程唯一与射影等价类唯一。
 
+**广义空间的局部几何与无穷小结构**
+
+```mermaid
+flowchart TD
+  A08["A08 仿射测试"] --> A22["A22 局部环化空间与泛性质"]
+  A22 --> A23["A23 层化不变性"]
+  A15["A15 有限纯净覆盖"] --> A23
+  A22 --> A27["A27 同一实现与不同接触重数"]
+  C29["C29 局部主理想层"] --> A27
+  A27 -.-> A28["A28 恢复映射"]
+  A27 -.-> D14["D14 保持曲线拉回的条件"]
+  A09["A09 严格理想系统"] --> A24["A24 没有闭结构的闭集"]
+  A24 -.-> A29["A29 同根理想的相容选择"]
+  A25["A25 切模与提升"] --> A26["A26 余切模存在判据"]
+  A26 -.-> A30["A30 维数与正则性"]
+```
+
+[原稿 72](raw/72-geometric-realization/geometric-realization.pdf) 第 3–6 节证明[几何实现的泛性质](research/records.md#a22)与[层化不变性](research/records.md#a23)。第 9–12 节区分[切方向的线性](research/records.md#a25)、[余切模存在](research/records.md#a26)和[接触重数的保持](research/records.md#a27)。另追问[截面能否给出闭浸入](research/records.md#c44)与[曲线测试需要多厚的系数环](research/records.md#d15)。
+
 **一般曲线的接触与恢复**
 
 ```mermaid
@@ -352,6 +371,7 @@ flowchart TD
 | --- | --- | --- |
 | 理想运算与有限测试 | [B02](research/records.md#b02) 给出分拆系数表，[B15](research/records.md#b15) 确定必要的素数幂，[B16](research/records.md#b16) 刻画有限性 | [B03](research/records.md#b03) 判定唯一恢复，[B17](research/records.md#b17) 保证受限运算能延拓。[H07](research/records.md#h07) 与 [H08](research/records.md#h08) 另行判定纯净生成性。 |
 | 恢复定义理想 | [A01](research/records.md#a01) 给出有限局部测试的最小指数和次数界 | [原稿 37 例 5](raw/37-local-tests/local-tests.tex#L127) 说明幂零根平方为零时仍可需要任意高阶；[D04](research/records.md#d04) 的单参数测试一般不能恢复定义理想。 |
+| 几何实现与恢复 | [A22](research/records.md#a22) 用相容截面构造内在局部环，[A23](research/records.md#a23) 证明纯净层化保持实现 | [A24](research/records.md#a24) 否定闭支集总能提升，[A27](research/records.md#a27) 用曲线区分局部环化空间遗失的厚度。分别追问[恢复条件](research/records.md#a28)、[同根理想提升](research/records.md#a29)和[保持拉回](research/records.md#d14)。 |
 | 全局函数与理想 | [A02](research/records.md#a02) 用开覆盖的饱和计算全局理想恢复，[A03](research/records.md#a03) 分别刻画换环单射和满射 | [A10](research/records.md#a10) 说明平坦性不足以处理任意余积；[原稿 36 例 8](raw/36-global-recovery/global-recovery.tex#L143) 区分函数换环与理想饱和换环。 |
 | 理想空间的高阶邻域 | [B10](research/records.md#b10) 给出平方零图描述，[B04](research/records.md#b04) 以延拓障碍刻画任意阶提升 | 固定各层垂直核与只要求有提升不同。理想幂零也要与 [B06](research/records.md#b06) 的逐元 Frobenius 幂零区分。 |
 | 轨道态射的分类 | [C01](research/records.md#c01) 从缩放中选出分片齐次代表，[C22](research/records.md#c22) 处理一般有限生成源模 | [C23](research/records.md#c23) 判定能否全局提升。[C24](research/records.md#c24) 对任意有次数界的态射给出截断检测，与 [C14](research/records.md#c14) 对同构的一阶检测分开。 |
@@ -381,14 +401,14 @@ flowchart TD
 
 ## 按状态查找
 
-共 **233** 项，其中 **27** 项仍有待完成的工作。
+共 **245** 项，其中 **33** 项仍有待完成的工作。
 
 | 主题 | 部分 | 待研究 | 已证 | 反例 | 合计 |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| [A　测试代数、消失理想与局部化](research/records.md#a01) | 2 | 0 | 14 | 5 | 21 |
+| [A　测试代数、消失理想与局部化](research/records.md#a01) | 2 | 3 | 18 | 7 | 30 |
 | [B　理想运算、代数值与截面](research/records.md#b01) | 1 | 0 | 19 | 0 | 20 |
-| [C　朴素射影化与关联几何](research/records.md#c01) | 0 | 2 | 37 | 4 | 43 |
-| [D　相交、退化与取值变化](research/records.md#d01) | 0 | 0 | 11 | 2 | 13 |
+| [C　朴素射影化与关联几何](research/records.md#c01) | 0 | 3 | 37 | 4 | 44 |
+| [D　相交、退化与取值变化](research/records.md#d01) | 0 | 2 | 11 | 2 | 15 |
 | [E　高阶截面与导出零点](research/records.md#e01) | 0 | 1 | 10 | 1 | 12 |
 | [F　索引系统、正则性与正合性](research/records.md#f01) | 0 | 1 | 20 | 3 | 24 |
 | [G　纯净映射与闭浸入](research/records.md#g01) | 1 | 0 | 9 | 1 | 11 |
@@ -396,7 +416,7 @@ flowchart TD
 | [I　纯净参数空间与子模空间](research/records.md#i01) | 2 | 0 | 4 | 0 | 6 |
 | [J　参数化广义空间族](research/records.md#j01) | 7 | 2 | 31 | 8 | 48 |
 | [K　非交换广义空间](research/records.md#k01) | 2 | 5 | 17 | 1 | 25 |
-| **合计** | 15 | 12 | 178 | 28 | 233 |
+| **合计** | 15 | 18 | 182 | 30 | 245 |
 
 ### 部分（15）
 
@@ -416,10 +436,16 @@ flowchart TD
 - [K22](research/records.md#k22)　固定交换化后，如何分类有限表示的仿射算符化？
 - [K24](research/records.md#k24)　交换子理想的全部逐阶商在什么条件下能恢复原算符化？
 
-### 待研究（12）
+### 待研究（18）
 
+- [A28](research/records.md#a28)　有限型仿射图生成的纯净层何时由几何实现恢复？
+- [A29](research/records.md#a29)　有限型仿射图上哪些相容根理想系统能提升为严格理想系统？
+- [A30](research/records.md#a30)　何时底空间局部维数、茎的 Krull 维数与切空间维数相等？
 - [C04](research/records.md#c04)　极值构型的轨道
 - [C21](research/records.md#c21)　固定生成元数为 $\aleph_1$ 时，能否出现中间的实现数？
+- [C44](research/records.md#c44)　线丛的有限组生成截面何时给出到通常射影空间的闭浸入？
+- [D14](research/records.md#d14)　几何实现何时保持曲线与可表闭子空间的有限长度拉回？
+- [D15](research/records.md#d15)　允许有限局部系数时，单参数截断测试要多高的系数幂零阶才能检测闭结构？
 - [E06](research/records.md#e06)　高阶松比较的选择
 - [F07](research/records.md#f07)　系统改变与像分解
 - [H09](research/records.md#h09)　非概形函子能否用局部覆盖有效检验纯净生成性？
@@ -431,7 +457,7 @@ flowchart TD
 - [K23](research/records.md#k23)　哪些包含线性映射的多项式子范畴允许相容的自由算符化？
 - [K25](research/records.md#k25)　交换限制和两种典范算符化何时与层化相容？
 
-### 已证（178）
+### 已证（182）
 
 - [A01](research/records.md#a01)　足够的测试族
 - [A02](research/records.md#a02)　全局理想恢复
@@ -447,6 +473,10 @@ flowchart TD
 - [A16](research/records.md#a16)　非平坦覆盖下怎样下降理想与子模？
 - [A20](research/records.md#a20)　仿射可表性是否纯净局部？
 - [A21](research/records.md#a21)　一般概形的下降数据何时对纯净覆盖有效？
+- [A22](research/records.md#a22)　全部测试谱怎样实现为局部环化空间，何时恢复概形？
+- [A23](research/records.md#a23)　纯净层化是否保持局部环化空间实现？
+- [A25](research/records.md#a25)　平方零拉回条件如何给出切模、换基和提升之间的差？
+- [A26](research/records.md#a26)　平方零拉回条件下，小余切模存在的充要条件是什么？
 - [B01](research/records.md#b01)　正特征自然理想运算
 - [B02](research/records.md#b02)　一般底环的系数理想
 - [B03](research/records.md#b03)　小测试与全部生成族
@@ -612,13 +642,15 @@ flowchart TD
 - [K20](research/records.md#k20)　自由坐标下，同时保持多项式复合的障碍最早在哪一阶出现？
 - [K21](research/records.md#k21)　交换射影零点函子何时有标准左单位轨道内的可表闭算符化？
 
-### 反例（28）
+### 反例（30）
 
 - [A06](research/records.md#a06)　零元检测与理想下降
 - [A10](research/records.md#a10)　忠实平坦换环总与取全局函数交换吗？
 - [A17](research/records.md#a17)　纯净覆盖总有 fpqc 细化吗？
 - [A18](research/records.md#a18)　理想下降覆盖总能细化为有限纯净覆盖吗？
 - [A19](research/records.md#a19)　无限覆盖上的普遍理想粘合是否推出模有效下降？
+- [A24](research/records.md#a24)　每个拓扑闭集都能作为可表闭子空间的支集吗？
+- [A27](research/records.md#a27)　几何实现对纯净层总能恢复原函子并保持曲线与闭子空间的拉回吗？
 - [C09](research/records.md#c09)　逐点单位轨道总构成 Zariski 层吗？
 - [C13](research/records.md#c13)　任意有挠模都能从轨道、坐标理想和稳定子恢复吗？
 - [C34](research/records.md#c34)　保留全部次数和全部有限参数子空间的张成维数能恢复射影等价类吗？

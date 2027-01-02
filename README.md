@@ -106,6 +106,7 @@
 | 69 | 五个六重接触点能恢复三次曲线吗？ | [PDF](raw/69-sextactic-points/sextactic-points.pdf) · [TeX](raw/69-sextactic-points/sextactic-points.tex) · [核验](raw/69-sextactic-points/verify.py) |
 | 70 | 从一条六重接触圆锥曲线恢复三次曲线 | [PDF](raw/70-mixed-contact/mixed-contact.pdf) · [TeX](raw/70-mixed-contact/mixed-contact.tex) |
 | 71 | 广义空间中的曲线、接触与恢复 | [PDF](raw/71-general-curves/general-curves.pdf) · [TeX](raw/71-general-curves/general-curves.tex) · [核验](raw/71-general-curves/verify.py) |
+| 72 | 广义空间的几何结构 | [PDF](raw/72-geometric-realization/geometric-realization.pdf) · [TeX](raw/72-geometric-realization/geometric-realization.tex) |
 
 第 01 篇第 1–3 节讨论广义点、仿射化与态射，第 4–5 节讨论零点闭包和理想系统，第 6–7 节讨论基变换与下降，第 8–11 节讨论朴素射影化、齐次理想与射影态射。
 
@@ -249,6 +250,8 @@
 
 第 71 篇从一般广义空间的[相容弧](research/records.md#d12)出发，比较纯净下降与忠实平坦下降对[分歧换参后接触重数](research/records.md#d13)的约束。第 6–8 节给出[正特征密切对偶判据](research/records.md#c41)和[有理正规曲线的刻画](research/records.md#c42)。第 9–10 节把第 70 篇的[方程恢复](research/records.md#c43)推广到任意次数的平面完全交。第 11 节用两点评价说明换基可能改变核。
 
+第 72 篇用仿射测试构造[局部环化空间](research/records.md#a22)，证明[纯净层化保持这一实现](research/records.md#a23)。[平方零拉回](research/records.md#a25)给出切方向的加法和提升间的差，[保积判据](research/records.md#a26)刻画普通余切模的存在性。第 11 节的[局部主理想层](research/records.md#a27)中，闭子空间实现为同一个点，沿同一曲线却有任意正接触重数。
+
 ## 编译
 
 各篇均使用 XeLaTeX，需安装 Noto Serif CJK SC 和 Noto Sans CJK SC 字体。在仓库根目录运行
@@ -334,4 +337,5 @@ python3 raw/69-sextactic-points/verify.py  # 可选，需 SymPy
 (cd raw/70-mixed-contact && latexmk -xelatex mixed-contact.tex)
 (cd raw/71-general-curves && latexmk -xelatex general-curves.tex)
 python3 raw/71-general-curves/verify.py  # 可选，Python 3.10+，需 SymPy
+(cd raw/72-geometric-realization && latexmk -xelatex geometric-realization.tex)
 ```
