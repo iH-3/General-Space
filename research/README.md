@@ -4,7 +4,7 @@
 
 ## 收录范围
 
-以可单独回答的问题为单位。沿用 [v4 纲领](../reading/v4/RESEARCH.md) 的 42 项和题号，按篇补入已解决的核心问题、反例、后续讨论与原稿 15–75。旧版纲领作为历史记录保留。定义、例题中的引导问句和重复表述归到相应题目，跨篇复核见 [v5 总审计](../reading/v5/AUDIT.md) 和各卷证据表，v4 逐节证明细节见[原审校记录](../reading/v4/AUDIT.md)。讨论中的建议用“讨论”标注，须与正文已经证明的结论区分。
+以可单独回答的问题为单位。沿用 [v4 纲领](../reading/v4/RESEARCH.md) 的 42 项和题号，按篇补入已解决的核心问题、反例、后续讨论与原稿 15–76。旧版纲领作为历史记录保留。定义、例题中的引导问句和重复表述归到相应题目，跨篇复核见 [v5 总审计](../reading/v5/AUDIT.md) 和各卷证据表，v4 逐节证明细节见[原审校记录](../reading/v4/AUDIT.md)。讨论中的建议用“讨论”标注，须与正文已经证明的结论区分。
 
 | 原稿 | 主题与入口 |
 | --- | --- |
@@ -83,6 +83,7 @@
 | 73 | [全部系统箭头](records.md#f25)、[几何实现](records.md#f26)、[开限制](records.md#f27)、[开子对象](records.md#f28)、[形式扩充](records.md#f29)、[局部粘合](records.md#f30)、[层化](records.md#f31)、[跨系统比较](records.md#f32)、[群作用对照](records.md#f33)、[测试选择](records.md#f34)、[几何完备化](records.md#f35)、[无穷小恢复](records.md#f36)、[相交](records.md#f37) |
 | 74 | [自然运算](records.md#f38)、[仿射伴随](records.md#f39)、[局部完备化](records.md#f40)、[内部开集](records.md#f41)、[实现比较](records.md#f42)、[模型恢复](records.md#f43)、[局部扩充](records.md#f44)、[零维测试反例](records.md#f45)、[有限图](records.md#a28)、[原问题 F34–F37](records.md#f34) |
 | 75 | [并置与自由算符化](records.md#k23)、[缺次截断](records.md#k20) |
+| 76 | [模型分类](records.md#f34)、[全忠实扩充](records.md#f35)、[部分函数](records.md#f46)、[指定极限](records.md#f52)、[向量丛与换参](records.md#f55) |
 
 ## 随研究更新
 
@@ -99,6 +100,15 @@ python3 research/index.py --check
 校验覆盖 v4 题号保留、锚点、状态、关联目标、本地文件、源码行号范围和汇总一致性。移动源码段落后仍须人工复核链接指向的命题。
 
 ## 修订记录
+
+### 2027-01-02　原稿 76 · 抽象广义空间的部分函数与局部态射
+
+[F34](records.md#f34)、[F35](records.md#f35) 从部分改为已证。[F36](records.md#f36) 增补向量丛数据仍不充分的例子，保持部分。[F37](records.md#f37) 仍待研究。新增 [F46](records.md#f46)–[F57](records.md#f57)，其中已证 8 项、反例 3 项、待研究 1 项。
+
+- [定理 5](../raw/76-partial-geometry/partial-geometry.tex#L212) 核对开筛的层化、空覆盖、任意并和[双向复原](../raw/76-partial-geometry/partial-geometry.tex#L241)，不假定站点次典范。[命题 5.1](../raw/76-partial-geometry/partial-geometry.tex#L255) 对普通点集另验提升的存在性与连通性。
+- [定理 7](../raw/76-partial-geometry/partial-geometry.tex#L324) 按指定开图的局部逆和任意开覆盖粘合构造扩充，[推论 7.1](../raw/76-partial-geometry/partial-geometry.tex#L345) 给出延拓的泛性质。[反例 7.2、7.3](../raw/76-partial-geometry/partial-geometry.tex#L365) 分别排除次典范性的充分性与必要性。
+- [定理 8](../raw/76-partial-geometry/partial-geometry.tex#L408) 对原实现保持的极限加入唯一几何提升。[推论 8.1](../raw/76-partial-geometry/partial-geometry.tex#L419) 允许部分选择并另验提升的存在与唯一。[反例 7.5](../raw/76-partial-geometry/partial-geometry.tex#L378) 同时处理等化子与拉回。
+- [定理 10](../raw/76-partial-geometry/partial-geometry.tex#L469) 在指定开覆盖上用局部矩阵证明全忠实性，逐项验证[有效下降和换参](../raw/76-partial-geometry/partial-geometry.tex#L486)。[反例 10.1](../raw/76-partial-geometry/partial-geometry.tex#L512) 给出一般内部可逆模的张量和拉回比较同时失效的情形。
 
 ### 2027-01-02　原稿 75 · 多项式并置与自由算符化
 

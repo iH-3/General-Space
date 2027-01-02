@@ -1,0 +1,533 @@
+% !TeX program = xelatex
+% UTF-8. Run XeLaTeX twice. Fonts: Noto Serif CJK SC and Noto Sans CJK SC.
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec,amsmath,amssymb,mathtools,array,booktabs,xcolor,fancyhdr,lastpage}
+\usepackage[left=25mm,right=25mm,top=25.5mm,bottom=24mm,headheight=26pt,headsep=8mm,footskip=12mm]{geometry}
+\definecolor{ink}{HTML}{193749}
+\definecolor{accent}{HTML}{006966}
+\definecolor{muted}{HTML}{506577}
+\definecolor{wash}{HTML}{EEF6F5}
+\definecolor{ochre}{HTML}{AB4C24}
+\usepackage[unicode,colorlinks,urlcolor=accent,linkcolor=accent,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={抽象广义空间的部分函数与局部态射},pdfsubject={广义空间原始笔记 76 · 开集、部分运算与几何实现}}
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\newfontfamily\refroman{Latin Modern Roman}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1.4pt
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}广义空间\quad{\color{accent} / }\quad 部分函数与局部态射}
+\fancyhead[R]{\small\sffamily\color{accent}原始笔记\quad 76}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}抽象广义空间的部分函数与局部态射}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage\enspace{\color{muted}/\enspace\pageref*{LastPage}}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\linespread{1.36}\raggedbottom\emergencystretch=3em
+\newcommand{\topic}[1]{\clearpage\section[#1]{\color{ink}\sffamily #1}}
+\newcommand{\key}[1]{\par\smallskip{\sffamily\bfseries\color{accent}#1}\quad}
+\newcommand{\focus}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}%
+\noindent\colorbox{wash}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\K}{\mathcal K}
+\newcommand{\G}{\mathsf{GSp}(\K)}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\T}{\mathcal T}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\LRS}{\mathbf{LRS}}
+\newcommand{\Set}{\mathbf{Set}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\co}{\C^{\mathrm{open}}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\iso}{\xrightarrow{\sim}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ra}{\longrightarrow}
+\newcommand{\rr}{\rightrightarrows}
+\newcommand{\src}[2]{\href{https://github.com/iH-3/General-Space/blob/87bf249e243f455bd16c0ed3283fac7e36fdb428/raw/#1}{#2}}
+\newcommand{\stacks}[1]{\href{https://stacks.math.columbia.edu/tag/#1}{\textsf{Stacks, Tag #1}}}
+\newcommand{\where}[1]{\par\smallskip{\small\color{muted}#1\par}}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Nat}{Nat}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Fun}{Fun}
+\DeclareMathOperator{\Op}{Op}
+\DeclareMathOperator{\Lan}{Lan}
+\DeclareMathOperator*{\colim}{colim}
+\DeclareMathOperator{\Siv}{Siv}
+\newcommand{\E}{\mathcal E}
+\newcommand{\A}{\mathcal A}
+\newcommand{\LR}{\mathbf{LRLoc}}
+\newcommand{\Sh}{\operatorname{Sh}}
+\newcommand{\sub}{\operatorname{Sub}}
+\newcommand{\pt}{\operatorname{pt}}
+\newcommand{\Par}{\mathsf{Par}}
+\newcommand{\GL}{\mathsf L}
+\newcommand{\B}{\mathsf B}
+\newcommand{\M}{\mathcal M}
+\newcommand{\W}{\mathcal W}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\yy}{\mathsf y}
+\newcommand{\inc}{\hookrightarrow}
+\newcommand{\pf}{\mathsf{PF}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\old}[2]{\src{74-internal-geometry/internal-geometry.tex\#L#1}{#2}}
+\begin{document}
+{\sffamily\bfseries\color{ink}\LARGE 抽象广义空间的部分函数与局部态射\par}
+{\sffamily\color{accent}广义空间原始笔记 76\quad 2027 年 1 月 2 日\quad 接续原稿 73、74\quad F34 与 F35}
+
+\section[从倒数的定义域出发]{\sffamily\color{ink}从倒数的定义域出发}
+在仿射直线上，$t^{-1}$ 的自然定义域是 $D(t)$。若一个函数只能在开集 $U$ 上定义，另一个只能在 $V$ 上定义，则它们的和与积自然定义在 $U\cap V$ 上。即使两个函数恰好互相抵消，所得零函数也仍然记得交集。本文从这条运算规则出发。
+
+\focus{同一个开集有三种用途。它是部分映射的定义域，是部分函数代数中的加法幂等元，也是局部态射粘合时的参数。前两种用途把原稿 74 的标量和开集编码在一起，第三种给出不要求原开图成基的扩充判据。}
+
+\key{约定}按\old{179}{原稿 74 定义 2}，在站点 $(\T,J)$ 上取层范畴 $\E=\Sh(\T,J)$。置 $h_T=\Hom_\T(-,T)$ 和 $\yy T=a_Jh_T$。这里 $a_J$ 是层化，$\Omega=\Omega_J$ 是子对象分类器。给定内部交换幺环 $\A$ 与子对象 $\Sigma\inc\Omega$，后者指定
+\[
+     \Op(P)=\Hom_{\E}(P,\Sigma)\subseteq\sub_{\E}(P).
+\]
+开单态射沿任意箭头拉回仍开。再要求开子对象对有限交、任意小族的并和开单态射的复合封闭，空交与空并均计入。单位群 $\A^\times\inc\A$ 开。对 $a:P\to\A$ 写 $D_P(a)=a^{-1}(\A^\times)$，要求
+\[
+             D_P(0)=\bot,\qquad D_P(a)\vee D_P(1-a)=P .
+\]
+此处的并是层范畴中的并。开集框架指有限交分配于任意并的完备格。框架同态保有限交和任意并。局部环化空间范畴记作 $\LRS$，点集以绝对值符号表示。站点、指标族及所用的截面集取小，必要时提升宇宙。在本质小的范畴上作集合构造时先取小骨架。
+
+\key{路线}第 2--4 节把部分态射、函数和局部环化的无点空间放在同一套运算中。第 5--9 节证明实现的伴随与模型恢复，并检验取点的障碍。第 10 节从标量和覆盖生成最小开结构。第 11--16 节讨论局部态射及极限。第 17--20 节把这套语言用于微分、向量丛及模的下降。
+
+\topic{部分映射与带定义域的标量}
+\key{定理 1\quad 部分映射的分类}对 $Q\in\E$ 有自然对象 $\mathsf L_\Sigma Q$，使得
+\[
+ \Hom_\E(P,\mathsf L_\Sigma Q)
+   \simeq \coprod_{U\in\Op(P)}\Hom_\E(U,Q).                       \tag{1}
+\]
+右侧的元素记作 $P\dashrightarrow Q$。这些部分映射有结合的复合。任意相容族在定义域的并上有唯一粘合，复合从两侧保持这种粘合。
+
+\textbf{证明}\quad 设 $j:E_\Sigma\inc\Sigma$ 是由 $\Sigma\inc\Omega$ 分类的通用开子对象。在切片 $\E/\Sigma$ 中形成指数对象
+\[
+              (Q\times\Sigma\to\Sigma)^{(E_\Sigma\to\Sigma)} .
+\]
+忘掉到 $\Sigma$ 的结构箭头即得 $\mathsf L_\Sigma Q$。到它的箭头先给出 $u:P\to\Sigma$，再由指数伴随给出 $P\times_\Sigma E_\Sigma\to Q$，即式 (1)。
+
+对 $a:U\to Q$ 和 $b:V\to Z$，其中 $U\inc P$、$V\inc Q$ 开，复合定义在 $a^{-1}V\inc U\inc P$ 上。拉回与复合稳定性保证这是 $P$ 的开子对象。迭代拉回证明结合律，全域恒等给出单位。由 (1)，$\GL_\Sigma\GL_\Sigma Q$ 的广义元对应 $V\inc U\inc P$ 及 $V\to Q$。合并开包含定义乘法，两种三重复合都忘掉中间开集，全域给出左右单位，故得单子。
+
+相容是指箭头在两两交上一致。设 $U=\bigvee U_i$，则 $\coprod U_i\to U$ 是有效满态射，核对由两两交组成，故箭头唯一下降。前复合时拉回保持并，后复合时把后支的定义域逆像逐片计算，均得到同一个粘合。\done
+
+\key{标量}现在令 $\B=\mathsf L_\Sigma\A$，写 $\B(P)=\Hom_\E(P,\B)$。对 $(U,a)$、$(V,b)$，加法与乘法先限制到 $U\cap V$ 再逐项运算，取负不改变定义域。常数 $0,1$ 取全域。另定义
+\[
+          (U,a)^\dagger=(D_U(a),\ (a|_{D_U(a)})^{-1}).
+\]
+各运算与换参相容。注意 $a^\dagger$ 的定义域可能严格缩小，$(a^\dagger)^\dagger$ 只恢复 $a$ 在其可逆域上的限制。
+
+\key{推论 1.1\quad 从内部对象恢复两项数据}由 $\B$ 的运算可恢复 $\A$ 和 $\Sigma\inc\Omega$。满足 $a+a=a$ 的元素恰为各开定义域上的零元，故这些元素组成 $\Sigma$。给定这样的 $e$，它分类的子对象就是 $e$ 与全域零元的等化子，因为限制后两者相等恰当原定义域变成全域。满足 $a+(-a)=0$ 的元素恰组成 $\A$。这些描述与任意换参相容。
+
+\where{部分映射的范畴背景见 \href{https://arxiv.org/abs/math/0610500}{Cockett--Lack}。式 (1) 在这里直接由切片指数构造。}
+
+\topic{几何态射的纯代数判据}
+记 $\LR$ 为局部环化的无点空间范畴。对象 $X$ 由开集框架 $L_X$ 和其上的交换幺环层 $\OO_X$ 给出。对每个开集 $U$ 及截面 $a$，在所有可逆的子开集上粘合逆元，得到最大可逆域 $D_U(a)$。要求 $D_U(0)=\bot$ 且 $D_U(a)\vee D_U(1-a)=U$。态射是框架逆像及相容的截面环拉回，局部性指拉回保持最大可逆域。
+
+\key{定义}置 $\pf(X)=\coprod_{U\in L_X}\OO_X(U)$，运算同第 2 节。写 $e_U=(U,0)$，以 $e\le f$ 表示 $e+f=e$。则
+\[
+ \begin{gathered}
+ e+e=e\ \Longleftrightarrow\ e=e_U\text{ 对某个 }U,\qquad
+ e_U+e_V=e_{U\wedge V},\\
+ d(a):=a+(-a)=e_U\quad(a\in\OO_X(U)),\qquad
+ a|_V=a+e_V\quad(V\le U).
+ \end{gathered}
+\]
+第一式在每个截面环内由消去律得到。因此加法幂等元恢复整个框架，$d^{-1}(e_U)$ 恢复截面环。其单位为 $1+e_U$，其零元为 $e_U$。
+
+\key{定理 2\quad 对象与态射}局部环化态射 $X\to Y$ 自然一一对应于满足下述条件的映射
+\[
+                   F:\pf(Y)\longrightarrow\pf(X).
+\]
+要求 $F$ 保持 $+,-,\cdot,0,1,\dagger$，并在加法幂等元上保任意并（含空并）。在清醒的局部环化空间上，这也刻画通常的几何态射。
+
+\textbf{证明}\quad 拉回按定义保持各运算，局部性给出保持 $\dagger$。反之，幂等元上的映射保任意并，由加法和全域零元还保有限交，故给出框架逆像。由 $d$ 及限制公式，映射逐纤维给出含幺环同态，且与限制交换。最后 $d(a^\dagger)=e_{D_U(a)}$ 保证局部性。两方向逐截面互逆。若空间清醒，框架逆像由唯一连续映射给出，一个芽是单位恰当该点落入其代表的可逆域，故保可逆域等价于各茎同态反映单位。\done
+
+\key{局部性不能省略}取两个单点空间，茎分别为 $k(t)$ 和 $k[t]_{(t)}$。自然包含 $k[t]_{(t)}\to k(t)$ 和空开集上的唯一映射保持加乘、取负和全部开集运算。记此拉回为 $F$。源环中 $t$ 不可逆，故 $F(t^\dagger)$ 的定义域仍为空。目标环中 $F(t)$ 可逆，故 $F(t)^\dagger$ 的定义域为全域。该环化态射不局部。
+
+\where{截面环不交并及其与 common meadows 的联系见 \href{https://arxiv.org/abs/2410.05921}{Dias、Dinis、Macias Marques}。这里明确加入保任意幂等并和可逆域的要求，以刻画变化空间之间的局部态射。}
+
+\topic{哪些代数能由局部环化空间得到}
+\key{定理 3\quad 内在公理}集合 $B$ 带第 3 节各运算。它同构于某个 $\pf(X)$（$X\in\LR$，允许无点模型），当且仅当下列条件成立。
+
+\textbf{一、运算。} 加法是交换逆幺半群。即加法结合、交换，有单位 $0$，且每个 $a$ 有唯一的 $b=-a$ 使 $a+b+a=a$、$b+a+b=b$。乘法是含幺交换幺半群，对加法分配，且
+\[
+                      d(ab)=d(a)+d(b).
+\]
+\textbf{二、定义域。} 加法幂等元按上一节的序形成框架 $E$。置 $B_e=d^{-1}(e)$。若 $e=\bigvee e_i$ 且 $a_i\in B_{e_i}$ 满足 $a_i+e_j=a_j+e_i$，则存在唯一 $a\in B_e$ 使 $a+e_i=a_i$。
+
+\textbf{三、求逆。} 对 $a\in B_e$，令 $D(a)$ 为所有满足 $f\le e$ 且存在 $b\in B_f$ 使 $(a+f)b=1+f$ 的 $f$ 之并。要求
+\[
+       D(e)=\bot,\qquad D(a)\vee D((1+e)-a)=e,
+       \qquad a^\dagger=(a+D(a))^{-1}\ \text{于 }B_{D(a)} .
+\]
+
+\textbf{证明}\quad 对截面环的不交并逐项验证即可得必要性，特别是加法逆元两条等式迫使两者定义域相同。反向由唯一性得 $-(a+b)=(-a)+(-b)$，故 $d(a+b)=d(a)+d(b)$。$d(a)$ 幂等，$a+d(a)=a$。每个幂等元 $e$ 满足 $-e=e$，各 $B_e$ 遂为以 $e$ 为零的加法群。$0$ 是框架顶元，且由 $0=d(1\cdot0)=d(1)+0$ 得 $d(1)=0$。
+
+由分配律，$ae$ 加法幂等，故等于 $d(a)+e$。若 $a\in B_e$，则 $a(1+e)=a+e=a$。故各 $B_e$ 是环，$1+e$ 为单位。若 $f\le e$，展开 $(a+f)(b+f)$ 得 $ab+f$，故限制 $a\mapsto a+f$ 是含幺环同态。第二项恰是层条件。逆元在交上一致，可粘成 $D(a)$ 上的逆。第三项给出局部性和指定求逆。令 $g=d(a)+d(b)$，则 $(a+g)+(b+g)=a+b$ 且 $(a+g)(b+g)=ab+g=ab$，故跨域运算也已恢复。\done
+
+\key{把粘合写成上确界}在 $B$ 上定义 $a\preceq b$ 当且仅当 $a=b+d(a)$，即 $a$ 是 $b$ 的限制。相容族的粘合就是此序下的上确界。反之，若相容族有上确界 $c$，令 $e=\bigvee d(a_i)$，则 $c+e$ 仍为上界，故 $c=c+e$ 且 $d(c)=e$，任何同域上界都等于它。这就给出第二条的粘合部分。特别地，$a^\dagger$ 是所有满足 $ab=1+d(b)$ 的 $b$ 的上确界，因为各支在交上均为同一元的逆。
+
+\focus{这里 $0a=d(a)$，通常不等于 $0$。若强加普通环的吸收律，所有定义域都会等于全域。}
+
+\topic{广义空间的无点实现与伴随}
+定义 $\Phi(P)=(\Op(P),\OO_P)$，其中 $\OO_P(U)=\Hom_\E(U,\A)$。由\old{187}{原稿 74 定理 4}，它属于 $\LR$，并有
+\[
+       \pf(\Phi(P))=\Hom_\E(P,\B),\qquad
+       \Phi(U)\simeq\Phi(P)|_U\quad(U\in\Op(P)).                 \tag{2}
+\]
+第一式来自 (1)，第二式因为 $U$ 的开子对象恰是 $P$ 中包含于 $U$ 的开子对象。对 $g:P\to Q$，开集和截面的逆像使可逆域按逆像变换，即 $D(g^*a)=g^{-1}D(a)$。
+
+\key{定理 4\quad 实现保余极限}函子 $\Phi:\E\to\LR$ 保所有小余极限。有伴随 $\Phi\dashv H$，其中
+\[
+       H(Z)(T)=\Hom_{\LR}(\Phi(\yy T),Z).
+\]
+该右侧自动满足 $J$-层条件。对预层 $Q$，有
+\[
+       \Phi(a_JQ)\simeq\colim_{(T,q)\in\int Q}\Phi(\yy T).       \tag{3}
+\]
+
+\textbf{证明}\quad 若 $P=\colim_{i\in I} P_i$，由 $\Sigma$ 的表示性，$P$ 的开集是相容族 $(U_i)$。并和有限交均逐分量计算，因为每支的子对象拉回均保这些运算。又有 $U\simeq\colim_iU_i$，因为在 $\E/P$ 中沿 $U\to P$ 拉回保余极限。确切地说，$P_i\to P$ 在切片中的余极限为 $\id_P$。拉回有右伴随，故沿 $U\to P$ 拉回后得到 $\id_U$，再由切片遗忘函子保余极限得到断言。于是
+\[
+           \OO_P(U)\simeq\lim_{i\in I^{\op}}\OO_{P_i}(U_i).
+\]
+给定各 $P_i$ 的实现到 $Z$ 的相容态射，先逐开给出唯一框架逆像，再由后一式给出截面环映射。可逆域相等逐分量检验。故得到唯一到 $Z$ 的态射。
+
+层化保余极限，把预层写成可表预层的典范余极限即得 (3)。对任一覆盖筛 $R\inc h_T$，$a_JR\simeq\yy T$。故 $\Nat(R,H(Z))$ 由 (3) 等于 $H(Z)(T)$。这证明层条件。再对层 $P$ 应用 (3)，到 $Z$ 的态射就是一族相容的 $\Phi(\yy T)\to Z$，亦即 $P\to H(Z)$，对应在两元上自然。\done
+
+\key{信息的边界}给定 $Q\in\E$，从任意源到 $Q$ 的箭头都能由实现唯一恢复，当且仅当 $Q\to H\Phi(Q)$ 同构，这是伴随与 Yoneda 引理的直接结论。只需在各 $\yy T$ 检验。原稿 74 定理 7 也说明，保存全部局部函数仍可能无法恢复原层。
+
+\topic{固定站点上测试模型的分类}
+设 $S:\T\to\LR$。对预层 $Q$，沿元素范畴 $\int Q$ 作余极限 $R_SQ=\colim_{(T,a)} S(T)$，余锥记作 $j_a$。它存在。开框架取相容开集族，交和并逐项算（交只指有限交）。在开集族 $(U_a)$ 上取相容截面族，各箭头用截面拉回。逐分量粘合的唯一性保证粘合后相容，故是层。各分量的可逆域因箭头局部而相容，在其上逆元唯一且相容。所得最大可逆域满足第 3 节的公理。逐分量给出框架逆像与截面拉回即得余极限的泛性质。
+
+对 $V\in L_{S(T)}$ 写 $I_T(V)=\{u:D\to T:S(u)^* V=\top\}$。考虑三条条件。
+\[
+ \begin{array}{ll}
+ {\rm (i)}& R_S I_T(V)\iso S(T)|_V,\\
+ {\rm (ii)}&\bigcup_i I_T(V_i)\in J(T)\quad\text{若 }\bigvee_i V_i=\top,\\
+ {\rm (iii)}& R_S R\iso S(T)\quad\text{若 }R\in J(T).
+ \end{array}
+\]
+两处同构均指典范比较。(i) 是\src{73-abstract-geometry/abstract-geometry.tex\#L140}{原稿 73 的 (L)} 的无点版本。(ii) 中取筛的逐项并，包括空族，故 $S(T)$ 为空时空筛覆盖 $T$。
+
+\key{定理 5\quad 模型分类（F34）}固定 $(\T,J)$。第 1 节的内部数据与满足 (i)--(iii) 的外部模型在同构类上互相确定。对应为
+\[
+ S(T)=\Phi(\yy T),\qquad
+ \A(T)=\Gamma(S(T),\OO),\qquad \Sigma(T)=L_{S(T)} .
+\]
+内部同构保持环层结构和 $\Sigma\inc\Omega_J$ 的嵌入，外部取自然同构。嵌入在 $T$ 上由 $V\mapsto I_T(V)$ 给出。
+
+\key{证明之一\quad 内部到外部}层化筛 $R\inc h_T$ 得到 $\yy T$ 的子对象，对应的闭筛是 $\{u:D\to T:u^*R\in J(D)\}$，因为落入该子对象恰可沿覆盖局部判定。因此 $a_JR=\yy T$ 等价于 $R$ 覆盖，底闭筛未必为空。
+
+对 $V\inc\yy T$ 开，在预层中沿层化单位拉回得 $I_T(V)=h_T\times_{\yy T}V$。层化左正合，故 $a_JI_T(V)\simeq V$。由 (2)、(3) 得 (i)。层化把筛的并送到子层的并，因为保余积与像。由此得 (ii)。对覆盖筛用 (3) 得 (iii)。
+
+\where{层化与覆盖筛判定参见 \stacks{00W1} 和 \stacks{00ZN}。以上未要求 $h_T$ 本身为层。}
+
+\topic{从模型复原开子对象与标量}
+\key{证明之二\quad 层化与开筛}反向给定满足三条件的 $S$。令 $\A,\Sigma$ 为上页的预层，换参用截面拉回与开集逆像。由相容族公式，对任意预层 $Q$，
+\[
+  \Nat(Q,\Sigma)\simeq L_{R_S Q},\qquad
+  \Nat(Q,\A)\simeq\Gamma(R_S Q,\OO).
+\]
+由 (iii) 它们都是层。若 $u^*I_T(V)$ 覆盖，则 $S(u)^*V$ 在该覆盖各分量上为顶，由 (iii) 知它为顶，故 $I_T(V)$ 是闭筛。若 $I_T(V)\subseteq I_T(W)$，则 $W|_V$ 在 (i) 的所有分量上为顶，故 $V\le W$。沿 $u$ 拉回筛即取开集逆像的筛，因而确有单态射 $\Sigma\inc\Omega_J$。
+
+对层 $P$，开集 $U\in L_{R_SP}$ 对应子层 $P_U(T)=\{a\in P(T):j_a^*U=\top\}$。有限交逐项算。任意并满足
+\[
+ a\in P_{\bigvee_i U_i}(T)
+ \ \Longleftrightarrow\ \bigcup_i I_T(j_a^*U_i)\in J(T)
+ \ \Longleftrightarrow\ a\in(\bigvee_i P_{U_i})(T).
+\]
+第一步正向用 (ii)，逆向用 (iii) 联合检测顶。第二步是子层之并的局部判定。
+
+\key{证明之三\quad 开限制与两次复原}在预层范畴中有
+\[
+              P_U\simeq\colim_{(T,a)\in\int P} I_T(j_a^*U).
+\]
+沿 $u:D\to T$ 用后合成得到从 $I_D(j_{au}^*U)$ 到 $I_T(j_a^*U)$ 的箭头。代表 $(a,u)$ 对应 $au$，且与 $(au,\id)$ 等价，所有关系保持这个值，故逐项双射。$R_S$ 的右伴随在 $Z$ 处是 $H_Z(T)=\Hom_{\LR}(S(T),Z)$，故 $R_S$ 保余极限。应用 (i) 后得到 $(R_SP)|_U$，因为取相容开集与截面族再限制到 $U$，等于先逐分量限制到 $j_a^*U$ 再取相容族。故 $W\le U$ 时 $(P_U)_W=P_W$，得到开复合。截面的可逆域给出 $\A\to\Sigma$。因局部逆唯一可粘，可逆域为全开当且仅当截面可逆，故此箭头分类单位群，两个局部环等式亦逐项成立。
+
+最后 $\Hom_\E(P_U,\A)\simeq\OO_{R_SP}(U)$，相容于限制和换参。由 (iii) 对每个覆盖筛测试可知 $H_Z$ 是层。于是
+\[
+ \Hom_{\LR}(R_S(a_J Q),Z)\simeq\Nat(a_JQ,H_Z)\simeq
+ \Nat(Q,H_Z)\simeq\Hom_{\LR}(R_S Q,Z).
+\]
+故 $R_SQ\iso R_S(a_JQ)$。取 $Q=h_T$ 得 $R_S(\yy T)\simeq S(T)$，复原原模型。反向在 $\yy T$ 上取值由层化 Yoneda 复原 $\A$ 和 $\Sigma$，沿单位的拉回公式复原嵌入。自然同构不改变相应的筛。\done
+
+\topic{普通点集还需检验什么}
+\key{命题 5.1\quad 取点的障碍}设 $S$ 满足 (i)--(iii)，每个 $L_{S(T)}$ 的点分离开集。点指保持有限交和任意并的映射 $p:L_{S(T)}\to\{0,1\}$，也用 $p$ 表示完全素滤子 $p^{-1}(1)$。以 $\widehat V=\{p:V\in p\}$ 为开集并赋原截面环，得到清醒模型 $S_{\rm pt}$。
+
+在通常局部环化空间中，$S_{\rm pt}$ 满足 (L)，当且仅当对每个 $T,V$ 及 $\xi\in\widehat V$，下列提升范畴非空且连通。其对象为
+\[
+ (u:D\to T,\ \eta\in |S_{\rm pt}(D)|),\qquad
+      u\in I_T(V),\quad S_{\rm pt}(u)(\eta)=\xi .
+\]
+到 $(v:E\to T,\zeta)$ 的箭头是 $w:D\to E$ 满足 $vw=u$ 且 $S_{\rm pt}(w)(\eta)=\zeta$。连通指忽略方向后任意两对象可用有限条边相连。把 $I_T(V)$ 换成任一覆盖筛并令 $V=\top$，得到 (iii) 的点空间判据。
+
+\textbf{证明}\quad 点分离开集使 $V\mapsto\widehat V$ 成为框架同构，筛亦不变。按\src{73-abstract-geometry/abstract-geometry.tex\#L104}{原稿 73 定理 3}，通常余极限在点上取商，开集与截面取相容族。由 (i) 或 (iii)，比较已在开框架和截面环上同构。其在 $\xi$ 上的纤维正是上述范畴的连通分支集。每条纤维恰有一个元素等价于双射，加上开框架同构即为同胚，故为局部环化空间同构。\done
+
+\key{普通模型的恢复数据（F34）}若不要求清醒，另记点集函子 $M:\T\to\Set$ 和自然映射 $M_T\to\pt L_{S(T)}$，要求其像分离开集。取 $\widehat V$ 的逆像为开，赋以原环。茎由沿邻域缩小的直极限得到，可逆域条件保证各茎局部且态射局部。对指定点集仍用上述提升检验。任一普通模型取其邻域滤子映射即给出这样的标记，重建时按点、开集及截面逐一复原。一个点与两个不可分辨的点可以有相同的开框架与环层，故标记一般不可省。
+
+\key{只假定原稿 73 的 (L)}对已有普通模型，可以取其开覆盖生成的 $J_S$，此时 (iii) 由\src{73-abstract-geometry/abstract-geometry.tex\#L297}{原稿 73 命题 7.2 及其应用}成立。给定的更细拓扑则须另验 (iii)。
+
+即使不换拓扑，也可直接记录每个测试的开筛族、标量预层及上述点标记。由 (L)，$V\mapsto I_T(V)$ 反映包含，故筛族的次序恢复开框架。由 (L) 及相容截面公式，$V$ 上的环是 $\Nat(I_T(V),\A)$。缩小开集用筛包含，沿 $u$ 拉回截面用 $u^*I_T(V)\to I_T(V)$ 预合成。这样在原测试范畴上恢复了模型及其箭头。清醒时点标记可由全部完全素滤子给出。
+\topic{取点后出现的两种障碍}
+\key{反例 5.2\quad 每个点都能提升，仍可能无法粘成原空间}取有限偏序站点，顶元为 $t$，其下有 $d_0,d_1$，这两者之下有共同的两个极小元 $p_0,p_1$。只有极大筛覆盖。用下集表示筛，写 $V={\downarrow}t\setminus\{t\}$。选开筛如下，指标模 $2$。
+\[
+ \begin{array}{c|l}
+ T & \Sigma(T)\\ \hline
+ p_i & \varnothing,\ {\downarrow}p_i\\
+ d_i & \varnothing,\ \{p_{i+1}\},\ {\downarrow}d_i\\
+ t & \varnothing,\ V,\ {\downarrow}t
+ \end{array}
+\]
+取常值域 $k$。开筛沿箭头拉回，逐项对有限交和任意并封闭。验证开复合的唯一非平凡处是 $V$。一个开子对象在 $p_i$ 上的成员值记作 $\epsilon_i\in\{0,1\}$。在 $d_i$ 上的允许值强制 $\epsilon_i\le\epsilon_{i+1}$，故两值相同且已决定 $d_i$ 上的选择。于是 $V$ 只有空和全两个开子对象。在 $d_i$ 的单点开筛上只有空和全两种子开，故其余开复合也成立。单位与局部环公理在各可表测试上检验即可。
+
+每个可表测试的开框架都有限且点分离开集。$S_{\rm pt}(t)$ 的 $V$ 只有一个点，而 $S_{\rm pt}(d_0), S_{\rm pt}(d_1)$ 是两个两点空间，单点开集分别由 $p_1$ 和 $p_0$ 所对应的点组成。沿 $p_0,p_1$ 逐个识别后，点商仍有两个点，开集却只有空与全。它们在提升范畴中属于两个不同分支。故通常的 (L) 不成立。
+
+\key{变例 5.3\quad 没有提升的点}改用 $i\in\mathbb N=\{0,1,\ldots\}$，每个 $d_i$ 只在 $p_i,p_{i+1}$ 之上，沿用前两行。在 $t$ 上选空、全和尾集 $V_n=\{p_i,d_i:i\ge n\}$。当 $n\ge1$ 时，沿 $d_{n-1}$ 拉回 $V_n$ 正得 $\{p_n\}$。在每个尾集上，非降的 $\epsilon_i$ 恰给出尾集或空集，故公理仍成立。自然数 $i$ 对应的点包含恰好 $n\le i$ 的那些 $V_n$，足以区分各尾集。只含全开集的完全素滤子则区分顶与 $V_0$。所有非空开集也组成完全素滤子，因为任何一族非空开集的非空并皆由族中最大项取得。它在 $V_0$ 中，却不能由任何 $d_i$ 或 $p_i$ 上的点提升。
+
+\key{有限例的检验}在反例 5.2 的点商里，若某开集含 $p_0$ 所对应的点，则在 $d_0$ 上它也含 $p_1$ 所对应的点。再看 $d_1$ 得到反向蕴含。两点在点商中却没有合并，因为每一条识别关系都保持标号。故仅用开集和截面比较，无法发现这个失败。
+
+\where{两例的环层在开集上都已正确恢复。障碍仅出现在把相容开集还原成指定点集时。}
+
+\topic{开集的生成与全局主开的不足}
+\key{定理 6\quad 最小开结构}固定 $\E$ 和满足第 1 节两个可逆域等式的 $\A$，这些等式先在所有子对象中理解。允许的 $\Sigma$ 构成完备格。最大者为 $\Omega$，任意交仍满足公理。特别地，存在使指定子对象族全部成为开子对象的最小者。
+
+\textbf{证明与计算}\quad 各条公理对交中的开集仍成立，故上确界可取为全部上界的交。以下给出最小者的生成规则。在每个 $\yy T$ 上先收集底、顶、所有 $D(f)$ 及指定开集的全部测试拉回，用 $J$-闭筛表示。反复应用下列规则。
+\begin{enumerate}
+\item 沿站点箭头拉回，取有限交、任意并。并须取并集的 $J$-闭包。
+\item 闭筛 $H$ 若在某覆盖各支上拉回后都已入选，则选入 $H$。
+\item 若 $V$ 已入选，$H\le V$ 是闭筛，且对每个 $u\in V$，$u^*H$ 都已入选，则也选入 $H$。
+\end{enumerate}
+由小性可迭代到稳定，极限步取并。前两条给出 $\Omega$ 的子层。第三条正是复合开限制，因为 $u\in V$ 等价于 $\yy u$ 经该开子对象分解。即便站点不次典范，任意 $\yy D\to a_J V$ 也局部来自 $V$ 中的站点箭头，故可借第二条判定 $a_J H$ 在 $a_J V$ 中开。任意对象上的公理沿全部 $\yy T$ 测试即可，故稳定族合格。各规则在每个合格上界中成立，得最小性。\done
+
+\key{例 6.1\quad 严格超过全局主开}令三点链的开集为 $\varnothing\subset V\subset U\subset X$，每步多一点。按 $X,U,V$ 的顺序，环与限制为
+\[
+               k[x]_{(x)}\ \longrightarrow\ k(x)[y]_{(y)}
+               \ \longrightarrow\ k(x,y).
+\]
+第一箭头经 $k(x)$，第二箭头为分式域嵌入。每个非空开集的覆盖都含它本身，三茎均局部。在开集站点取通常模型。$X$ 上的可逆域仅有空集、$U$、$X$，无法生成 $V$。但 $D_X(x)=U$ 且 $D_U(y)=V$。第三条把 $V$ 识别为 $X$ 的开集，恢复全部开结构，甚至无须先有成基的覆盖。
+
+\key{细化}若 $\Sigma\subseteq\Sigma'$，开框架的包含给出自然态射 $q:\Phi_{\Sigma'}(P)\to\Phi_\Sigma(P)$。旧开集上的截面环与可逆域均不变，故 $q$ 局部且 $\OO_\Sigma\simeq q_*\OO_{\Sigma'}$。
+
+\where{最小性是相对给定标量与覆盖而言的。若标量为常值域且覆盖平凡，一个额外开集可能无法生成，见\old{279}{原稿 74 反例 5.1}。}
+
+\topic{用部分态射补入开限制}
+设 $\C$ 本质小，$\rho:\C\to\LRS$，写 $X_x=\rho x$。按\old{286}{原稿 74 定义 3}，若 $b:w\to x$ 实现为开浸入，且任一像落入 $B_b=\im|\rho b|$ 的 $a:t\to x$ 都在 $\C$ 中唯一经 $b$ 分解，称 $b$ 为原开图。以下不要求这些图成基。
+
+\key{扩充的要求}取函子 $I:\C\to\D$ 与忠实实现 $\widetilde\rho:\D\to\LRS$，指定 $\widetilde\rho I\simeq\rho$。要求每个对象的每个开集是某张开图的像，并且到固定目标的箭头可在任意开覆盖上唯一粘合，包括空覆盖。$I$ 应把给定一族原开图 $\M$ 送到开图。默认 $\M$ 取全部原开图，也允许取空族。同像的两张开图由双向唯一分解在目标上唯一同构，以下沿这种同构识别开限制。
+
+\key{构造}允许两种基本的部分几何态射。第一种是原箭头的实现，定义在全域。第二种是 $b\in\M$ 的局部逆 $(\rho b)^{-1}:X_x|_{B_b}\to X_w$。按第 2 节的定义域规则作有限复合，称这样的复合为字。取 $\HH_{xy}(U)$ 为满足下述条件的几何态射 $X_x|_U\to X_y$：
+\[
+ \text{在 }U\text{ 的某个开覆盖上，每支都等于一个字的限制。}       \tag{4}
+\]
+这里只比较实际几何态射。若模型清醒，可用定理 2 检验这些等式。
+
+\key{定理 7\quad 全忠实扩充判据（F35）}上述要求下存在全忠实扩充，当且仅当 $\rho$ 忠实，并且对每对 $x,y$，
+\[
+                \Hom_\C(x,y)\longrightarrow\HH_{xy}(|X_x|)
+                     \quad\text{为满射}.                         \tag{5}
+\]
+即覆盖全域且在两两交上一致的字的限制，必须来自一支原箭头。
+
+\textbf{必要性}\quad 若 $I$ 全忠实，则 $\rho$ 忠实。在扩充中，$Ib$ 对 $b\in\M$ 把源识别成相应开限制，故其逆可以使用。复合时先限制到下一支定义域的逆像，按开图的分解性即可复合。归纳得每个字在其定义域上都由扩充中的箭头实现。各支几何上一致时，忠实性保证交上箭头相等，粘合后由全忠实性回到原箭头。特别地，$|X_x|$ 为空时，(5) 和忠实性要求 $x$ 为始对象。
+
+\topic{最小扩充和延拓的唯一性}
+\textbf{充分性}\quad 令 $\D_0$ 的对象为 $(x,U)$，实现为 $X_x|_U$，并取
+\[
+ \Hom_{\D_0}((x,U),(y,V))
+   =\{h\in\HH_{xy}(U):\im|h|\subseteq V\}.
+\]
+每支 $h$ 唯一限制到开目标 $X_y|_V$。恒等来自原恒等。将第二箭头的表示覆盖沿第一箭头拉回，再与第一箭头的表示覆盖相交，复合即局部由两个字串接给出。复合和单位律在实际几何态射中成立，且实现忠实。
+
+子开集的包含有开图的分解性质，条件 (4) 对开覆盖局部成立，故每个 $\HH_{xy}$ 是层，落入 $V$ 的条件也可局部检验。因此箭头可粘合。$b\in\M$ 与其局部逆给出 $(w,|X_w|)\simeq(x,B_b)$，故全开函子 $Ix=(x,|X_x|)$ 保持指定原开图。由忠实性及式 (5)，$I$ 全忠实。\done
+
+\key{与形式开限制的关系}从\src{73-abstract-geometry/abstract-geometry.tex\#L209}{原稿 73 的形式扩充}到 $\D_0$，对象标记不变，箭头 $f$ 送到 $(\rho f)|_U$ 并缩小目标。两支形式箭头被识别恰当其几何限制相同。新箭头还允许局部逆和粘合。
+
+\key{推论 7.1\quad 泛性质}设 $\mathcal B$ 有忠实实现、全部开限制和粘合。沿 $I$ 限制给出等价
+\[
+ \Fun^{\rm open}_{/\LRS}(\D_0,\mathcal B)
+     \simeq \Fun^{\M}_{/\LRS}(\C,\mathcal B).
+\]
+左侧保持开限制，右侧保持 $\M$ 中的开图。两边均固定与实现的相容识别，自然变换在识别下实现为恒等。此结论不要求 (5)。
+
+\textbf{证明}\quad 将 $(x,U)$ 送到 $(Fx)|_U$，将字按第 11 节的必要性证明在目标中实现，再粘合。因目标实现忠实，换字、换覆盖均不影响所得箭头，且保持复合与恒等。保持标准开包含就保持全部开限制，因为同像开图唯一同构。给延拓 $A,B$ 和 $\eta:AI\to BI$，对 $j_U:(x,U)\to Ix$ 由
+\[
+         B(j_U)\widetilde\eta_{x,U}=\eta_x A(j_U)
+\]
+唯一分解得垂直分量。任一自然性方块的两支实现相等，故相等。这证明限制全忠实，前面的构造证明本质满。\done
+
+\topic{开图不成基时的次典范性}
+本节 $\M$ 取全部原开图，$\rho$ 忠实。令 $J_b$ 为原开图覆盖族所生成的 Grothendieck 拓扑，称其为次典范的，若每个可表预层都是层。不成基时，原图族沿箭头拉回未必有原图覆盖细化，必须区分覆盖族和它们生成的拓扑。
+
+\key{有开图基时}若原开图的像在每个 $X_x$ 中成基，一族图的逆像覆盖可逐点用源上的图细化，再由分解性经相应目标图分解。恒等和复合均是图，故含原开图覆盖的筛已经组成拓扑。
+
+在字的定义域内任取一点，先缩小到一张原开图，再逐步读字。遇到原箭头就复合。遇到逆图就在当前源上细化开集，使已有复合的像落在该图内，再用原箭头的分解性质。有限步后，每个字在覆盖定义域的原图上均由原箭头给出。交上再用共同小图。因此，若 $J_b$ 次典范，(5) 中的局部代表可粘合为原箭头。反之，若 (5) 成立，覆盖图上的匹配族沿各图的逆得到局部字，在共同小图上一致，故由 (5) 和忠实性唯一粘合。覆盖筛内其余箭头在源上细化后也与所得粘合相符。这就得到\old{290}{原稿 74 定理 6}的判据。
+
+\key{反例 7.2\quad 次典范性不充分}以下离散空间各点带域 $k$，箭头在系数上取恒等。取两个带标记的离散二点空间 $X,Y$，非恒等原箭头只有 $X\to Y$ 的两个常值态射。原开图只有恒等，所生成拓扑次典范。按两个单点分片，两个常值态射却能粘成非常值态射，故 (5) 失败。
+
+\key{反例 7.3\quad 次典范性也不必要}取离散二点 $X$、两张单点图 $A_i\to X$ 和一个离散三点 $Y$ 的满射 $a:Y\to X$，无其他非恒等箭头。每次由单点图的逆进入 $A_i$ 后，若再离开，必沿原图返回，可消去这一对，只缩小定义域。因而固定 $i$，从 $X$ 或 $Y$ 到 $A_i$ 的字分别只在该单点或其逆像内有定义，均不能覆盖全域。从 $A_j$ 出发也无法到达另一单点。其余全域箭头没有增加，故 (5) 成立。
+
+但单点覆盖生成的筛沿 $a$ 拉回为空筛，因为只有恒等箭头指向 $Y$，而 $a$ 不经任一单点分解。故 $J_b$ 迫使空筛覆盖 $Y$，与 $\Hom(Y,A_i)=\varnothing$ 的层条件冲突。
+
+\topic{全忠实扩充未必能保持拉回}
+\key{命题 7.4\quad 最小扩充的极限}给 $\C$ 中已有的小极限锥 $l\to d_i$。全开函子 $I$ 保持这个极限当且仅当对每个 $x$，$|X_x|$ 上的自然层态射
+\[
+                    \HH_{xl}\ \longrightarrow\ \lim_i\HH_{xd_i}  \tag{6}
+\]
+为同构。因为在任意 $U$ 上取值，右边恰是从 $(x,U)$ 出发的相容锥。有限图可逐茎取有限极限检验。无限图须先取层极限，无穷多支未必有共同的表示邻域。
+
+\key{反例 7.5\quad 不能保留的等化子与拉回}以下空间带常值域层 $k$，所列箭头在系数上均取恒等。取
+\[
+ B=\{a\}\amalg\{b,s\},\quad C=\{\eta,c\},\quad
+ E=\{a,s\}\subset B,\quad D=\{c\}\subset C,\quad Y=\{0,1\}.
+\]
+在 $\{b,s\}$ 及 $C$ 中，唯一非平凡开集分别为 $\{b\}$ 及 $\{\eta\}$，$E,D$ 取子空间拓扑，$Y$ 离散。原范畴由以下箭头、恒等和必要复合组成：
+\[
+ \begin{gathered}
+ e:E\inc B,\quad j:D\inc C,\quad r:B\to D,\quad
+ f:B\to C,\quad f^{-1}\{\eta\}=\{b\},\quad g=jr,\\
+ k_0:B\to Y\ \text{恒为零},\qquad E\to Y\ \text{取全部四支}.
+ \end{gathered}
+\]
+在原范畴中 $e$ 是 $f,g$ 的等化子，$(e,re)$ 是 $B\xrightarrow f C\xleftarrow jD$ 的拉回锥。指向 $B$ 的箭头只有恒等和 $e$，其中只有 $e$ 满足条件，到 $D$ 的配对唯一。在几何中，$E$ 正是等值子空间和 $f^{-1}D$。$E,D$ 取逆像环层，故落入这些子空间的几何态射经相应包含唯一分解。特别地，因 $j$ 是单态射，给定到 $B$ 的一腿即唯一确定到 $D$ 的配对，两个极限仍成立。
+
+原开图只有恒等。$E$ 在 $B$ 中不开，$D$ 在 $C$ 中不开，双射 $E\to Y$ 又缺少原逆，不能成为原开图。分片时 $f,g$ 只在 $b$ 处可作不同选择，$E\to Y$ 已取全部选择，其余非空态射集都是单元集，故 (5) 成立。
+
+若任一全忠实扩充保持这两个极限中的任一个，$B|_{\{a\}}\to B$ 必经 $E$ 分解，拉回情形的另一支取 $r$ 的限制。接常值 $1$ 的 $E\to Y$，再在另一开闭分量用 $k_0$，两支粘成新的 $B\to Y$，矛盾。\done
+
+\topic{如何强制保持指定的极限}
+仍设 $\rho$ 忠实。指定一小族原极限锥 $l\to d_i$，本节假设 $\rho$ 把它们实现为几何极限。反例 7.5 说明只验证这一假设和 (5) 仍不够。
+
+\key{构造}在所有实际几何态射 $X_x|_U\to X_y$ 中，取包含各 $\HH_{xy}(U)$ 的最小子族 $\HH^*_{xy}(U)$，使之对下列运算封闭。
+\begin{enumerate}
+\item 缩小源开集。在像落入下一箭头的开定义域时复合。
+\item 将开覆盖上一致的箭头粘合，包括空覆盖。
+\item 对某个指定图，若 $h_i:X_x|_U\to X_{d_i}$ 已经入选并组成相容锥，就加入由其决定的唯一几何提升 $h:X_x|_U\to X_l$。
+\end{enumerate}
+全体候选满足这些条件，第三条用到实现保持指定极限。各规则的输出由输入唯一确定，故满足条件的族的交仍满足条件。也可每轮加入所有强制箭头，极限步取并。候选属于以 $(x,y,U)$ 为指标的态射集不交并。每次未稳定的后继步至少补一项，所以在候选集基数的后继基数之前稳定。
+
+\key{定理 8\quad 保指定极限的扩充}在本节假设下，存在第 11 节意义下的全忠实扩充并保持所有指定极限，当且仅当
+\[
+               \Hom_\C(x,y)\to\HH^*_{xy}(|X_x|)
+               \quad\text{对所有 }x,y\text{ 满射}.                \tag{7}
+\]
+
+\textbf{充分性}\quad 沿用 $\D_0$ 的构造，以 $\HH^*$ 替代 $\HH$。前两条保证开限制、复合和粘合，原开图的逆已按指定范围纳入。第三条对每个源 $(x,U)$ 给出提升，唯一性由几何极限和忠实性保证。所有对象都是这种源，故指定锥仍为极限。式 (7) 和 $\rho$ 的忠实性给出全忠实性。
+
+\textbf{必要性}\quad 在任一这样的扩充中，取从 $(Ix)|_U$ 到 $Iy$ 的所有箭头的实现。它们包含 $\HH$，且由开限制的分解性和粘合对首两条封闭。相容锥在扩充中仍相容，因为实现忠实。指定极限的保持给出提升，其实现由几何极限唯一确定，故第三条也成立。由最小性，该族含 $\HH^*$，全忠实性迫使式 (7) 成立。\done
+
+\topic{不假设原实现保持极限时}
+\key{推论 8.1\quad 允许选择提升}现在只假设 $\rho$ 忠实。几何锥在 $X_l$ 中可能无提升，也可能有多支提升。对每个指定图、每个源 $X_x|_U$ 和每个相容几何锥，允许用一个部分函数 $\lambda$ 指定至多一支实际提升。这里给定源、指定图及其锥腿都是输入的一部分。允许留空，但每个指定值都必须与锥的各腿相容。
+
+从 $\HH$ 出发，沿上节规则一、二取闭包，把规则三改为对所有腿均已入选、且在 $\lambda$ 定义域中的锥加入指定提升。三条规则须共同迭代到稳定，所得最小族记为 $\HH^\lambda$。存在保持所列极限的全忠实扩充，当且仅当存在一个 $\lambda$ 同时通过以下检验。
+\begin{enumerate}
+\item 将式 (7) 的 $\HH^*$ 换成 $\HH^\lambda$ 后仍然满射。
+\item 每个由 $\HH^\lambda$ 的箭头构成的指定图上的相容锥，都在 $\lambda$ 的定义域中。
+\item 对这样的锥，$\HH^\lambda$ 中任意提升都等于指定提升。
+\end{enumerate}
+
+\textbf{证明}\quad 若三项成立，按 $\HH^\lambda$ 构造扩充。第一项保证全忠实，后两项逐源给出极限泛性质中的存在性与唯一性。反向取任一合格扩充。只在所有腿都能由扩充中的箭头实现的锥上定义 $\lambda$，取扩充里唯一提升的实现。源的开限制取固定代表，忠实性保证每条已实现的腿唯一且各腿相容。按生成规则归纳，$\HH^\lambda$ 的每支都出现在扩充中，故三个检验全部成立。\done
+
+\key{与定理 8 的区别}若给定的实现锥本身是几何极限锥，则 $\lambda$ 可取处处定义的唯一提升，后两项自动成立，恢复定理 8。一般情形只给出带选择的存在判据，未断言不同选择产生同一最小扩充。可在小骨架上指定全部已有拉回锥的一组代表。
+
+\focus{反例 7.5 中，规则三对 $B|_{\{a\}}$ 强制加入到 $E$ 的箭头，随后复合与粘合强制加入新的全域箭头。这里原实现已保持该拉回，失败发生在扩充阶段。F37 另问实现本身何时保持指定相交。}
+
+\where{若候选部分几何态射可有限列出，指定图和覆盖数据也有限，且各操作与相等可判定，就能穷尽计算。一般情形无此算法保证。}
+
+\topic{从部分函数到模与微分}
+\key{定理 9\quad 模的描述}给 $X\in\LR$，写 $B=\pf(X)$，$E$ 为其加法幂等元。$\OO_X$-模层等价于下列数据及其逐开线性、与限制相容的态射。
+\begin{enumerate}
+\item 每个 $e\in E$ 上的 $B_e$-模 $M_e$，以及 $f\le e$ 时相对于 $B_e\to B_f$ 半线性的限制，满足恒等和复合律。若 $e=\bigvee e_i$ 且 $m_i\in M_{e_i}$ 满足 $m_i|_{e_i\wedge e_j}=m_j|_{e_i\wedge e_j}$，则存在唯一 $m\in M_e$ 限制到各 $m_i$。
+\item 在不交并 $M=\coprod M_e$ 上，加法与 $B$ 的作用均先限制到两个定义域的交，再运算。因而 $e\in E$ 作为部分零函数，作用于任意向量给出交集上的零向量。
+\end{enumerate}
+\textbf{证明}\quad 第二项由第一项确定。对模层取各 $U$ 的截面即得第一项，限制的半线性来自环层作用与限制的相容性。反向令 $U$ 上的模为 $M_{e_U}$。定理 3 识别截面环及限制，第一项的匹配条件给出底层集合的层条件，半线性使模运算成为层态射。两次变换在每个开集和每个态射上互逆。\done
+
+\key{推论 9.1\quad 导子与余切模}固定交换幺环 $R$ 到全域环的含幺同态。设 $M$ 如上。保持定义域、加法和限制，杀掉 $R$ 的常量，并满足
+\[
+                         \partial(ab)=a\,\partial b+b\,\partial a
+\]
+的映射 $\partial:B\to M$，恰为环层的 $R$-导子。因为在同一开集上这些条件就是普通导子条件，不同开集上的等式只需先限制到公共定义域。故这类导子由模层
+\[
+           \Omega^1_{X/R}=
+           \bigl(U\longmapsto\Omega^1_{\OO_X(U)/R}\bigr)^{\rm sh}
+\]
+表示。逐开用 Kähler 微分的泛性质，限制把 $da$ 送到 $d(a|_V)$，再用模层化伴随即得。特别地，
+\[
+        \partial(a^\dagger)=-(a^\dagger)^2\partial a .
+\]
+两侧都只在 $D(a)$ 上定义。在那里有 $aa^\dagger=1+D(a)$，右端是该开集上的单位，导数为零。对左端用乘积律再乘 $a^\dagger$ 即得。
+
+\topic{哪些内部模可以从几何实现恢复}
+固定 $P\in\E$，记 $X=\Phi(P)$，$\A_P=P\times\A$ 为切片 $\E/P$ 中的标量环。对内部 $\A_P$-模 $M$，把底层对象也记为 $M$，定义
+\[
+              (\mathcal R_P M)(U)=\Hom_{\E/P}(U,M)
+                     \qquad (U\in\Op(P)).
+\]
+加入标量时，$\Hom_{\E/P}(U,\A_P)=\Hom_\E(U,\A)=\OO_X(U)$。开覆盖产生有效满态射，匹配截面唯一降到被覆盖的开集，故 $\mathcal R_P M$ 是 $\OO_X$-模层。
+
+记 $\operatorname{Vect}_{\Sigma}(P)$ 为满足以下条件的内部模组成的满子范畴。存在 $P=\bigvee U_i$，各 $U_i$ 是指定开子对象，且在切片 $\E/U_i$ 中有 $M|_{U_i}\simeq\A_{U_i}^{n_i}$，其中各 $n_i$ 为非负整数。不要求选定一组平凡化，也不要求秩全局恒定。
+
+\key{定理 10\quad 向量丛比较}有保持张量积、对偶、有限直和并相容于换参的等价
+\[
+        \mathcal R_P:\operatorname{Vect}_{\Sigma}(P)
+             \ \simeq\ \operatorname{Vect}(\Phi(P)).
+\]
+右端指局部自由有限秩模层。特别地，按上述开覆盖定义的线丛 Picard 群相同。该结论不要求 $P\to H\Phi(P)$ 同构，不要求开框架有足够的点。
+
+\key{证明之一\quad 全忠实性}对 $V\le U$，从 $V$ 到 $M|_U$ 的截面就是 $M$ 在 $V$ 上的截面，故 $\mathcal R$ 与开限制交换。取截面保有限积，模的有限直和就是有限积。因此 $\A_U^n$ 送到 $\OO_X|_U^n$。两边从秩 $n$ 到秩 $m$ 的自由模态射都由
+\[
+        \operatorname{Mat}_{m\times n}\bigl(\Hom_\E(U,\A)\bigr)
+\]
+给出，因为自由模的线性映射由标准基的像决定。此识别保持限制、恒等与复合。
+
+这一步只用有限自由模的泛性质，不把一般内部模的全局截面当作生成集。
+
+对任意两丛，取两组平凡化开覆盖的两两交。在该共同细化上，右侧任一态射逐片唯一提升。再限制到交上，两种提升由局部忠实性相等，与各自的基无关。把覆盖拉回源模的底层对象，匹配箭头唯一粘合。线性等式可在覆盖上检验，故粘合仍线性。由唯一性得到全忠实性。
+
+\topic{过渡矩阵的有效下降与换参}
+\key{证明之二\quad 本质满性}给定右端的丛，取开覆盖 $P=\bigvee_i U_i$ 及其上的局部基。写 $F_i=\A_{U_i}^{n_i}$，$U_{ij}=U_i\cap U_j$。按上节的自由模计算，过渡矩阵唯一提升为
+\[
+ t_{ji}:F_i|_{U_{ij}}\iso F_j|_{U_{ij}},\qquad
+ t_{ii}=\id,\quad t_{ij}t_{ji}=\id,\quad t_{kj}t_{ji}=t_{ki}.
+\]
+最后一个等式在三重交上成立。逆与余循环关系随局部全忠实性提升，不必预先假定各局部秩相同。
+
+将 $F_i$ 忘到 $\E/P$ 的底层对象，取关系
+\[
+       \coprod_{i,j}F_i|_{U_{ij}}\ \rr\ \coprod_i F_i .
+\]
+两箭头分别是进入第 $i$ 支和经 $t_{ji}$ 进入第 $j$ 支。这些图像是落在不同指标分量上的图，给出乘积中的子对象。上述三个等式给出自反、对称、传递。拓扑斯中的等价关系有效，商 $M$ 沿拉回保持。限制到 $U_i$，其他每支经 $t_{ij}$ 映向 $F_i$，且在关系上相等，故给出 $M|_{U_i}\to F_i$。与第 $i$ 支到商的箭头复合，在 $F_i$ 上由 $t_{ii}=\id$ 得恒等，在商上由每个代表等价于其经 $t_{ij}$ 的像得恒等。局部模运算因过渡线性而一致，故可下降，模公理逐片成立。$\mathcal R_PM$ 的平凡化及过渡矩阵就是给定的那些。
+
+\key{证明之三\quad 张量与换参}截面的双线性乘积诱导
+$\mathcal R_PM\otimes_{\OO_X}\mathcal R_PN\to\mathcal R_P(M\otimes_{\A_P}N)$，评价诱导 $\mathcal R_P(M^\vee)\to(\mathcal R_PM)^\vee$。二者在共同平凡化上均为自由模的标准同构，故整体同构。
+
+对 $g:P'\to P$ 写 $f=\Phi(g)$。截面拉回再扩标量给出
+\[
+ f^*\mathcal R_PM=
+ \OO_{\Phi(P')}\otimes_{f^{-1}\OO_X} f^{-1}\mathcal R_PM
+        \longrightarrow \mathcal R_{P'}(g^*M).
+\]
+右侧 $g^*$ 是切片拉回。两边在逆像覆盖上同为相同秩的自由层，过渡矩阵逐项拉回，比较为恒等矩阵。对两次换参先后拉回与一次拉回的比较，在同一组局部基下都按复合映射拉回矩阵。复合、单位与张量相容图因此逐片交换。秩一情形在两方向均保留，故得所述 Picard 群同构。\done
+
+\topic{一般内部模的障碍与恢复问题}
+\key{反例 10.1\quad 实现可能看不见一个非零模}令 $G=\{1,\sigma\}$ 为二阶群，$\E$ 为左 $G$-集合拓扑斯，$P=1$。取带平凡作用的域 $\A=k$，特征不为 $2$，取 $\Sigma=\Omega$。开子对象为不变子集，在域中可逆域就是非零域，第 1 节的公理成立。$P$ 只有空和全两个子对象，$\Phi(P)$ 是带环 $k$ 的一点。
+
+切片中的 $\A_P$-模是带 $G$ 作用的 $k$-向量空间。取一维符号表示 $M$，即 $\sigma(v)=-v$。此时
+\[
+                M\ne0,\qquad
+                (\mathcal R_1 M)(1)=M^G=0 .
+\]
+因此 $\mathcal R_1 M$ 是零层。沿满射 $g:G\to1$，$(h,v)\mapsto(h,h^{-1}v)$ 把拉回模的对角作用变为只作用于第一坐标，故 $g^*M$ 自由秩一。但 $1$ 的开覆盖必须含全开，$M$ 无法在指定开覆盖上平凡化。
+
+\key{张量与拉回同时失效}由于 $M\otimes_k M\simeq k$ 带平凡作用，上一节的张量比较在此为 $0\to k$。又因左正则作用传递，$\Phi(G)$ 也是带环 $k$ 的一点，且
+\[
+    (\mathcal R_G(g^*M))(G)=\Hom_{G\text{-}\Set}(G,M)\simeq k,
+       \qquad \Phi(g)^*\mathcal R_1M=0 .
+\]
+同构由在群单位处求值得到。因此即使内部模可逆，也不能用任意满射上的平凡化替换定理 10 的开覆盖假设。
+
+\key{与 F36 的联系}取\old{356}{原稿 74 定理 7}的纯净层 $P$ 和通常仿射模型。由\old{232}{同篇命题 4.1}，其环化框架和终层的环化框架都来自 $\Spec k$。因此两者按几何开覆盖定义的向量丛及其张量结构都等价于有限维 $k$-向量空间。两层在全部零维测试上自然同构，在 $k[t]$ 上仍可区分。把这种向量丛范畴附加到实现和零维测试数据上，仍不足以普遍恢复原层。
+
+\focus{仍待研究的是更丰富的数据。若记录切片上的全部内部模、张量运算与从基底拉回的标量作用，在什么条件下能恢复 $P$？此处不把切片拓扑斯本身或投影直接作为已知数据。}
+
+\where{本文引用仓库版本 \href{https://github.com/iH-3/General-Space/tree/87bf249e243f455bd16c0ed3283fac7e36fdb428}{87bf249} 的原稿 73、74。环化拓扑斯的切片和局部自由条件见 \stacks{04ID}、\stacks{03DK}。}
+\end{document}

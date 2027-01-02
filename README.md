@@ -110,6 +110,7 @@
 | 73 | 抽象广义空间的几何结构 | [PDF](raw/73-abstract-geometry/abstract-geometry.pdf) · [TeX](raw/73-abstract-geometry/abstract-geometry.tex) |
 | 74 | 抽象广义空间的内部代数与几何 | [PDF](raw/74-internal-geometry/internal-geometry.pdf) · [TeX](raw/74-internal-geometry/internal-geometry.tex) |
 | 75 | 多项式并置与自由算符化 | [PDF](raw/75-free-lifts/free-lifts.pdf) · [TeX](raw/75-free-lifts/free-lifts.tex) |
+| 76 | 抽象广义空间的部分函数与局部态射 | [PDF](raw/76-partial-geometry/partial-geometry.pdf) · [TeX](raw/76-partial-geometry/partial-geometry.tex) |
 
 第 01 篇第 1–3 节讨论广义点、仿射化与态射，第 4–5 节讨论零点闭包和理想系统，第 6–7 节讨论基变换与下降，第 8–11 节讨论朴素射影化、齐次理想与射影态射。
 
@@ -261,6 +262,8 @@
 
 第 75 篇追问[哪些多项式能保持复合地提升到自由代数](research/records.md#k23)。在任意域上，若要求提升相容、保留全部线性映射并能把同源输出并成元组，就不能加入非线性映射。取消并置条件则有非线性例子。第 4–5 节判定底环何时容许例外，并处理加法无挠的情形；第 6 节给出[跳过低次项后的截断界限](research/records.md#k20)。
 
+第 76 篇从[部分函数](research/records.md#f46)的定义域恢复开集与标量，给出[测试模型的分类](research/records.md#f34)和[取点的判据](research/records.md#f49)。即使原开图不成基，也能判定[全忠实扩充](research/records.md#f35)是否存在。[保持拉回](research/records.md#f53)可能迫使扩充加入新的全域箭头。最后比较[内部模与几何向量丛](research/records.md#f55)，用[符号表示](research/records.md#f56)说明平凡化所用的覆盖为何重要。
+
 ## 编译
 
 各篇均使用 XeLaTeX，需安装 Noto Serif CJK SC 和 Noto Sans CJK SC 字体。在仓库根目录运行
@@ -350,4 +353,5 @@ python3 raw/71-general-curves/verify.py  # 可选，Python 3.10+，需 SymPy
 (cd raw/73-abstract-geometry && latexmk -xelatex abstract-geometry.tex)
 (cd raw/74-internal-geometry && latexmk -xelatex internal-geometry.tex)
 (cd raw/75-free-lifts && latexmk -xelatex free-lifts.tex)
+(cd raw/76-partial-geometry && latexmk -xelatex partial-geometry.tex)
 ```
