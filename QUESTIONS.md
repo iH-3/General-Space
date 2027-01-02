@@ -405,6 +405,8 @@ flowchart TD
 
 [原稿 77](raw/77-module-reconstruction/module-reconstruction.pdf) 用余张量积保留相交的指标和厚度。[原稿 78](raw/78-base-change/base-change.pdf) 区分两种量词。对所有广义源保持相交的可表闭浸入逐测试由幂等元定义。固定曲线时，即使闭浸入不满足这个要求，比较仍可能成立。
 
+[原稿 79](raw/79-finite-probes/finite-probes.pdf) 对 [F64](research/records.md#f64) 区分三件事：恢复对象、识别同构、辨认所有态射。第 4–5 节给出偏序上的充要条件，第 6 节在域上用超滤子描述额外的变换。
+
 **商的存在与关系的恢复**
 
 ```mermaid
@@ -484,15 +486,15 @@ flowchart TD
 | [C　朴素射影化与关联几何](research/records.md#c01) | 0 | 3 | 37 | 4 | 44 |
 | [D　相交、退化与取值变化](research/records.md#d01) | 0 | 1 | 12 | 2 | 15 |
 | [E　高阶截面与导出零点](research/records.md#e01) | 0 | 1 | 10 | 1 | 12 |
-| [F　索引系统、正则性、正合性与抽象几何](research/records.md#f01) | 2 | 2 | 52 | 11 | 67 |
+| [F　索引系统、正则性、正合性与抽象几何](research/records.md#f01) | 3 | 1 | 52 | 11 | 67 |
 | [G　纯净映射与闭浸入](research/records.md#g01) | 1 | 0 | 9 | 1 | 11 |
 | [H　纯净生成性与闭包](research/records.md#h01) | 0 | 1 | 6 | 3 | 10 |
 | [I　纯净参数空间与子模空间](research/records.md#i01) | 2 | 0 | 4 | 0 | 6 |
 | [J　参数化广义空间族](research/records.md#j01) | 7 | 2 | 31 | 8 | 48 |
 | [K　非交换广义空间](research/records.md#k01) | 3 | 4 | 17 | 1 | 25 |
-| **合计** | 19 | 16 | 215 | 38 | 288 |
+| **合计** | 20 | 15 | 215 | 38 | 288 |
 
-### 部分（19）
+### 部分（20）
 
 - [A04](research/records.md#a04)　严格相容的有限检验
 - [A05](research/records.md#a05)　局部闭包的有效计算
@@ -500,6 +502,7 @@ flowchart TD
 - [B07](research/records.md#b07)　从少量基箭头恢复截面
 - [F36](research/records.md#f36)　在几何实现上补充哪些无穷小测试及换参能恢复原对象？
 - [F37](research/records.md#f37)　如何由测试数据判定实现保持沿闭浸入或有限态射的拉回？
+- [F64](research/records.md#f64)　仅在有限表示基底模上保留截面函子及其张量配对，何时还能恢复原层？
 - [G02](research/records.md#g02)　原初性与完全纯净性何时能从纤维提升到自然态射？
 - [I05](research/records.md#i05)　纯净映射问题 D · 如何分类两个子模空间间的逐点纯净自然变换？
 - [I06](research/records.md#i06)　何时可由一个模同态或线丛扭转诱导这些变换？
@@ -514,7 +517,7 @@ flowchart TD
 - [K23](research/records.md#k23)　哪些包含线性映射的多项式子范畴允许相容的自由算符化？
 - [K24](research/records.md#k24)　交换子理想的全部逐阶商在什么条件下能恢复原算符化？
 
-### 待研究（16）
+### 待研究（15）
 
 - [A29](research/records.md#a29)　有限型仿射图上哪些相容根理想系统能提升为严格理想系统？
 - [A30](research/records.md#a30)　何时底空间局部维数、茎的 Krull 维数与切空间维数相等？
@@ -524,7 +527,6 @@ flowchart TD
 - [D15](research/records.md#d15)　允许有限局部系数时，单参数截断测试要多高的系数幂零阶才能检测闭结构？
 - [E06](research/records.md#e06)　高阶松比较的选择
 - [F07](research/records.md#f07)　系统改变与像分解
-- [F64](research/records.md#f64)　仅在有限表示基底模上保留截面函子及其张量配对，何时还能恢复原层？
 - [H09](research/records.md#h09)　非概形函子能否用局部覆盖有效检验纯净生成性？
 - [J06](research/records.md#j06)　参数族问题 B · 仅给定抽象纤维同构类时如何分类相容选择？
 - [J19](research/records.md#j19)　要求对角同构保持张量因子置换能否恢复原空间？

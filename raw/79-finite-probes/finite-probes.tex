@@ -1,0 +1,194 @@
+% !TeX program = xelatex
+% UTF-8. Run XeLaTeX twice. Fonts: Noto Serif CJK SC and Noto Sans CJK SC.
+\documentclass[12pt,a4paper]{article}
+\usepackage{fontspec,amsmath,amssymb,mathtools,array,booktabs,xcolor,fancyhdr,lastpage}
+\usepackage[left=25mm,right=25mm,top=25.5mm,bottom=24mm,headheight=26pt,headsep=8mm,footskip=12mm]{geometry}
+\definecolor{ink}{HTML}{193749}
+\definecolor{accent}{HTML}{006966}
+\definecolor{muted}{HTML}{506577}
+\definecolor{wash}{HTML}{EEF6F5}
+\definecolor{ochre}{HTML}{AB4C24}
+\usepackage[unicode,colorlinks,urlcolor=accent,linkcolor=accent,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={有限表示模能否识别任意预层},pdfsubject={广义空间原始笔记 79 · F64}}
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\newfontfamily\refroman{Latin Modern Roman}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1.4pt
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}广义空间\quad{\color{accent} / }\quad 内部模与恢复}
+\fancyhead[R]{\small\sffamily\color{accent}原始笔记\quad 79\enspace / \enspace F64}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}有限表示模能否识别任意预层}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage\enspace{\color{muted}/\enspace\pageref*{LastPage}}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\linespread{1.23}\raggedbottom\emergencystretch=3em
+\newcommand{\topic}[1]{\clearpage\section[#1]{\color{ink}\sffamily #1}}
+\newcommand{\key}[1]{\par\smallskip{\sffamily\bfseries\color{accent}#1}\quad}
+\newcommand{\focus}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}%
+\noindent\colorbox{wash}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\R}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\M}{\mathbb M}
+\newcommand{\RP}{\mathbb{RP}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Ee}{\mathcal E}
+\newcommand{\src}[2]{\href{https://github.com/iH-3/General-Space/blob/9ff3eca326056a1e06f6060dc0aa4bd4f4dc7b96/raw/#1}{#2}}
+\DeclareMathOperator{\Nat}{Nat}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Gr}{Gr}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\spn}{span}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\rk}{rank}
+\DeclareMathOperator{\Supp}{Supp}
+\begin{document}
+\newcommand{\where}[1]{\par\smallskip{\small\color{muted}#1\par}}
+\newcommand{\C}{\mathcal C}
+\newcommand{\Set}{\mathbf{Set}}
+\newcommand{\fp}{\mathrm{fp}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Natx}{\operatorname{Nat}}
+\newcommand{\ck}[1]{\src{77-module-reconstruction/module-reconstruction.tex\#L#1}{原稿 77}}
+{\sffamily\bfseries\LARGE\color{ink}有限表示模能否识别任意预层？\par}
+{\sffamily\color{accent}广义空间原始笔记 79\quad 2027 年 1 月 2 日\quad F64}
+\section[一个在极限处多出一点的预层]{\sffamily\color{ink}一个在极限处多出一点的预层}
+在偏序 $0<1<2<\cdots<\infty$ 上取逆向限制。一个预层在每处只有一点，另一个只在 $\infty$ 处多出一点。用所有有限表示的基底模测量，并把所得截面之间的张量配对也保留下来，能否发现这一点？
+
+\focus{\textbf{不能。} 这个例子里，所有有限表示模在尾部连同 $\infty$ 已经稳定。两点在每个有限位置都合并，有限表示模便不得不给它们相同的值。另一方面，在有限范畴上，哪怕预层每处都有无限多个点，也能恢复。}
+
+\key{数据与问题}
+沿用\ck{300} 的 F64。设 $\C$ 为小范畴，$k$ 为非零交换局部环，取预层拓扑斯及常值标量 $k$。预层指 $P:\C^{\mathrm{op}}\to\Set$，模逐对象取值，张量逐对象在 $k$ 上计算。记
+\[
+      S_P(N)=\Natx(P,|N|)\simeq\Hom(k[P],N).
+\]
+这就是\ck{99} 中从切片张量单位到拉回模的截面。现只在有限表示模的满子范畴上保留 $S_P$，连同单位及逐点配对
+\[
+             S_P(N)\times S_P(N')\longrightarrow S_P(N\otimes N').
+\]
+有限表示意为 $\Hom(N,-)$ 保滤过余极限。假设这类模含张量单位且对张量封闭。数据同构是固定基底上的自然同构，保持单位及配对。
+
+\key{恢复的三个层次}
+本稿判定何时所有预层都能从上述数据恢复到同构，并在正面情形说明数据同构如何来自唯一的预层同构。最后再问：若只要求数据间的自然变换保配对和单位，它是否也来自预层态射？即使基底只有一个对象和恒等箭头，答案也可为否。
+
+\where{第 2 节给出充分条件，第 3 节补全同构证明，第 4–5 节在偏序上证明必要性，第 6 节分类域上有限范畴情形的自然变换。这里不预设自由模 $k[P]$ 有限表示。}
+
+\topic{在每个对象上取回函数代数}
+对 $c\in\C$，设
+\[
+       R_c(d)=k^{\Hom_\C(c,d)},\qquad
+       (R_c(v)f)(a)=f(v a)\quad(v:d'\to d,\ a:c\to d').
+\]
+这是逐点相乘的代数。无箭头时取零环。若 $u:c\to d$，由预合成得到模态射 $R_c\to R_d$，在 $e$ 上把 $f$ 送到 $[b\mapsto f(bu)]$，其中 $b:d\to e$。
+
+\focus{\textbf{定理 1}\quad 若 $\C$ 的每个态射集都有限，且每个 $R_c$ 都有限表示，则任意预层 $P$ 都可恢复。具体只须读出各 $S_P(R_c)$ 的代数结构和上述箭头的作用。任一数据同构 $S_P\simeq S_Q$ 来自唯一的预层同构 $Q\simeq P$。}
+
+\key{证明}
+有限直和仍有限表示。用 $N\oplus N$ 的两个投影、加法及数乘可读出截面模的运算。再由所给张量配对复合 $R_c\otimes R_c\to R_c$ 得到乘法，标量环的单位给出常值幺元。于是有代数同构
+\[
+ S_P(R_c)\simeq k^{P(c)},\qquad
+ z\longmapsto [x\mapsto z_c(x)(\id_c)] . \tag{1}
+\]
+反向将函数 $f$ 送到 $z_d(y)(a)=f(P(a)y)$，直接代入可验自然性及互逆性。$k$ 的幂等元只有 $0,1$，故右端幂等元按 $e\le e'$ 当且仅当 $ee'=e$ 排序，恰为幂集。最小非零元即单点指示函数。空集时没有这种元。
+
+$R_c\to R_d$ 在式 (1) 中给出沿 $P(u):P(d)\to P(c)$ 的拉回。对 $y\in P(d)$，找唯一一个其拉回含 $\delta_y$ 的原子 $\delta_x$，便有 $P(u)y=x$。代数同构必置换原子，且由置换完全决定，因为 $f\delta_x=f(x)\delta_x$。故数据同构给出预层同构。
+
+这一步已经给出对象和限制映射，但还须核对该同构在任意测试模上是否给定了原来的自然同构。一般局部环上，不能假定到 $k$ 的线性泛函分离任意模中的点。下一节改用取值于模的函数。
+
+\key{例}
+若 $c<d$ 而限制把 $P(d)$ 的三个点都送到 $P(c)$ 的第一个点，且 $|P(c)|=2$，上述箭头就是 $k^2\to k^3$，$(a,b)\mapsto(a,a,a)$。第二个原子被送到零，第一个原子则覆盖全部三个原子。这说明恢复映射的方向，也说明为什么不能要求原子仍映到单个原子。
+
+\topic{从代数同构回到全部测试模}
+\key{有限表示的检验}
+记 $L_c=k[\Hom_\C(-,c)]$。它表示取值函子 $N\mapsto N(c)$。有限表示模恰为两个有限直和的 $L_c$ 之间箭头的余核。确实，这样的余核符合定义，因为滤过余极限与有限极限在集合中交换。反之，先由全部有限生成子模的滤过并和恒等映射得到有限生成性。取有限自由覆盖 $F\twoheadrightarrow N$，核为 $K$。把 $K$ 写成有限生成子模 $K_i$ 的滤过并，$\id_N$ 通过某个 $F/K_i$ 分解，故 $K/K_i$ 是有限生成模 $F/K_i$ 的直和因子。于是 $K$ 也有限生成。
+
+\key{定理 1 续证}
+设 $\alpha:S_P\to S_Q$ 是数据同构，令 $V=N(c)$。因各态射集有限，上述有限表示在 $c$ 取值得 $V$ 是有限表示的 $k$-模。把 $R_c$ 的值域 $k$ 换成 $V$，得
+\[
+       R_c(V)(d)=V^{\Hom(c,d)},\qquad S_P(R_c(V))=V^{P(c)}
+\]
+（后式用自然识别）。$R_c(V)$ 由 $V$ 的有限表示把有限自由模换成相应份数的 $R_c$ 取余核得到，故仍在测试范围内。
+
+$\alpha$ 保持 $R_c$ 对 $R_c(V)$ 的逐点作用，且保持常值函数（用每支 $k\to V$ 及单位）。若 $y\in Q(c)$ 对应于 $x\in P(c)$，对 $\delta_x f=\delta_x f(x)$ 应用 $\alpha$，得 $\alpha(f)(y)=f(x)$。最后使用模箭头
+\[
+    N\longrightarrow R_c(N(c)),\qquad
+    v\in N(d)\longmapsto [a\mapsto N(a)v].
+\]
+在 $\id_c$ 处取值即可读出任意截面在 $c$ 的全部值。自然性说明 $\alpha$ 就是已恢复同构的拉回，唯一性由原子给出。\done
+
+\key{推论 2}
+若 $\C$ 为有限范畴，所有逐对象有限表示的模都有上述有限表示：以各处有限组生成元取有限自由覆盖，核在每处有限生成，再对核做一次。故单位、各 $R_c$ 及有限表示模的张量积均符合要求。特别地，对有限群只需一个函数代数 $k^G$ 及其标记的平移、乘法和单位。
+
+\where{这里的有限性落在测试模上。对无限集合 $P(c)$ 仍取得全部函数，而非有限支撑函数。虽然一个元素可能有无限多个非零坐标，但逐个原子相乘仍可读出每个坐标，不需要把它写成原子的有限线性组合。}
+
+\topic{偏序上的充要条件}
+设 $\C$ 为小偏序，箭头从小到大，仍假设有限表示模含单位且对张量封闭。记 $\downarrow x=\{z:z\le x\}$，$\uparrow x=\{z:z\ge x\}$。称有限个主下集的并为有限生成下集，包括空并。
+
+\focus{\textbf{定理 3}\quad 以下三项等价。\\
+（甲）限制后的带配对与单位的截面函子可识别任意预层的同构类。\\
+（乙）对每个 $c$，下集 $D_c=\C\setminus{\uparrow c}$ 有限生成。\\
+（丙）对每个 $c$，$R_c$ 是有限表示模。}
+
+\key{乙推出丙}
+$R_c$ 在 $\uparrow c$ 上取 $k$，其他地方为零。若 $D_c=\bigcup_i\downarrow d_i$ 为有限并，则 $R_c$ 是 $\bigoplus_i L_{d_i}\to k$ 的余核，各个非零分量送生成元到 $1$。故有限表示。丙推出甲由定理 1。
+
+\key{关键引理}
+有限表示模 $N$ 的每个全局截面 $z$ 的零集都是有限生成下集。
+
+首先，单位有限生成，故全偏序由有限个主下集覆盖；否则有限组生成元不能遍及各处。其次，$\downarrow a\cap\downarrow b$ 有限生成，因为它是有限生成模 $L_a\otimes L_b$ 的支撑，且该模在支撑上逐处为 $k$、限制为恒等。由此有限生成下集对有限交封闭。
+
+只须在一个覆盖片 $\downarrow t$ 上计算零集。取有限表示
+\[
+       \bigoplus_{j=1}^s L_{b_j}\longrightarrow
+       F=\bigoplus_{i=1}^m L_{a_i}\longrightarrow N\longrightarrow0.
+\]
+把 $F(x)$ 按在 $x$ 处存在的基向量嵌入 $k^m$，则限制是包含。取 $z_t$ 的一个提升 $v\in F(t)$。第 $j$ 条关系由某个向量 $w_j\in F(b_j)$ 给出，在 $x\le b_j$ 时以同一向量出现，其他地方不出现。因此
+\[
+ \{x\le t:z_x=0\}=
+ \bigcup_{\substack{J\subseteq\{1,\ldots,s\}\\v\in\sum_{j\in J}k w_j}}
+     \left(\downarrow t\cap\bigcap_{j\in J}\downarrow b_j\right).
+\]
+右边有限生成，证毕。\done
+
+\topic{哪些粘合关系会被所有测试忽略？}
+\key{甲推出乙}
+对任意下集 $D$，构造预层 $P_D$：在各处取标号 $0,1$ 两点，恰在 $D$ 内把它们粘为一点，限制保留标号。因此
+\[
+    S_{P_D}(N)=\{(z_0,z_1)\in\Gamma(N)^2 :
+                              z_0|_D=z_1|_D\}.
+\]
+若 $D=D_c$ 非有限生成，取 $D'=D\cup\downarrow c$。差 $z_0-z_1$ 的零集若含 $D$ 却不含 $c$，因零集向下封闭，它就不能含任何 $x\ge c$，因而只能等于 $D$。这与第 4 节引理矛盾。故两支在 $D$ 上相同就必在 $D'$ 上相同。
+
+于是商映射 $P_D\to P_{D'}$ 在每个有限表示模上诱导双射，自然保持配对和单位。但在 $c$ 处前者有两点，后者只有一点，不能同构。定理 3 得证。\done
+
+\key{开篇例子}
+在 $\mathbf N\cup\{\infty\}$ 上单位为 $L_\infty$，且 $L_a\otimes L_b=L_{\min(a,b)}$。张量保余核和有限直和，故全部有限表示模对张量封闭（先固定一个自由生成模，再取两次有限表示）。然而 $D_\infty=\mathbf N$ 非有限生成。这里 $P_{D'}=1$，甚至 $k[P_{D'}]$ 都是有限表示的。有限表示只要求在比较的一边成立仍不够。也可从有限表示中直接看出，超过所有有限指标之后，生成元和关系与 $\infty$ 处完全相同。
+
+\key{相反的无限例子}
+在自然数的反序上，$0$ 是最大元且有二元交。$D_c$ 是由 $c+1$ 生成的主下集，故可以识别全部预层。条件并不是对象数有限。
+
+\focus{\textbf{一个适用于原稿 77 的充分条件}\quad 在原稿的任意环化拓扑斯中，若比较范围内每个 $k[P]$（一般标量写作 $\mathcal A[P]$）都在有限表示子范畴中，则限制后的表示对象由该满子范畴中的 Yoneda 引理唯一确定。张量平方仍可测试，所以通用元的自配对与单位给出余乘法和余单位，继而由\ck{129} 的群状元判据恢复 $P$。}
+
+\topic{对象可恢复，所有变换都来自映射吗？}
+本节取 $k$ 为域，并假设定理 1 的条件。对集合 $X$，记 $\mathcal U_k(X)$ 为那些对每个函数 $f:X\to k$ 都含某个纤维的超滤子。超滤子不含空集、对有限交和向上包含封闭，且每个子集和补集恰取其一。沿函数取推前，逐对象得到预层 $\mathcal U_k(P)$。
+
+\focus{\textbf{命题 4}\quad 只要求自然变换保持配对和单位时，有自然双射
+\[
+   \Natx_{\otimes,1}(S_P,S_Q)\ \simeq\ \Hom(Q,\mathcal U_k(P)).
+\]
+真正的 $Q\to P$ 对应逐点取主超滤子的那些变换。}
+
+\key{证明}
+每个 $k$-代数同态 $\chi:k^X\to k$ 给出超滤子
+$\{B\subseteq X:\chi(1_B)=1\}$。若 $a=\chi(f)$，则 $f-a$ 在 $f^{-1}(a)$ 的补集上可逆。把逆函数在纤维上补零，相乘后取 $\chi$，得该补集不在超滤子中。故 $f^{-1}(a)$ 属于它。反之，选取属于超滤子的唯一纤维的值，因有限交封闭而保持加法、数乘、乘法和单位。
+
+给定自然变换，在式 (1) 后逐个 $y\in Q(c)$ 求值，就得到这样的 $\chi$。沿 $R_c\to R_d$ 的自然性给出预层相容性。有限表示模 $N$ 在 $c$ 处有限维，逐坐标取有限交表明 $P(c)\to N(c)$ 也有唯一被选中的值。由各坐标泛函诱导的 $N\to R_c$ 和自然性，这个值正是变换在 $y$ 的输出。反之如此取值与限制、模映射相容，且对两个截面可在同一个交集上计算张量，故保配对和单位。\done
+
+\key{反例}
+单对象且仅有恒等箭头、$k$ 为有限域、$P=\mathbf N$、$Q=1$ 时，每个非主超滤子都给出并非在某一点求值的变换。这里用超滤子引理保证存在性。若 $P(c)$ 的基数均不超过 $|k|$，用单射 $P(c)\to k$ 就能迫使每个所选超滤子为主。
+
+\where{有限集合测试与超滤子的背景可参照 T. Leinster，\href{https://arxiv.org/abs/1209.3606}{Codensity and the ultrafilter monad}。本节直接处理带配对的截面。F64 在一般站点上的充要条件仍待研究。}
+\end{document}

@@ -113,6 +113,7 @@
 | 76 | 抽象广义空间的部分函数与局部态射 | [PDF](raw/76-partial-geometry/partial-geometry.pdf) · [TeX](raw/76-partial-geometry/partial-geometry.tex) |
 | 77 | 抽象广义空间的模范畴与余代数恢复 | [PDF](raw/77-module-reconstruction/module-reconstruction.pdf) · [TeX](raw/77-module-reconstruction/module-reconstruction.tex) |
 | 78 | 几何实现何时保持相交 | [PDF](raw/78-base-change/base-change.pdf) · [TeX](raw/78-base-change/base-change.tex) |
+| 79 | 有限表示模能否识别任意预层？ | [PDF](raw/79-finite-probes/finite-probes.pdf) · [TeX](raw/79-finite-probes/finite-probes.tex) |
 
 第 01 篇第 1–3 节讨论广义点、仿射化与态射，第 4–5 节讨论零点闭包和理想系统，第 6–7 节讨论基变换与下降，第 8–11 节讨论朴素射影化、齐次理想与射影态射。
 
@@ -270,6 +271,8 @@
 
 第 78 篇检验取几何实现以后如何求交。对任意广义源，[可表闭浸入](research/records.md#f65)与[概形间有限态射](research/records.md#f66)各有一个分类。固定一条曲线后，[有限长度相交](research/records.md#d14)只需检验一步平方零加厚。
 
+第 79 篇只保留[有限表示基底模上的截面与配对](research/records.md#f64)。有限范畴上可以从函数代数的原子恢复任意预层。偏序上给出充要条件，并构造一个在极限处多出一点、所有有限表示模却都测不出来的例子。
+
 ## 编译
 
 各篇均使用 XeLaTeX，需安装 Noto Serif CJK SC 和 Noto Sans CJK SC 字体。在仓库根目录运行
@@ -362,4 +365,5 @@ python3 raw/71-general-curves/verify.py  # 可选，Python 3.10+，需 SymPy
 (cd raw/76-partial-geometry && latexmk -xelatex partial-geometry.tex)
 (cd raw/77-module-reconstruction && latexmk -xelatex module-reconstruction.tex)
 (cd raw/78-base-change && latexmk -xelatex base-change.tex)
+(cd raw/79-finite-probes && latexmk -xelatex finite-probes.tex)
 ```

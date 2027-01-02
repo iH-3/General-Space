@@ -4,7 +4,7 @@
 
 ## 收录范围
 
-以可单独回答的问题为单位。沿用 [v4 纲领](../reading/v4/RESEARCH.md) 的 42 项和题号，按篇补入已解决的核心问题、反例、后续讨论与原稿 15–78。旧版纲领作为历史记录保留。定义、例题中的引导问句和重复表述归到相应题目，跨篇复核见 [v5 总审计](../reading/v5/AUDIT.md) 和各卷证据表，v4 逐节证明细节见[原审校记录](../reading/v4/AUDIT.md)。讨论中的建议用“讨论”标注，须与正文已经证明的结论区分。
+以可单独回答的问题为单位。沿用 [v4 纲领](../reading/v4/RESEARCH.md) 的 42 项和题号，按篇补入已解决的核心问题、反例、后续讨论与原稿 15–79。旧版纲领作为历史记录保留。定义、例题中的引导问句和重复表述归到相应题目，跨篇复核见 [v5 总审计](../reading/v5/AUDIT.md) 和各卷证据表，v4 逐节证明细节见[原审校记录](../reading/v4/AUDIT.md)。讨论中的建议用“讨论”标注，须与正文已经证明的结论区分。
 
 | 原稿 | 主题与入口 |
 | --- | --- |
@@ -86,6 +86,7 @@
 | 76 | [模型分类](records.md#f34)、[全忠实扩充](records.md#f35)、[部分函数](records.md#f46)、[指定极限](records.md#f52)、[向量丛与换参](records.md#f55) |
 | 77 | [模范畴恢复](records.md#f57)、[群状元](records.md#f58)、[余模](records.md#f59)、[态射](records.md#f60)、[纯子模](records.md#f61)、[相交](records.md#f62)、[恢复的边界](records.md#f63)、[有限模测试](records.md#f64) |
 | 78 | [几何实现与相交](records.md#f37)、[闭浸入](records.md#f65)、[有限态射](records.md#f66)、[条件的独立性](records.md#f67)、[固定曲线](records.md#d14) |
+| 79 | [有限表示模上的截面、偏序判据与超滤子](records.md#f64) |
 
 ## 随研究更新
 
@@ -102,6 +103,13 @@ python3 research/index.py --check
 校验覆盖 v4 题号保留、锚点、状态、关联目标、本地文件、源码行号范围和汇总一致性。移动源码段落后仍须人工复核链接指向的命题。
 
 ## 修订记录
+
+### 2027-01-02　原稿 79 · 有限表示模能否识别任意预层？
+
+[F64](records.md#f64) 从待研究改为部分。保留一般站点的范围；不改变 [F57](records.md#f57) 使用全部模的结论。
+
+- [定理 1](../raw/79-finite-probes/finite-probes.tex#L87)从函数环原子恢复预层，[续证](../raw/79-finite-probes/finite-probes.tex#L108)在任意测试模上核对同构。[推论 2](../raw/79-finite-probes/finite-probes.tex#L122)适用于有限范畴、常值非零局部环，无须预层逐点有限。
+- [定理 3](../raw/79-finite-probes/finite-probes.tex#L130)以[零集引理](../raw/79-finite-probes/finite-probes.tex#L138)和[粘合反例](../raw/79-finite-probes/finite-probes.tex#L157)给出偏序情形的充要条件。[自由模有限表示](../raw/79-finite-probes/finite-probes.tex#L173)另给一般充分条件。[命题 4](../raw/79-finite-probes/finite-probes.tex#L178)区分识别对象与恢复所有态射。
 
 ### 2027-01-02　原稿 77、78 · 模范畴恢复与相交
 
